@@ -1,0 +1,46 @@
+name: Lean kernel verification
+
+# Independent re-checking of the whole proof closure by every kernel bundled with
+# the pinned Lean toolchain. Too slow for every push, so it runs on release tags
+# and on demand. See docs/verification-v0.0.1.md for what each step establishes.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: lean
+    strategy:
+      fail-fast: false
+      matrix:
+        step: [check, comparator]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and bubblewrap
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 restricts unprivileged user namespaces, which bwrap needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build && lake build Challenge Solution
+      - name: lake check --paranoid (Lean kernel, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)
+        if: matrix.step == 'check'
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: lake check --paranoid
+      - name: lake comparator --paranoid (110 dissertation statements in Challenge.lean)
+        if: matrix.step == 'comparator'
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: lake comparator --paranoid

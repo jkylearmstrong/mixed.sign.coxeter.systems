@@ -28,3 +28,5 @@ jobs:
         run: lake exe cache get
       - name: Build
         run: lake build
+      - name: Build Mathlib staging library and comparator challenge
+        run: lake build MathlibDraft Challenge Solution
