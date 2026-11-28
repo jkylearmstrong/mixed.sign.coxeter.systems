@@ -592,3 +592,78 @@ Durable evidence produced by this verification (outside the repo):
 - Logs in `/tmp` from the build (`cache_get.log`, `lake_build.log`,
   `axioms_out.log`) are ephemeral and may already be gone after the VM
   restarts during this verification; the files above are the durable record.
+
+## 9. Consolidated issues — single set (added 2026-11-28)
+
+This section consolidates every error, gap, and recommendation from §§2–8
+into one numbered list, added after the report was delivered at the
+maintainer's request. No Lean proof errors were found — the proofs check out;
+what follows is docs accuracy, verification gaps, and the upstream situation.
+One point is corrected relative to §6.3: the reason the 11 mathlib4 PRs were
+closed is now verified (item 8), so §6.3's "no closing reason was visible"
+and §6.4-A's "find out why" no longer stand as open questions — the reason is
+the AI-disclosure / code-quality / integration one quoted in item 8, and the
+next step is the Zulip thread it points to.
+
+### 9.1 Errors and defects in v0.0.1
+
+1. The "107 theorems" wording overstates coverage — the registry is 18
+   entries / 19 Lean symbols; 107 is dissertation statements for the TF-IDF
+   script. Fix the release/README wording.
+2. The statement CSV's line numbers are stale in places (e.g.
+   `W_group_preserves_B` is claimed in `FiniteReduction.lean`, it lives in
+   `ReflectionSystem.lean:310`). Regenerate or correct
+   `docs/assets/mixed_sign_coxeter_statements_lean.csv`.
+3. 384 build warnings — 269 unused-simp-arg, 42 deprecations, 39
+   module-system import warnings. No errors, but they hide real ones; clean
+   them up so real warnings stay visible.
+4. `MathlibDraft` (the 11-file mathlib4 staging area) isn't built by default
+   and wasn't kernel-checked — the sorry-free claim covers the 26
+   `MixedSignCoxeter` modules only.
+
+### 9.2 Verification gaps — environment limits, not code
+
+5. `lake check`: no verdict. Three attempts blocked by the verification
+   machine (no working sandbox, ~2.8 GiB export vs 512 MiB `/tmp`, runtime
+   restarts, page-cache thrash). Needs ≥16 GiB RAM, a working bubblewrap
+   sandbox, and `TMPDIR` with >3 GiB free.
+6. `lake check --paranoid`: not run — needs the full export from item 5. No
+   per-kernel results (nanoda, lean4lean, con-leche, con-ron) exist for this
+   release yet.
+7. Comparator / `--compare`: blocked — no challenge export exists, and
+   building one needs a definitions-only / theorems-layer split (definitions
+   and proofs are interleaved in the same files). The challenge set is
+   determined (52 symbols, §5.1); the draft challenge was lost in a VM
+   restart and needs re-extracting.
+
+### 9.3 Upstream and integration
+
+8. The 11 mathlib4 upstream PRs (#46496, #46497, #46507, #46508, #46513,
+   #46498, #46505, #46506, #46509, #46510, #46512) were closed unmerged on
+   2026-11-27 by maintainer `grunweg`, each with the same closing comment:
+   "Per the Zulip thread, let me close this PR: this AI code is not ready
+   for mathlib, both in terms of code quality and also in terms of
+   integrating with the rest of mathlib. If you want to start contributing
+   to mathlib, the thread has some suggestions. Thanks!" The day before,
+   triage asked for AI-use disclosure per mathlib's AI policy. Before
+   re-opening anything: read that Zulip thread, disclose AI use as the
+   policy requires, and address the quality and integration points.
+9. Re-open in dependency order, one stack at a time: first wave #46497 +
+   #46507 + #46508; second wave #46496 → #46506 → #46509; third wave the
+   four #46497 dependents. Rewrite imports off `MathlibDraft` and delete
+   landed files from it so copies can't drift.
+10. Resolve the 7-item name-collision checklist before re-opening (§6.4-D):
+    `ReflectionSystem` generalization, `orderCoxeterMatrix` unification,
+    `altWord` vs `alternatingWord`, `OddCycles` subsumed by #46507, bespoke
+    spectral predicates vs `PosDef`, `BipartiteReflectionSystem` vs
+    `IsBipartition`, `CoxeterMatrix.graph` vs `MixedSignCoxeterGraph`.
+11. Keep the mixed-sign core downstream — `MixedSign.lean`, the defect-cycle
+    family, `CyclesAndDeletion`, `TildeAminusEvenIso`, `BipartiteDuality`,
+    `AlternatingSquare`, `RemarksAndClassical`, `SpectralRadius`. No Mathlib
+    analogue, not upstreamable as-is.
+12. NUS coxeter is a port, not a merge (Lean 4.7.0 + custom Mathlib fork).
+    Don't start until NUS upgrades its toolchain/pin. Highest value first:
+    port the sorry-free `reflectionMatrix` lemmas to close NUS's `kk.split` /
+    `sigma_star` sorries, minding the sign flip (NUS `kk = −geometricForm`).
+    Then the Thm 3.9 argument for `mapLift` (needs a `List S` ↔ `List B`
+    translation layer). Don't port spectral or defect-cycle material.
