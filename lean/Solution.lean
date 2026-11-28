@@ -15,103 +15,12 @@ theorem Challenge.ReflectionSystem__howlett_principalElement_eq_neg_inv_mul_tran
   @ReflectionSystem.howlett_principalElement_eq_neg_inv_mul_transpose
 
 theorem Challenge.MixedSignCoxeter__theorem_1_2_tail_family :
-    ∀ (k : Nat),
-      have S :=
-        @MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem
-          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-          (MixedSignCoxeter.tildeAminus2Tail k);
-      have w :=
-        @List.map (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-          (Fin
-            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))
-          (@Fin.castAdd (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-          (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-              (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-            (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 1)
-                (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)))
-              (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-                  (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-                (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 2)
-                    (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                      (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 2)))
-                  (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-                      (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-                    (@List.nil (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))));
-      And
-        (@Eq
-          (Matrix
-            (Fin
-              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                k))
-            (Fin
-              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                k))
-            Real)
-          (@ReflectionSystem.wordProd
-            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-            S w)
-          (@ReflectionSystem.wordProd
-            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-            S
-            (@List.map (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (Fin
-                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                  k))
-              (@Fin.castAdd (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-              (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 2)
-                  (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 2)))
-                (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-                    (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                      (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-                  (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 1)
-                      (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)))
-                    (@List.nil (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))))))
-        (And
-          (∀ (i j : Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))),
-            @LT.lt (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
-                (@instLTFin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) i j →
-              @Ne
-                (Matrix
-                  (Fin
-                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-                      (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))
-                  (Fin
-                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-                      (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))
-                  Real)
-                (@ReflectionSystem.wordProd
-                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-                    (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-                  S
-                  (@MixedSignCoxeter.deleteTwo
-                    (Fin
-                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-                        (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))
-                    w (@Fin.val (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) i)
-                    (@Fin.val (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) j)))
-                (@ReflectionSystem.wordProd
-                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-                    (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)
-                  S w))
-          (Not
-            (@MixedSignCoxeter.SatisfiesDeletionProperty
-              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                k)
-              S))) :=
+    ∀ (k : ℕ),
+      have S := (MixedSignCoxeter.tildeAminus2Tail k).toReflectionSystem;
+      have w := List.map (Fin.castAdd k) [0, 1, 0, 2, 0];
+      S.wordProd w = S.wordProd (List.map (Fin.castAdd k) [2, 0, 1]) ∧
+        (∀ (i j : Fin 5), i < j → S.wordProd (MixedSignCoxeter.deleteTwo w ↑i ↑j) ≠ S.wordProd w) ∧
+          ¬MixedSignCoxeter.SatisfiesDeletionProperty S :=
   @MixedSignCoxeter.theorem_1_2_tail_family
 
 theorem Challenge.MixedSignCoxeter__theorem_1_2_extended_family :
@@ -119,9 +28,9 @@ theorem Challenge.MixedSignCoxeter__theorem_1_2_extended_family :
   @MixedSignCoxeter.theorem_1_2_extended_family
 
 theorem Challenge.MixedSignCoxeter__corollary_1_3_not_conjugate_to_deletion :
-    ∀ (k : ℕ) (S₁ : ReflectionSystem (OfNat.ofNat (nat_lit 3) + k)),
+    ∀ (k : ℕ) (S₁ : ReflectionSystem (3 + k)),
       MixedSignCoxeter.SatisfiesDeletionProperty S₁ →
-        ¬∃ (P : ReflectionSystem.SignedPerm (OfNat.ofNat (nat_lit 3) + k)),
+        ¬∃ (P : ReflectionSystem.SignedPerm (3 + k)),
             (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = P.toMatrix.transpose * S₁.B * P.toMatrix :=
   @MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion
 
@@ -140,7 +49,7 @@ theorem Challenge.ReflectionSystem__bipartite_conjugates_reflections :
 
 theorem Challenge.MixedSignCoxeter__MixedSignCoxeterGraph__bipartite_mixed_sign_conjugation :
     ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n) (part : Fin n → Bool),
-      (∀ (i j : Fin n), part i = part j → i ≠ j → Γ.toBilinearForm i j = OfNat.ofNat (nat_lit 0)) →
+      (∀ (i j : Fin n), part i = part j → i ≠ j → Γ.toBilinearForm i j = 0) →
         (ReflectionSystem.bipartiteConjugator part).transpose * Γ.toBilinearForm *
             ReflectionSystem.bipartiteConjugator part =
           -Γ.negateSigns.toBilinearForm :=
@@ -156,9 +65,8 @@ theorem Challenge.MixedSignCoxeter__oddCycle_not_O_conjugate :
   @MixedSignCoxeter.oddCycle_not_O_conjugate
 
 theorem Challenge.MixedSignCoxeter__theorem_3_34_bipartite_exceeds_linear :
-    (∀ (lam : ℝ), OfNat.ofNat (nat_lit 4) ≤ |lam| → MixedSignCoxeter.pLinEx333 lam ≠ OfNat.ofNat (nat_lit 0)) ∧
-      ∃ lam ∈ Set.Icc (-OfNat.ofNat (nat_lit 6)) (-OfNat.ofNat (nat_lit 4)),
-        MixedSignCoxeter.pBpEx333 lam = OfNat.ofNat (nat_lit 0) :=
+    (∀ (lam : ℝ), 4 ≤ |lam| → MixedSignCoxeter.pLinEx333 lam ≠ 0) ∧
+      ∃ lam ∈ Set.Icc (-6) (-4), MixedSignCoxeter.pBpEx333 lam = 0 :=
   @MixedSignCoxeter.theorem_3_34_bipartite_exceeds_linear
 
 theorem Challenge.ReflectionSystem__bilinForm_smul_left :
@@ -183,18 +91,16 @@ theorem Challenge.ReflectionSystem__bilinForm_add_right :
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_fixes_orthHyperplane :
     ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n) {u : Fin n → ℝ},
-      u ∈ ReflectionSystem.orthHyperplane S.B (Pi.single i (OfNat.ofNat (nat_lit 1))) →
-        (ReflectionSystem.reflectionMatrix S.B i).mulVec u = u :=
+      u ∈ ReflectionSystem.orthHyperplane S.B (Pi.single i 1) → (ReflectionSystem.reflectionMatrix S.B i).mulVec u = u :=
   @ReflectionSystem.reflectionMatrix_fixes_orthHyperplane
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_apply_self :
-    ∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) {i : Fin n},
-      B i i ≠ OfNat.ofNat (nat_lit 0) → ReflectionSystem.reflectionMatrix B i i i = -OfNat.ofNat (nat_lit 1) :=
+    ∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) {i : Fin n}, B i i ≠ 0 → ReflectionSystem.reflectionMatrix B i i i = -1 :=
   @ReflectionSystem.reflectionMatrix_apply_self
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_mul_self :
     ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n),
-      ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B i = OfNat.ofNat (nat_lit 1) :=
+      ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B i = 1 :=
   @ReflectionSystem.reflectionMatrix_mul_self
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_preserves_B :
@@ -205,14 +111,12 @@ theorem Challenge.ReflectionSystem__reflectionMatrix_preserves_B :
 theorem Challenge.MixedSignCoxeter__RootPositivity__refl_mulVec :
     ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n) (v : Fin n → ℝ),
       (ReflectionSystem.reflectionMatrix S.B i).mulVec v =
-        v - (OfNat.ofNat (nat_lit 2) * S.B.mulVec v i / S.B i i) • MixedSignCoxeter.RootPositivity.e i :=
+        v - (2 * S.B.mulVec v i / S.B i i) • MixedSignCoxeter.RootPositivity.e i :=
   @MixedSignCoxeter.RootPositivity.refl_mulVec
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_apply :
     ∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) (i r c : Fin n),
-      ReflectionSystem.reflectionMatrix B i r c =
-        (if r = c then OfNat.ofNat (nat_lit 1) else OfNat.ofNat (nat_lit 0)) -
-          if r = i then OfNat.ofNat (nat_lit 2) * B i c / B i i else OfNat.ofNat (nat_lit 0) :=
+      ReflectionSystem.reflectionMatrix B i r c = (if r = c then 1 else 0) - if r = i then 2 * B i c / B i i else 0 :=
   @ReflectionSystem.reflectionMatrix_apply
 
 theorem Challenge.ReflectionSystem__W_group_preserves_B :
@@ -220,7 +124,7 @@ theorem Challenge.ReflectionSystem__W_group_preserves_B :
   @ReflectionSystem.W_group_preserves_B
 
 theorem Challenge.ReflectionSystem__simple_mem_roots :
-    ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n), Pi.single i (OfNat.ofNat (nat_lit 1)) ∈ S.roots :=
+    ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n), Pi.single i 1 ∈ S.roots :=
   @ReflectionSystem.simple_mem_roots
 
 theorem Challenge.ReflectionSystem__roots_mulVec_mem :
@@ -238,23 +142,23 @@ theorem Challenge.ReflectionSystem__roots_quadForm_eq :
   @ReflectionSystem.roots_quadForm_eq
 
 theorem Challenge.ReflectionSystem__odd_word_ne_one :
-    ∀ {n : ℕ} (S : ReflectionSystem n) {w : List (Fin n)}, Odd w.length → S.wordProd w ≠ OfNat.ofNat (nat_lit 1) :=
+    ∀ {n : ℕ} (S : ReflectionSystem n) {w : List (Fin n)}, Odd w.length → S.wordProd w ≠ 1 :=
   @ReflectionSystem.odd_word_ne_one
 
 theorem Challenge.ReflectionSystem__det_wordProd :
-    ∀ {n : ℕ} (S : ReflectionSystem n) (w : List (Fin n)), (S.wordProd w).det = (-OfNat.ofNat (nat_lit 1)) ^ w.length :=
+    ∀ {n : ℕ} (S : ReflectionSystem n) (w : List (Fin n)), (S.wordProd w).det = (-1) ^ w.length :=
   @ReflectionSystem.det_wordProd
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_comm_of_orthogonal :
     ∀ {n : ℕ} (S : ReflectionSystem n) {i j : Fin n},
-      S.B i j = OfNat.ofNat (nat_lit 0) →
+      S.B i j = 0 →
         ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j =
           ReflectionSystem.reflectionMatrix S.B j * ReflectionSystem.reflectionMatrix S.B i :=
   @ReflectionSystem.reflectionMatrix_comm_of_orthogonal
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_comm_of_not_adjacent :
     ∀ {n : ℕ} (S : ReflectionSystem n) (i j : Fin n),
-      S.B i j = OfNat.ofNat (nat_lit 0) →
+      S.B i j = 0 →
         ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j =
           ReflectionSystem.reflectionMatrix S.B j * ReflectionSystem.reflectionMatrix S.B i :=
   @ReflectionSystem.reflectionMatrix_comm_of_not_adjacent
@@ -263,7 +167,7 @@ theorem Challenge.ReflectionSystem__conjugate_reflections_of_form :
     ∀ {n : ℕ} (B₁ B₂ : Matrix (Fin n) (Fin n) ℝ) (P : ReflectionSystem.SignedPerm n),
       B₂ = P.toMatrix.transpose * B₁ * P.toMatrix →
         ∀ (j : Fin n),
-          P.toMatrix.transpose * ReflectionSystem.reflectionMatrix B₁ (DFunLike.coe P.perm j) * P.toMatrix =
+          P.toMatrix.transpose * ReflectionSystem.reflectionMatrix B₁ (P.perm j) * P.toMatrix =
             ReflectionSystem.reflectionMatrix B₂ j :=
   @ReflectionSystem.conjugate_reflections_of_form
 
@@ -271,12 +175,12 @@ theorem Challenge.ReflectionSystem__conjugate_reflections_of_neg_form :
     ∀ {n : ℕ} (B₁ B₂ : Matrix (Fin n) (Fin n) ℝ) (P : ReflectionSystem.SignedPerm n),
       B₂ = -(P.toMatrix.transpose * B₁ * P.toMatrix) →
         ∀ (j : Fin n),
-          P.toMatrix.transpose * ReflectionSystem.reflectionMatrix B₁ (DFunLike.coe P.perm j) * P.toMatrix =
+          P.toMatrix.transpose * ReflectionSystem.reflectionMatrix B₁ (P.perm j) * P.toMatrix =
             ReflectionSystem.reflectionMatrix B₂ j :=
   @ReflectionSystem.conjugate_reflections_of_neg_form
 
 theorem Challenge.ReflectionSystem__SignedPerm__toMatrix_transpose_mul_self :
-    ∀ {n : ℕ} (P : ReflectionSystem.SignedPerm n), P.toMatrix.transpose * P.toMatrix = OfNat.ofNat (nat_lit 1) :=
+    ∀ {n : ℕ} (P : ReflectionSystem.SignedPerm n), P.toMatrix.transpose * P.toMatrix = 1 :=
   @ReflectionSystem.SignedPerm.toMatrix_transpose_mul_self
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_neg :
@@ -459,17 +363,14 @@ theorem Challenge.ReflectionSystem__graphIso_iff_perm_conjugate :
 theorem Challenge.ReflectionSystem__O_conjugate_preserves_diag_and_abs :
     ∀ {n : ℕ} {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ} (P : ReflectionSystem.SignedPerm n),
       B₂ = P.toMatrix.transpose * B₁ * P.toMatrix →
-        ∀ (i j : Fin n),
-          B₂ i i = B₁ (DFunLike.coe P.perm i) (DFunLike.coe P.perm i) ∧
-            |B₂ i j| = |B₁ (DFunLike.coe P.perm i) (DFunLike.coe P.perm j)| :=
+        ∀ (i j : Fin n), B₂ i i = B₁ (P.perm i) (P.perm i) ∧ |B₂ i j| = |B₁ (P.perm i) (P.perm j)| :=
   @ReflectionSystem.O_conjugate_preserves_diag_and_abs
 
 theorem Challenge.ReflectionSystem__exists_orthogonal_diagonal_conj :
     ∀ {n : ℕ} (S : ReflectionSystem n),
       ∃ (U : Matrix (Fin n) (Fin n) ℝ),
-        U * U.transpose = OfNat.ofNat (nat_lit 1) ∧
-          U.transpose * U = OfNat.ofNat (nat_lit 1) ∧
-            U.transpose * S.B * U = Matrix.diagonal (ReflectionSystem.B_isHermitian S).eigenvalues :=
+        U * U.transpose = 1 ∧
+          U.transpose * U = 1 ∧ U.transpose * S.B * U = Matrix.diagonal (ReflectionSystem.B_isHermitian S).eigenvalues :=
   @ReflectionSystem.exists_orthogonal_diagonal_conj
 
 theorem Challenge.SimpleGraph__isBipartite_iff_no_odd_cycle.{u_1} :
@@ -478,7 +379,7 @@ theorem Challenge.SimpleGraph__isBipartite_iff_no_odd_cycle.{u_1} :
 
 theorem Challenge.ReflectionSystem__wordProd_split_components :
     ∀ {n : ℕ} (S : ReflectionSystem n) (part : Fin n → Bool),
-      (∀ (i j : Fin n), part i ≠ part j → S.B i j = OfNat.ofNat (nat_lit 0)) →
+      (∀ (i j : Fin n), part i ≠ part j → S.B i j = 0) →
         ∀ (w : List (Fin n)),
           S.wordProd w =
             S.wordProd (List.filter (fun (i : Fin n) => part i) w) * S.wordProd (List.filter (fun (i : Fin n) => !part i) w) :=
@@ -486,17 +387,15 @@ theorem Challenge.ReflectionSystem__wordProd_split_components :
 
 theorem Challenge.ReflectionSystem__component_fixes_other :
     ∀ {n : ℕ} (S : ReflectionSystem n) (part : Fin n → Bool),
-      (∀ (i j : Fin n), part i ≠ part j → S.B i j = OfNat.ofNat (nat_lit 0)) →
+      (∀ (i j : Fin n), part i ≠ part j → S.B i j = 0) →
         ∀ (w : List (Fin n)),
           (∀ a ∈ w, part a = Bool.true) →
-            ∀ {j : Fin n},
-              part j = Bool.false →
-                ∀ (r : Fin n), S.wordProd w r j = if r = j then OfNat.ofNat (nat_lit 1) else OfNat.ofNat (nat_lit 0) :=
+            ∀ {j : Fin n}, part j = Bool.false → ∀ (r : Fin n), S.wordProd w r j = if r = j then 1 else 0 :=
   @ReflectionSystem.component_fixes_other
 
 theorem Challenge.ReflectionSystem__wordProd_split_k_components :
     ∀ {n k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k),
-      (∀ (i j : Fin n), comp i ≠ comp j → S.B i j = OfNat.ofNat (nat_lit 0)) →
+      (∀ (i j : Fin n), comp i ≠ comp j → S.B i j = 0) →
         ∀ (w : List (Fin n)),
           S.wordProd w =
             (List.map (fun (c : Fin k) => S.wordProd (List.filter (fun (i : Fin n) => comp i == c) w))
@@ -505,8 +404,7 @@ theorem Challenge.ReflectionSystem__wordProd_split_k_components :
 
 theorem Challenge.ReflectionSystem__k_component_nonempty_mulEquiv :
     ∀ {n k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k),
-      (∀ (i j : Fin n), comp i ≠ comp j → S.B i j = OfNat.ofNat (nat_lit 0)) →
-        Nonempty (↥S.W_group ≃* ((c : Fin k) → ↥(S.W_component comp c))) :=
+      (∀ (i j : Fin n), comp i ≠ comp j → S.B i j = 0) → Nonempty (↥S.W_group ≃* ((c : Fin k) → ↥(S.W_component comp c))) :=
   @ReflectionSystem.k_component_nonempty_mulEquiv
 
 theorem Challenge.ReflectionSystem__signature_sum :
@@ -514,17 +412,16 @@ theorem Challenge.ReflectionSystem__signature_sum :
   @ReflectionSystem.signature_sum
 
 theorem Challenge.ReflectionSystem__isPosDef_iff_signature :
-    ∀ {n : ℕ} (S : ReflectionSystem n), S.IsPosDef ↔ S.signature = (n, OfNat.ofNat (nat_lit 0), OfNat.ofNat (nat_lit 0)) :=
+    ∀ {n : ℕ} (S : ReflectionSystem n), S.IsPosDef ↔ S.signature = (n, 0, 0) :=
   @ReflectionSystem.isPosDef_iff_signature
 
 theorem Challenge.ReflectionSystem__isNegDef_iff_signature :
-    ∀ {n : ℕ} (S : ReflectionSystem n), S.IsNegDef ↔ S.signature = (OfNat.ofNat (nat_lit 0), n, OfNat.ofNat (nat_lit 0)) :=
+    ∀ {n : ℕ} (S : ReflectionSystem n), S.IsNegDef ↔ S.signature = (0, n, 0) :=
   @ReflectionSystem.isNegDef_iff_signature
 
 theorem Challenge.ReflectionSystem__example_2_52_A2_pm_indefinite :
-    have B := !![OfNat.ofNat (nat_lit 2), -OfNat.ofNat (nat_lit 1); -OfNat.ofNat (nat_lit 1), -OfNat.ofNat (nat_lit 2)];
-    (∃ (u : Fin (OfNat.ofNat (nat_lit 2)) → ℝ), OfNat.ofNat (nat_lit 0) < ReflectionSystem.quadForm B u) ∧
-      ∃ (v : Fin (OfNat.ofNat (nat_lit 2)) → ℝ), ReflectionSystem.quadForm B v < OfNat.ofNat (nat_lit 0) :=
+    have B := !![2, -1; -1, -2];
+    (∃ (u : Fin 2 → ℝ), 0 < ReflectionSystem.quadForm B u) ∧ ∃ (v : Fin 2 → ℝ), ReflectionSystem.quadForm B v < 0 :=
   @ReflectionSystem.example_2_52_A2_pm_indefinite
 
 theorem Challenge.ReflectionSystem__signatureType_eq_spherical_iff :
@@ -534,38 +431,32 @@ theorem Challenge.ReflectionSystem__signatureType_eq_spherical_iff :
 theorem Challenge.ReflectionSystem__signatureType_eq_hyperbolic_iff :
     ∀ {n : ℕ} (S : ReflectionSystem n),
       S.signatureType = ReflectionSystem.SignatureType.hyperbolic ↔
-        OfNat.ofNat (nat_lit 2) ≤ n ∧
-          (S.signature = (n - OfNat.ofNat (nat_lit 1), OfNat.ofNat (nat_lit 1), OfNat.ofNat (nat_lit 0)) ∨
-            S.signature = (OfNat.ofNat (nat_lit 1), n - OfNat.ofNat (nat_lit 1), OfNat.ofNat (nat_lit 0))) :=
+        2 ≤ n ∧ (S.signature = (n - 1, 1, 0) ∨ S.signature = (1, n - 1, 0)) :=
   @ReflectionSystem.signatureType_eq_hyperbolic_iff
 
 theorem Challenge.ReflectionSystem__signatureType_eq_higherRank_of_two_pos_two_neg :
     ∀ {n : ℕ} (S : ReflectionSystem n),
-      OfNat.ofNat (nat_lit 2) ≤ S.posEigenCount →
-        OfNat.ofNat (nat_lit 2) ≤ S.negEigenCount → S.signatureType = ReflectionSystem.SignatureType.higherRank :=
+      2 ≤ S.posEigenCount → 2 ≤ S.negEigenCount → S.signatureType = ReflectionSystem.SignatureType.higherRank :=
   @ReflectionSystem.signatureType_eq_higherRank_of_two_pos_two_neg
 
 theorem Challenge.ReflectionSystem__example_2_52_A2_pp_posDef :
-    have B := !![OfNat.ofNat (nat_lit 2), -OfNat.ofNat (nat_lit 1); -OfNat.ofNat (nat_lit 1), OfNat.ofNat (nat_lit 2)];
-    ∀ (v : Fin (OfNat.ofNat (nat_lit 2)) → ℝ),
-      v ≠ OfNat.ofNat (nat_lit 0) → OfNat.ofNat (nat_lit 0) < ReflectionSystem.quadForm B v :=
+    have B := !![2, -1; -1, 2];
+    ∀ (v : Fin 2 → ℝ), v ≠ 0 → 0 < ReflectionSystem.quadForm B v :=
   @ReflectionSystem.example_2_52_A2_pp_posDef
 
 theorem Challenge.ReflectionSystem__card_principalElements_bounds :
-    ∀ {n : ℕ} (S : ReflectionSystem n),
-      OfNat.ofNat (nat_lit 1) ≤ S.principalElements.ncard ∧ S.principalElements.ncard ≤ n.factorial :=
+    ∀ {n : ℕ} (S : ReflectionSystem n), 1 ≤ S.principalElements.ncard ∧ S.principalElements.ncard ≤ n.factorial :=
   @ReflectionSystem.card_principalElements_bounds
 
 theorem Challenge.ReflectionSystem__deleteNode_wordProd_sub_of_map :
-    ∀ {n : ℕ} (S : ReflectionSystem (n + OfNat.ofNat (nat_lit 1))) (i : Fin (n + OfNat.ofNat (nat_lit 1)))
-      (w₁ w₂ : List (Fin n)),
+    ∀ {n : ℕ} (S : ReflectionSystem (n + 1)) (i : Fin (n + 1)) (w₁ w₂ : List (Fin n)),
       S.wordProd (List.map i.succAbove w₁) = S.wordProd (List.map i.succAbove w₂) →
         (S.deleteNode i).wordProd w₁ = (S.deleteNode i).wordProd w₂ :=
   @ReflectionSystem.deleteNode_wordProd_sub_of_map
 
 theorem Challenge.ReflectionSystem__deleteNode_wordProd_eq_iff :
-    ∀ {n : ℕ} (S : ReflectionSystem (n + OfNat.ofNat (nat_lit 1))) (i : Fin (n + OfNat.ofNat (nat_lit 1))),
-      (S.deleteNode i).B.det ≠ OfNat.ofNat (nat_lit 0) →
+    ∀ {n : ℕ} (S : ReflectionSystem (n + 1)) (i : Fin (n + 1)),
+      (S.deleteNode i).B.det ≠ 0 →
         ∀ (w₁ w₂ : List (Fin n)),
           S.wordProd (List.map i.succAbove w₁) = S.wordProd (List.map i.succAbove w₂) ↔
             (S.deleteNode i).wordProd w₁ = (S.deleteNode i).wordProd w₂ :=
@@ -594,7 +485,7 @@ theorem Challenge.MixedSignCoxeter__alternatingSquare_principal_not_conjugate :
 
 theorem Challenge.ReflectionSystem__principal_charpoly_eq :
     ∀ {n : ℕ} (S : ReflectionSystem n) (x : ℝ),
-      (x • OfNat.ofNat (nat_lit 1) - S.principalElement).det =
+      (x • 1 - S.principalElement).det =
         (ReflectionSystem.howlettU S.B).det⁻¹ *
           (x • ReflectionSystem.howlettU S.B + (ReflectionSystem.howlettU S.B).transpose).det :=
   @ReflectionSystem.principal_charpoly_eq
@@ -606,12 +497,11 @@ theorem Challenge.ReflectionSystem__norm_le_spectralRadius :
 
 theorem Challenge.ReflectionSystem__spectralRadius_le_of_forall :
     ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) {C : ℝ},
-      OfNat.ofNat (nat_lit 0) ≤ C →
-        (∀ (μ : ℂ), MixedSignCoxeter.HasEigenC M μ → ‖μ‖ ≤ C) → ReflectionSystem.spectralRadius M ≤ C :=
+      0 ≤ C → (∀ (μ : ℂ), MixedSignCoxeter.HasEigenC M μ → ‖μ‖ ≤ C) → ReflectionSystem.spectralRadius M ≤ C :=
   @ReflectionSystem.spectralRadius_le_of_forall
 
 theorem Challenge.ReflectionSystem__spectralRadius_nonneg :
-    ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ), OfNat.ofNat (nat_lit 0) ≤ ReflectionSystem.spectralRadius M :=
+    ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ), 0 ≤ ReflectionSystem.spectralRadius M :=
   @ReflectionSystem.spectralRadius_nonneg
 
 theorem Challenge.ReflectionSystem__lt_spectralRadius_of_eigen :
@@ -635,33 +525,31 @@ theorem Challenge.ReflectionSystem__isPalindromic_iff_reverse_eq :
   @ReflectionSystem.isPalindromic_iff_reverse_eq
 
 theorem Challenge.ReflectionSystem__mahlerMeasure_nonneg :
-    ∀ (p : Polynomial ℂ), OfNat.ofNat (nat_lit 0) ≤ ReflectionSystem.mahlerMeasure p :=
+    ∀ (p : Polynomial ℂ), 0 ≤ ReflectionSystem.mahlerMeasure p :=
   @ReflectionSystem.mahlerMeasure_nonneg
 
 theorem Challenge.ReflectionSystem__one_le_mahlerMeasure_of_monic :
-    ∀ {p : Polynomial ℂ}, p.Monic → OfNat.ofNat (nat_lit 1) ≤ ReflectionSystem.mahlerMeasure p :=
+    ∀ {p : Polynomial ℂ}, p.Monic → 1 ≤ ReflectionSystem.mahlerMeasure p :=
   @ReflectionSystem.one_le_mahlerMeasure_of_monic
 
 theorem Challenge.MixedSignCoxeter__proposition_3_5_classical_form :
     ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n),
       Γ.IsClassical →
-        (∀ (i : Fin n), Γ.toBilinearForm i i = OfNat.ofNat (nat_lit 2)) ∧
+        (∀ (i : Fin n), Γ.toBilinearForm i i = 2) ∧
           ∀ (i j : Fin n), i ≠ j → Γ.toBilinearForm i j = MixedSignCoxeter.edgeEntry (Γ.weight i j) :=
   @MixedSignCoxeter.proposition_3_5_classical_form
 
 theorem Challenge.MixedSignCoxeter__theorem_3_9_classical_iff_deletion :
     ∀ {n : ℕ} (S : ReflectionSystem n),
       (∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
-          Function.Injective (DFunLike.coe φ) ∧
-            ∀ (i : Fin n), DFunLike.coe φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S.B i) ↔
+          Function.Injective ⇑φ ∧ ∀ (i : Fin n), φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S.B i) ↔
         MixedSignCoxeter.SatisfiesDeletionProperty S :=
   @MixedSignCoxeter.theorem_3_9_classical_iff_deletion
 
 theorem Challenge.MixedSignCoxeter__theorem_3_9_classical_iff_exchange :
     ∀ {n : ℕ} (S : ReflectionSystem n),
       (∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
-          Function.Injective (DFunLike.coe φ) ∧
-            ∀ (i : Fin n), DFunLike.coe φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S.B i) ↔
+          Function.Injective ⇑φ ∧ ∀ (i : Fin n), φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S.B i) ↔
         MixedSignCoxeter.SatisfiesExchangeProperty S :=
   @MixedSignCoxeter.theorem_3_9_classical_iff_exchange
 
@@ -689,513 +577,64 @@ theorem Challenge.ReflectionSystem__prop_3_11_general :
     ∀ {n : ℕ} (S : ReflectionSystem n) {i j : Fin n},
       i ≠ j →
         S.B i i = S.B j j →
-          OfNat.ofNat (nat_lit 2) ≤ -OfNat.ofNat (nat_lit 2) * S.B i j / S.B i i →
+          2 ≤ -2 * S.B i j / S.B i i →
             ∀ (k : ℕ),
               ((ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j) ^ k).mulVec
-                    (Pi.single i (OfNat.ofNat (nat_lit 1))) =
-                  ReflectionSystem.pairVec i j
-                    (ReflectionSystem.chebSeq (-OfNat.ofNat (nat_lit 2) * S.B i j / S.B i i)
-                      (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1)))
-                    (ReflectionSystem.chebSeq (-OfNat.ofNat (nat_lit 2) * S.B i j / S.B i i)
-                      (OfNat.ofNat (nat_lit 2) * k)) ∧
-                (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1)).cast ≤
-                    ReflectionSystem.chebSeq (-OfNat.ofNat (nat_lit 2) * S.B i j / S.B i i)
-                      (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1)) ∧
+                    (Pi.single i 1) =
+                  ReflectionSystem.pairVec i j (ReflectionSystem.chebSeq (-2 * S.B i j / S.B i i) (2 * k + 1))
+                    (ReflectionSystem.chebSeq (-2 * S.B i j / S.B i i) (2 * k)) ∧
+                ↑(2 * k + 1) ≤ ReflectionSystem.chebSeq (-2 * S.B i j / S.B i i) (2 * k + 1) ∧
                   (∀ (r : Fin n),
-                      OfNat.ofNat (nat_lit 0) ≤
+                      0 ≤
                         ((ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j) ^ k).mulVec
-                          (Pi.single i (OfNat.ofNat (nat_lit 1))) r) ∧
-                    ∀ (m : ℕ) (r : Fin n),
-                      OfNat.ofNat (nat_lit 0) ≤ (S.altWord i j m).mulVec (Pi.single i (OfNat.ofNat (nat_lit 1))) r :=
+                          (Pi.single i 1) r) ∧
+                    ∀ (m : ℕ) (r : Fin n), 0 ≤ (S.altWord i j m).mulVec (Pi.single i 1) r :=
   @ReflectionSystem.prop_3_11_general
 
 theorem Challenge.ReflectionSystem__prop_3_11_infinite_order :
     ∀ {n : ℕ} (S : ReflectionSystem n) {i j : Fin n},
       i ≠ j →
         S.B i i = S.B j j →
-          OfNat.ofNat (nat_lit 2) ≤ -OfNat.ofNat (nat_lit 2) * S.B i j / S.B i i →
-            ∀ (k : ℕ),
-              OfNat.ofNat (nat_lit 1) ≤ k →
-                (ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j) ^ k ≠
-                  OfNat.ofNat (nat_lit 1) :=
+          2 ≤ -2 * S.B i j / S.B i i →
+            ∀ (k : ℕ), 1 ≤ k → (ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j) ^ k ≠ 1 :=
   @ReflectionSystem.prop_3_11_infinite_order
 
 theorem Challenge.MixedSignCoxeter__prop_3_12_root_oscillation :
-    ∀ (k : Nat),
-      And
-        (@Eq Real
-          (@Matrix.mulVec (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
-            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
-              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
-                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real (@CommRing.toNonUnitalCommRing Real Real.commRing))))
-            (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (@HPow.hPow
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-              Nat
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-              (@instHPow
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                Nat
-                (@NPow.toPow
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (@Monoid.toNPow
-                    (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                      (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                    (@Semiring.toMonoid
-                      (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                        (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                      (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real.semiring
-                        (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                        (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))
-              (@HMul.hMul
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
-                  (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real.instMul
-                  Real.instAddCommMonoid)
-                MixedSignCoxeter.s0A2PM MixedSignCoxeter.s1A2PM)
-              k)
-            (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
-              (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (@Matrix.vecEmpty Real)))
-            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
-              (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (nat_lit 0))))
-          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
-            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
-              (@Neg.neg Real Real.instNeg (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) k)
-            (@Nat.cast Real Real.instNatCast
-              (Nat.fib
-                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
-                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
-                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
-        (@LT.lt Real Real.instLT
-          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
-            (@Matrix.mulVec (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
-              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
-                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
-                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real (@CommRing.toNonUnitalCommRing Real Real.commRing))))
-              (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (@HPow.hPow
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                Nat
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                (@instHPow
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  Nat
-                  (@NPow.toPow
-                    (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                      (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                    (@Monoid.toNPow
-                      (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                        (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                      (@Semiring.toMonoid
-                        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                        (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real.semiring
-                          (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                          (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))
-                (@HMul.hMul
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
-                    (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real.instMul
-                    Real.instAddCommMonoid)
-                  MixedSignCoxeter.s0A2PM MixedSignCoxeter.s1A2PM)
-                k)
-              (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
-                (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                  (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (@Matrix.vecEmpty Real)))
-              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
-                (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (nat_lit 0))))
-            (@Matrix.mulVec (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
-              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
-                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
-                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real (@CommRing.toNonUnitalCommRing Real Real.commRing))))
-              (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (@HPow.hPow
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                Nat
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                (@instHPow
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  Nat
-                  (@NPow.toPow
-                    (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                      (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                    (@Monoid.toNPow
-                      (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                        (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                      (@Semiring.toMonoid
-                        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                        (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real.semiring
-                          (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                          (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))
-                (@HMul.hMul
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
-                  (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
-                    (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real.instMul
-                    Real.instAddCommMonoid)
-                  MixedSignCoxeter.s0A2PM MixedSignCoxeter.s1A2PM)
-                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) k
-                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
-              (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
-                (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                  (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (@Matrix.vecEmpty Real)))
-              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
-                (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (nat_lit 0)))))
-          (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) :=
+    ∀ (k : ℕ),
+      ((MixedSignCoxeter.s0A2PM * MixedSignCoxeter.s1A2PM) ^ k).mulVec ![1, 0] 0 = (-1) ^ k * ↑(Nat.fib (2 * k + 1)) ∧
+        ((MixedSignCoxeter.s0A2PM * MixedSignCoxeter.s1A2PM) ^ k).mulVec ![1, 0] 0 *
+            ((MixedSignCoxeter.s0A2PM * MixedSignCoxeter.s1A2PM) ^ (k + 1)).mulVec ![1, 0] 0 <
+          0 :=
   @MixedSignCoxeter.prop_3_12_root_oscillation
 
 theorem Challenge.MixedSignCoxeter__example_3_13_A2_3_order_three :
-    have s0 :=
-      @DFunLike.coe
-        (Equiv
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-            Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-        (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-          Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-        (fun
-            (x :
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int) =>
-          Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        (@EquivLike.toFunLike
-          (Equiv
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-            Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (@Equiv.instEquivLike
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)))
-        (@Matrix.of (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-          (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-            (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
-            (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-              (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))) (@Matrix.vecEmpty Int)))
-          (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-            (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
-              (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))) (@Matrix.vecEmpty Int)))
-            (@Matrix.vecEmpty (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int))));
-    have s1 :=
-      @DFunLike.coe
-        (Equiv
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-            Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-        (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-          Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-        (fun
-            (x :
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int) =>
-          Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        (@EquivLike.toFunLike
-          (Equiv
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-            Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (@Equiv.instEquivLike
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)))
-        (@Matrix.of (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-          (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-            (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
-            (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@Matrix.vecEmpty Int)))
-          (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-            (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-              (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
-              (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
-                (@Matrix.vecEmpty Int)))
-            (@Matrix.vecEmpty (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int))));
-    @Eq
-      (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-        (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-      (@HPow.hPow
-        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        Nat
-        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        (@instHPow
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          Nat
-          (@NPow.toPow
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (@Monoid.toNPow
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (@Semiring.toMonoid
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-                (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int Int.instSemiring
-                  (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))
-        (@HMul.hMul
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int
-            (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int.instMul Int.instAddCommMonoid)
-          s0 s1)
-        (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-      (@OfNat.ofNat
-        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-        (nat_lit 1)
-        (@One.toOfNat1
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (@Matrix.one (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int
-            (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
-            (@AddMonoidWithOne.toOne Int
-              (@AddGroupWithOne.toAddMonoidWithOne Int (@Ring.toAddGroupWithOne Int Int.instRing)))))) :=
+    have s0 := !![(-1 : ℤ), (1 : ℤ); (0 : ℤ), (1 : ℤ)];
+    have s1 := !![(1 : ℤ), (0 : ℤ); (1 : ℤ), (-1 : ℤ)];
+    (s0 * s1) ^ (3 : ℕ) = (1 : Matrix (Fin (2 : ℕ)) (Fin (2 : ℕ)) ℤ) :=
   @MixedSignCoxeter.example_3_13_A2_3_order_three
 
 theorem Challenge.MixedSignCoxeter__example_3_13_A2_inf_infinite_order :
-    ∀ (k : Nat),
-      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k →
-        have s0 :=
-          @DFunLike.coe
-            (Equiv
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (fun
-                (x :
-                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                    Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int) =>
-              Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (@EquivLike.toFunLike
-              (Equiv
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (@Equiv.instEquivLike
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)))
-            (@Matrix.of (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-              (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
-                (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                  (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@Matrix.vecEmpty Int)))
-              (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-                (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                  (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))
-                  (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))) (@Matrix.vecEmpty Int)))
-                (@Matrix.vecEmpty (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int))));
-        have s1 :=
-          @DFunLike.coe
-            (Equiv
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-            (fun
-                (x :
-                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                    Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int) =>
-              Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (@EquivLike.toFunLike
-              (Equiv
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (@Equiv.instEquivLike
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
-                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)))
-            (@Matrix.of (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-              (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
-                (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                  (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@Matrix.vecEmpty Int)))
-              (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int)
-                (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                  (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
-                  (@Matrix.vecCons Int (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
-                    (@Neg.neg Int Int.instNegInt (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
-                    (@Matrix.vecEmpty Int)))
-                (@Matrix.vecEmpty (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Int))));
-        @Ne
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-          (@HPow.hPow
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            Nat
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (@instHPow
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              Nat
-              (@NPow.toPow
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-                (@Monoid.toNPow
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-                  (@Semiring.toMonoid
-                    (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                      (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-                    (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int Int.instSemiring
-                      (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                      (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))
-            (@HMul.hMul
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int
-                (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int.instMul Int.instAddCommMonoid)
-              s0 s1)
-            k)
-          (@OfNat.ofNat
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-            (nat_lit 1)
-            (@One.toOfNat1
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int)
-              (@Matrix.one (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Int
-                (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
-                (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
-                (@AddMonoidWithOne.toOne Int
-                  (@AddGroupWithOne.toAddMonoidWithOne Int (@Ring.toAddGroupWithOne Int Int.instRing)))))) :=
+    ∀ (k : ℕ),
+      (1 : ℕ) ≤ k →
+        have s0 := !![(-1 : ℤ), (2 : ℤ); (0 : ℤ), (1 : ℤ)];
+        have s1 := !![(1 : ℤ), (0 : ℤ); (2 : ℤ), (-1 : ℤ)];
+        (s0 * s1) ^ k ≠ (1 : Matrix (Fin (2 : ℕ)) (Fin (2 : ℕ)) ℤ) :=
   @MixedSignCoxeter.example_3_13_A2_inf_infinite_order
 
 theorem Challenge.MixedSignCoxeter__rank2_pm_infinite_order :
-    ∀ (c : ℝ),
-      c ≠ OfNat.ofNat (nat_lit 0) →
-        ∀ (k : ℕ),
-          OfNat.ofNat (nat_lit 1) ≤ k → (MixedSignCoxeter.s0PM c * MixedSignCoxeter.s1PM c) ^ k ≠ OfNat.ofNat (nat_lit 1) :=
+    ∀ (c : ℝ), c ≠ 0 → ∀ (k : ℕ), 1 ≤ k → (MixedSignCoxeter.s0PM c * MixedSignCoxeter.s1PM c) ^ k ≠ 1 :=
   @MixedSignCoxeter.rank2_pm_infinite_order
 
 theorem Challenge.MixedSignCoxeter__edgeEntry_ne_zero_of_three_le :
-    ∀ {m : ℕ}, OfNat.ofNat (nat_lit 3) ≤ m → MixedSignCoxeter.edgeEntry (Option.some m) ≠ OfNat.ofNat (nat_lit 0) :=
+    ∀ {m : ℕ}, 3 ≤ m → MixedSignCoxeter.edgeEntry (Option.some m) ≠ 0 :=
   @MixedSignCoxeter.edgeEntry_ne_zero_of_three_le
 
 theorem Challenge.MixedSignCoxeter__edgeEntry_none_ne_zero :
-    MixedSignCoxeter.edgeEntry Option.none ≠ OfNat.ofNat (nat_lit 0) :=
+    MixedSignCoxeter.edgeEntry Option.none ≠ 0 :=
   @MixedSignCoxeter.edgeEntry_none_ne_zero
 
 theorem Challenge.MixedSignCoxeter__det_rank2_pm_neg :
-    ∀ (c : ℝ), !![OfNat.ofNat (nat_lit 2), c; c, -OfNat.ofNat (nat_lit 2)].det < OfNat.ofNat (nat_lit 0) :=
+    ∀ (c : ℝ), !![2, c; c, -2].det < 0 :=
   @MixedSignCoxeter.det_rank2_pm_neg
 
 theorem Challenge.MixedSignCoxeter__a2_pm_3_fibonacci_powers :
@@ -1321,19 +760,17 @@ theorem Challenge.MixedSignCoxeter__adjacent_pm_infinite_order :
       i ≠ j →
         Γ.sign i = MixedSignCoxeter.Sign.pos →
           Γ.sign j = MixedSignCoxeter.Sign.neg →
-            Γ.toBilinearForm i j ≠ OfNat.ofNat (nat_lit 0) →
+            Γ.toBilinearForm i j ≠ 0 →
               ∀ (k : ℕ),
-                OfNat.ofNat (nat_lit 1) ≤ k →
+                1 ≤ k →
                   (ReflectionSystem.reflectionMatrix Γ.toBilinearForm i *
                         ReflectionSystem.reflectionMatrix Γ.toBilinearForm j) ^
                       k ≠
-                    OfNat.ofNat (nat_lit 1) :=
+                    1 :=
   @MixedSignCoxeter.adjacent_pm_infinite_order
 
 theorem Challenge.ReflectionSystem__corollary_3_18_mixed_sign_infinite :
-    ∀ {n : ℕ} (S : ReflectionSystem n),
-      S.IsConnected →
-        ∀ (i j : Fin n), OfNat.ofNat (nat_lit 0) < S.B i i → S.B j j < OfNat.ofNat (nat_lit 0) → ¬Finite ↥S.W_group :=
+    ∀ {n : ℕ} (S : ReflectionSystem n), S.IsConnected → ∀ (i j : Fin n), 0 < S.B i i → S.B j j < 0 → ¬Finite ↥S.W_group :=
   @ReflectionSystem.corollary_3_18_mixed_sign_infinite
 
 theorem Challenge.MixedSignCoxeter__reflectionSystem_isLiftable_freeCoxeter :
@@ -1342,170 +779,39 @@ theorem Challenge.MixedSignCoxeter__reflectionSystem_isLiftable_freeCoxeter :
   @MixedSignCoxeter.reflectionSystem_isLiftable_freeCoxeter
 
 theorem Challenge.MixedSignCoxeter__tildeAminus2_fails_deletion :
-    have S :=
-      @MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-        MixedSignCoxeter.tildeAminus2Graph;
-    have w :=
-      @List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-        (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-          (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-            (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-        (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-          (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 1)
-            (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-              (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)))
-          (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-              (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-            (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 2)
-                (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 2)))
-              (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-                  (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-                (@List.nil (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))));
-    And
-      (@Eq
-        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-          (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Real)
-        (@ReflectionSystem.wordProd (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) S w)
-        (@ReflectionSystem.wordProd (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) S
-          (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 2)
-              (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 2)))
-            (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-                (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)))
-              (@List.cons (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 1)
-                  (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)))
-                (@List.nil (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))))
-      (∀ (i j : Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))),
-        @LT.lt (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
-            (@instLTFin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) i j →
-          @Ne
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Real)
-            (@ReflectionSystem.wordProd (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) S
-              (@MixedSignCoxeter.deleteTwo (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) w
-                (@Fin.val (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) i)
-                (@Fin.val (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) j)))
-            (@ReflectionSystem.wordProd (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) S w)) :=
+    have S := MixedSignCoxeter.tildeAminus2Graph.toReflectionSystem;
+    have w := [0, 1, 0, 2, 0];
+    S.wordProd w = S.wordProd [2, 0, 1] ∧
+      ∀ (i j : Fin 5), i < j → S.wordProd (MixedSignCoxeter.deleteTwo w ↑i ↑j) ≠ S.wordProd w :=
   @MixedSignCoxeter.tildeAminus2_fails_deletion
 
 theorem Challenge.MixedSignCoxeter__tildeA2_infinite_order :
-    ∀ (k : Nat),
-      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k →
-        @Ne
-          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-            (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-          (@HPow.hPow
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-            Nat
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-            (@instHPow
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-              Nat
-              (@NPow.toPow
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-                (@Monoid.toNPow
-                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                    (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-                  (@Semiring.toMonoid
-                    (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                      (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-                    (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int Int.instSemiring
-                      (Fin.fintype (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                      (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))))
-            (@HMul.hMul
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int
-                (Fin.fintype (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int.instMul Int.instAddCommMonoid)
-              (@HMul.hMul
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-                (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                  (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int
-                  (Fin.fintype (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int.instMul Int.instAddCommMonoid)
-                (MixedSignCoxeter.sA2TildeZ
-                  (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 0)
-                    (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                      (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0))))
-                (MixedSignCoxeter.sA2TildeZ
-                  (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 1)
-                    (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                      (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)))))
-              (MixedSignCoxeter.sA2TildeZ
-                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (nat_lit 2)
-                  (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
-                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 2)))))
-            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k))
-          (@OfNat.ofNat
-            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-              (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-            (nat_lit 1)
-            (@One.toOfNat1
-              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int)
-              (@Matrix.one (Fin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) Int
-                (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
-                (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
-                (@AddMonoidWithOne.toOne Int
-                  (@AddGroupWithOne.toAddMonoidWithOne Int (@Ring.toAddGroupWithOne Int Int.instRing)))))) :=
+    ∀ (k : ℕ),
+      1 ≤ k → (MixedSignCoxeter.sA2TildeZ 0 * MixedSignCoxeter.sA2TildeZ 1 * MixedSignCoxeter.sA2TildeZ 2) ^ (2 * k) ≠ 1 :=
   @MixedSignCoxeter.tildeA2_infinite_order
 
 theorem Challenge.MixedSignCoxeter__remark_3_23_card :
-    Nat.card ↥MixedSignCoxeter.W_tildeAminus2Z = OfNat.ofNat (nat_lit 24) :=
+    Nat.card ↥MixedSignCoxeter.W_tildeAminus2Z = 24 :=
   @MixedSignCoxeter.remark_3_23_card
 
 theorem Challenge.MixedSignCoxeter__appendixD_relators_hold :
-    ∀ r ∈ MixedSignCoxeter.appendixDRelators, MixedSignCoxeter.appendixDWord r = OfNat.ofNat (nat_lit 1) :=
+    ∀ r ∈ MixedSignCoxeter.appendixDRelators, MixedSignCoxeter.appendixDWord r = 1 :=
   @MixedSignCoxeter.appendixD_relators_hold
 
 theorem Challenge.MixedSignCoxeter__theorem_1_6_tildeAminus_nonempty_iso_D :
-    ∀ (k : ℕ),
-      OfNat.ofNat (nat_lit 1) ≤ k →
-        Nonempty
-          (↥(MixedSignCoxeter.W_tildeAminus (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1))) ≃*
-            ↥(MixedSignCoxeter.W_D (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1)))) :=
+    ∀ (k : ℕ), 1 ≤ k → Nonempty (↥(MixedSignCoxeter.W_tildeAminus (2 * k + 1)) ≃* ↥(MixedSignCoxeter.W_D (2 * k + 1))) :=
   @MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D
 
 theorem Challenge.MixedSignCoxeter__theorem_3_27_classification :
     ∀ {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ),
       (MixedSignCoxeter.FormSpherical (MixedSignCoxeter.bipForm A) ↔
-          (∀ (lam : ℂ), MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) lam → ‖lam‖ = OfNat.ofNat (nat_lit 1)) ∧
-            ¬MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) (OfNat.ofNat (nat_lit 1))) ∧
+          (∀ (lam : ℂ), MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) lam → ‖lam‖ = 1) ∧
+            ¬MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) 1) ∧
         (MixedSignCoxeter.FormAffine (MixedSignCoxeter.bipForm A) ↔
-            (∀ (lam : ℂ),
-                MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) lam → ‖lam‖ = OfNat.ofNat (nat_lit 1)) ∧
-              MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) (OfNat.ofNat (nat_lit 1))) ∧
+            (∀ (lam : ℂ), MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) lam → ‖lam‖ = 1) ∧
+              MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) 1) ∧
           (MixedSignCoxeter.FormIndefinite (MixedSignCoxeter.bipForm A) ↔
-            ∃ (lam : ℝ),
-              OfNat.ofNat (nat_lit 1) < lam ∧
-                MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) (Complex.ofReal lam)) :=
+            ∃ (lam : ℝ), 1 < lam ∧ MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) ↑lam) :=
   @MixedSignCoxeter.theorem_3_27_classification
 
 theorem Challenge.MixedSignCoxeter__theorem_3_28_interlacing :
@@ -1527,74 +833,27 @@ theorem Challenge.MixedSignCoxeter__theorem_3_28_strict :
   @MixedSignCoxeter.theorem_3_28_strict
 
 theorem Challenge.MixedSignCoxeter__det_B_A3_ppm :
-    MixedSignCoxeter.B_A3_ppm.det = -OfNat.ofNat (nat_lit 8) :=
+    MixedSignCoxeter.B_A3_ppm.det = -8 :=
   @MixedSignCoxeter.det_B_A3_ppm
 
 theorem Challenge.MixedSignCoxeter__w_A3_ppm_add_one_cube :
-    (MixedSignCoxeter.w_A3_ppm + OfNat.ofNat (nat_lit 1)) ^ OfNat.ofNat (nat_lit 3) = OfNat.ofNat (nat_lit 0) :=
+    (MixedSignCoxeter.w_A3_ppm + 1) ^ 3 = 0 :=
   @MixedSignCoxeter.w_A3_ppm_add_one_cube
 
 theorem Challenge.MixedSignCoxeter__w_A3_ppm_eigenvalue_eq_neg_one :
-    ∀ (lam : ℝ) (v : Fin (OfNat.ofNat (nat_lit 3)) → ℝ),
-      v ≠ OfNat.ofNat (nat_lit 0) → MixedSignCoxeter.w_A3_ppm.mulVec v = lam • v → lam = -OfNat.ofNat (nat_lit 1) :=
+    ∀ (lam : ℝ) (v : Fin 3 → ℝ), v ≠ 0 → MixedSignCoxeter.w_A3_ppm.mulVec v = lam • v → lam = -1 :=
   @MixedSignCoxeter.w_A3_ppm_eigenvalue_eq_neg_one
 
 theorem Challenge.MixedSignCoxeter__remark_3_30_A2_root_gt :
-    Exists fun (r : Real) =>
-      And (LT.lt r (Neg.neg (OfScientific.ofScientific (nat_lit 26) Bool.true (nat_lit 1))))
-        (Eq
-          (HAdd.hAdd (HAdd.hAdd (HPow.hPow r (OfNat.ofNat (nat_lit 2))) (HMul.hMul (OfNat.ofNat (nat_lit 3)) r))
-            (OfNat.ofNat (nat_lit 1)))
-          (OfNat.ofNat (nat_lit 0))) :=
+    ∃ r < -2.6, r ^ (2 : ℕ) + (3 : ℝ) * r + (1 : ℝ) = (0 : ℝ) :=
   @MixedSignCoxeter.remark_3_30_A2_root_gt
 
 theorem Challenge.MixedSignCoxeter__remark_3_30_A4_root_gt :
-    @Exists Real fun (r : Real) =>
-      And
-        (@LT.lt Real Real.instLT r
-          (@Neg.neg Real Real.instNeg
-            (@OfScientific.ofScientific Real (@NNRatCast.toOfScientific Real Real.instNNRatCast) (nat_lit 215) Bool.true
-              (nat_lit 2))))
-        (@Eq Real
-          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
-            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
-              (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
-                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
-                  (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) r
-                    (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
-                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
-                    (@OfNat.ofNat Real (nat_lit 3)
-                      (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast
-                        (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                          (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
-                    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
-                      r (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
-                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
-                  (@OfNat.ofNat Real (nat_lit 3)
-                    (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast
-                      (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
-                  (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) r
-                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
-              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
-                (@OfNat.ofNat Real (nat_lit 3)
-                  (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast
-                    (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
-                      (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
-                r))
-            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
-          (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) :=
+    ∃ r < -2.15, r ^ (4 : ℕ) + (3 : ℝ) * r ^ (3 : ℕ) + (3 : ℝ) * r ^ (2 : ℕ) + (3 : ℝ) * r + (1 : ℝ) = (0 : ℝ) :=
   @MixedSignCoxeter.remark_3_30_A4_root_gt
 
 theorem Challenge.MixedSignCoxeter__remark_3_30_A5_roots_lt :
-    ∀ (z : ℂ),
-      z ^ OfNat.ofNat (nat_lit 5) + OfNat.ofNat (nat_lit 3) * z ^ OfNat.ofNat (nat_lit 4) +
-                  OfNat.ofNat (nat_lit 3) * z ^ OfNat.ofNat (nat_lit 3) +
-                OfNat.ofNat (nat_lit 3) * z ^ OfNat.ofNat (nat_lit 2) +
-              OfNat.ofNat (nat_lit 3) * z +
-            OfNat.ofNat (nat_lit 1) =
-          OfNat.ofNat (nat_lit 0) →
-        ‖z‖ < OfScientific.ofScientific (nat_lit 213) Bool.true (nat_lit 2) :=
+    ∀ (z : ℂ), z ^ 5 + 3 * z ^ 4 + 3 * z ^ 3 + 3 * z ^ 2 + 3 * z + 1 = 0 → ‖z‖ < 2.13 :=
   @MixedSignCoxeter.remark_3_30_A5_roots_lt
 
 theorem Challenge.ReflectionSystem__bipartite_principalElements_conjugate :
@@ -1605,44 +864,38 @@ theorem Challenge.ReflectionSystem__bipartite_principalElements_conjugate :
             (∀ i ∈ b₁, G.part i = Bool.false) →
               G.wordProd (a₁ ++ b₁) = G.wordProd (a₂ ++ b₂) ∧
                 ∃ (g : Matrix (Fin n) (Fin n) ℝ) (g_inv : Matrix (Fin n) (Fin n) ℝ),
-                  g * g_inv = OfNat.ofNat (nat_lit 1) ∧
-                    g_inv * g = OfNat.ofNat (nat_lit 1) ∧ g_inv * G.wordProd (a₁ ++ b₁) * g = G.wordProd (b₂ ++ a₂) :=
+                  g * g_inv = 1 ∧ g_inv * g = 1 ∧ g_inv * G.wordProd (a₁ ++ b₁) * g = G.wordProd (b₂ ++ a₂) :=
   @ReflectionSystem.bipartite_principalElements_conjugate
 
 theorem Challenge.MixedSignCoxeter__wLinEx333Z_annihilated :
-    MixedSignCoxeter.wLinEx333Z ^ OfNat.ofNat (nat_lit 6) +
-                  OfNat.ofNat (nat_lit 8) • MixedSignCoxeter.wLinEx333Z ^ OfNat.ofNat (nat_lit 5) +
-                OfNat.ofNat (nat_lit 24) • MixedSignCoxeter.wLinEx333Z ^ OfNat.ofNat (nat_lit 4) +
-              OfNat.ofNat (nat_lit 33) • MixedSignCoxeter.wLinEx333Z ^ OfNat.ofNat (nat_lit 3) +
-            OfNat.ofNat (nat_lit 24) • MixedSignCoxeter.wLinEx333Z ^ OfNat.ofNat (nat_lit 2) +
-          OfNat.ofNat (nat_lit 8) • MixedSignCoxeter.wLinEx333Z +
-        OfNat.ofNat (nat_lit 1) =
-      OfNat.ofNat (nat_lit 0) :=
+    MixedSignCoxeter.wLinEx333Z ^ 6 + 8 • MixedSignCoxeter.wLinEx333Z ^ 5 + 24 • MixedSignCoxeter.wLinEx333Z ^ 4 +
+              33 • MixedSignCoxeter.wLinEx333Z ^ 3 +
+            24 • MixedSignCoxeter.wLinEx333Z ^ 2 +
+          8 • MixedSignCoxeter.wLinEx333Z +
+        1 =
+      0 :=
   @MixedSignCoxeter.wLinEx333Z_annihilated
 
 theorem Challenge.MixedSignCoxeter__wBpEx333Z_annihilated :
-    MixedSignCoxeter.wBpEx333Z ^ OfNat.ofNat (nat_lit 6) +
-                  OfNat.ofNat (nat_lit 9) • MixedSignCoxeter.wBpEx333Z ^ OfNat.ofNat (nat_lit 5) +
-                OfNat.ofNat (nat_lit 24) • MixedSignCoxeter.wBpEx333Z ^ OfNat.ofNat (nat_lit 4) +
-              OfNat.ofNat (nat_lit 31) • MixedSignCoxeter.wBpEx333Z ^ OfNat.ofNat (nat_lit 3) +
-            OfNat.ofNat (nat_lit 24) • MixedSignCoxeter.wBpEx333Z ^ OfNat.ofNat (nat_lit 2) +
-          OfNat.ofNat (nat_lit 9) • MixedSignCoxeter.wBpEx333Z +
-        OfNat.ofNat (nat_lit 1) =
-      OfNat.ofNat (nat_lit 0) :=
+    MixedSignCoxeter.wBpEx333Z ^ 6 + 9 • MixedSignCoxeter.wBpEx333Z ^ 5 + 24 • MixedSignCoxeter.wBpEx333Z ^ 4 +
+              31 • MixedSignCoxeter.wBpEx333Z ^ 3 +
+            24 • MixedSignCoxeter.wBpEx333Z ^ 2 +
+          9 • MixedSignCoxeter.wBpEx333Z +
+        1 =
+      0 :=
   @MixedSignCoxeter.wBpEx333Z_annihilated
 
 theorem Challenge.MixedSignCoxeter__pBpEx333_has_root_gt_four :
-    ∃ lam ∈ Set.Icc (-OfNat.ofNat (nat_lit 6)) (-OfNat.ofNat (nat_lit 4)),
-      MixedSignCoxeter.pBpEx333 lam = OfNat.ofNat (nat_lit 0) :=
+    ∃ lam ∈ Set.Icc (-6) (-4), MixedSignCoxeter.pBpEx333 lam = 0 :=
   @MixedSignCoxeter.pBpEx333_has_root_gt_four
 
 theorem Challenge.MixedSignCoxeter__pLinEx333_no_root_ge_four :
-    ∀ (lam : ℝ), OfNat.ofNat (nat_lit 4) ≤ |lam| → MixedSignCoxeter.pLinEx333 lam ≠ OfNat.ofNat (nat_lit 0) :=
+    ∀ (lam : ℝ), 4 ≤ |lam| → MixedSignCoxeter.pLinEx333 lam ≠ 0 :=
   @MixedSignCoxeter.pLinEx333_no_root_ge_four
 
 theorem Challenge.MixedSignCoxeter__alternatingSquare_bipartite_not_min :
-    (∃ (lam : ℝ), MixedSignCoxeter.p_altSq_bp lam = OfNat.ofNat (nat_lit 0) ∧ OfNat.ofNat (nat_lit 5) ≤ |lam|) ∧
-      ∀ (lam : ℝ), MixedSignCoxeter.p_altSq_circ lam = OfNat.ofNat (nat_lit 0) → |lam| < OfNat.ofNat (nat_lit 4) :=
+    (∃ (lam : ℝ), MixedSignCoxeter.p_altSq_bp lam = 0 ∧ 5 ≤ |lam|) ∧
+      ∀ (lam : ℝ), MixedSignCoxeter.p_altSq_circ lam = 0 → |lam| < 4 :=
   @MixedSignCoxeter.alternatingSquare_bipartite_not_min
 
 theorem Challenge.MixedSignCoxeter__RootPositivity__classical_graph_isClassicalCoxeter :
@@ -1651,50 +904,38 @@ theorem Challenge.MixedSignCoxeter__RootPositivity__classical_graph_isClassicalC
         MixedSignCoxeter.SatisfiesExchangeProperty Γ.toReflectionSystem ∧
           MixedSignCoxeter.SatisfiesDeletionProperty Γ.toReflectionSystem ∧
             ∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
-              Function.Injective (DFunLike.coe φ) ∧
-                ∀ (i : Fin n),
-                  DFunLike.coe φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix Γ.toReflectionSystem.B i :=
+              Function.Injective ⇑φ ∧
+                ∀ (i : Fin n), φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix Γ.toReflectionSystem.B i :=
   @MixedSignCoxeter.RootPositivity.classical_graph_isClassicalCoxeter
 
 theorem Challenge.MixedSignCoxeter__oddCycleSinglePlus_minimal_poly :
-    ∀ (m : ℕ) (hm : OfNat.ofNat (nat_lit 1) ≤ m),
-      (MixedSignCoxeter.w_oddCycleSinglePlus m hm + OfNat.ofNat (nat_lit 1)) ^ OfNat.ofNat (nat_lit 2) *
-          (MixedSignCoxeter.w_oddCycleSinglePlus m hm ^ (OfNat.ofNat (nat_lit 2) * m) - OfNat.ofNat (nat_lit 1)) =
-        OfNat.ofNat (nat_lit 0) :=
+    ∀ (m : ℕ) (hm : 1 ≤ m),
+      (MixedSignCoxeter.w_oddCycleSinglePlus m hm + 1) ^ 2 * (MixedSignCoxeter.w_oddCycleSinglePlus m hm ^ (2 * m) - 1) = 0 :=
   @MixedSignCoxeter.oddCycleSinglePlus_minimal_poly
 
 theorem Challenge.MixedSignCoxeter__evenCycleSinglePlus_has_eigenvalue_lt_neg_one :
-    ∀ (m : Nat) (hm : LE.le (OfNat.ofNat (nat_lit 2)) m),
-      Exists fun (μ : Real) =>
-        And (LT.lt μ (Neg.neg (OfNat.ofNat (nat_lit 1))))
-          (Exists fun (v : Fin (HMul.hMul (OfNat.ofNat (nat_lit 2)) m) → Real) =>
-            And (Ne v (OfNat.ofNat (nat_lit 0)))
-              (Eq ((MixedSignCoxeter.w_evenCycleSinglePlus m hm).mulVec v) (HSMul.hSMul μ v))) :=
+    ∀ (m : ℕ) (hm : (2 : ℕ) ≤ m),
+      ∃ μ < (-1 : ℝ),
+        ∃ (v : Fin ((2 : ℕ) * m) → ℝ),
+          v ≠ (0 : Fin ((2 : ℕ) * m) → ℝ) ∧ (MixedSignCoxeter.w_evenCycleSinglePlus m hm).mulVec v = μ • v :=
   @MixedSignCoxeter.evenCycleSinglePlus_has_eigenvalue_lt_neg_one
 
 theorem Challenge.ReflectionSystem__principalElement_bipartiteSignFlip :
-    ∀ {n : ℕ} (S : ReflectionSystem n) (ε : Fin n → ℝ)
-      (hε : ∀ (i : Fin n), ε i ^ OfNat.ofNat (nat_lit 2) = OfNat.ofNat (nat_lit 1)),
+    ∀ {n : ℕ} (S : ReflectionSystem n) (ε : Fin n → ℝ) (hε : ∀ (i : Fin n), ε i ^ 2 = 1),
       (S.bipartiteSignFlipSystem ε hε).principalElement = Matrix.diagonal ε * S.principalElement * Matrix.diagonal ε :=
   @ReflectionSystem.principalElement_bipartiteSignFlip
 
 theorem Challenge.MixedSignCoxeter__evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one :
-    ∀ (m : ℕ) (hm : OfNat.ofNat (nat_lit 2) ≤ m),
+    ∀ (m : ℕ) (hm : 2 ≤ m),
       ∃ (z : ℂ),
-        (Polynomial.map Complex.ofRealHom
-                (MixedSignCoxeter.w_cycleTwoDefect (OfNat.ofNat (nat_lit 2) * m) (by first | omega | norm_num) ⟨OfNat.ofNat (nat_lit 0), (by first | omega | norm_num)⟩
-                    ⟨OfNat.ofNat (nat_lit 1), (by first | omega | norm_num)⟩).charpoly).IsRoot
-            z ∧
-          OfNat.ofNat (nat_lit 1) < ‖z‖ :=
+        (Polynomial.map Complex.ofRealHom (MixedSignCoxeter.w_cycleTwoDefect (2 * m) (by first | omega | norm_num) ⟨0, (by first | omega | norm_num)⟩ ⟨1, (by first | omega | norm_num)⟩).charpoly).IsRoot z ∧
+          1 < ‖z‖ :=
   @MixedSignCoxeter.evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one
 
 theorem Challenge.MixedSignCoxeter__theorem_1_6_tildeAminus_odd_infinite :
-    ∀ (k : ℕ),
-      OfNat.ofNat (nat_lit 1) ≤ k →
-        ¬Finite ↥(MixedSignCoxeter.W_tildeAminus (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 2))) :=
+    ∀ (k : ℕ), 1 ≤ k → ¬Finite ↥(MixedSignCoxeter.W_tildeAminus (2 * k + 2)) :=
   @MixedSignCoxeter.theorem_1_6_tildeAminus_odd_infinite
 
 theorem Challenge.ReflectionSystem__finite_connected_isDefinite :
-    ∀ {n : ℕ} (S : ReflectionSystem n),
-      OfNat.ofNat (nat_lit 0) < n → S.IsConnected → Finite ↥S.W_group → S.IsPosDef ∨ S.IsNegDef :=
+    ∀ {n : ℕ} (S : ReflectionSystem n), 0 < n → S.IsConnected → Finite ↥S.W_group → S.IsPosDef ∨ S.IsNegDef :=
   @ReflectionSystem.finite_connected_isDefinite

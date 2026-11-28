@@ -109,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         for name in ("Challenge.lean", "Solution.lean"):
             shutil.copy(Path(tmp, name), LEAN / name)
+        levels = Path(tmp, "challenge_levels.txt").read_text(encoding="utf-8").split()
+    from collections import Counter
+    print("printing level used (1 = most readable, 5 = fully explicit):",
+          dict(sorted(Counter(levels[1::2]).items())))
     CONFIG.write_text(cfg_text, encoding="utf-8")
     print(f"{len(names)} theorems -> lean/Challenge.lean, lean/Solution.lean, lean/comparator.json")
     return 0

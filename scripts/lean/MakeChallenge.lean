@@ -24,12 +24,13 @@ def flatName (n : Name) : String :=
 
 /-- Option sets tried in order, from most readable to most explicit. -/
 def optionSets : List (List (Name × Bool)) :=
-  [ [(`pp.fullNames, true), (`pp.numericTypes, true), (`pp.coercions, false),
-     (`pp.funBinderTypes, true), (`pp.proofs, true)],
-    [(`pp.fullNames, true), (`pp.numericTypes, true), (`pp.coercions, false),
-     (`pp.funBinderTypes, true), (`pp.notation, false), (`pp.proofs, true)],
-    [(`pp.fullNames, true), (`pp.explicit, true), (`pp.numericTypes, true),
-     (`pp.funBinderTypes, true), (`pp.notation, false), (`pp.coercions, false), (`pp.proofs, true)] ]
+  let base := [(`pp.fullNames, true), (`pp.funBinderTypes, true), (`pp.proofs, true)]
+  [ base,
+    base ++ [(`pp.numericTypes, true)],
+    base ++ [(`pp.numericTypes, true), (`pp.coercions, false)],
+    base ++ [(`pp.numericTypes, true), (`pp.coercions, false), (`pp.notation, false)],
+    base ++ [(`pp.explicit, true), (`pp.numericTypes, true), (`pp.coercions, false),
+      (`pp.notation, false)] ]
 
 def withPP (opts : List (Name × Bool)) (o : Options) : Options :=
   let o := opts.foldl (fun (o : Options) (kv : Name × Bool) => o.setBool kv.1 kv.2) o
@@ -42,13 +43,16 @@ run_cmd do
   let mut chal : Array String := #[]
   let mut sol : Array String := #[]
   let mut failed : Array String := #[]
+  let mut levels : Array String := #[]
   for n in names do
     let env ← getEnv
     let some ci := env.find? n | failed := failed.push s!"{n}: not found"; continue
     let lvls := ci.levelParams
     let univ := if lvls.isEmpty then "" else ".{" ++ ", ".intercalate (lvls.map toString) ++ "}"
     let mut found : Option String := none
+    let mut level := 0
     for opts in optionSets do
+      level := level + 1
       if found.isSome then break
       let txt ← liftTermElabM <| withOptions (withPP opts) do
         return toString (← ppExpr ci.type)
@@ -65,7 +69,9 @@ run_cmd do
             return (!e.hasMVar && e.eqv ci.type)
           catch _ => return false
         modify fun s => { s with messages := msgs }
-        if ok then found := some txt
+        if ok then
+          found := some txt
+          levels := levels.push s!"{n} {level}"
     -- Last resort for statements whose types embed proofs (e.g. `⟨0, by omega⟩`):
     -- elide proofs, re-prove them with `omega`/`norm_num`, and accept the text if it
     -- is definitionally equal to the kernel statement (proof irrelevance).
@@ -84,7 +90,9 @@ run_cmd do
             return (!e.hasMVar && (← isDefEq e ci.type))
           catch _ => return false
         modify fun s => { s with messages := msgs }
-        if ok then found := some txt
+        if ok then
+          found := some txt
+          levels := levels.push s!"{n} proof-irrelevant"
     match found with
     | none => failed := failed.push s!"{n}: no printing round-trips"
     | some txt =>
@@ -96,4 +104,5 @@ run_cmd do
   IO.FS.writeFile (outDir ++ "/Challenge.lean") (hdr "Challenge statements" ++ "\n".intercalate chal.toList)
   IO.FS.writeFile (outDir ++ "/Solution.lean") (hdr "Solution" ++ "\n".intercalate sol.toList)
   IO.FS.writeFile (outDir ++ "/challenge_failed.txt") ("\n".intercalate failed.toList)
+  IO.FS.writeFile (outDir ++ "/challenge_levels.txt") ("\n".intercalate levels.toList ++ "\n")
   logInfo m!"{chal.size} statements round-trip, {failed.size} failed"
