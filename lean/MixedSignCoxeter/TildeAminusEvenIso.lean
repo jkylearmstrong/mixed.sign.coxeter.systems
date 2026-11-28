@@ -26,6 +26,7 @@ Let `m = 2 * k + 1` (`k ≥ 1`). Define `altDiag m = diag((-1)^i)` and
 * `conjT_det_ne_zero`: `(conjT m).det ≠ 0` (via `remark_3_26_det_neg_odd_cycle`).
 * `conjT_mul_reflectionMatrix`: `conjT m * s_c = orthRefl (col c (conjT m)) * conjT m`.
 * `theorem_1_6_tildeAminus_iso_D`: `W_tildeAminus (2 * k + 1) ≃* W_D (2 * k + 1)` for all `k ≥ 1`.
+* `theorem_1_6_tildeAminus_nonempty_iso_D`: the same isomorphism as a `Prop` (`Nonempty (… ≃* …)`).
 -/
 
 open Matrix BigOperators
@@ -497,6 +498,12 @@ noncomputable def theorem_1_6_tildeAminus_iso_D (k : ℕ) (hk : 1 ≤ k) :
             = T * (x * (1 * y)) * T⁻¹ := by rw [one_mul]
           _ = T * (x * ((T⁻¹ * T) * y)) * T⁻¹ := by rw [hTinvT]
           _ = (T * x * T⁻¹) * (T * y * T⁻¹) := by simp only [mul_assoc] }
+
+/-- **Theorem 1.6 (remark), as a proposition.** `W(~A_{-2k}) ≅ W(D_{2k+1})` for `k ≥ 1`.
+This `Prop` form of `theorem_1_6_tildeAminus_iso_D` is what `lake comparator` can challenge. -/
+theorem theorem_1_6_tildeAminus_nonempty_iso_D (k : ℕ) (hk : 1 ≤ k) :
+    Nonempty (W_tildeAminus (2 * k + 1) ≃* W_D (2 * k + 1)) :=
+  ⟨theorem_1_6_tildeAminus_iso_D k hk⟩
 
 end TildeAminusEvenIso
 

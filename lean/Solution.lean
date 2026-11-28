@@ -503,6 +503,12 @@ theorem Challenge.ReflectionSystem__wordProd_split_k_components :
                 (List.finRange k)).prod :=
   @ReflectionSystem.wordProd_split_k_components
 
+theorem Challenge.ReflectionSystem__k_component_nonempty_mulEquiv :
+    ∀ {n k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k),
+      (∀ (i j : Fin n), comp i ≠ comp j → S.B i j = OfNat.ofNat (nat_lit 0)) →
+        Nonempty (↥S.W_group ≃* ((c : Fin k) → ↥(S.W_component comp c))) :=
+  @ReflectionSystem.k_component_nonempty_mulEquiv
+
 theorem Challenge.ReflectionSystem__signature_sum :
     ∀ {n : ℕ} (S : ReflectionSystem n), S.posEigenCount + S.negEigenCount + S.zeroEigenCount = n :=
   @ReflectionSystem.signature_sum
@@ -1478,6 +1484,14 @@ theorem Challenge.MixedSignCoxeter__remark_3_23_card :
 theorem Challenge.MixedSignCoxeter__appendixD_relators_hold :
     ∀ r ∈ MixedSignCoxeter.appendixDRelators, MixedSignCoxeter.appendixDWord r = OfNat.ofNat (nat_lit 1) :=
   @MixedSignCoxeter.appendixD_relators_hold
+
+theorem Challenge.MixedSignCoxeter__theorem_1_6_tildeAminus_nonempty_iso_D :
+    ∀ (k : ℕ),
+      OfNat.ofNat (nat_lit 1) ≤ k →
+        Nonempty
+          (↥(MixedSignCoxeter.W_tildeAminus (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1))) ≃*
+            ↥(MixedSignCoxeter.W_D (OfNat.ofNat (nat_lit 2) * k + OfNat.ofNat (nat_lit 1)))) :=
+  @MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D
 
 theorem Challenge.MixedSignCoxeter__theorem_3_27_classification :
     ∀ {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ),

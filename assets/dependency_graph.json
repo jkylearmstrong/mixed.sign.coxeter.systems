@@ -2212,8 +2212,18 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.W_D",
+   "target": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.W_tildeAminus",
    "target": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_iso_D"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.W_tildeAminus",
+   "target": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D"
   },
   {
    "kind": "lean-uses",
@@ -4211,6 +4221,11 @@
    "target": "stmt:1.2"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_iso_D",
+   "target": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D"
+  },
+  {
    "kind": "lean-proves",
    "source": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_iso_D",
    "target": "reg:a_tilde_minus_even_iso"
@@ -4218,6 +4233,16 @@
   {
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_iso_D",
+   "target": "stmt:3.26"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D",
+   "target": "reg:a_tilde_minus_even_iso"
+  },
+  {
+   "kind": "formalizes",
+   "source": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D",
    "target": "stmt:3.26"
   },
   {
@@ -5508,6 +5533,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.k_component_nonempty_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.leaf_insert_conj"
   },
   {
@@ -6469,6 +6499,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.k_component_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.k_component_nonempty_mulEquiv"
   },
   {
    "kind": "lean-uses",
@@ -8008,6 +8043,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.W_component",
+   "target": "lean:ReflectionSystem.k_component_nonempty_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_component",
    "target": "lean:ReflectionSystem.wordProd_mem_W_component"
   },
   {
@@ -8064,6 +8104,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.W_group",
    "target": "lean:ReflectionSystem.k_component_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.k_component_nonempty_mulEquiv"
   },
   {
    "kind": "lean-uses",
@@ -9066,6 +9111,11 @@
    "target": "lean:ReflectionSystem.k_component_mulEquiv"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.k_component_mulEquiv",
+   "target": "lean:ReflectionSystem.k_component_nonempty_mulEquiv"
+  },
+  {
    "kind": "lean-proves",
    "source": "lean:ReflectionSystem.k_component_mulEquiv",
    "target": "reg:chapter2_foundations"
@@ -9073,6 +9123,16 @@
   {
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.k_component_mulEquiv",
+   "target": "stmt:2.46"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:ReflectionSystem.k_component_nonempty_mulEquiv",
+   "target": "reg:chapter2_foundations"
+  },
+  {
+   "kind": "formalizes",
+   "source": "lean:ReflectionSystem.k_component_nonempty_mulEquiv",
    "target": "stmt:2.46"
   },
   {
@@ -14420,10 +14480,10 @@
    "kind": "def",
    "label": "W_D",
    "layer": "lean",
-   "line": 157,
+   "line": 158,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L157"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L158"
   },
   {
    "axioms": [
@@ -14437,10 +14497,10 @@
    "kind": "def",
    "label": "W_tildeAminus",
    "layer": "lean",
-   "line": 153,
+   "line": 154,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L153"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L154"
   },
   {
    "axioms": [
@@ -14505,10 +14565,10 @@
    "kind": "def",
    "label": "altDiag",
    "layer": "lean",
-   "line": 49,
+   "line": 50,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L49"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L50"
   },
   {
    "axioms": [
@@ -14522,10 +14582,10 @@
    "kind": "theorem",
    "label": "altDiag_mul_self",
    "layer": "lean",
-   "line": 53,
+   "line": 54,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L53"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L54"
   },
   {
    "axioms": [
@@ -14539,10 +14599,10 @@
    "kind": "theorem",
    "label": "altDiag_transpose",
    "layer": "lean",
-   "line": 58,
+   "line": 59,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L58"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L59"
   },
   {
    "axioms": [],
@@ -14628,10 +14688,10 @@
    "kind": "def",
    "label": "appendixDGen",
    "layer": "lean",
-   "line": 507,
+   "line": 514,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L507"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L514"
   },
   {
    "axioms": [
@@ -14645,10 +14705,10 @@
    "kind": "theorem",
    "label": "appendixDGen_eq_reflectionMatrix",
    "layer": "lean",
-   "line": 532,
+   "line": 539,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L532"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L539"
   },
   {
    "axioms": [
@@ -14660,10 +14720,10 @@
    "kind": "def",
    "label": "appendixDRelators",
    "layer": "lean",
-   "line": 519,
+   "line": 526,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L519"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L526"
   },
   {
    "axioms": [
@@ -14677,10 +14737,10 @@
    "kind": "def",
    "label": "appendixDWord",
    "layer": "lean",
-   "line": 515,
+   "line": 522,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L515"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L522"
   },
   {
    "axioms": [
@@ -14694,10 +14754,10 @@
    "kind": "theorem",
    "label": "appendixD_relators_hold",
    "layer": "lean",
-   "line": 527,
+   "line": 534,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L527"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L534"
   },
   {
    "axioms": [
@@ -15017,10 +15077,10 @@
    "kind": "def",
    "label": "conjT",
    "layer": "lean",
-   "line": 61,
+   "line": 62,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L61"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L62"
   },
   {
    "axioms": [
@@ -15034,10 +15094,10 @@
    "kind": "theorem",
    "label": "conjT_det_ne_zero",
    "layer": "lean",
-   "line": 78,
+   "line": 79,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L78"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L79"
   },
   {
    "axioms": [
@@ -15051,10 +15111,10 @@
    "kind": "theorem",
    "label": "conjT_inv_mul",
    "layer": "lean",
-   "line": 91,
+   "line": 92,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L91"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L92"
   },
   {
    "axioms": [
@@ -15068,10 +15128,10 @@
    "kind": "theorem",
    "label": "conjT_mul_inv",
    "layer": "lean",
-   "line": 87,
+   "line": 88,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L87"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L88"
   },
   {
    "axioms": [
@@ -15085,10 +15145,10 @@
    "kind": "theorem",
    "label": "conjT_mul_reflectionMatrix",
    "layer": "lean",
-   "line": 111,
+   "line": 112,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L111"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L112"
   },
   {
    "axioms": [
@@ -15102,10 +15162,10 @@
    "kind": "theorem",
    "label": "conjT_transpose_mul_self",
    "layer": "lean",
-   "line": 66,
+   "line": 67,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L66"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L67"
   },
   {
    "axioms": [
@@ -15287,10 +15347,10 @@
    "kind": "def",
    "label": "dSimpleRoot",
    "layer": "lean",
-   "line": 144,
+   "line": 145,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L144"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L145"
   },
   {
    "axioms": [],
@@ -16475,10 +16535,10 @@
    "kind": "def",
    "label": "orthRefl",
    "layer": "lean",
-   "line": 37,
+   "line": 38,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L37"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L38"
   },
   {
    "axioms": [
@@ -16492,10 +16552,10 @@
    "kind": "theorem",
    "label": "orthRefl_apply",
    "layer": "lean",
-   "line": 41,
+   "line": 42,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L41"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L42"
   },
   {
    "axioms": [
@@ -16509,10 +16569,10 @@
    "kind": "theorem",
    "label": "orthRefl_neg",
    "layer": "lean",
-   "line": 45,
+   "line": 46,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L45"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L46"
   },
   {
    "axioms": [
@@ -17538,10 +17598,27 @@
    "kind": "def",
    "label": "theorem_1_6_tildeAminus_iso_D",
    "layer": "lean",
-   "line": 367,
+   "line": 368,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L367"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L368"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/TildeAminusEvenIso.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D",
+   "kind": "theorem",
+   "label": "theorem_1_6_tildeAminus_nonempty_iso_D",
+   "layer": "lean",
+   "line": 502,
+   "module": "TildeAminusEvenIso",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L502"
   },
   {
    "axioms": [
@@ -17555,10 +17632,10 @@
    "kind": "theorem",
    "label": "theorem_1_6_tildeAminus_odd_infinite",
    "layer": "lean",
-   "line": 630,
+   "line": 637,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L630"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L637"
   },
   {
    "axioms": [
@@ -20652,6 +20729,23 @@
    "module": "ComponentsAndTrees",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ComponentsAndTrees.lean#L377"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/ComponentsAndTrees.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.k_component_nonempty_mulEquiv",
+   "kind": "theorem",
+   "label": "ReflectionSystem.k_component_nonempty_mulEquiv",
+   "layer": "lean",
+   "line": 430,
+   "module": "ComponentsAndTrees",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ComponentsAndTrees.lean#L430"
   },
   {
    "axioms": [
@@ -23833,7 +23927,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "W(~A_{-n}) ≅ W(D_{n+1}) for Even n",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L369"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L370"
   },
   {
    "id": "reg:appendix_a_finite_reduction",
@@ -23851,7 +23945,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "16 GAP Relators for W(~A_{-4})",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L528"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L535"
   },
   {
    "id": "reg:bipartite_principal_radius",
@@ -23968,7 +24062,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "Infinity of W(~A_{-n}) for Odd n >= 3",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L632"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L639"
   },
   {
    "id": "reg:theorem_3_9_coxeter_presentation",
@@ -24896,7 +24990,7 @@
    "section": "3.4 Odd cycles with negative nodes",
    "status": "Verified",
    "title": "In Lemma 3.21 we show that (W, S, B(\\widetilde{A}_{-2})) does not satisfy the Deletion Property. In doing so, we also show that W(\\widetilde{A}_{-2}) is a finite order group whereas W(\\widetilde{A}_2) is an infinite order group. We further remark that W(\\widetilde{A}_{-n}) when n = 4 and n = 6 also ",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L369"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L370"
   },
   {
    "id": "stmt:3.27",

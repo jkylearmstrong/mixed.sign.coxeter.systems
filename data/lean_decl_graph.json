@@ -2122,10 +2122,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 159,
+   "end_line": 160,
    "has_doc": true,
    "kind": "def",
-   "line": 157,
+   "line": 158,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.W_D",
    "uses": [
@@ -2141,10 +2141,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 155,
+   "end_line": 156,
    "has_doc": true,
    "kind": "def",
-   "line": 153,
+   "line": 154,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.W_tildeAminus",
    "uses": [
@@ -2225,10 +2225,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 51,
+   "end_line": 52,
    "has_doc": true,
    "kind": "def",
-   "line": 49,
+   "line": 50,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.altDiag",
    "uses": [],
@@ -2241,10 +2241,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 56,
+   "end_line": 57,
    "has_doc": false,
    "kind": "theorem",
-   "line": 53,
+   "line": 54,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.altDiag_mul_self",
    "uses": [
@@ -2259,10 +2259,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 59,
+   "end_line": 60,
    "has_doc": false,
    "kind": "theorem",
-   "line": 58,
+   "line": 59,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.altDiag_transpose",
    "uses": [
@@ -2358,10 +2358,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 513,
+   "end_line": 520,
    "has_doc": true,
    "kind": "def",
-   "line": 507,
+   "line": 514,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.appendixDGen",
    "uses": [],
@@ -2374,10 +2374,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 539,
+   "end_line": 546,
    "has_doc": true,
    "kind": "theorem",
-   "line": 532,
+   "line": 539,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.appendixDGen_eq_reflectionMatrix",
    "uses": [
@@ -2392,10 +2392,10 @@
    "axioms": [
     "propext"
    ],
-   "end_line": 525,
+   "end_line": 532,
    "has_doc": true,
    "kind": "def",
-   "line": 519,
+   "line": 526,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.appendixDRelators",
    "uses": [],
@@ -2408,10 +2408,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 517,
+   "end_line": 524,
    "has_doc": true,
    "kind": "def",
-   "line": 515,
+   "line": 522,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.appendixDWord",
    "uses": [
@@ -2426,10 +2426,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 530,
+   "end_line": 537,
    "has_doc": true,
    "kind": "theorem",
-   "line": 527,
+   "line": 534,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.appendixD_relators_hold",
    "uses": [
@@ -2832,10 +2832,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 64,
+   "end_line": 65,
    "has_doc": true,
    "kind": "def",
-   "line": 61,
+   "line": 62,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.conjT",
    "uses": [
@@ -2851,10 +2851,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 85,
+   "end_line": 86,
    "has_doc": false,
    "kind": "theorem",
-   "line": 78,
+   "line": 79,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.conjT_det_ne_zero",
    "uses": [
@@ -2872,10 +2872,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 93,
+   "end_line": 94,
    "has_doc": false,
    "kind": "theorem",
-   "line": 91,
+   "line": 92,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.conjT_inv_mul",
    "uses": [
@@ -2891,10 +2891,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 89,
+   "end_line": 90,
    "has_doc": false,
    "kind": "theorem",
-   "line": 87,
+   "line": 88,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.conjT_mul_inv",
    "uses": [
@@ -2910,10 +2910,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 142,
+   "end_line": 143,
    "has_doc": false,
    "kind": "theorem",
-   "line": 111,
+   "line": 112,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.conjT_mul_reflectionMatrix",
    "uses": [
@@ -2932,10 +2932,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 76,
+   "end_line": 77,
    "has_doc": false,
    "kind": "theorem",
-   "line": 66,
+   "line": 67,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.conjT_transpose_mul_self",
    "uses": [
@@ -3197,10 +3197,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 151,
+   "end_line": 152,
    "has_doc": true,
    "kind": "def",
-   "line": 144,
+   "line": 145,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.dSimpleRoot",
    "uses": [],
@@ -4755,10 +4755,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 39,
+   "end_line": 40,
    "has_doc": true,
    "kind": "def",
-   "line": 37,
+   "line": 38,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.orthRefl",
    "uses": [],
@@ -4771,10 +4771,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 43,
+   "end_line": 44,
    "has_doc": false,
    "kind": "theorem",
-   "line": 41,
+   "line": 42,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.orthRefl_apply",
    "uses": [
@@ -4789,10 +4789,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 47,
+   "end_line": 48,
    "has_doc": false,
    "kind": "theorem",
-   "line": 45,
+   "line": 46,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.orthRefl_neg",
    "uses": [
@@ -5923,10 +5923,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 499,
+   "end_line": 500,
    "has_doc": true,
    "kind": "def",
-   "line": 367,
+   "line": 368,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.theorem_1_6_tildeAminus_iso_D",
    "uses": [
@@ -5951,10 +5951,30 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 706,
+   "end_line": 506,
    "has_doc": true,
    "kind": "theorem",
-   "line": 630,
+   "line": 502,
+   "module": "MixedSignCoxeter.TildeAminusEvenIso",
+   "name": "MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D",
+   "uses": [
+    "MixedSignCoxeter.W_D",
+    "MixedSignCoxeter.W_tildeAminus",
+    "MixedSignCoxeter.theorem_1_6_tildeAminus_iso_D"
+   ],
+   "uses_external": [],
+   "uses_external_count": 30
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 713,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 637,
    "module": "MixedSignCoxeter.TildeAminusEvenIso",
    "name": "MixedSignCoxeter.theorem_1_6_tildeAminus_odd_infinite",
    "uses": [
@@ -9865,6 +9885,28 @@
    ],
    "uses_external": [],
    "uses_external_count": 167
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 436,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 430,
+   "module": "MixedSignCoxeter.ComponentsAndTrees",
+   "name": "ReflectionSystem.k_component_nonempty_mulEquiv",
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.W_component",
+    "ReflectionSystem.W_group",
+    "ReflectionSystem.k_component_mulEquiv"
+   ],
+   "uses_external": [],
+   "uses_external_count": 24
   },
   {
    "axioms": [
