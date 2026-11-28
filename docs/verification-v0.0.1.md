@@ -667,3 +667,123 @@ next step is the Zulip thread it points to.
     `sigma_star` sorries, minding the sign flip (NUS `kk = −geometricForm`).
     Then the Thm 3.9 argument for `mapLift` (needs a `List S` ↔ `List B`
     translation layer). Don't port spectral or defect-cycle material.
+
+## 10. Review comments from the mathlib4 PRs (added 2026-11-28)
+
+Added at the maintainer's request so this PR holds the complete review
+record in one place. Of the 11 upstream PRs (§6.3), only one received any
+review comments: **#46497** (five inline comments, all on
+`Mathlib/GroupTheory/Coxeter/ReflectionSystem.lean`, 2026-11-26). The other
+ten have no reviews — only bot comments, the AI-disclosure request, and the
+closing comments quoted in §9 item 8. Quoted verbatim, with attribution.
+
+**wwylele, 2026-11-26 02:28 UTC** (`ReflectionSystem.lean:182`):
+
+> Below you proved that this embeds into GL. How about defining this as a
+> Subgroup of GL right away?
+
+**wwylele, 2026-11-26 02:30 UTC** (`ReflectionSystem.lean:66`):
+
+> Here is an equivalent but more readable definition
+>
+> ```lean
+> def reflectionMatrix (B : Matrix ι ι K) (i : ι) : Matrix ι ι K :=
+>    1 - vecMulVec (Pi.single i 1) (fun c ↦ 2 * B i c / B i i)
+> ```
+>
+> Also I wonder if this has any connection to
+> [Module.reflection](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Reflection.html#Module.reflection),
+> and if so, can lemma there be transferred here?
+
+**jkylearmstrong, 2026-11-26 15:39 UTC** (reply, `ReflectionSystem.lean:66`):
+
+> Hey @wwylele , thank you for taking an interest.
+>
+> I have been working to formalize my thesis [Principal Elements of
+> Mixed-Sign Coxeter Systems (Ph.D. Dissertation, Florida State University,
+> 2012)](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view)
+> using lean.
+>
+> the formalization is here
+> https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/
+>
+> While I was working on my formalization, I wanted to see what might be
+> useful to port to the rest of the community and provide what I am able to,
+> so I have been more or less porting from there
+>
+> happy to discuss better ways to go about organization :)
+
+**wwylele, 2026-11-26 15:43 UTC** (reply, `ReflectionSystem.lean:66`):
+
+> It looks like this is part of a formalization of a larger theory. I
+> recommend opening a Zulip thread to discuss the overall design if you
+> haven't
+
+**jkylearmstrong, 2026-11-26 15:50 UTC** (reply, `ReflectionSystem.lean:66`):
+
+> Yes, I have started a thread there
+> [https://leanprover.zulipchat.com/#narrow/channel/113489-new-members/topic/Coxeter.20Systems/with/643935294](https://leanprover.zulipchat.com/#narrow/channel/113489-new-members/topic/Coxeter.20Systems/with/643935294)
+
+Status of each point: the Zulip thread exists (the link above; the closing
+comment in §9 item 8 points to the same thread at a later message). The two
+code suggestions — Subgroup-of-GL definition and the `reflectionMatrix`
+rewrite / `Module.reflection` connection — were never answered on the PR; they
+belong in the re-opened #46497 (see §11, batch D).
+
+## 11. Reviewer view: closing multiple issues at once (added 2026-11-28)
+
+This section is a reviewer's read of §9: the twelve issues are not twelve
+separate jobs. Grouped by what unblocks what, they fall into five batches,
+each closable as one unit of work. Suggested order is A → D → B → C → E,
+because D (the upstream conversation) decides how much of A–C is worth doing
+first, and B/C need a bigger machine anyway.
+
+**Batch A — docs and hygiene (issues 1, 2, 3).** One small PR closes three
+issues: correct the "107" wording (issue 1), regenerate or correct the
+statement CSV's stale line numbers (issue 2), and clear the 384 build
+warnings — or at minimum the 42 deprecations, which are the ones that will
+break on the next Mathlib bump (issue 3). No Lean proofs change; review is
+mechanical.
+
+**Batch B — the kernel verdict (issues 5, 6, and 4).** One run on a capable
+machine (≥16 GiB RAM, working bubblewrap, `TMPDIR` with >3 GiB free) closes
+issues 5 and 6 together: `lake check` produces the export, `--paranoid`
+replays it through nanoda, lean4lean, con-leche, and con-ron. Fold issue 4
+in by checking `MathlibDraft` at the same time — it is a second `lean_lib`
+that the default `lake check` does not cover, so say explicitly how it was
+checked (or add it to the default targets first). This is the batch that
+turns the report's "no verdict" rows into pass/fail.
+
+**Batch C — the comparator (issue 7).** One refactor closes it: split the
+modules into a definitions-only layer plus a theorems layer, then re-extract
+the 52-symbol challenge (§5.1) and run `lake comparator` — which, per §5.3,
+ships with the pinned 4.35.0, no new toolchain needed. Note the trust
+caveat from §5.2: unlike the Riemann Hypothesis case, this challenge's
+trusted base is Mathlib *plus the project's own definitions*, so the split
+has to be clean or the comparison proves nothing. This is the largest batch;
+do it after B, not before, since the split touches the same files B
+re-checks.
+
+**Batch D — upstream, the conversation that gates the rest (issues 8, 9,
+10).** This is the batch to steer the Zulip discussion toward. The
+maintainer's close reason (§9 item 8) names two things — code quality and
+integration with the rest of mathlib — and the triage question names a
+third: AI-use disclosure. A single reply on the thread can close all three
+at once if it does three things: (1) disclose AI use as the policy
+requires; (2) acknowledge the two named concerns and name the concrete
+fixes (the §9 item 10 collision checklist and the §10 review points below);
+(3) propose the re-opening sequence from §9 item 9 (first wave #46497 +
+#46507 + #46508) and ask whether the maintainers agree with that order and
+with the `ReflectionSystem` API as drafted. If they agree, the re-opening
+itself is mechanical. The two unanswered review points from §10 belong
+here, not in a separate thread: adopt the Subgroup-of-GL definition and the
+readable `reflectionMatrix` (and report whether the `Module.reflection`
+lemmas transfer) in the re-opened #46497 — that answers the only reviewer
+who engaged, in the PR he reviewed.
+
+**Batch E — NUS (issue 12).** Sequenced, not simultaneous: port the
+sorry-free `reflectionMatrix` lemmas first (closes NUS's `kk.split` /
+`sigma_star` sorries, minding the sign flip), then the Thm 3.9 argument for
+`mapLift` (needs the `List S` ↔ `List B` translation layer first), and only
+then signed-graph material. Do not start until NUS upgrades its Lean 4.7.0
++ fork-Mathlib pin, or the port is throwaway work.
