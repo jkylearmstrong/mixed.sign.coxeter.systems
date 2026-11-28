@@ -17,7 +17,7 @@ from pathlib import Path
 WEBSITE = Path(__file__).resolve().parent
 SOURCE = WEBSITE.parent / "assets"
 TARGET = WEBSITE / "assets"
-PATTERNS = ("*.png", "*.svg", "slides/*.mp4")
+PATTERNS = ("*.png", "*.svg", "slides/*.mp4", "dependency_graph.html", "dependency_graph.json")
 EXTRA_FILES = (
     (WEBSITE.parent / "original" / "mixed_sign_coxeter_statements_lean.csv",
      TARGET / "mixed_sign_coxeter_statements_lean.csv"),
