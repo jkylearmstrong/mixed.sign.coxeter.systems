@@ -71,7 +71,7 @@ private lemma howlettU_evenCycle_det (m : ℕ) (hm : 2 ≤ m) :
   simp only [↓reduceIte, one_mul]
   have hrest : ∀ i ∈ Finset.univ.erase (0 : Fin (2 * m)),
       (if i = (0 : Fin (2 * m)) then (1 : ℝ) else (-1 : ℝ)) = -1 :=
-    fun i hi => if_neg (Finset.ne_of_mem_erase hi)
+    fun i hi => ite_eq_right (Finset.ne_of_mem_erase hi)
   rw [Finset.prod_congr rfl hrest, Finset.prod_const]
   have hcard : (Finset.univ.erase (0 : Fin (2 * m))).card = 2 * m - 1 := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_fin]
@@ -207,7 +207,7 @@ private lemma howlett_neg_one_eq (m : ℕ) (hm : 2 ≤ m) :
   by_cases hij : i = j
   · subst hij
     have hi_ne : ¬(i.val + 1 = i.val ∨ (i.val = 0 ∧ i.val = 2 * m - 1)) := by omega
-    simp only [lt_self_iff_false, ↓reduceIte, hi_ne, or_self]
+    simp only [lt_self_iff_false, ↓reduceIte, hi_ne]
     split_ifs <;> norm_num
   · rcases lt_trichotomy i j with hlt | heq | hgt
     · have hgt' : ¬(j < i) := not_lt_of_gt hlt
@@ -259,7 +259,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
           rw [Finset.sum_Ico_succ_top (by omega)]
         rw [hsum, ← add_assoc]
         have hlt : 2 * (t + 1) < 2 * m := by omega
-        have hrowF : rowF (t + 1) = matNegOne m ⟨2 * (t + 1), hlt⟩ := dif_pos hlt
+        have hrowF : rowF (t + 1) = matNegOne m ⟨2 * (t + 1), hlt⟩ := dite_eq_left hlt
         rw [hrowF]
         have hne : (0 : Fin (2 * m)) ≠ ⟨2 * (t + 1), hlt⟩ := by
           simp [Fin.ext_iff]
@@ -277,7 +277,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
           ext i j
           simp only [Matrix.updateRow_apply]
           by_cases hi : i = 0
-          · subst hi; simp [hne, hne.symm]
+          · subst hi; simp [hne.symm]
           · simp [hi]
         have hstep : (((matNegOne m).updateRow 0 (matNegOne m 0 + ∑ k ∈ Finset.Ico 1 (t + 1), rowF k)).updateRow 0
             (((matNegOne m).updateRow 0 (matNegOne m 0 + ∑ k ∈ Finset.Ico 1 (t + 1), rowF k)) 0 +
@@ -302,7 +302,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
         rw [Finset.mem_Ico] at hk
         have hlt : 2 * k < 2 * m := by omega
         dsimp only [rowF]
-        rw [dif_pos hlt]
+        rw [dite_eq_left hlt]
         rfl
       rw [hcongr]
       have hmat0 : matNegOne m 0 j =
@@ -311,10 +311,10 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
         · simp [matNegOne, of_apply, hj1]
         · by_cases hj_last : j.val = 2 * m - 1
           · have h1 : (0 : ℕ) + 1 = j.val ∨ (0 = 0 ∧ j.val = 2 * m - 1) := Or.inr ⟨rfl, hj_last⟩
-            simp [matNegOne, of_apply, h1, hj_last]
+            simp [matNegOne, of_apply, hj_last]
           · have h1 : ¬((0 : ℕ) + 1 = j.val ∨ (0 = 0 ∧ j.val = 2 * m - 1)) := by omega
             have h2 : ¬(j.val + 1 = 0 ∨ (j.val = 0 ∧ 0 = 2 * m - 1)) := by omega
-            simp [matNegOne, of_apply, h1, h2, hj1, hj_last]
+            simp [matNegOne, of_apply, hj1, hj_last]
             simp [show (1 : ℕ) ≠ j.val by omega, show (0 : ℕ) ≠ 2 * m - 1 by omega]
       rw [hmat0]
       by_cases hj1 : j.val = 1
@@ -439,7 +439,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
           split_ifs with hs h0
           · exact absurd h0.symm hne
           · have hfn := congrFun hsum r
-            have hcolF : colF r (t + 1) = N r ⟨2 * (t + 1), hlt⟩ := dif_pos hlt
+            have hcolF : colF r (t + 1) = N r ⟨2 * (t + 1), hlt⟩ := dite_eq_left hlt
             rw [hfn, hcolF]
             ring
           · rfl
@@ -476,9 +476,9 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
         have h1 : ¬(r.val + 1 + 1 = 0 ∨ (r.val + 1 = 0 ∧ 0 = 2 * m - 1)) := by omega
         by_cases hr0 : r.val = 0
         · have h2 : 0 + 1 = r.val + 1 ∨ (0 = 0 ∧ r.val + 1 = 2 * m - 1) := Or.inl (by omega)
-          simp [h1, h2, hr0]
+          simp [hr0]
         · have h2 : ¬(0 + 1 = r.val + 1 ∨ (0 = 0 ∧ r.val + 1 = 2 * m - 1)) := by omega
-          simp [h1, h2, hr0]
+          simp [hr0]
           omega
       rw [hNr0]
       have hcol_congr : ∑ k ∈ Finset.Ico 1 m, colF r k =
@@ -544,7 +544,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
           matNegOne, of_apply, Fin.val_cast, Fin.val_succ, hsucc0]
         have h1 : ¬((2 * m - 2) + 1 + 1 = 0 ∨ ((2 * m - 2) + 1 = 0 ∧ 0 = 2 * m - 1)) := by omega
         have h2 : 0 + 1 = (2 * m - 2) + 1 ∨ (0 = 0 ∧ (2 * m - 2) + 1 = 2 * m - 1) := by omega
-        simp [h1, h2]
+        simp
         omega
       have hcol_congr : ∑ k ∈ Finset.Ico 1 m, colF ⟨2 * m - 2, by omega⟩ k = -1 := by
         have hcongr : ∑ k ∈ Finset.Ico 1 m, colF ⟨2 * m - 2, by omega⟩ k =
@@ -584,7 +584,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
     have hsub_eq : C'.submatrix (Fin.last (2 * m - 2)).succAbove Fin.succ =
         (skewTridiag (2 * (m - 1))).submatrix (Fin.cast h2m_sub) (Fin.cast h2m_sub) := by
       ext i j
-      simp only [C', submatrix_apply, col0_target, of_apply, Fin.val_succ, Fin.val_cast]
+      simp only [C', submatrix_apply, col0_target, of_apply]
       have hne0' : (Fin.cast h2m2.symm (Fin.succ j)) ≠ (0 : Fin (2 * m - 1)) := by
         simp [Fin.ext_iff]
       simp only [hne0', ↓reduceIte, N, submatrix_apply, M1', M1]
@@ -592,16 +592,16 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
       have hsuccAbove_i : (Fin.cast h2m2.symm ((Fin.last (2 * m - 2)).succAbove i)).val = i.val := by
         simp [Fin.succAbove_last]
       have hsucc_i : (Fin.cast h2m_pos.symm (Fin.cast h2m2.symm ((Fin.last (2 * m - 2)).succAbove i)).succ).val = i.val + 1 := by
-        simp [Fin.val_cast, Fin.val_succ, hsuccAbove_i]
+        simp [Fin.val_cast, Fin.val_succ]
       have hne0_row : (Fin.cast h2m_pos.symm (Fin.cast h2m2.symm ((Fin.last (2 * m - 2)).succAbove i)).succ) ≠ 0 := by
         simp [Fin.ext_iff]
       have hsucc_j : (Fin.cast h2m_pos.symm (Fin.succAbove (Fin.last (2 * m - 1)) (Fin.cast h2m2.symm j.succ))).val = j.val + 1 := by
         simp only [Fin.succAbove_last, Fin.val_castSucc, Fin.val_cast, Fin.val_succ]
       simp only [Matrix.updateRow_apply, hne0_row, ↓reduceIte, matNegOne, of_apply, Fin.val_cast,
-        hsucc_i, hsucc_j, skewTridiag]
+        skewTridiag]
       have h1f : ¬(i.val + 1 = 0 ∧ j.val + 1 = 2 * m - 1) := by omega
       have h2f : ¬(j.val + 1 = 0 ∧ i.val + 1 = 2 * m - 1) := by omega
-      simp [h1f, h2f]
+      simp
     have hsub_det : ((skewTridiag (2 * (m - 1))).submatrix (Fin.cast h2m_sub) (Fin.cast h2m_sub)).det =
         (skewTridiag (2 * (m - 1))).det :=
       Matrix.det_submatrix_equiv_self (finCongr h2m_sub) (skewTridiag (2 * (m - 1)))

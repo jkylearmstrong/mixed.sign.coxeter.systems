@@ -124,11 +124,11 @@ theorem wordProd_map_eq_one_add (B : Matrix (Fin n) (Fin n) ℝ) (f : Fin m → 
     refine ⟨C - D - D * B.submatrix f f * C, ?_, ?_⟩
     · simp only [List.map_cons, List.prod_cons, h₁, reflectionMatrix_comp_eq B f a]
       rw [← rows_mul_embedMat B f]
-      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul,
+      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_add, Matrix.one_mul,
         Matrix.mul_one, Matrix.mul_assoc]
       abel
     · simp only [List.map_cons, List.prod_cons, h₂, reflectionMatrix_sub_eq B f a]
-      simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul,
+      simp only [Matrix.sub_mul, Matrix.mul_add, Matrix.one_mul,
         Matrix.mul_one, Matrix.mul_assoc]
       abel
 
@@ -235,7 +235,7 @@ def tildeAminus2Tail (k : ℕ) : MixedSignCoxeterGraph (3 + k) where
   weight_symm i j := by
     by_cases h1 : i.val < 3 ∧ j.val < 3
     · have h1' : j.val < 3 ∧ i.val < 3 := ⟨h1.2, h1.1⟩
-      simp [h1, h1']
+      simp [h1]
     · have h1' : ¬(j.val < 3 ∧ i.val < 3) := fun h => h1 ⟨h.2, h.1⟩
       simp only [h1, h1', ↓reduceIte]
       by_cases h2 : 2 ≤ i.val ∧ 2 ≤ j.val ∧ (i.val + 1 = j.val ∨ j.val + 1 = i.val)

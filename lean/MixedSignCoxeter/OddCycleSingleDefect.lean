@@ -46,8 +46,8 @@ def oddCycleSinglePlusSystem (m : ℕ) (hm : 1 ≤ m) : ReflectionSystem (2 * m 
       simp only [hij, hji, ↓reduceIte]
       by_cases hadj : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
           (i.val = 0 ∧ j.val = 2 * m) ∨ (j.val = 0 ∧ i.val = 2 * m)
-      · split_ifs <;> first | rfl | (exfalso; simp only [Fin.ext_iff, Fin.val_zero] at *; tauto)
-      · split_ifs <;> first | rfl | (exfalso; simp only [Fin.ext_iff, Fin.val_zero] at *; tauto)
+      · split_ifs <;> first | rfl | (exfalso; simp only [Fin.ext_iff] at *; tauto)
+      · split_ifs <;> first | rfl | (exfalso; simp only [Fin.ext_iff] at *; tauto)
   B_diag_ne_zero := by
     intro i
     simp only [B_oddCycleSinglePlus, of_apply, ↓reduceIte]
@@ -87,7 +87,7 @@ private lemma reflectionMatrix_oddCycle_mulVec (m : ℕ) (hm : 1 ≤ m)
     rw [reflectionMatrix_mulVec_apply]
     simp only [↓reduceIte]
     by_cases h2m : r.val = 2 * m
-    · rw [dif_pos h2m]
+    · rw [dite_eq_left h2m]
       have hdiag : B_oddCycleSinglePlus m r r = 2 := by
         simp [B_oddCycleSinglePlus, h2m]
       rw [hdiag]
@@ -100,39 +100,39 @@ private lemma reflectionMatrix_oddCycle_mulVec (m : ℕ) (hm : 1 ≤ m)
           intro j
           simp only [B_oddCycleSinglePlus, of_apply]
           rcases eq_or_ne j r with rfl | hjr
-          · have hne0 : j ≠ ⟨0, by omega⟩ := Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
-            have hne1 : j ≠ ⟨2 * m - 1, by omega⟩ := Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
+          · have hne0 : j ≠ ⟨0, by omega⟩ := Fin.ne_of_val_ne (by simp only; omega)
+            have hne1 : j ≠ ⟨2 * m - 1, by omega⟩ := Fin.ne_of_val_ne (by simp only; omega)
             simp only [↓reduceIte, h2m, hne0, hne1]; ring
           · rcases eq_or_ne j ⟨0, by omega⟩ with rfl | hj0
             · have hne1 : (⟨0, by omega⟩ : Fin (2 * m + 1)) ≠ ⟨2 * m - 1, by omega⟩ :=
-                Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
-              simp only [hjr, Ne.symm hjr, eq_self_iff_true, ↓reduceIte, hne1, h2m, Fin.val_mk,
+                Fin.ne_of_val_ne (by simp only; omega)
+              simp only [hjr, Ne.symm hjr, ↓reduceIte, hne1, h2m, 
                 true_and, or_true]; ring
             · rcases eq_or_ne j ⟨2 * m - 1, by omega⟩ with rfl | hj1
               · have hadj : r.val + 1 = (⟨2 * m - 1, by omega⟩ : Fin (2 * m + 1)).val ∨
                     (⟨2 * m - 1, by omega⟩ : Fin (2 * m + 1)).val + 1 = r.val ∨
                     (r.val = 0 ∧ (⟨2 * m - 1, by omega⟩ : Fin (2 * m + 1)).val = 2 * m) ∨
                     ((⟨2 * m - 1, by omega⟩ : Fin (2 * m + 1)).val = 0 ∧ r.val = 2 * m) :=
-                  Or.inr (Or.inl (by simp only [Fin.val_mk]; omega))
-                simp only [hjr, Ne.symm hjr, eq_self_iff_true, ↓reduceIte, hj0, hadj]; ring
+                  Or.inr (Or.inl (by simp only; omega))
+                simp only [hjr, Ne.symm hjr, ↓reduceIte, hj0, hadj]; ring
               · have hnot : ¬(r.val + 1 = j.val ∨ j.val + 1 = r.val ∨
                     (r.val = 0 ∧ j.val = 2 * m) ∨ (j.val = 0 ∧ r.val = 2 * m)) := by
                   have := Fin.val_ne_of_ne hjr
                   have := Fin.val_ne_of_ne hj0
                   have := Fin.val_ne_of_ne hj1
-                  simp only [Fin.val_mk] at *
+                  simp only at *
                   omega
                 simp only [hjr, Ne.symm hjr, ↓reduceIte, hj0, hj1, hnot]; ring
         simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
         ring
       rw [hsum]
       ring
-    · rw [dif_neg h2m]
+    · rw [dite_eq_right h2m]
       have hdiag : B_oddCycleSinglePlus m r r = -2 := by
         simp [B_oddCycleSinglePlus, h2m]
       rw [hdiag]
       by_cases h0 : r.val = 0
-      · rw [dif_pos h0]
+      · rw [dite_eq_left h0]
         have hsum : (∑ j : Fin (2 * m + 1), 2 * B_oddCycleSinglePlus m r j * x j) =
             -4 * x r - 2 * x ⟨1, by omega⟩ - 2 * x ⟨2 * m, by omega⟩ := by
           have hterm : ∀ j : Fin (2 * m + 1), 2 * B_oddCycleSinglePlus m r j * x j =
@@ -142,34 +142,34 @@ private lemma reflectionMatrix_oddCycle_mulVec (m : ℕ) (hm : 1 ≤ m)
             intro j
             simp only [B_oddCycleSinglePlus, of_apply]
             rcases eq_or_ne j r with rfl | hjr
-            · have hne1 : j ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
-              have hne2 : j ≠ ⟨2 * m, by omega⟩ := Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
+            · have hne1 : j ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne (by simp only; omega)
+              have hne2 : j ≠ ⟨2 * m, by omega⟩ := Fin.ne_of_val_ne (by simp only; omega)
               simp only [↓reduceIte, h2m, hne1, hne2]; ring
             · rcases eq_or_ne j ⟨1, by omega⟩ with rfl | hj1
               · have hne2 : (⟨1, by omega⟩ : Fin (2 * m + 1)) ≠ ⟨2 * m, by omega⟩ :=
-                  Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
+                  Fin.ne_of_val_ne (by simp only; omega)
                 have hadj : r.val + 1 = (⟨1, by omega⟩ : Fin (2 * m + 1)).val ∨
                     (⟨1, by omega⟩ : Fin (2 * m + 1)).val + 1 = r.val ∨
                     (r.val = 0 ∧ (⟨1, by omega⟩ : Fin (2 * m + 1)).val = 2 * m) ∨
                     ((⟨1, by omega⟩ : Fin (2 * m + 1)).val = 0 ∧ r.val = 2 * m) :=
-                  Or.inl (by simp only [Fin.val_mk]; omega)
-                simp only [hjr, Ne.symm hjr, eq_self_iff_true, ↓reduceIte, hne2, hadj]; ring
+                  Or.inl (by simp only; omega)
+                simp only [hjr, Ne.symm hjr, ↓reduceIte, hne2, hadj]; ring
               · rcases eq_or_ne j ⟨2 * m, by omega⟩ with rfl | hj2
-                · simp only [hjr, Ne.symm hjr, eq_self_iff_true, ↓reduceIte, hj1, h0, Fin.val_mk,
+                · simp only [hjr, Ne.symm hjr, ↓reduceIte, hj1, h0, 
                     and_self, true_or, or_true]; ring
                 · have hnot : ¬(r.val + 1 = j.val ∨ j.val + 1 = r.val ∨
                       (r.val = 0 ∧ j.val = 2 * m) ∨ (j.val = 0 ∧ r.val = 2 * m)) := by
                     have := Fin.val_ne_of_ne hjr
                     have := Fin.val_ne_of_ne hj1
                     have := Fin.val_ne_of_ne hj2
-                    simp only [Fin.val_mk] at *
+                    simp only at *
                     omega
                   simp only [hjr, Ne.symm hjr, ↓reduceIte, hj1, hj2, hnot]; ring
           simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
           ring
         rw [hsum]
         ring
-      · rw [dif_neg h0]
+      · rw [dite_eq_right h0]
         have hsum : (∑ j : Fin (2 * m + 1), 2 * B_oddCycleSinglePlus m r j * x j) =
             -4 * x r - 2 * x ⟨r.val - 1, by omega⟩ - 2 * x ⟨r.val + 1, by omega⟩ := by
           have hterm : ∀ j : Fin (2 * m + 1), 2 * B_oddCycleSinglePlus m r j * x j =
@@ -179,28 +179,28 @@ private lemma reflectionMatrix_oddCycle_mulVec (m : ℕ) (hm : 1 ≤ m)
             intro j
             simp only [B_oddCycleSinglePlus, of_apply]
             rcases eq_or_ne j r with rfl | hjr
-            · have hnep : j ≠ ⟨j.val - 1, by omega⟩ := Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
-              have hnen : j ≠ ⟨j.val + 1, by omega⟩ := Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
+            · have hnep : j ≠ ⟨j.val - 1, by omega⟩ := Fin.ne_of_val_ne (by simp only; omega)
+              have hnen : j ≠ ⟨j.val + 1, by omega⟩ := Fin.ne_of_val_ne (by simp only; omega)
               simp only [↓reduceIte, h2m, hnep, hnen]; ring
             · rcases eq_or_ne j ⟨r.val - 1, by omega⟩ with rfl | hjp
               · have hnen : (⟨r.val - 1, by omega⟩ : Fin (2 * m + 1)) ≠ ⟨r.val + 1, by omega⟩ :=
-                  Fin.ne_of_val_ne (by simp only [Fin.val_mk]; omega)
+                  Fin.ne_of_val_ne (by simp only; omega)
                 have hadj : r.val + 1 = (⟨r.val - 1, by omega⟩ : Fin (2 * m + 1)).val ∨
                     (⟨r.val - 1, by omega⟩ : Fin (2 * m + 1)).val + 1 = r.val ∨
                     (r.val = 0 ∧ (⟨r.val - 1, by omega⟩ : Fin (2 * m + 1)).val = 2 * m) ∨
                     ((⟨r.val - 1, by omega⟩ : Fin (2 * m + 1)).val = 0 ∧ r.val = 2 * m) :=
-                  Or.inr (Or.inl (by simp only [Fin.val_mk]; omega))
-                simp only [hjr, Ne.symm hjr, eq_self_iff_true, ↓reduceIte, hnen, hadj]; ring
+                  Or.inr (Or.inl (by simp only; omega))
+                simp only [hjr, Ne.symm hjr, ↓reduceIte, hnen, hadj]; ring
               · rcases eq_or_ne j ⟨r.val + 1, by omega⟩ with hj_eq | hjn
                 · rw [hj_eq] at hjr hjp ⊢
-                  simp only [hjr, Ne.symm hjr, eq_self_iff_true, ↓reduceIte, hjp, Fin.val_mk,
+                  simp only [hjr, Ne.symm hjr, ↓reduceIte, hjp, 
                     true_or]; ring
                 · have hnot : ¬(r.val + 1 = j.val ∨ j.val + 1 = r.val ∨
                       (r.val = 0 ∧ j.val = 2 * m) ∨ (j.val = 0 ∧ r.val = 2 * m)) := by
                     have := Fin.val_ne_of_ne hjr
                     have := Fin.val_ne_of_ne hjp
                     have := Fin.val_ne_of_ne hjn
-                    simp only [Fin.val_mk] at *
+                    simp only at *
                     omega
                   simp only [hjr, Ne.symm hjr, ↓reduceIte, hjp, hjn, hnot]; ring
           simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -265,13 +265,13 @@ private lemma w_mulVec_altVec (m : ℕ) (hm : 1 ≤ m) :
       rw [reflectionMatrix_oddCycle_mulVec m hm ⟨t, hlt⟩]
       by_cases hr : r = ⟨t, hlt⟩
       · subst hr
-        simp only [↓reduceIte, Fin.val_mk, lt_self_iff_false]
+        simp only [↓reduceIte, lt_self_iff_false]
         by_cases h2m : t = 2 * m
-        · rw [dif_pos h2m]
+        · rw [dite_eq_left h2m]
           have h0lt : 0 < t + 1 := by omega
           have h1lt : 2 * m - 1 < t + 1 := by omega
           have h2mlt : 2 * m < t + 1 := by omega
-          simp only [h0lt, h1lt, h2mlt, ↓reduceIte, altVec, Fin.val_mk, pow_zero]
+          simp only [h0lt, h1lt, ↓reduceIte, altVec, pow_zero]
           have hpow : (-1 : ℝ) ^ (2 * m) = 1 := by simp [pow_mul]
           have hpow1 : (-1 : ℝ) ^ (2 * m - 1) = -1 := by
             have : 2 * m = (2 * m - 1) + 1 := by omega
@@ -279,20 +279,20 @@ private lemma w_mulVec_altVec (m : ℕ) (hm : 1 ≤ m) :
               conv_lhs => rw [this, pow_succ]
             linarith [hpow]
           simp [h2m, hpow, hpow1]
-        · rw [dif_neg h2m]
+        · rw [dite_eq_right h2m]
           by_cases h0 : t = 0
-          · rw [dif_pos h0]
+          · rw [dite_eq_left h0]
             have h0lt : 0 < t + 1 := by omega
             have h1ge : ¬(1 < t + 1) := by omega
             have h2mge : ¬(2 * m < t + 1) := by omega
-            simp only [h0lt, h1ge, h2mge, ↓reduceIte, altVec, Fin.val_mk, pow_zero, pow_one]
+            simp only [h1ge, h2mge, ↓reduceIte, altVec, pow_one]
             have hpow : (-1 : ℝ) ^ (2 * m) = 1 := by simp [pow_mul]
             simp [h0, hpow]
-          · rw [dif_neg h0]
+          · rw [dite_eq_right h0]
             have hcur : t < t + 1 := by omega
             have hprev : t - 1 < t + 1 := by omega
             have hnext : ¬(t + 1 < t + 1) := by omega
-            simp only [hcur, hprev, hnext, ↓reduceIte, altVec, Fin.val_mk]
+            simp only [hcur, hprev, ↓reduceIte, altVec]
             have ht1 : t = (t - 1) + 1 := by omega
             have hp1 : (-1 : ℝ) ^ t = -((-1 : ℝ) ^ (t - 1)) := by
               conv_lhs => rw [ht1, pow_succ]; ring
@@ -343,10 +343,10 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
           · subst hrt
             have h0_ne : (0 : ℕ) ≠ 2 * m := by omega
             have hp_ne : (2 * m - 1 : ℕ) ≠ 2 * m := by omega
-            simp [ht2m, hj0, hm, hm0, hp_ne0, basisV, Pi.single_apply, h0_ne, hp_ne]
+            simp [ht2m, hj0, hm, hm0, hp_ne0, basisV, hp_ne]
           · have hrt_val : r.val ≠ 2 * m := fun h => hrt (Fin.ext (h.trans ht2m.symm))
             have hrt2m : r ≠ ⟨2 * m, by omega⟩ := Fin.ne_of_val_ne hrt_val
-            simp only [hrt2m, ht2m, hj0, basisV, ↓reduceIte, hm, hm0, Pi.add_apply]
+            simp only [hrt2m, ht2m, hj0, basisV, ↓reduceIte, Pi.add_apply]
             rw [Pi.single_eq_of_ne hrt2m]
             simp [hm]
         · by_cases ht2 : 2 ≤ t
@@ -358,8 +358,8 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
               have h_ne0 : t ≠ 0 := by omega
               have h_p_ne0 : t - 1 ≠ 0 := by omega
               have h_n_ne0 : t + 1 ≠ 0 := by omega
-              simp [ht2m, ht2, h2t1, ht0, hne_end, h_ne0, h_p_ne0, h_n_ne0, Pi.single_apply,
-                Fin.ext_iff, h_ne0.symm]
+              simp [ht2m, ht2, h2t1, ht0, hne_end, h_p_ne0, 
+                Fin.ext_iff]
             · simp [hrt, ht2m, ht2, h2t1, hne_end]
           · by_cases ht1 : t = 1
             · have h2t1 : 2 ≤ t + 1 := by omega
@@ -372,17 +372,17 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
                 have h_p_eq0 : t - 1 = 0 := by omega
                 have h_n_ne0 : t + 1 ≠ 0 := by omega
                 have h0_ne1 : (0 : ℕ) ≠ 1 := by omega
-                simp [hm0, ht2m, ht2, ht1, h2t1, hne_end, h1_ne_2m, h_ne0, h_p_eq0, h_n_ne0,
-                  h0_ne1, Pi.single_apply, Fin.ext_iff]
+                simp [hm0, ht1, h1_ne_2m, 
+                  Pi.single_apply, Fin.ext_iff]
               · have hr_ne1 : r.val ≠ 1 := fun h => hrt (Fin.ext (h.trans ht1.symm))
                 have hrt1 : r ≠ ⟨1, by omega⟩ := Fin.ne_of_val_ne hr_ne1
                 have hne_end1 : 1 + 1 ≠ 2 * m + 1 := by omega
                 have h1_ne_end : (1 : ℕ) ≠ 2 * m + 1 := by omega
                 have h2le2 : (2 : ℕ) ≤ 1 + 1 := by omega
                 have hnot_le2_1 : ¬((2 : ℕ) ≤ 1) := by omega
-                simp only [hrt1, ht2m, ht2, ht1, h2t1, h2le2, hnot_le2_1, hm0, hne_end1, h1_ne_end,
+                simp only [hrt1, ht1, h2le2, hnot_le2_1, hne_end1, h1_ne_end,
                   ↓reduceIte, Pi.sub_apply]
-                simp only [Pi.single_apply, Fin.ext_iff, Fin.val_mk, Fin.val_zero]
+                simp only [Pi.single_apply, Fin.ext_iff]
                 split_ifs <;> first | ring | (exfalso; omega)
             · have ht0 : t = 0 := by omega
               have ht1_eq : t + 1 = 1 := by omega
@@ -391,7 +391,7 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
               · subst hrt
                 have hm_ne0 : 2 * m ≠ 0 := by omega
                 have hm_ne1 : 2 * m ≠ 1 := by omega
-                simp [ht0, ht1_eq, hm0, Pi.single_apply]
+                simp [ht0, hm0]
               · have hr_ne0 : r.val ≠ 0 := fun h => hrt (Fin.ext (h.trans ht0.symm))
                 have hrt0 : r ≠ ⟨0, by omega⟩ := Fin.ne_of_val_ne hr_ne0
                 have h01_ne : 0 + 1 ≠ 2 * m + 1 := by omega
@@ -399,14 +399,14 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
                 have hnot_le2 : ¬((2 : ℕ) ≤ 0 + 1) := by omega
                 have hnot_le2_0 : ¬((2 : ℕ) ≤ 0) := by omega
                 have h0_ne_1 : (0 : ℕ) ≠ 1 := by omega
-                simp only [hrt0, ht0, ht1_eq, h01_ne, h0_ne_end, hnot_le2, hnot_le2_0, h0_ne_1,
-                  ↓reduceIte, Pi.sub_apply, Pi.neg_apply, hm0]
+                simp only [hrt0, ht0, h01_ne, h0_ne_end, hnot_le2, hnot_le2_0, h0_ne_1,
+                  ↓reduceIte, Pi.sub_apply, Pi.neg_apply]
                 have h0_ne_r : (0 : ℕ) ≠ r.val := hr_ne0.symm
                 by_cases hr1 : r.val = 1
-                · simp only [Pi.single_apply, Fin.ext_iff, Fin.val_mk, Fin.val_zero, h0_ne_r,
+                · simp only [Pi.single_apply, Fin.ext_iff, 
                     hr1, ↓reduceIte]
                   norm_num
-                · simp only [Pi.single_apply, Fin.ext_iff, Fin.val_mk, Fin.val_zero, hr_ne0,
+                · simp only [Pi.single_apply, Fin.ext_iff, hr_ne0,
                     hr1, ↓reduceIte]
                   ring
     have h0 := hstep0 (2 * m + 1) (le_refl _)
@@ -427,7 +427,7 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
       rw [Nat.sub_zero, suffixProd_ge m (le_refl _), Matrix.one_mulVec]
       have h1 : ¬(2 * m + 1 ≤ j.val) := by omega
       have h2 : 2 * m + 1 ≠ j.val + 1 := by omega
-      rw [if_neg h1, if_neg h2]
+      rw [ite_eq_right h1, ite_eq_right h2]
     | succ d ih =>
       intro hd
       set t := 2 * m + 1 - (d + 1)
@@ -439,7 +439,7 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
         have hne_eq : t + 1 ≠ j.val + 1 := by omega
         have hle_d : 2 * m + 1 - d ≤ j.val := by omega
         have hne_d : 2 * m + 1 - d ≠ j.val + 1 := by omega
-        simp only [hle, hle', hne_eq, hle_d, hne_d, ↓reduceIte, Matrix.mulVec_neg]
+        simp only [hle, hle', ↓reduceIte, Matrix.mulVec_neg]
         congr 1
         ext r
         rw [reflectionMatrix_oddCycle_mulVec m hm]
@@ -451,51 +451,51 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
             have h1_ne : (1 : ℕ) ≠ j.val + 1 := by omega
             have h2m_ne : 2 * m ≠ j.val + 1 := by omega
             have h0_ne : (0 : ℕ) ≠ j.val + 1 := by omega
-            simp only [ht0, hne_end, ↓reduceIte, Pi.neg_apply, basisV, Fin.val_mk,
+            simp only [ht0, ↓reduceIte, basisV, Fin.val_mk,
               Nat.add_eq_zero_iff, one_ne_zero, and_false, Pi.single_apply, Fin.ext_iff,
-              h1_ne, h2m_ne, h0_ne, hm0, hj0]
-            simp [hm0, hj0, h1_ne, h2m_ne, h0_ne]
+              h1_ne, h2m_ne, h0_ne, hj0]
+            simp [hm0]
           · simp only [↓reduceIte, ht0, hne_end, basisV, Fin.val_mk, Nat.add_eq_zero_iff,
               one_ne_zero, and_false, Pi.single_apply, Fin.ext_iff]
             have : t ≠ j.val + 1 := by omega
             have : t - 1 ≠ j.val + 1 := by omega
             have : t + 1 ≠ j.val + 1 := by omega
-            simp [*, hne_d]
+            simp [*]
         · simp [hrt]
       · by_cases heq : t + 1 = j.val + 1
         · have hle' : t ≤ j.val := by omega
           have heq_t : t = j.val := by omega
-          simp only [hle, heq, hle', ↓reduceIte]
+          simp only [heq, hle', ↓reduceIte]
           ext r
           rw [reflectionMatrix_oddCycle_mulVec m hm]
           by_cases hrt : r = ⟨t, ht_lt⟩
           · subst hrt
             have hne_end : t ≠ 2 * m := by omega
             have ht0 : t ≠ 0 := by omega
-            simp only [ht0, hne_end, hj0, basisV, ↓reduceIte, Pi.sub_apply, Pi.single_apply,
-              Fin.ext_iff, Fin.val_mk, Nat.add_eq_zero_iff, one_ne_zero, and_false]
+            simp only [ht0, hne_end, hj0, basisV, ↓reduceIte, 
+              Nat.add_eq_zero_iff, one_ne_zero, and_false]
             have : t ≠ j.val + 1 := by omega
             have : t - 1 ≠ j.val + 1 := by omega
             have : t + 1 = j.val + 1 := by omega
             have : j.val ≠ j.val - 1 := by omega
             simp [*]
           · have hnot_le_jj : ¬(j.val + 1 ≤ j.val) := by omega
-            simp only [hrt, hnot_le_jj, ↓reduceIte, Pi.sub_apply, Pi.neg_apply, basisV, Fin.val_mk,
+            simp only [hrt, hnot_le_jj, ↓reduceIte, Pi.sub_apply, Pi.neg_apply, basisV, 
               Nat.add_eq_zero_iff, one_ne_zero, and_false, hj0, Pi.single_apply, Fin.ext_iff]
             have hr_nej : r.val ≠ j.val := fun h => hrt (Fin.ext (h.trans heq_t.symm))
             by_cases hrj1 : r.val = j.val + 1
+            · simp [hrj1]
             · simp [hr_nej, hrj1]
-            · simp [hr_nej, hrj1, Ne.symm hrj1]
         · have hnot_le : ¬(t ≤ j.val) := by omega
           by_cases heq' : t = j.val + 1
-          · simp only [hle, heq, hnot_le, heq', ↓reduceIte]
+          · simp only [heq', ↓reduceIte]
             ext r
             rw [reflectionMatrix_oddCycle_mulVec m hm]
             by_cases hrt : r = ⟨t, ht_lt⟩
             · subst hrt
               have ht0 : t ≠ 0 := by omega
               have hne_end : t ≠ 2 * m := by omega
-              simp only [ht0, hj0, hne_end, basisV, ↓reduceIte, Pi.single_apply, Fin.ext_iff, Fin.val_mk]
+              simp only [hj0, basisV, ↓reduceIte, Fin.ext_iff]
               have : t ≠ j.val := by omega
               have : t - 1 = j.val := by omega
               have : t + 1 ≠ j.val := by omega
@@ -503,11 +503,11 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
               have hne_2m : j.val + 1 ≠ 2 * m := by omega
               have hj_ne_j2 : j.val ≠ 2 + j.val := by omega
               have hj_ne_j2' : j.val ≠ j.val + 1 + 1 := by omega
-              simp [*, hne_m2, hne_2m, hj_ne_j2, hj_ne_j2']
+              simp [*]
             · have hrt' : r ≠ ⟨j.val + 1, by omega⟩ := fun h => by
-                simp only [Fin.ext_iff, Fin.val_mk] at h
+                simp only [Fin.ext_iff] at h
                 exact hrt (Fin.ext (h.trans heq'.symm))
-              simp [hrt, hrt']
+              simp [hrt']
           · simp only [hle, heq, hnot_le, heq', ↓reduceIte]
             ext r
             rw [reflectionMatrix_oddCycle_mulVec m hm]
@@ -516,16 +516,16 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
               have ht0 : t ≠ 0 := by omega
               have hne_dj : 2 * m + 1 - d ≠ j.val := by omega
               by_cases hne_end : t = 2 * m
-              · simp only [ht0, hne_end, hj0, basisV, ↓reduceIte, Pi.single_apply, Fin.ext_iff, Fin.val_mk]
+              · simp only [hne_end, hj0, basisV, ↓reduceIte, Pi.single_apply, Fin.ext_iff]
                 have : 2 * m ≠ j.val := by omega
                 have : 0 ≠ j.val := by omega
                 have : 2 * m - 1 ≠ j.val := by omega
-                simp [*, hne_dj]
+                simp [*]
               · simp only [ht0, hne_end, hj0, basisV, ↓reduceIte, Pi.single_apply, Fin.ext_iff, Fin.val_mk]
                 have : t ≠ j.val := by omega
                 have : t - 1 ≠ j.val := by omega
                 have : t + 1 ≠ j.val := by omega
-                simp [*, hne_dj]
+                simp [*]
             · simp [hrt]
   have h0 := hstep (2 * m + 1) (le_refl _)
   rw [Nat.sub_self, suffixProd_zero m hm] at h0
@@ -564,7 +564,7 @@ private lemma w_mulVec_basisV_last (m : ℕ) (hm : 1 ≤ m) :
       by_cases ht0 : t = 0
       · by_cases hrt : r = ⟨t, ht_lt⟩
         · subst hrt
-          simp only [ht0, ↓reduceIte, Fin.val_mk, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+          simp only [ht0, ↓reduceIte, Nat.add_eq_zero_iff, one_ne_zero, and_false,
             Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, altVec, pow_zero, mul_one]
           have h1_lt : ¬(1 < 1) := by omega
           have h2m_lt : ¬(2 * m < 1) := by omega
@@ -573,11 +573,11 @@ private lemma w_mulVec_basisV_last (m : ℕ) (hm : 1 ≤ m) :
           have h1_ne : (1 : ℕ) ≠ 2 * m := by omega
           have hm0 : m ≠ 0 := by omega
           simp only [h1_lt, h2m_lt, h0_lt, h0_ne, h1_ne, ↓reduceIte, pow_one]
-          simp [hm0, basisV, Pi.single_apply, Fin.ext_iff]
+          simp [hm0, basisV, Fin.ext_iff]
           ring
         · have hrt_val : r.val ≠ 0 := fun h => hrt (Fin.ext (h.trans ht0.symm))
           have h_r_lt : ¬(r.val < 1) := by omega
-          simp only [ht0, hrt, ↓reduceIte, h_r_lt, Pi.add_apply, Pi.neg_apply, Pi.smul_apply,
+          simp only [ht0, ↓reduceIte, h_r_lt, Pi.add_apply, Pi.neg_apply, Pi.smul_apply,
             smul_eq_mul, altVec]
           by_cases hr2m : r.val = 2 * m
           · have hm0 : m ≠ 0 := by omega
@@ -585,12 +585,12 @@ private lemma w_mulVec_basisV_last (m : ℕ) (hm : 1 ≤ m) :
             have : (-1 : ℝ) ^ (2 * m) = 1 := by
               rw [pow_mul]; norm_num
             linarith
-          · simp [hr2m, hrt_val, basisV, Pi.single_apply, Fin.ext_iff]
+          · simp [hr2m, hrt_val, basisV, Fin.ext_iff]
       · have h_t_ne0 : t ≠ 0 := ht0
         have h_t1_ne0 : t + 1 ≠ 0 := by omega
         by_cases hrt : r = ⟨t, ht_lt⟩
         · subst hrt
-          simp only [↓reduceIte, h_t_ne0, h_t1_ne0, Fin.val_mk]
+          simp only [↓reduceIte, h_t_ne0, h_t1_ne0]
           have h_t_lt : t < t + 1 := by omega
           simp only [h_t_lt, ↓reduceIte]
           by_cases ht2m : t = 2 * m
@@ -605,7 +605,7 @@ private lemma w_mulVec_basisV_last (m : ℕ) (hm : 1 ≤ m) :
               have h_p_lt : (2 * m - 1 - 1 : ℕ) < 2 * m := by omega
               have h_p_ne : (2 * m - 1 - 1 : ℕ) ≠ 2 * m - 1 := by omega
               have h_n_eq : (2 * m - 1 + 1 : ℕ) = 2 * m := by omega
-              simp [ht_last, h_ne0, h_ne2m, h_p_lt, h_p_ne, h_n_eq]
+              simp [ht_last, h_ne2m, h_p_lt, h_p_ne, h_n_eq]
               have hpow : (-1 : ℝ) ^ (2 * m - 1) = -1 := by
                 have : 2 * m - 1 = 2 * (m - 1) + 1 := by omega
                 rw [this, pow_add, pow_mul]
@@ -615,7 +615,7 @@ private lemma w_mulVec_basisV_last (m : ℕ) (hm : 1 ≤ m) :
               have h_p_ne : t - 1 ≠ 2 * m - 1 := by omega
               have h_n_lt : ¬(t + 1 < t + 1) := by omega
               have h_n_ne : t + 1 ≠ 2 * m := by omega
-              simp [ht2m, ht_last, h_p_lt, h_p_ne, h_n_lt, h_n_ne]
+              simp [ht2m, ht_last, h_p_lt, h_p_ne, h_n_ne]
               have hpow : (-1 : ℝ) ^ t = -((-1 : ℝ) ^ (t + 1)) := by
                 rw [pow_succ]; ring
               linarith
@@ -664,10 +664,10 @@ private lemma w_mulVec_last (m : ℕ) (hm : 1 ≤ m) :
         · subst hrt
           have h0_ne : (0 : ℕ) ≠ 2 * m := by omega
           have hp_ne : (2 * m - 1 : ℕ) ≠ 2 * m := by omega
-          simp [ht_eq, Pi.single_apply, Fin.ext_iff, h0_ne, hp_ne]
+          simp [ht_eq, h0_ne, hp_ne]
         · have hrt_val : r.val ≠ 2 * m := fun h => hrt (Fin.ext (h.trans ht_eq.symm))
           have hr_lt : r.val < 2 * m := by omega
-          simp [hrt, ht_eq, ht_ne_end, hr_lt, Pi.single_apply, Fin.ext_iff, hrt_val]
+          simp [ht_eq, hr_lt, Fin.ext_iff, hrt_val]
       · have ht1_ne : t + 1 ≠ 2 * m + 1 := by omega
         by_cases hrt : r = ⟨t, ht_lt⟩
         · subst hrt
@@ -702,7 +702,7 @@ private lemma w_mulVec_last (m : ℕ) (hm : 1 ≤ m) :
   ext r
   have h0_ne : (0 : ℕ) ≠ 2 * m + 1 := by omega
   have hr_nlt : ¬(r.val < 0) := by omega
-  simp only [h0_ne, hr_nlt, ↓reduceIte, Pi.sub_apply, basisV, Fin.val_mk,
+  simp only [h0_ne, hr_nlt, ↓reduceIte, Pi.sub_apply, basisV, 
     Pi.add_apply, Pi.single_apply, Fin.ext_iff, altVec]
   have hm0 : m ≠ 0 := by omega
   by_cases hr0 : r.val = 0
