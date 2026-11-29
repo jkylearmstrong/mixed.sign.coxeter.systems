@@ -10,6 +10,12 @@ from .catalog import (
     table_a1,
     table_a2,
 )
+from .cosine_graph import (
+    CosineCoxeterGraph,
+    rank3_det,
+    rank3_is_degenerate,
+    rank3_mixed_signature,
+)
 from .group import (
     element_order,
     enumerate_group,
@@ -26,6 +32,7 @@ from .reflection_system import ReflectionSystem, Signature
 __all__ = [
     "AnTableEntry",
     "A_n_sign_table",
+    "CosineCoxeterGraph",
     "MixedSignCoxeterGraph",
     "ReflectionSystem",
     "Signature",
@@ -40,6 +47,9 @@ __all__ = [
     "is_positive_vector",
     "length_table",
     "mahler_measure",
+    "rank3_det",
+    "rank3_is_degenerate",
+    "rank3_mixed_signature",
     "table_a1",
     "table_a2",
     "verify_prop_3_10",
