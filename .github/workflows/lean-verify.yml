@@ -4,9 +4,11 @@ name: Lean kernel verification
 # the pinned Lean toolchain. Too slow for every push, so it runs on release tags
 # and on demand. See docs/review-v0.0.1.md for what each step establishes.
 #
-# The gating steps use Lean's own kernel. The --paranoid steps add leanchecker-paranoid,
-# lean4lean, nanoda, con-leche and con-ron; they are informational because nanoda 0.4.19
-# needs 48 GB or more of memory for the Mathlib closure, far more than a standard runner.
+# Gating: `lake check` (Lean's kernel, whole closure) and `lake comparator --paranoid`
+# (all six bundled kernels, including nanoda, on the 113 challenge theorems; that export
+# is small enough for nanoda). The whole-closure `lake check --paranoid` is informational:
+# nanoda 0.4.19 needs 48 GB or more for the Mathlib closure, so the step runs under a
+# 12 GB memory cap; nanoda is killed there and the other five kernels still finish.
 
 on:
   push:
@@ -45,20 +47,17 @@ jobs:
         env:
           TMPDIR: /mnt/lake-tmp
         run: lake check
-      - name: lake check --paranoid (all bundled kernels; informational, nanoda needs 48+ GB)
+      - name: lake check --paranoid (informational; memory-capped so only nanoda is killed)
         if: matrix.step == 'check'
         continue-on-error: true
-        env:
-          TMPDIR: /mnt/lake-tmp
-        run: lake check --paranoid
-      - name: lake comparator (113 dissertation theorems in Challenge.lean, Lean kernel)
+        run: |
+          # Without the cap, nanoda exhausts the runner's 16 GB and the runner itself dies
+          # (exit 143), so the checkers after it never run.
+          sudo systemd-run --scope --quiet -p MemoryMax=12G -p MemorySwapMax=0 -- \
+            sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" TMPDIR=/mnt/lake-tmp \
+            lake check --paranoid
+      - name: lake comparator --paranoid (113 dissertation theorems, all six kernels)
         if: matrix.step == 'comparator'
-        env:
-          TMPDIR: /mnt/lake-tmp
-        run: lake comparator
-      - name: lake comparator --paranoid (all bundled kernels; informational, nanoda needs 48+ GB)
-        if: matrix.step == 'comparator'
-        continue-on-error: true
         env:
           TMPDIR: /mnt/lake-tmp
         run: lake comparator --paranoid

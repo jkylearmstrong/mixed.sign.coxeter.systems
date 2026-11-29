@@ -133,6 +133,17 @@ axioms justified by the solution". `lake comparator --paranoid` was not run as o
 command because its nanoda step needs the same memory as above; its other kernels are
 the ones that already accepted the full closure.
 
+### 2.4 Addendum: the v0.0.2 release check
+
+`lean-verify.yml` ran on the `v0.0.2` tag (`1e72c79`) in [run 46223312842](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46223312842), on standard 16 GB GitHub runners.
+
+- **`lake comparator --paranoid`: PASS with all six kernels.** The Lean paranoid kernel, `lean4lean`, `nanoda`, `con-leche` (`--verified`), `con-ron` (`--verified`) and Lean's default kernel all accepted the solution for the 113 challenge theorems. The comparator export has 54,212 declarations, small enough for nanoda, which accepted it in 20 s. So **every challenge theorem now has a nanoda verdict.** Only the whole-closure check below lacks one.
+- **`lake check`: PASS.** Lean's kernel accepted the whole closure of 430,659 declarations.
+- **`lake check --paranoid` on the whole closure:**
+  - The Lean paranoid kernel and `lean4lean` accepted it.
+  - `nanoda` then exhausted the runner's memory, and the runner shut down (exit 143), so `con-leche` and `con-ron` did not run in that job. They had accepted the v0.0.1 closure (§2.2).
+  - The workflow now runs this step under a 12 GB memory cap, so that only nanoda is killed.
+
 ## 3. Review of the recent changes (v0.0.1, commits `146c129`..`99c5ef7`)
 
 The 25 commits since 2026-11-15 add the Chapter 2 definitions to Lean (100% of
@@ -324,9 +335,11 @@ double quotes) avoids the `$`/`\v` escaping that corrupted it.
 
 ### 7.2 Making the verification claim precise
 
-The strongest accurate claim for the next release is now: "all 112 dissertation
+The strongest accurate claim (as of v0.0.2) is: "all 113 dissertation
 theorems in `lean/Challenge.lean` are certified by `lake comparator --paranoid`
-against the Lean kernel and con-leche, with the full closure accepted by five independent kernels (nanoda, the sixth, needs a 64 GB machine); the trusted base is Mathlib plus the definitions in
+with all six bundled kernels (Lean, leanchecker-paranoid, lean4lean, nanoda, con-leche,
+con-ron), and the full closure is accepted by five of them (nanoda needs a 64 GB machine
+for the full closure); the trusted base is Mathlib plus the definitions in
 `lean/MixedSignCoxeter/` that those statements mention." A referee then needs to read
 `Challenge.lean` and the definitions it uses, nothing else.
 
