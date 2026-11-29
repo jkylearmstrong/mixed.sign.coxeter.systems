@@ -2,7 +2,7 @@
 """Apply notation fixes to clean JSON files (subscript tildes/Gamma-minus, calligraphic O, stray brackets, 2.43 trim)."""
 import json
 
-BASE = '/home/z/my-project/work/'
+BASE = str(WORK) + '/'
 FILES = ['clean_ch2a.json', 'clean_ch2b.json', 'clean_ch3a.json', 'clean_ch3b.json']
 
 # global replacements (verified via glyph positions: minus is subscript in A-tilde/A-minus and Gamma-minus)
@@ -16,6 +16,7 @@ GLOBAL = [
 ]
 
 import re
+from paths import WORK
 def fix_text(t):
     for a, b in GLOBAL:
         t = t.replace(a, b)

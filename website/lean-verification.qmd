@@ -79,7 +79,7 @@ lake build
 
 ## Independent Kernel Checking
 
-Every release is re-checked by every kernel bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) and by `lake comparator`, which certifies that the 112 human-readable statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean) are exactly what the library proves:
+Every release is re-checked by every kernel bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) and by `lake comparator`, which certifies that the 113 human-readable statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean) are exactly what the library proves:
 
 ```bash
 cd lean
@@ -204,7 +204,7 @@ flowchart TB
   ClassicalDeletion["ClassicalDeletion.lean<br/>Prop 3.7, 3.8, 3.19; Cor 1.3 (+1 more)"]
   CoxeterPresentation["CoxeterPresentation.lean<br/>Thm 3.9: Deletion ⇒ Coxeter"]
   ClassicalCoxeterDeletion["ClassicalCoxeterDeletion.lean<br/>Thm 3.9"]
-  RootPositivity["RootPositivity.lean<br/>Prop 3.10; Rem 2.6; Def 2.13"]
+  RootPositivity["RootPositivity.lean<br/>Prop 3.10; Cor 1.3; Rem 2.6; Def 2.13"]
   RemarksAndClassical["RemarksAndClassical.lean<br/>Rem 3.23, 3.30"]
   TildeAminusEvenIso["TildeAminusEvenIso.lean<br/>Rem 3.26"]
   ext_Conjugacy -.-> CyclesAndDeletion

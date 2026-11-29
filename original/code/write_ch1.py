@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write clean_ch1.json (transcribed by hand from PDF pages 4-6, 25-26, 43-45, 19-20)."""
 import json
+from paths import WORK
 
 items = [
     {
@@ -19,7 +20,7 @@ items = [
         "number": "1.3", "type": "Corollary", "title": "", "page": 5, "section": "1.4",
         "statement": "There exists an infinite family of mixed-sign Coxeter systems which are not conjugate to a classical Coxeter system.",
         "proof": "By Theorem 3.9 a reflection system (W, S, B) is a classical Coxeter system if and only if it does not satisfy the Deletion Property. Since the family of mixed-sign Coxeter systems above do not have the Deletion Property by 1.6, then they cannot be classical Coxeter systems.",
-        "notes": "Proof located in Section 3.3 (page 44); 'by 1.6' as printed.",
+        "notes": "Proof located in Section 3.3 (page 43); 'if and only if it does not satisfy' and 'by 1.6' kept as printed (both slips: read 'satisfies' and 'Theorem 1.2', see README errata).",
     },
     {
         "number": "1.4", "type": "Theorem", "title": "", "page": 5, "section": "1.4",
@@ -47,5 +48,5 @@ items = [
     },
 ]
 
-json.dump(items, open('/home/z/my-project/work/clean_ch1.json', 'w'), indent=1, ensure_ascii=False)
+json.dump(items, open(WORK / 'clean_ch1.json', 'w'), indent=1, ensure_ascii=False)
 print('wrote clean_ch1.json with', len(items), 'items')

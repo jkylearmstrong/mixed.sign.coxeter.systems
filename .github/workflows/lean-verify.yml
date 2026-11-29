@@ -51,7 +51,7 @@ jobs:
         env:
           TMPDIR: /mnt/lake-tmp
         run: lake check --paranoid
-      - name: lake comparator (112 dissertation theorems in Challenge.lean, Lean kernel)
+      - name: lake comparator (113 dissertation theorems in Challenge.lean, Lean kernel)
         if: matrix.step == 'comparator'
         env:
           TMPDIR: /mnt/lake-tmp

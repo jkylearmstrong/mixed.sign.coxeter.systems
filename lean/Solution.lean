@@ -27,6 +27,19 @@ theorem Challenge.MixedSignCoxeter__theorem_1_2_extended_family :
     ∀ (k : ℕ), ¬MixedSignCoxeter.SatisfiesDeletionProperty (MixedSignCoxeter.tildeAminus2Extended k).toReflectionSystem :=
   @MixedSignCoxeter.theorem_1_2_extended_family
 
+theorem Challenge.MixedSignCoxeter__corollary_1_3_not_conjugate_to_classical :
+    ∀ (k : ℕ),
+      (¬∃ (S₁ : ReflectionSystem (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+            (∃ (M : CoxeterMatrix (Fin (3 + k))) (φ : M.Group →* Matrix (Fin (3 + k)) (Fin (3 + k)) ℝ),
+                Function.Injective ⇑φ ∧
+                  ∀ (i : Fin (3 + k)), φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S₁.B i) ∧
+              (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = P.toMatrix.transpose * S₁.B * P.toMatrix) ∧
+        ¬∃ (Γ : MixedSignCoxeter.MixedSignCoxeterGraph (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+            Γ.IsClassical ∧
+              (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm =
+                P.toMatrix.transpose * Γ.toBilinearForm * P.toMatrix :=
+  @MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical
+
 theorem Challenge.MixedSignCoxeter__corollary_1_3_not_conjugate_to_deletion :
     ∀ (k : ℕ) (S₁ : ReflectionSystem (3 + k)),
       MixedSignCoxeter.SatisfiesDeletionProperty S₁ →
