@@ -921,4 +921,36 @@ theorem classical_graph_isClassicalCoxeter {Γ : MixedSignCoxeterGraph n} (hΓ :
 
 end RootPositivity
 
+/-- **Corollary 1.3** (dissertation wording: "There exists an infinite family of mixed-sign
+Coxeter systems which are not conjugate to a classical Coxeter system").
+
+For every `k : ℕ`, the rank-`(3 + k)` system `tildeAminus2Extended k` (an induced
+`Ã₋₂` triangle of negative nodes plus `k` positive nodes) is not `𝒪`-conjugate to
+
+1. any reflection system that is a classical Coxeter system in the sense of Theorem 3.9
+   (its matrix group is the faithful image of a Coxeter group, with simple generators
+   going to the simple reflections), nor
+2. the reflection system of any classical Coxeter graph (all nodes `+`).
+
+The ranks `3 + k` are pairwise distinct, so this is an infinite family. Part 1 combines
+`corollary_1_3_not_conjugate_to_deletion` with Theorem 3.9 (`theorem_3_9_classical_iff_deletion`);
+part 2 uses that classical graphs satisfy the Deletion Property
+(`RootPositivity.classical_graph_isClassicalCoxeter`). -/
+theorem corollary_1_3_not_conjugate_to_classical (k : ℕ) :
+    (¬ ∃ (S₁ : ReflectionSystem (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+        (∃ (M : CoxeterMatrix (Fin (3 + k))) (φ : M.Group →* Matrix (Fin (3 + k)) (Fin (3 + k)) ℝ),
+          Function.Injective φ ∧
+            ∀ i, φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S₁.B i) ∧
+        (tildeAminus2Extended k).toBilinearForm = P.toMatrixᵀ * S₁.B * P.toMatrix) ∧
+    (¬ ∃ (Γ : MixedSignCoxeterGraph (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+        Γ.IsClassical ∧
+        (tildeAminus2Extended k).toBilinearForm = P.toMatrixᵀ * Γ.toBilinearForm * P.toMatrix) := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨S₁, P, hcl, hB⟩
+    exact corollary_1_3_not_conjugate_to_deletion k S₁
+      ((theorem_3_9_classical_iff_deletion S₁).1 hcl) ⟨P, hB⟩
+  · rintro ⟨Γ, P, hΓ, hB⟩
+    exact corollary_1_3_not_conjugate_to_deletion k Γ.toReflectionSystem
+      (RootPositivity.classical_graph_isClassicalCoxeter hΓ).2.1 ⟨P, hB⟩
+
 end MixedSignCoxeter

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Slice numbered mathematical items (with statements/proofs) from the FSU dissertation PDF.
 
-Output: /home/z/my-project/work/items_raw.json
+Output: items_raw.json in the working folder (see paths.py)
 """
 import fitz
 import re
 import json
 from collections import defaultdict
+from paths import PDF as PDF_PATH, WORK
 
-PDF = '/home/z/my-project/upload/FSU_migr_etd-4697.pdf'
-OUT = '/home/z/my-project/work/items_raw.json'
+PDF = str(PDF_PATH)
+OUT = str(WORK / 'items_raw.json')
 
 TYPES = r'(Definition|Remark|Example|Proposition|Lemma|Corollary|Theorem|Conjecture|Notation|Property|Question)'
 HEADER_RE = re.compile(r'^\s*' + TYPES + r'\s+(\d+)\.(\d+)\s*(?:\(([^)]*)\))?\s*\.\s*(.*)$')

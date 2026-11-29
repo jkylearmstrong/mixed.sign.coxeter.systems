@@ -2,9 +2,10 @@
 """Prepare transcription chunks from items_raw.json for the 4 chapter chunks."""
 import json
 import os
+from paths import CHUNKS, WORK
 
-items = json.load(open('/home/z/my-project/work/items_raw.json'))
-os.makedirs('/home/z/my-project/work/chunks', exist_ok=True)
+items = json.load(open(WORK / 'items_raw.json'))
+os.makedirs(CHUNKS, exist_ok=True)
 
 def prep(it):
     proofs = []
@@ -44,11 +45,11 @@ chunks = {
 
 for name, pred in chunks.items():
     sel = [prep(it) for it in items if pred(it['number'])]
-    out = f'/home/z/my-project/work/chunks/{name}.json'
+    out = CHUNKS / f'{name}.json'
     json.dump(sel, open(out, 'w'), indent=1, ensure_ascii=False)
     print(name, len(sel), 'items ->', out)
 
 # ch1 for myself
 sel = [prep(it) for it in items if it['number'].startswith('1.')]
-json.dump(sel, open('/home/z/my-project/work/chunks/ch1.json', 'w'), indent=1, ensure_ascii=False)
+json.dump(sel, open(CHUNKS / 'ch1.json', 'w'), indent=1, ensure_ascii=False)
 print('ch1', len(sel), 'items')

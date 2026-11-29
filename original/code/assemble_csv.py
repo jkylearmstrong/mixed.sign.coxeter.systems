@@ -3,9 +3,10 @@
 import csv
 import json
 import re
+from paths import OUT_CSV, WORK
 
-BASE = '/home/z/my-project/work/'
-OUT = '/home/z/my-project/download/mixed_sign_coxeter_statements.csv'
+BASE = str(WORK) + '/'
+OUT = str(OUT_CSV)
 
 FILES = ['clean_ch1.json', 'clean_ch2a.json', 'clean_ch2b.json', 'clean_ch3a.json', 'clean_ch3b.json']
 
@@ -59,8 +60,9 @@ for it in items:
         'proof': clean_cell(it['proof']),
     })
 
-with open(OUT, 'w', newline='', encoding='utf-8-sig') as fh:
-    w = csv.DictWriter(fh, fieldnames=['number', 'type', 'statement', 'page', 'section', 'proof'])
+with open(OUT, 'w', newline='', encoding='utf-8') as fh:
+    w = csv.DictWriter(fh, fieldnames=['number', 'type', 'statement', 'page', 'section', 'proof'],
+                       lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
 print('wrote', OUT, 'with', len(rows), 'data rows')

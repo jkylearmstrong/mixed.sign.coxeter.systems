@@ -2973,6 +2973,44 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 954,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 924,
+   "module": "MixedSignCoxeter.RootPositivity",
+   "name": "MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical",
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.IsClassical",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.RootPositivity.classical_graph_isClassicalCoxeter",
+    "MixedSignCoxeter.SatisfiesDeletionProperty",
+    "MixedSignCoxeter.SatisfiesExchangeProperty",
+    "MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion",
+    "MixedSignCoxeter.theorem_3_9_classical_iff_deletion",
+    "MixedSignCoxeter.tildeAminus2Extended",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.SignedPerm",
+    "ReflectionSystem.SignedPerm.toMatrix",
+    "ReflectionSystem.reflectionMatrix"
+   ],
+   "uses_external": [
+    "CoxeterMatrix",
+    "CoxeterMatrix.Group",
+    "CoxeterMatrix.instGroupGroup",
+    "CoxeterMatrix.toCoxeterSystem",
+    "CoxeterSystem.simple"
+   ],
+   "uses_external_count": 43
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 191,
    "has_doc": true,
    "kind": "theorem",

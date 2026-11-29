@@ -32,11 +32,13 @@ onward without re-running the transcription step.
 
 - Python 3.8+
 - PyMuPDF (`pip install pymupdf`)
-- The dissertation PDF at the path hard-coded in each script
-  (`/home/z/my-project/upload/FSU_migr_etd-4697.pdf`). Adjust the
-  `PDF` / `BASE` / `OUT` path constants at the top of each script if you
-  run it elsewhere — paths were written for the original sandbox and are
-  absolute on purpose.
+- The dissertation PDF, only for Step 1 (`slice_items.py`). Put it at
+  `original/code/FSU_migr_etd-4697.pdf` or point `DISSERTATION_PDF` at it.
+
+All paths live in `paths.py` and default to this folder: the JSON files are read
+from and written to `data/` (override with `EXTRACT_WORK`), and the CSV is written
+to `../mixed_sign_coxeter_statements.csv` (override with `EXTRACT_CSV`). The scripts
+originally hard-coded the paths of the sandbox they were written in.
 
 ## Pipeline order
 
@@ -58,9 +60,11 @@ PDF ──slice_items.py──> items_raw.json ──prep_chunks.py──> chunk
 To regenerate the CSV from the included data only:
 
 ```bash
-# edit BASE in assemble_csv.py to point at ./data/ (i.e. the included JSONs)
-python assemble_csv.py
+cd original/code
+python assemble_csv.py      # rewrites ../mixed_sign_coxeter_statements.csv byte-for-byte
 ```
+
+`tests/test_statement_extraction.py` checks in CI that this reproduces the committed CSV.
 
 ## How the extraction works (Step 1)
 
@@ -126,3 +130,24 @@ statements/sections, malformed page numbers, newline or non-ASCII characters
 in cells, leftover artifacts (■, TODO, XXX, undefined, NaN, 【, U+FFFD), and
 numbering completeness per chapter. It prints `problems: NONE` on the final
 run and also prints sample rows (including 2.38) for spot-checking.
+
+## Known printed errata (kept as printed in the CSV)
+
+The CSV transcribes the dissertation as printed, typos included. These are the known
+mathematical slips in the printed text. The Lean formalization proves the corrected
+statements.
+
+| Item | Where | Printed | Should read |
+|------|-------|---------|-------------|
+| Corollary 1.3 | proof, p. 43 | "a reflection system (W, S, B) is a classical Coxeter system if and only if it does not satisfy the Deletion Property" | "... if and only if it satisfies the Deletion Property" (Theorem 3.9) |
+| Corollary 1.3 | proof, p. 43 | "do not have the Deletion Property by 1.6" | "... by Theorem 1.2" |
+
+The statement of Corollary 1.3 itself is printed correctly.
+
+## Re-checking the transcription
+
+`python scripts/audit_statement_extraction.py` (run in CI through
+`tests/test_statement_extraction.py`) compares every CSV row with
+`data/items_raw.json`, the raw PDF text. It checks that the prose words and every
+negation ("not", "only", "cannot", ...) survive transcription, and that the plain
+and Lean-linked CSVs agree.

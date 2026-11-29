@@ -403,6 +403,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
   },
   {
@@ -454,6 +459,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.IsClassical",
    "target": "lean:MixedSignCoxeter.RootPositivity.prop_3_10_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.IsClassical",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -593,6 +603,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion"
   },
   {
@@ -684,6 +699,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
    "target": "lean:MixedSignCoxeter.RootPositivity.prop_3_10_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -1014,6 +1034,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.chebSeq_mul_sin",
    "target": "lean:MixedSignCoxeter.RootPositivity.chebSeq_cos_two_mul"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.classical_graph_isClassicalCoxeter",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-proves",
@@ -1868,6 +1893,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.SatisfiesDeletionProperty",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.SatisfiesDeletionProperty",
    "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion"
   },
   {
@@ -1964,6 +1994,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.SatisfiesExchangeProperty",
    "target": "lean:MixedSignCoxeter.RootPositivity.exchange_of_isCoxeterForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.SatisfiesExchangeProperty",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -2639,6 +2674,16 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.cons_dropLast_altWord",
    "target": "lean:MixedSignCoxeter.gamma_eq_of_reduced_of_same_length"
+  },
+  {
+   "kind": "formalizes",
+   "source": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical",
+   "target": "stmt:1.3"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "formalizes",
@@ -4293,6 +4338,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.theorem_3_9_classical_iff_deletion",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.theorem_3_9_classical_iff_deletion",
    "target": "lean:MixedSignCoxeter.theorem_3_9_classical_iff_exchange"
   },
   {
@@ -4344,6 +4394,11 @@
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.tildeA2_infinite_order",
    "target": "stmt:3.25"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.tildeAminus2Extended",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -4979,6 +5034,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
    "target": "lean:MixedSignCoxeter.c5_nonadjTwoDefect_has_eigenvalue_lt_neg_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -6039,6 +6099,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
    "target": "lean:MixedSignCoxeter.c5_nonadjTwoDefect_has_eigenvalue_lt_neg_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -7543,6 +7608,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.SignedPerm",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.SignedPerm",
    "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion"
   },
   {
@@ -7879,6 +7949,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.SignedPerm.signReal_mul_self",
    "target": "lean:ReflectionSystem.graphIso_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.SignedPerm.toMatrix",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "lean-uses",
@@ -10023,6 +10098,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:MixedSignCoxeter.coxeter_wordProd_eq_one_of_deletion"
   },
   {
@@ -11673,6 +11753,11 @@
   {
    "kind": "mathlib-uses",
    "source": "mathlib:CoxeterMatrix",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix",
    "target": "lean:MixedSignCoxeter.deletion_of_coxeterSystem"
   },
   {
@@ -11739,6 +11824,11 @@
    "kind": "mathlib-uses",
    "source": "mathlib:CoxeterMatrix.Group",
    "target": "lean:MixedSignCoxeter.RootPositivity.isClassicalCoxeter_of_isCoxeterForm"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.Group",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "mathlib-uses",
@@ -11899,6 +11989,11 @@
    "kind": "mathlib-uses",
    "source": "mathlib:CoxeterMatrix.toCoxeterSystem",
    "target": "lean:MixedSignCoxeter.RootPositivity.isClassicalCoxeter_of_isCoxeterForm"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.toCoxeterSystem",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "mathlib-uses",
@@ -12124,6 +12219,11 @@
    "kind": "mathlib-uses",
    "source": "mathlib:CoxeterSystem.simple",
    "target": "lean:MixedSignCoxeter.RootPositivity.isClassicalCoxeter_of_isCoxeterForm"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterSystem.simple",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
   {
    "kind": "mathlib-uses",
@@ -15181,6 +15281,23 @@
    "module": "CoxeterPresentation",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterPresentation.lean#L63"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RootPositivity.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical",
+   "kind": "theorem",
+   "label": "corollary_1_3_not_conjugate_to_classical",
+   "layer": "lean",
+   "line": 924,
+   "module": "RootPositivity",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L924"
   },
   {
    "axioms": [
@@ -24110,7 +24227,7 @@
    "section": "1.4 Main results",
    "status": "Verified",
    "title": "There exists an infinite family of mixed-sign Coxeter systems which are not conjugate to a classical Coxeter system.",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ClassicalDeletion.lean#L183"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L939"
   },
   {
    "id": "stmt:1.4",
