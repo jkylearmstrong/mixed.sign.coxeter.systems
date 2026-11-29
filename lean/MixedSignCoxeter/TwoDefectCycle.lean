@@ -21,22 +21,24 @@ all other vertices carry `-2`.
 
 ## Main results
 * `c3_twoDefect_trace`, `c3_twoDefect_has_eigenvalue_lt_neg_one`:
-  For `C_3(+, +, -)`, `tr(w) = -5` and `w` has a real eigenvalue `μ ∈ (-10, -2)` (`|μ| > 1`).
+  For `C_3(+, +, -)`, `tr(w) = -5` and `w` has a real eigenvalue `μ < -1` (the proof locates it
+  in `(-10, -2)`; the statement gives only `μ < -1`).
 * `c4_adjTwoDefect_trace`, `c4_adjTwoDefect_trace_sq`, `c4_adjTwoDefect_charpoly`,
   `c4_adjTwoDefect_no_real_eigenvalue`, `c4_adjTwoDefect_complex_eigenvalue_norm_gt_one`:
   For `C_4(+, +, -, -)`, `tr(w) = -3`, `tr(w²) = -7`, `det(x I - w) = x⁴ + 3x³ + 8x² + 3x + 1`
-  has no real roots, and every root `z ∈ ℂ` satisfies `‖z‖ ≠ 1` with at least one root
-  having `‖z‖ > 1` (spectral radius `ρ(w) > 1`).
+  has no real roots, and at least one root has `‖z‖ > 1` (spectral radius `ρ(w) > 1`). The
+  proof also shows no root has `‖z‖ = 1`, but that is not part of the statement.
 * `c5_adjTwoDefect_has_eigenvalue_lt_neg_one`:
-  For `C_5(+, +, -, -, -)`, `w` has a real eigenvalue `μ ∈ (-10, -2)` (`|μ| > 1`).
+  For `C_5(+, +, -, -, -)`, `w` has a real eigenvalue `μ < -1` (found in `(-10, -2)`).
 * `c4_nonadjTwoDefect_charpoly`, `c4_nonadjTwoDefect_complex_eigenvalue_norm_gt_one`:
-  For non-adjacent `C_4(+, -, +, -)`, `det(x I - w) = x⁴ + 4x³ + 14x² + 4x + 1` has a root
+  For non-adjacent `C_4(+, -, +, -)`, `det(x I - w) = x⁴ + 7x³ + 16x² + 7x + 1` has a root
   with `‖z‖ > 1`.
 * `c5_nonadjTwoDefect_has_eigenvalue_lt_neg_one`:
-  For non-adjacent `C_5(+, -, +, -, -)`, `w` has a real eigenvalue `μ ∈ (-10, -2)` (`|μ| > 1`).
+  For non-adjacent `C_5(+, -, +, -, -)`, `w` has a real eigenvalue `μ < -1` (found in
+  `(-10, -2)`). Non-adjacent defects are proved only for `C_4` and `C_5`.
 * `oddCycleAdjTwoDefect_has_eigenvalue_lt_neg_one`:
   For every odd adjacent two-defect cycle `C_{2m+1}(+, +, -, ..., -)` (`m ≥ 1`),
-  `w` has a real eigenvalue `μ ∈ (-10, -2)` (`|μ| > 1`).
+  `w` has a real eigenvalue `μ < -1` (found in `(-10, -2)`).
 * `evenCycleAdjTwoDefect_charpoly`, `evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one`:
   For every even adjacent two-defect cycle `C_{2m}(+, +, -, ..., -)` (`m ≥ 2`),
   `det(x I - w) = x^{2m} + 3 x^{2m-1} + 8 ∑_{k=2}^{2m-2} x^k + 3 x + 1` and has a

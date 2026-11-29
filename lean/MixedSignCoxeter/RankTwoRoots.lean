@@ -19,7 +19,8 @@ arbitrary pair of nodes `i ≠ j` of an arbitrary reflection system of any rank 
 the pair generates an infinite dihedral group in the classical way:
 `B(e_i, e_i) = B(e_j, e_j)` and `c := -2 B(e_i, e_j) / B(e_i, e_i) ≥ 2`
 (for a classical Coxeter graph this is exactly the edge weight `m(i, j) = ∞`, where `c = 2`;
-for a general classical Coxeter matrix with `B(e_i, e_j) ≤ -1`, `c ≥ 2` as well).
+`B(e_i, e_j) ≤ -1` alone only gives `c ≥ 1`, so the finite weights `m = 3, 4, …` are not
+covered: the generality beyond `m = ∞` comes from forms with `B(e_i, e_i) ≠ 2`).
 
 Writing `t₀ = 0`, `t₁ = 1`, `t_{k+2} = c t_{k+1} - t_k` (a Chebyshev-type sequence), we show
 

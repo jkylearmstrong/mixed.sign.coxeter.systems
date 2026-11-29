@@ -220,14 +220,20 @@ theorem theorem_3_34_bipartite_exceeds_linear :
 
 end Example3_33
 
-/-! ### Theorems 3.27 & 3.28: Bipartite Graph Eigenvalues & Spectral-Radius Monotonicity -/
+/-! ### Steps in the proofs of Theorems 3.27 & 3.28 (bipartite eigenvectors, root monotonicity)
 
-/-- **Theorem 3.27**: For a classical bipartite Coxeter system with adjacency block
+The theorems themselves are `theorem_3_27_classification` and `theorem_3_28_interlacing` /
+`theorem_3_28_strict` in `SpectralClassification.lean`. -/
+
+/-- **Step in the proof of Theorem 3.27** (the theorem is `theorem_3_27_classification`):
+For a classical bipartite Coxeter system with adjacency block
 `A : Matrix (Fin p) (Fin q) ℝ` (so the bipartite Coxeter element is
 `w = s₊ s₋` with `s₊ = fromBlocks (-1) A 0 1` and `s₋ = fromBlocks 1 0 Aᵀ (-1)`),
 any eigenvector `u` of `A * Aᵀ` with `A * Aᵀ *ᵥ u = μ^2 • u` and any `λ` satisfying
-`λ^2 - (μ^2 - 2) * λ + 1 = 0` yields an eigenvector `Sum.elim ((λ + 1) • u) (Aᵀ *ᵥ u)`
-of `w` with eigenvalue `λ`. -/
+`λ^2 - (μ^2 - 2) * λ + 1 = 0` gives `w v = λ v` for `v = Sum.elim ((λ + 1) • u) (Aᵀ *ᵥ u)`.
+The statement does not assume `u ≠ 0`, and `v` can be `0` (e.g. `μ = 0`, `λ = -1`), so `v` is
+an eigenvector only when it is nonzero; callers such as `real_eigen_of_AAt_gt_four` check
+that separately. -/
 theorem theorem_3_27_bipartite_coxeter_eigenvalue {p q : ℕ}
     (A : Matrix (Fin p) (Fin q) ℝ) (u : Fin p → ℝ) (μ lam : ℝ)
     (hu : (A * Aᵀ).mulVec u = (μ ^ 2) • u)
@@ -268,7 +274,8 @@ theorem theorem_3_27_bipartite_coxeter_eigenvalue {p q : ℕ}
       Matrix.neg_mulVec, Matrix.one_mulVec, Pi.neg_apply, Matrix.mulVec_smul]
     ring
 
-/-- **Theorem 3.28** (Spectral-radius monotonicity): In the bipartite Coxeter eigenvalue
+/-- **Step in the proof of Theorem 3.28** (the theorem is `theorem_3_28_interlacing` /
+`theorem_3_28_strict`): root monotonicity. In the bipartite Coxeter eigenvalue
 equation `λ^2 - (μ^2 - 2) * λ + 1 = 0`, if `2 < μ₁ < μ₂` then the larger real root
 `λ(μ) = ((μ^2 - 2) + √((μ^2 - 2)^2 - 4)) / 2` satisfies `1 < λ(μ₁) < λ(μ₂)`. -/
 theorem theorem_3_28_spectral_radius_strict_mono (μ₁ μ₂ : ℝ)

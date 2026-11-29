@@ -133,7 +133,7 @@ theorem bipartite_conjugates_wordProd (G : BipartiteReflectionSystem n) (w : Lis
             simp only [wordProd] at ih
             rw [ha, ih]
 
-/-- **Theorem 1.4 (principal polynomial equality)**: Conjugation by `P` preserves the
+/-- **Consequence of Theorem 1.4** (principal polynomial equality): Conjugation by `P` preserves the
 characteristic polynomial of every word (and in particular every principal element). -/
 theorem bipartite_conjugates_charpoly (G : BipartiteReflectionSystem n) (w : List (Fin n)) (x : ℝ) :
     (x • (1 : Matrix (Fin n) (Fin n) ℝ) - wordProd G.toReflectionSystem w).det =
@@ -155,7 +155,7 @@ theorem bipartite_conjugates_charpoly (G : BipartiteReflectionSystem n) (w : Lis
     mul_assoc, ← Matrix.det_mul, hP, Matrix.det_one, mul_one] at hdet
   exact hdet
 
-/-- **Proposition 2.41 / 3.32 (same-part commutativity)**: In a bipartite reflection
+/-- **Step used in Proposition 3.32** (same-part commutativity): In a bipartite reflection
 system, any two generating reflections in the same part commute. -/
 theorem bipartite_same_part_comm (G : BipartiteReflectionSystem n) {i j : Fin n}
     (hij : G.part i = G.part j) :

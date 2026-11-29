@@ -71,7 +71,7 @@ along each edge:
 - **Same signs on an edge** behave classically: $s_i s_j$ has order $m_{ij}$.
 - **Opposite signs on an edge** turn the rotation into a hyperbolic "boost": $s_i s_j$
   has infinite order for every $m_{ij} \ge 3$ (Lemma 3.17,
-  [`adjacent_pm_infinite_order`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L233)).
+  [`adjacent_pm_infinite_order`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L234)).
   So a connected graph with both signs always gives an infinite group (Corollary 3.18).
 - **All-negative odd cycles** cannot be fixed by any flip. The triangle
   $\widetilde{A}_{-2}$ (three negative nodes in a cycle) generates a *finite* group,

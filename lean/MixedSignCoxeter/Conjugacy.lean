@@ -260,8 +260,9 @@ theorem O_conjugate_isPosDef_iff (S₁ S₂ : ReflectionSystem n) (P : SignedPer
     rw [← O_conjugate_quadForm P hB v]
     exact h2 v (fun hv => hu ((hinj v).mpr hv))
 
-/-- **Example 2.36**: Swapping the two nodes of an asymmetric rank-2 bilinear form
-gives an `𝒪`-conjugate bilinear form via `Equiv.swap 0 1`. -/
+/-- A generic rank-2 identity (not Example 2.36, which is about two presentations of `D₈`):
+swapping the two nodes of a rank-2 bilinear form gives an `𝒪`-conjugate form, via the signed
+permutation `Equiv.swap 0 1` with both signs flipped (the two flips cancel). -/
 theorem example_2_36_form_conjugate (a b c : ℝ) :
     let B₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a, c; c, b]
     let B₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b, c; c, a]

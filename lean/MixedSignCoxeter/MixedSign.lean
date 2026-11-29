@@ -117,10 +117,6 @@ lemma negateSigns_toBilinearForm (Γ : MixedSignCoxeterGraph n) :
   · subst hij; simp [Sign.flip_toReal]
   · simp [hij]
 
-/-- A mixed-sign Coxeter system is classical iff all nodes are positive (Proposition 3.5). -/
-def isClassical (Γ : MixedSignCoxeterGraph n) : Prop :=
-  ∀ i : Fin n, Γ.sign i = Sign.pos
-
 /-- **Corollary 1.5**: If `Γ` is a bipartite mixed-sign Coxeter diagram with bipartition `part`,
 then `Pᵀ * B(Γ) * P = -B(Γ_-)` for `P ∈ 𝒪`. -/
 theorem bipartite_mixed_sign_conjugation (Γ : MixedSignCoxeterGraph n)

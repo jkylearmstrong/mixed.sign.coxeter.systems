@@ -23,7 +23,7 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 
 ## Main results
 * `det_rank2_pm` (Lemma 3.17): `det B(A_2(+, -)[m]) = -(4 + c^2) < 0` (indefinite / hyperbolic).
-* `rank2_pm_comm_of_m2` (Lemma 3.14, `m = 2`): When `c = 0`, `(s₀ s₁)^2 = 1`.
+* `rank2_pm_order_two_of_zero` (Lemma 3.14, `m = 2`): When `c = 0`, `(s₀ s₁)^2 = 1`.
 * `rank2_pm_infinite_order` (Lemma 3.14, `m ≥ 3` or `∞`): When `c ≠ 0`, `(s₀ s₁)^k ≠ 1` for all `k ≥ 1`.
 * `a2_pm_3_fibonacci_powers` (Example 3.16): For `k ≥ 1`,
   `(s₀ s₁)^k = (-1)^k • !![F_{2k+1}, F_{2k}; F_{2k}, F_{2k-1}]`.
@@ -90,7 +90,7 @@ theorem det_rank2_pm_neg (c : ℝ) :
   rw [det_rank2_pm]
   nlinarith [sq_nonneg c]
 
-/-- **Lemma 3.14 (`m = 2`)**: When `c = 0`, `s₀ s₁ = -1` and `(s₀ s₁)^2 = 1`. -/
+/-- **Lemma 3.14 (`m = 2`)**: When `c = 0`, `(s₀ s₁)^2 = 1`. -/
 theorem rank2_pm_order_two_of_zero :
     (s0PM 0 * s1PM 0) ^ 2 = 1 := by
   ext i j
@@ -227,9 +227,10 @@ theorem a2_pm_3_fibonacci_powers (k : ℕ) (hk : 1 ≤ k) :
         push_cast [hfib0, hfib1, hfib2, hfib3] <;>
         ring
 
-/-- **Corollary 3.18**: If a mixed-sign Coxeter graph `Γ` contains an adjacent pair
-`(i, j)` with `Γ.signs i = .pos`, `Γ.signs j = .neg`, and `Γ.toBilinearForm i j ≠ 0`,
-then `s_i * s_j` has infinite order in `W(Γ)`. -/
+/-- **Key step in the proof of Corollary 3.18**: If a mixed-sign Coxeter graph `Γ` contains an
+adjacent pair `(i, j)` with `Γ.sign i = .pos`, `Γ.sign j = .neg`, and
+`Γ.toBilinearForm i j ≠ 0`, then `s_i * s_j` has infinite order in `W(Γ)`. Corollary 3.18
+itself (`W(Γ)` is infinite) is `corollary_3_18_mixed_sign_infinite` in `FiniteReduction.lean`. -/
 theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j : Fin n)
     (hne : i ≠ j) (hi : Γ.sign i = Sign.pos) (hj : Γ.sign j = Sign.neg)
     (hc : Γ.toBilinearForm i j ≠ 0) (k : ℕ) (hk : 1 ≤ k) :
@@ -411,7 +412,8 @@ theorem prop_3_12_root_oscillation (k : ℕ) :
   nlinarith
 
 /-- **Example 3.13** ($A_2[3] = I_2[3]$): In the classical rank-2 spherical system
-with `m = 3`, `(s₀ s₁)³ = I`, giving the dihedral group `D₆` of order `6`. -/
+with `m = 3`, `(s₀ s₁)³ = I` (so `s₀ s₁` has order dividing `3`; the group is the dihedral
+group `D₆` of order `6`, which is not proved here). -/
 theorem example_3_13_A2_3_order_three :
     let s0 : Matrix (Fin 2) (Fin 2) ℤ := !![-1, 1; 0, 1]
     let s1 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 1, -1]

@@ -238,7 +238,8 @@ if `a_i = a_{n - i}` for all `i ≤ n`. -/
 def IsPalindromic (p : Polynomial ℝ) (n : ℕ) : Prop :=
   ∀ i : ℕ, i ≤ n → p.coeff i = p.coeff (n - i)
 
-/-- Every constant polynomial is palindromic of degree `0`. -/
+/-- Every polynomial is palindromic of degree `0` (the condition only checks the constant
+coefficient), in particular every constant polynomial. -/
 theorem isPalindromic_zero_deg (p : Polynomial ℝ) : IsPalindromic p 0 := by
   intro i hi
   have : i = 0 := Nat.le_zero.mp hi

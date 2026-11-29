@@ -22,7 +22,8 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 ## Main results
 * `remark_3_23_card` (**Remark 3.23**): `W(~A_{-2})` is isomorphic to `S₄` (`Equiv.Perm (Fin 4)`),
   hence finite of order `24`.
-* `remark_3_26_det_neg_odd_cycle` (**Remark 3.26**): For every odd `m ≥ 3` (i.e. `~A_{-n}` with
+* `remark_3_26_det_neg_odd_cycle` (an auxiliary determinant used for the `~A_{-n}` groups of
+  Remark 3.26; the remark itself states no determinant): For every odd `m ≥ 3` (i.e. `~A_{-n}` with
   `n = m - 1` even), `det (-B(~A_{-n})) = 4`, proved via the cyclic-shift factorization
   `-B(~A_{-n}) = (I + P)(I + Pᵀ)` and `det (I + P) = 1 + (-1)^{m-1} = 2`.
 * **Remark 3.30**: annihilating polynomials for the principal elements of
@@ -211,7 +212,7 @@ theorem remark_3_23_card : Nat.card W_tildeAminus2Z = 24 := by
 
 end Remark323
 
-/-! ### Remark 3.26: `det (-B(~A_{-n})) = 4` for even `n ≥ 2` -/
+/-! ### `det (-B(~A_{-n})) = 4` for even `n ≥ 2` (used for the groups of Remark 3.26) -/
 
 section Remark326
 
@@ -427,7 +428,8 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
     hM₀_det, hM₁_det]
   ring
 
-/-- **Remark 3.26**: For every odd `m ≥ 3` (corresponding to `~A_{-n}` with `n = m - 1` even),
+/-- Auxiliary determinant for Remark 3.26 (the remark is about `|W(~A_{-n})|`, not `det`):
+for every odd `m ≥ 3` (corresponding to `~A_{-n}` with `n = m - 1` even),
 `det (-B(~A_{-n})) = 4`. -/
 theorem remark_3_26_det_neg_odd_cycle (m : ℕ) [NeZero m] (hm : 3 ≤ m) (hodd : Odd m) :
     (-cycleNegForm m).det = 4 := by
