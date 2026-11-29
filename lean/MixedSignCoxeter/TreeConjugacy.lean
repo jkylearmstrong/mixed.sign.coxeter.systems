@@ -306,7 +306,7 @@ theorem exists_leaf_of_isAcyclic (S : ReflectionSystem n) (hG : S.diagram.IsAcyc
       (by simp [SimpleGraph.Walk.isPath_def, hx₀t.symm])
     simpa using this
   have hnil : ¬ p.Nil := by
-    intro h; rw [SimpleGraph.Walk.nil_iff_length_eq] at h; omega
+    intro h; rw [← SimpleGraph.Walk.length_eq_zero_iff] at h; omega
   have hadj := p.adj_snd hnil
   refine ⟨u, hadj.1, p.snd, fun x hx hxu hxs => ?_⟩
   by_contra hBx

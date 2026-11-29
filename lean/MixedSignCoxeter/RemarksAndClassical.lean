@@ -258,7 +258,7 @@ lemma neg_cycleNegForm_eq (m : ℕ) [NeZero m] (hm : 3 ≤ m) :
         rw [this, Nat.mod_self]; omega
     have hc1 : (i.val = (i.val + 1) % m) = False := eq_false h1
     have hc2 : ((i.val + 1) % m = i.val) = False := eq_false (fun h => h1 h.symm)
-    simp only [↓reduceIte, hc1, hc2]
+    simp only [↓reduceIte, hc1]
     ring
   · by_cases h1 : (i.val + 1) % m = j.val
     · have h2 : ¬ ((j.val + 1) % m = i.val) := by
@@ -274,7 +274,7 @@ lemma neg_cycleNegForm_eq (m : ℕ) [NeZero m] (hm : 3 ≤ m) :
       have hc2 : (i.val = (j.val + 1) % m) = False := eq_false (fun h => h2 h.symm)
       have hc3 : ((i.val + 1) % m = j.val) = True := eq_true h1
       have hc4 : ((j.val + 1) % m = i.val) = False := eq_false h2
-      simp only [hc0, hc1, hc2, hc3, hc4, ↓reduceIte]
+      simp only [hc0, hc1, hc2, ↓reduceIte]
       norm_num
     · by_cases h2 : (j.val + 1) % m = i.val
       · have hc0 : (i.val = j.val) = False := eq_false hij
@@ -282,14 +282,14 @@ lemma neg_cycleNegForm_eq (m : ℕ) [NeZero m] (hm : 3 ≤ m) :
         have hc2 : (i.val = (j.val + 1) % m) = True := eq_true h2.symm
         have hc3 : ((i.val + 1) % m = j.val) = False := eq_false h1
         have hc4 : ((j.val + 1) % m = i.val) = True := eq_true h2
-        simp only [hc0, hc1, hc2, hc3, hc4, ↓reduceIte]
+        simp only [hc0, hc1, hc2, ↓reduceIte]
         norm_num
       · have hc0 : (i.val = j.val) = False := eq_false hij
         have hc1 : (j.val = (i.val + 1) % m) = False := eq_false (fun h => h1 h.symm)
         have hc2 : (i.val = (j.val + 1) % m) = False := eq_false (fun h => h2 h.symm)
         have hc3 : ((i.val + 1) % m = j.val) = False := eq_false h1
         have hc4 : ((j.val + 1) % m = i.val) = False := eq_false h2
-        simp only [hc0, hc1, hc2, hc3, hc4, ↓reduceIte]
+        simp only [hc0, hc1, hc2, ↓reduceIte]
         norm_num
 
 private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
@@ -311,10 +311,10 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
     have h1 : (0 : Fin (r + 2)) ≠ j.succ.succ := by simp [Fin.ext_iff]
     have h2 : j.val + 1 + 1 ≠ (0 + 1) % (r + 2) := by
       rw [Nat.mod_eq_of_lt (by omega)]; omega
-    simp [h1, h2]
+    simp [h1]
   rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
-  simp only [Fin.val_zero, pow_zero, one_mul, hrow0_0, Fin.val_succ, pow_one, neg_mul,
-    hrow0_1, hrow0_tail, mul_zero, zero_mul, Finset.sum_const_zero, add_zero]
+  simp only [Fin.val_zero, pow_zero, one_mul, hrow0_0, Fin.val_succ, 
+    hrow0_tail, mul_zero, zero_mul, Finset.sum_const_zero, add_zero]
   -- Submatrix `M₀` (deleting row 0 and col 0) is upper triangular with 1s on diagonal
   let M₀ := (1 + shiftMat (r + 2)).submatrix Fin.succ (Fin.succAbove 0)
   have hM₀_ut : M₀.BlockTriangular id := by
@@ -333,7 +333,7 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
         rw [this, Nat.mod_self]; omega
     simp [h1, h2]
   have hM₀_det : M₀.det = 1 := by
-    rw [det_of_upperTriangular hM₀_ut]
+    rw [det_of_isUpperTriangular hM₀_ut]
     apply Finset.prod_eq_one
     intro i _
     simp only [M₀, submatrix_apply, Fin.succAbove_zero, Matrix.add_apply, Matrix.one_apply, shiftMat,
@@ -350,12 +350,12 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
     intro i
     simp only [M₁, submatrix_apply, Matrix.add_apply, Matrix.one_apply, shiftMat, Matrix.of_apply,
       Fin.succAbove_of_castSucc_lt _ _ (by simp : (0 : Fin (r + 1)).castSucc < 1),
-      Fin.coe_castSucc, Fin.val_zero, Fin.val_succ]
+      Fin.val_castSucc, Fin.val_zero, Fin.val_succ]
     have h1 : (i.succ : Fin (r + 2)) ≠ 0 := Fin.succ_ne_zero i
     have hi := i.isLt
     by_cases hlast : i = Fin.last r
     · subst hlast
-      simp [Fin.last, h1]
+      simp [Fin.last]
     · have hil : i.val < r := by
         rcases Fin.eq_or_lt_of_le (Fin.le_last i) with h | h
         · exact absurd h hlast
@@ -399,7 +399,7 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
         rw [Nat.mod_eq_of_lt (by omega)]; omega
       simp only [h1, h2, ↓reduceIte, add_zero]
     have hN_det : N.det = 1 := by
-      rw [← det_transpose, det_of_upperTriangular hNt_ut]
+      rw [← det_transpose, det_of_isUpperTriangular hNt_ut]
       apply Finset.prod_eq_one
       intro i _
       have hi := i.isLt
@@ -410,7 +410,7 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
       have h1 : i.val + 1 ≠ i.val + 2 := by omega
       have h2 : i.val + 2 = (i.val + 1 + 1) % (r + 2) := by
         rw [Nat.mod_eq_of_lt (by omega)]
-      rw [if_neg h1, if_pos h2, zero_add]
+      rw [ite_eq_right h1, ite_eq_left h2, zero_add]
     rw [hN_det, mul_one, mul_one, Fin.val_last]
   have hsucc0 : (Fin.succ 0 : Fin (r + 2)) = 1 := rfl
   rw [hsucc0, hrow0_1,

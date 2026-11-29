@@ -578,7 +578,7 @@ private lemma howlett_oddTwoDefect_eq (m : ℕ) (hm : 1 ≤ m) (x : ℝ) :
       by_cases hadj : i.val + 1 = j.val ∨ (i = 0 ∧ j.val = 2 * m)
       · have hadj' : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m) := by tauto
-        simp [hadj, hadj', hno2]; try tauto
+        simp [hadj, hadj']; try tauto
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m)) := by tauto
         simp [hadj, hadj', hno2]; try tauto
@@ -588,14 +588,14 @@ private lemma howlett_oddTwoDefect_eq (m : ℕ) (hm : 1 ≤ m) (x : ℝ) :
       have hj_lt : j.val < i.val := hgt
       have hno1 : ¬(i.val + 1 = j.val ∨ (i = 0 ∧ j.val = 2 * m)) := by
         simp only [Fin.ext_iff, Fin.val_zero]; omega
-      simp only [hlt', hgt, hij, hji, ↓reduceIte, hno1]
+      simp only [hlt', hgt, hij, hji, ↓reduceIte]
       by_cases hadj : j.val + 1 = i.val ∨ (j = 0 ∧ i.val = 2 * m)
       · have hadj' : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m) := by tauto
-        simp [hadj, hadj', hno1]; try tauto
+        simp [hadj, hno1]; try tauto
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m)) := by tauto
-        simp [hadj, hadj', hno1]; try tauto
+        simp [hadj, hno1]; try tauto
 
 /-- Tridiagonal matrix with `(-d, d, ..., d)` on the diagonal (`n + 1` × `n + 1`). -/
 private def tridiagFlipHead (d u : ℝ) (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
@@ -609,14 +609,14 @@ private lemma det_tridiagFlipHead (d u : ℝ) (n : ℕ) :
     (tridiagFlipHead d u n).det =
       -d * (tridiagDU d u n).det + u * (if n = 0 then 0 else (tridiagDU d u (n - 1)).det) := by
   rcases n with _ | k
-  · simp [Matrix.det_unique, tridiagFlipHead, det_tridiagDU_zero]
+  · simp [Matrix.det_unique, tridiagFlipHead]
   · let M := tridiagFlipHead d u (k + 1)
     rw [Matrix.det_succ_row_zero]
     have hsum : ∑ j : Fin (k + 2), (-1 : ℝ) ^ (j : ℕ) * M 0 j *
         (M.submatrix Fin.succ j.succAbove).det =
         M 0 0 * (M.submatrix Fin.succ (0 : Fin (k + 2)).succAbove).det -
         M 0 1 * (M.submatrix Fin.succ (1 : Fin (k + 2)).succAbove).det := by
-      have h01 : (0 : Fin (k + 2)) ≠ 1 := by simp [Fin.ext_iff]
+      have h01 : (0 : Fin (k + 2)) ≠ 1 := by simp
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : Fin (k + 2)))]
       rw [← Finset.add_sum_erase _ _ (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ (1 : Fin (k + 2))⟩)]
       have hrest : ∑ j ∈ (Finset.univ.erase (0 : Fin (k + 2))).erase (1 : Fin (k + 2)),
@@ -629,16 +629,16 @@ private lemma det_tridiagFlipHead (d u : ℝ) (n : ℕ) :
           have hv0 : (0 : Fin (k + 2)) ≠ j := hj0.symm
           have hv1 : (1 : ℕ) ≠ j.val := fun h => hj1 (Fin.ext h.symm)
           have hv2 : ¬(j.val + 1 = 0) := by omega
-          simp [hv0, hv1, hv2]
+          simp [hv0, hv1]
         simp [hM0j]
       rw [hrest, add_zero]
       simp only [Fin.val_zero, pow_zero, one_mul, Fin.val_one,
-        Nat.mod_eq_of_lt (by omega : 1 < k + 2), pow_one]
+        pow_one]
       ring
     have hM00 : M 0 0 = -d := by simp [M, tridiagFlipHead]
     have hM01 : M 0 1 = u := by
       simp only [M, tridiagFlipHead, of_apply]
-      have hne : (0 : Fin (k + 2)) ≠ 1 := by simp [Fin.ext_iff]
+      have hne : (0 : Fin (k + 2)) ≠ 1 := by simp
       simp [hne]
     have hsub0 : M.submatrix Fin.succ (0 : Fin (k + 2)).succAbove = tridiagDU d u (k + 1) := by
       ext i j
@@ -662,7 +662,7 @@ private lemma det_tridiagFlipHead (d u : ℝ) (n : ℕ) :
       have hsucc0 : Fin.succAbove (1 : Fin (k + 2)) (0 : Fin (k + 1)) = 0 := by
         ext; simp [Fin.succAbove]
       simp only [N, submatrix_apply, Fin.succ_zero_eq_one, hsucc0, M, tridiagFlipHead, of_apply]
-      have hne : (1 : Fin (k + 2)) ≠ 0 := by simp [Fin.ext_iff]
+      have hne : (1 : Fin (k + 2)) ≠ 0 := by simp
       simp [hne]
     have hNsub : N.submatrix (0 : Fin (k + 1)).succAbove Fin.succ = tridiagDU d u k := by
       ext i j
@@ -748,7 +748,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         (M1.submatrix Fin.succ j.succAbove).det =
         M1 0 0 * (M1.submatrix Fin.succ (0 : Fin (2 * m + 1)).succAbove).det -
         M1 0 1 * (M1.submatrix Fin.succ (1 : Fin (2 * m + 1)).succAbove).det := by
-      have h01 : (0 : Fin (2 * m + 1)) ≠ 1 := by simp [Fin.ext_iff]
+      have h01 : (0 : Fin (2 * m + 1)) ≠ 1 := by simp
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : Fin (2 * m + 1)))]
       rw [← Finset.add_sum_erase _ _ (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ (1 : Fin (2 * m + 1))⟩)]
       have hrest : ∑ j ∈ (Finset.univ.erase (0 : Fin (2 * m + 1))).erase (1 : Fin (2 * m + 1)),
@@ -786,14 +786,14 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       ring
     have hM1_00 : M1 0 0 = -d := by
       have h0last : (0 : Fin (2 * m + 1)) ≠ last := by simp [last, Fin.ext_iff]; omega
-      simp [M1, Matrix.updateCol_apply, c0_noCorner, A1, Matrix.updateRow_apply, r0_noCorner,
+      simp [M1, c0_noCorner, A1, Matrix.updateRow_apply, r0_noCorner,
         h0last, M, cycleTwoDefectM]
     have hM1_01 : M1 0 1 = u := by
       have h10 : (1 : Fin (2 * m + 1)) ≠ 0 := by
         intro h; have := congrArg Fin.val h; simp [Nat.mod_eq_of_lt (by omega : 1 < 2 * m + 1)] at this
       have h1last : (1 : Fin (2 * m + 1)) ≠ last := by
         intro h; have := congrArg Fin.val h; simp [last, Nat.mod_eq_of_lt (by omega : 1 < 2 * m + 1)] at this; omega
-      simp [M1, Matrix.updateCol_apply, h10, A1, Matrix.updateRow_apply, r0_noCorner, h1last,
+      simp [M1, h10, A1, Matrix.updateRow_apply, r0_noCorner, h1last,
         M, cycleTwoDefectM, Nat.mod_eq_of_lt (by omega : 1 < 2 * m + 1)]
     have h2m : 2 * m = (2 * m - 1) + 1 := by omega
     have hsub0_det : (M1.submatrix Fin.succ (0 : Fin (2 * m + 1)).succAbove).det =
@@ -806,10 +806,10 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         Nat.mod_eq_of_lt (by omega : (1 : ℕ) < 2 * m + 1)
       have h0val' : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
       have hsymm : ∀ x : Fin ((2 * m - 1) + 1), ((finCongr h2m).symm x).val = x.val := fun _ => rfl
-      simp only [Matrix.reindex_apply, finCongr_apply, M1, submatrix_apply,
-        Fin.succAbove_zero, Matrix.updateCol_apply, Fin.succ_ne_zero, ↓reduceIte, A1,
+      simp only [Matrix.reindex_apply, M1, submatrix_apply,
+        Fin.succAbove_zero, Matrix.updateCol_apply, A1,
         Matrix.updateRow_apply, r0_noCorner, M, cycleTwoDefectM, of_apply, tridiagFlipHead,
-        Fin.ext_iff, Fin.val_cast, Fin.val_succ, h0val, h1val, h0val', hsymm, last, Fin.val_mk]
+        Fin.ext_iff, Fin.val_succ, h0val, h1val, h0val', hsymm, last]
       have hni0 : i.val + 1 ≠ 0 := by omega
       have hnj0 : j.val + 1 ≠ 0 := by omega
       simp only [hni0, hnj0, false_and, or_false, false_or]
@@ -821,7 +821,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         ext; simp [Fin.succAbove]
       have hi0 : i.val ≠ 0 := fun h => hi (Fin.ext h)
       by_cases hil : i.succ = last
-      · simp [N, submatrix_apply, hsucc0, M1, Matrix.updateCol_apply, c0_noCorner, hil]
+      · simp [N, submatrix_apply, hsucc0, M1, c0_noCorner, hil]
       · have hil' : i.val + 1 ≠ 2 * m := by
           intro h; apply hil; ext; dsimp [last]; exact h
         have h0val : (0 : Fin (2 * m + 1)).val = 0 := rfl
@@ -831,7 +831,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         simp only [N, submatrix_apply, hsucc0, M1, Matrix.updateCol_apply, c0_noCorner, hil,
           ↓reduceIte, A1, Matrix.updateRow_apply, Fin.succ_ne_zero]
         simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_succ, Fin.val_zero,
-          h0val, hc1, hc2, false_and, true_and, or_false, false_or, hc3, ↓reduceIte]
+          hc1, hc2, false_and, true_and, or_false, hc3, ↓reduceIte]
     have hN00 : N 0 0 = -1 := by
       have hsucc0 : Fin.succAbove (1 : Fin (2 * m + 1)) (0 : Fin (2 * m)) = 0 := by
         ext; simp [Fin.succAbove]
@@ -846,15 +846,15 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       have hc2 : (1 : ℕ) + 1 ≠ 0 := by omega
       have hc3 : (0 : ℕ) + 1 = 1 ∨ 1 = 2 * m := Or.inl rfl
       simp only [N, submatrix_apply, hsucc0, M1, Matrix.updateCol_apply, c0_noCorner,
-        Fin.succ_ne_zero, h1_eq, h1last, ↓reduceIte, A1, Matrix.updateRow_apply]
+        h1_eq, h1last, ↓reduceIte, A1, Matrix.updateRow_apply]
       simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_zero,
-        h0val, h1val, hc1, hc2, false_and, true_and, or_false, false_or, hc3, true_or, ↓reduceIte]
+        h1val, hc1, hc2, false_and, true_and, or_false, true_or, ↓reduceIte]
     let N' : Matrix (Fin ((2 * m - 1) + 1)) (Fin ((2 * m - 1) + 1)) ℝ :=
       N.reindex (finCongr h2m) (finCongr h2m)
     have hN'_col0 : ∀ i : Fin ((2 * m - 1) + 1), i ≠ 0 → N' i 0 = 0 := by
       intro i hi
       have h0eq : (finCongr h2m).symm 0 = (0 : Fin (2 * m)) := by ext; rfl
-      simp only [N', Matrix.reindex_apply, h0eq]
+      simp only [N', Matrix.reindex_apply]
       apply hN_col0 ((finCongr h2m).symm i)
       intro h; apply hi; ext; simpa using congrArg Fin.val h
     have hN_det : N.det = (-1 : ℝ) ^ (0 : ℕ) * N' 0 0 *
@@ -877,28 +877,28 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         split_ifs with h
         · exfalso; simp only [Fin.lt_def, Fin.val_castSucc, hsymm, Fin.val_succ, h1val] at h
           omega
-        · simp [hsymm]
+        · simp
       have h0val : (0 : Fin (2 * m + 1)).val = 0 := rfl
       have hne0 : Fin.succAbove (1 : Fin (2 * m + 1)) ((finCongr h2m).symm j.succ) ≠ 0 := by
         intro h; have := congrArg Fin.val h; rw [hsucc, Fin.val_zero] at this; omega
       have hi2 : i.val + 2 ≠ 0 := by omega
       have hj2 : j.val + 2 ≠ 0 := by omega
       simp only [N', Matrix.reindex_apply, submatrix_apply, Fin.succAbove_zero,
-        finCongr_apply, Fin.val_cast, Fin.val_succ, N, Matrix.updateCol_apply,
+        N, Matrix.updateCol_apply,
         hne0, ↓reduceIte, M1, A1, Matrix.updateRow_apply, Fin.succ_ne_zero]
       simp only [M, cycleTwoDefectM, of_apply, tridiagDU, Fin.ext_iff, Fin.val_zero,
-        h0val, h1val, hsucc, hsymm, hi2, hj2, false_and, or_false, false_or,
+        h1val, hsucc, hj2, false_and, or_false, 
         add_assoc, Nat.add_right_cancel_iff]
       by_cases hij : i = j
       · subst hij; simp
       · have hij' : i.val ≠ j.val := fun h => hij (Fin.ext h)
         by_cases hij1 : i.val + 1 = j.val
         · have hji1 : j.val + 1 ≠ i.val := by omega
-          simp [hij', hij1, hji1]
+          simp [hij', hij1]
         · by_cases hji1 : j.val + 1 = i.val
           · have hij1' : i.val + 1 ≠ j.val := by omega
             have hii : i.val + 1 + 1 ≠ i.val := by omega
-            simp [hij', hij1, hij1', hji1, hii]
+            simp [hij', hij1, hji1, hii]
           · simp [hij', hij1, hji1]
     rw [hN00', pow_zero, one_mul, hNsub] at hN_det
     rw [hsum, hM1_00, hM1_01, hsub0_det, hN_det, det_tridiagFlipHead]
@@ -915,13 +915,13 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       by_cases hj0 : j = 0
       · subst hj0
         have h0last : (0 : Fin (2 * m + 1)) ≠ last := by simp [last, Fin.ext_iff]; omega
-        simp [M2, Matrix.updateCol_apply, c0_noCorner, h0last, A2, Matrix.updateRow_apply,
+        simp [M2, c0_noCorner, h0last, A2, Matrix.updateRow_apply,
           r0_corner]
-      · simp [M2, Matrix.updateCol_apply, hj0, A2, Matrix.updateRow_apply, r0_corner, hj]
+      · simp [M2, hj0, A2, Matrix.updateRow_apply, r0_corner, hj]
     have h1 := det_eq_single_row_zero' M2 last hrow0
     have hM2_0last : M2 0 last = u := by
       have hlast0 : last ≠ 0 := by simp [last, Fin.ext_iff]; omega
-      simp [M2, Matrix.updateCol_apply, hlast0, A2, Matrix.updateRow_apply, r0_corner]
+      simp [M2, hlast0, A2, Matrix.updateRow_apply, r0_corner]
     have hpow : (-1 : ℝ) ^ (last : ℕ) = 1 := by
       simp only [last, pow_mul]; norm_num
     let S2 := M2.submatrix Fin.succ last.succAbove
@@ -932,13 +932,13 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         simp only [Fin.succAbove]
         split_ifs with h
         · rfl
-        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last, Fin.val_mk]
+        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last]
           have := j.isLt; omega
       by_cases hj0 : j = 0
       · subst hj0
         have h0_eq : last.succAbove 0 = 0 := by ext; exact hsucc
         by_cases hilast : i.succ = last
-        · simp [S2, submatrix_apply, h0_eq, M2, Matrix.updateCol_apply, c0_noCorner, hilast]
+        · simp [S2, submatrix_apply, h0_eq, M2, c0_noCorner, hilast]
         · have hi0 : i.val ≠ 0 := by
             have hlt : (0 : Fin (2 * m)).val < i.val := hij
             rw [Fin.val_zero] at hlt; omega
@@ -953,7 +953,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [S2, submatrix_apply, h0_eq, M2, Matrix.updateCol_apply, c0_noCorner, hilast,
             ↓reduceIte, A2, Matrix.updateRow_apply, hne]
           simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_succ, Fin.val_zero,
-            h0val, hc1, hc2, false_and, true_and, or_false, false_or, hc3, ↓reduceIte]
+            hc1, hc2, false_and, true_and, or_false, hc3, ↓reduceIte]
       · have hj0_val : j.val ≠ 0 := by
           intro h; apply hj0; ext; simpa using h
         have hne0 : last.succAbove j ≠ 0 := by
@@ -973,7 +973,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [Fin.succAbove]
           split_ifs with h
           · rfl
-          · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last, Fin.val_mk]
+          · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last]
             have := i.isLt; omega
         by_cases hi0 : i = 0
         · subst hi0
@@ -989,9 +989,9 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           have hc2 : (1 : ℕ) + 1 ≠ 0 := by omega
           have hc3 : (0 : ℕ) + 1 = 1 ∨ 1 = 2 * m := Or.inl rfl
           simp only [S2, submatrix_apply, h0_eq, M2, Matrix.updateCol_apply, c0_noCorner,
-            Fin.succ_ne_zero, h1_eq, h1last, ↓reduceIte, A2, Matrix.updateRow_apply]
+            h1_eq, h1last, ↓reduceIte, A2, Matrix.updateRow_apply]
           simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_zero,
-            h0val, h1val, hc1, hc2, false_and, true_and, or_false, false_or, hc3, true_or, ↓reduceIte]
+            h1val, hc1, hc2, false_and, true_and, or_false, true_or, ↓reduceIte]
         · have hi0_val : i.val ≠ 0 := by
             intro h; apply hi0; ext; simpa using h
           have hne0 : last.succAbove i ≠ 0 := by
@@ -1002,7 +1002,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [S2, submatrix_apply, M2, Matrix.updateCol_apply, hne0, ↓reduceIte, A2,
             Matrix.updateRow_apply, Fin.succ_ne_zero]
           simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_succ, hsucc,
-            hc1, hc2, hc3, true_or, ↓reduceIte]
+            hc1, hc2, true_or, ↓reduceIte]
       simp [hdiag, pow_mul]
     rw [hM2_0last, hpow, one_mul, hS2_det, mul_one] at h1
     exact h1
@@ -1011,10 +1011,10 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
   have hM3_det : M3.det = -(u ^ (2 * m)) := by
     have hcol0 : ∀ i : Fin (2 * m + 1), i ≠ last → M3 i 0 = 0 := by
       intro i hi
-      simp [M3, Matrix.updateCol_apply, c0_corner, hi]
+      simp [M3, c0_corner, hi]
     have h1 := det_eq_single_col_zero' M3 last hcol0
     have hM3_last0 : M3 last 0 = -1 := by
-      simp [M3, Matrix.updateCol_apply, c0_corner]
+      simp [M3, c0_corner]
     have hpow : (-1 : ℝ) ^ (last : ℕ) = 1 := by
       simp only [last, pow_mul]; norm_num
     let S3 := M3.submatrix last.succAbove Fin.succ
@@ -1025,7 +1025,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         simp only [Fin.succAbove]
         split_ifs with h
         · rfl
-        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last, Fin.val_mk]
+        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last]
           have := i.isLt; omega
       by_cases hi0 : i = 0
       · subst hi0
@@ -1033,7 +1033,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         by_cases hjlast : j.succ = last
         · have hlast0 : last ≠ 0 := by
             intro h; have h1 := congrArg Fin.val h; change 2 * m = 0 at h1; omega
-          simp [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
+          simp [S3, submatrix_apply, h0_eq, M3, 
             A1, Matrix.updateRow_apply, r0_noCorner, hjlast, hlast0]
         · have hjl' : j.val + 1 ≠ 2 * m := by
             intro h; apply hjlast; ext; dsimp [last]; exact h
@@ -1047,8 +1047,8 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           have hc4 : j.val + 1 ≠ 0 := by omega
           simp only [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
             ↓reduceIte, A1, Matrix.updateRow_apply, r0_noCorner, hjlast]
-          simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_zero, h0val, Fin.val_succ,
-            hc1, hc3, hc4, false_and, true_and, or_false, false_or, hc2, ↓reduceIte]
+          simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_zero, Fin.val_succ,
+            hc1, hc3, hc4, false_and, true_and, or_false, hc2, ↓reduceIte]
       · have hi0_val : i.val ≠ 0 := by
           intro h; apply hi0; ext; simpa using h
         have hne0 : last.succAbove i ≠ 0 := by
@@ -1070,7 +1070,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [Fin.succAbove]
           split_ifs with h
           · rfl
-          · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last, Fin.val_mk]
+          · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, last]
             have := i.isLt; omega
         by_cases hi0 : i = 0
         · subst hi0
@@ -1086,10 +1086,10 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           have h0val : (0 : Fin (2 * m + 1)).val = 0 := rfl
           have hc1 : (0 : ℕ) ≠ 1 := by omega
           have hc2 : (0 : ℕ) + 1 = 1 ∨ 1 = 2 * m := Or.inl rfl
-          simp only [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
+          simp only [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, 
             h1_eq, h1ne0, ↓reduceIte, A1, Matrix.updateRow_apply, r0_noCorner, h1last]
           simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_zero,
-            h0val, h1val, hc1, false_and, true_and, or_false, false_or, hc2, true_or, ↓reduceIte]
+            h1val, hc1, true_and, true_or, ↓reduceIte]
         · have hi0_val : i.val ≠ 0 := by
             intro h; apply hi0; ext; simpa using h
           have hne0 : last.succAbove i ≠ 0 := by
@@ -1099,7 +1099,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [S3, submatrix_apply, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
             ↓reduceIte, A1, Matrix.updateRow_apply, hne0]
           simp only [M, cycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_succ, hsucc,
-            hc1, hc2, true_or, ↓reduceIte]
+            hc1, true_or, ↓reduceIte]
       simp only [hdiag, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     rw [hM3_last0, hpow, one_mul, hS3_det] at h1
     linarith
@@ -1112,12 +1112,12 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       by_cases hj0 : j = 0
       · subst hj0
         have h0last : (0 : Fin (2 * m + 1)) ≠ last := by simp [last, Fin.ext_iff]; omega
-        simp [M4, Matrix.updateCol_apply, c0_corner, h0last]
-      · simp [M4, Matrix.updateCol_apply, hj0, A2, Matrix.updateRow_apply, r0_corner, hj]
+        simp [M4, c0_corner, h0last]
+      · simp [M4, hj0, A2, Matrix.updateRow_apply, r0_corner, hj]
     have h1 := det_eq_single_row_zero' M4 last hrow0
     have hM4_0last : M4 0 last = u := by
       have hlast0 : last ≠ 0 := by simp [last, Fin.ext_iff]; omega
-      simp [M4, Matrix.updateCol_apply, hlast0, A2, Matrix.updateRow_apply, r0_corner]
+      simp [M4, hlast0, A2, Matrix.updateRow_apply, r0_corner]
     have hpow1 : (-1 : ℝ) ^ (last : ℕ) = 1 := by
       simp only [last, pow_mul]; norm_num
     let S4 := M4.submatrix Fin.succ last.succAbove
@@ -1133,7 +1133,7 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         have := congrArg Fin.val heq
         simp only [Fin.val_succ, last] at this
         simp only [last']; omega
-      simp [S4, submatrix_apply, h0_eq, M4, Matrix.updateCol_apply, c0_corner, hilast]
+      simp [S4, submatrix_apply, h0_eq, M4, c0_corner, hilast]
     have h2m : 2 * m = (2 * m - 1) + 1 := by omega
     let S4' : Matrix (Fin ((2 * m - 1) + 1)) (Fin ((2 * m - 1) + 1)) ℝ :=
       S4.reindex (finCongr h2m) (finCongr h2m)
@@ -1153,8 +1153,8 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_zero, last]; omega
       have hlast'_eq : last'.succ = last := by ext; simp [last, last']; omega
       have h0eq : (finCongr h2m).symm 0 = (0 : Fin (2 * m)) := by ext; simp
-      simp [S4', Matrix.reindex_apply, last'', h0eq, S4, submatrix_apply, h0_eq, hlast'_eq,
-        M4, Matrix.updateCol_apply, c0_corner]
+      simp [S4', Matrix.reindex_apply, last'', S4, submatrix_apply, h0_eq, hlast'_eq,
+        M4, c0_corner]
     have hpow2 : (-1 : ℝ) ^ (last'' : ℕ) = -1 := by
       have hsplit : (last'' : ℕ) = 2 * (m - 1) + 1 := by simp [last'', last']; omega
       rw [hsplit, pow_add, pow_mul]; norm_num
@@ -1170,16 +1170,16 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         rw [hsymm]
         simp only [Fin.succAbove]
         split_ifs with h
-        · simp [hsymm1]
+        · simp
         · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, hsymm1, last'', finCongr_apply,
-            Fin.val_cast, last', Fin.val_mk]
+            Fin.val_cast, last']
           have := i.isLt; omega
       have hj_lt : (last.succAbove ((finCongr h2m).symm ((finCongr h2m1).symm j).succ)).val = j.val + 1 := by
         simp only [Fin.succAbove]
         split_ifs with h
-        · simp [hsymm, hsymm1]
+        · simp
         · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, hsymm, Fin.val_succ, hsymm1,
-            last, Fin.val_mk]
+            last]
           have := j.isLt; omega
       have h0val : (0 : Fin (2 * m + 1)).val = 0 := rfl
       have hj_ne0 : last.succAbove ((finCongr h2m).symm ((finCongr h2m1).symm j).succ) ≠ 0 := by
@@ -1353,7 +1353,7 @@ private lemma howlett_evenTwoDefect_eq (m : ℕ) (hm : 2 ≤ m) (x : ℝ) :
     evenCycleTwoDefectM, of_apply, Fin.ext_iff, Fin.val_zero, h1val]
   by_cases hij : i = j
   · subst hij
-    simp only [↓reduceIte, lt_self_iff_false, gt_iff_lt]
+    simp only [↓reduceIte, lt_self_iff_false]
     split_ifs <;> ring
   · have hji : j ≠ i := Ne.symm hij
     have hij' : i.val ≠ j.val := fun h => hij (Fin.ext h)
@@ -1472,7 +1472,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
     have h1 : (2 * m - 1 : ℕ) ≠ 0 := by omega
     have h2 : ¬((2 * m - 1 : ℕ) + 1 = 0 ∨ (2 * m - 1 = 0 ∧ 0 = 2 * m - 1)) := by omega
     have h3 : (0 : ℕ) + 1 = 2 * m - 1 ∨ (0 = 0 ∧ 2 * m - 1 = 2 * m - 1) := Or.inr ⟨rfl, rfl⟩
-    simp [last, h1, h2, h3]
+    simp [last, h1]
   have hA1_last0 : A1 last 0 = -1 := by simp [A1, Matrix.updateRow_apply, hlast0, hM_last0]
   have hA2_last0 : A2 last 0 = -1 := by simp [A2, Matrix.updateRow_apply, hlast0, hM_last0]
   have hdet_splitA1 : A1.det =
@@ -1521,7 +1521,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         have hj1 : j ≠ 1 := (Finset.mem_erase.mp hj).1
         have hM1_0j : M1 0 j = 0 := by
           by_cases hjlast : j = last
-          · simp [M1, Matrix.updateCol_apply, hj0, A1, Matrix.updateRow_apply, r0_noCorner, hjlast, hlast0]
+          · simp [M1, A1, Matrix.updateRow_apply, r0_noCorner, hjlast, hlast0]
           · have hj0' : (0 : ℕ) ≠ j.val := fun h => hj0 (Fin.ext h.symm)
             have hj1' : (0 : ℕ) + 1 ≠ j.val := by
               intro h; apply hj1; ext; rw [h1val]; exact h.symm
@@ -1531,7 +1531,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
               r0_noCorner, hjlast]
             rw [hM_apply]
             have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
-            rw [h0val, if_neg hj0', if_neg (by omega), if_neg (by omega)]
+            rw [h0val, ite_eq_right hj0', ite_eq_right (by omega), ite_eq_right (by omega)]
         simp [hM1_0j]
       rw [hrest, add_zero]
       simp only [Fin.val_zero, pow_zero, one_mul, h1val, pow_one]
@@ -1545,7 +1545,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         r0_noCorner, h1last]
       rw [hM_apply]
       have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
-      rw [h0val, h1val, if_neg (by omega), if_pos (Or.inl rfl)]
+      rw [h0val, h1val, ite_eq_right (by omega), ite_eq_left (Or.inl rfl)]
     have hsub0_det : (M1.submatrix Fin.succ (0 : Fin ((2 * m - 1) + 1)).succAbove).det =
         -d * (tridiagDU d u (2 * m - 2)).det + u * (tridiagDU d u (2 * m - 3)).det := by
       have h2m1 : 2 * m - 1 = (2 * m - 2) + 1 := by omega
@@ -1574,11 +1574,11 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
             j.val + 1 = i.val := by omega
         have hc4 : (i.val + 1 = j.val + 1) ↔ i = j := by
           simp [Fin.ext_iff]
-        simp only [hc1, hc2, hc3, hc4, Fin.val_zero]
+        simp only [hc1, hc2, hc3, hc4]
         by_cases hij : i = j
-        · subst hij; by_cases hi0' : i = 0 <;> simp [hi0', Fin.ext_iff]
+        · subst hij; by_cases hi0' : i = 0 <;> simp [hi0']
         · have hij' : i.val ≠ j.val := fun h => hij (Fin.ext h)
-          simp [hij, hij']
+          simp [hij]
       rw [hS0_eq, det_tridiagFlipHead]
       have h2m2_ne : 2 * m - 2 ≠ 0 := by omega
       simp only [h2m2_ne, ↓reduceIte]
@@ -1591,30 +1591,30 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         ext; simp [Fin.succAbove]
       have hi_ne0 : i.val ≠ 0 := fun h => hi (Fin.ext h)
       by_cases hil : i.succ = last
-      · simp [N, submatrix_apply, hsucc0, M1, Matrix.updateCol_apply, c0_noCorner, hil]
+      · simp [N, submatrix_apply, hsucc0, M1, c0_noCorner, hil]
       · have hil' : i.val + 1 ≠ 2 * m - 1 := by
           intro h; apply hil; ext; exact h
         simp only [N, submatrix_apply, hsucc0, M1, Matrix.updateCol_apply, c0_noCorner, hil,
           ↓reduceIte, A1, Matrix.updateRow_apply, Fin.succ_ne_zero]
         rw [hM_apply]
         have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
-        rw [Fin.val_succ, h0val, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [Fin.val_succ, h0val, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     have hN00 : N 0 0 = -1 := by
       have hsucc0 : Fin.succAbove (1 : Fin ((2 * m - 1) + 1)) (0 : Fin (2 * m - 1)) = 0 := by
         ext; simp [Fin.succAbove]
       have h1_eq : Fin.succ (0 : Fin (2 * m - 1)) = (1 : Fin ((2 * m - 1) + 1)) := by
         ext; rw [Fin.val_succ, Fin.val_zero, h1val]
       simp only [N, submatrix_apply, hsucc0, M1, Matrix.updateCol_apply, c0_noCorner,
-        h01.symm, Fin.succ_ne_zero, h1_eq, h1last, ↓reduceIte, A1, Matrix.updateRow_apply]
+        h01.symm, h1_eq, h1last, ↓reduceIte, A1, Matrix.updateRow_apply]
       rw [hM_apply]
       have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
-      rw [h0val, h1val, if_neg (by omega), if_neg (by omega), if_pos (Or.inl rfl)]
+      rw [h0val, h1val, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (Or.inl rfl)]
     have h2m1 : 2 * m - 1 = (2 * m - 2) + 1 := by omega
     let N' := N.reindex (finCongr h2m1) (finCongr h2m1)
     have hN'_col0 : ∀ i : Fin ((2 * m - 2) + 1), i ≠ 0 → N' i 0 = 0 := by
       intro i hi
       have h0eq : (finCongr h2m1).symm 0 = (0 : Fin (2 * m - 1)) := by ext; rfl
-      simp only [N', Matrix.reindex_apply, h0eq]
+      simp only [N', Matrix.reindex_apply]
       apply hN_col0 ((finCongr h2m1).symm i)
       intro h; apply hi; ext; simpa using congrArg Fin.val h
     have hN_det : N.det = (-1 : ℝ) ^ (0 : ℕ) * N' 0 0 *
@@ -1634,7 +1634,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         split_ifs with h
         · exfalso; simp only [Fin.lt_def, Fin.val_castSucc, hsymm, Fin.val_succ, h1val] at h
           omega
-        · simp [hsymm]
+        · simp
       have hne0 : Fin.succAbove (1 : Fin ((2 * m - 1) + 1)) ((finCongr h2m1).symm j.succ) ≠ 0 := by
         intro h; have := congrArg Fin.val h; rw [hsucc, Fin.val_zero] at this; omega
       simp only [N', Matrix.reindex_apply, submatrix_apply, Fin.succAbove_zero,
@@ -1651,10 +1651,10 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       · have hij' : i.val ≠ j.val := fun h => hij (Fin.ext h)
         by_cases hij1 : i.val + 1 = j.val
         · have hji1 : j.val + 1 ≠ i.val := by omega
-          simp [hij, hij', hij1, hji1]
+          simp [hij, hij', hij1]
         · by_cases hji1 : j.val + 1 = i.val
           · have hii : i.val + 1 + 1 ≠ i.val := by omega
-            simp [hij, hij', hij1, hji1, hii]
+            simp [hij, hij', hij1, hji1]
           · simp [hij, hij', hij1, hji1]
     rw [hN00', pow_zero, one_mul, hNsub] at hN_det
     rw [hsum, hM1_00, hM1_01, hsub0_det, hN_det]
@@ -1699,7 +1699,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           have hc1 : i.val + 1 ≠ 0 := by omega
           have hc2 : ¬(i.val + 1 + 1 = 0 ∨ (i.val + 1 = 0 ∧ (0 : ℕ) = 2 * m - 1)) := by omega
           have hc3 : ¬((0 : ℕ) + 1 = i.val + 1 ∨ ((0 : ℕ) = 0 ∧ i.val + 1 = 2 * m - 1)) := by omega
-          simp [Fin.val_succ, Fin.val_zero, hc1, hc2, hc3, hi0, hil']
+          simp [Fin.val_succ, hi0, hil']
       · have hj0_val : j.val ≠ 0 := fun h => hj0 (Fin.ext h)
         have hne0 : last.succAbove j ≠ 0 := by
           intro h; apply hj0_val; have := congrArg Fin.val h; simpa [hsucc] using this
@@ -1732,7 +1732,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           have h1_eq : Fin.succ (0 : Fin (2 * m - 1)) = (1 : Fin ((2 * m - 1) + 1)) := by
             ext; rw [Fin.val_succ, Fin.val_zero, h1val]
           simp only [S2, submatrix_apply, h0_eq, M2, Matrix.updateCol_apply, c0_noCorner,
-            Fin.succ_ne_zero, h1_eq, h1last, ↓reduceIte, A2, Matrix.updateRow_apply]
+            h1_eq, h1last, ↓reduceIte, A2, Matrix.updateRow_apply]
           rw [hM_apply]
           have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
           rw [h1val, h0val]; norm_num
@@ -1742,7 +1742,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [S2, submatrix_apply, M2, Matrix.updateCol_apply, hne0, ↓reduceIte, A2,
             Matrix.updateRow_apply, Fin.succ_ne_zero]
           rw [hM_apply]
-          rw [Fin.val_succ, hsucc, if_neg (by omega), if_neg (by omega), if_pos (Or.inl rfl)]
+          rw [Fin.val_succ, hsucc, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (Or.inl rfl)]
       simp only [hdiag, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       have hs : 2 * m - 1 = 2 * (m - 1) + 1 := by omega
       rw [hs, pow_add, pow_mul]; norm_num
@@ -1772,7 +1772,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       · subst hi0
         have h0_eq : last.succAbove 0 = 0 := by ext; exact hsucc
         by_cases hjlast : j.succ = last
-        · simp [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
+        · simp [S3, submatrix_apply, h0_eq, M3, 
             A1, Matrix.updateRow_apply, r0_noCorner, hjlast, hlast0]
         · have hjpos : 0 < j.val := by
             have hlt : (0 : Fin (2 * m - 1)).val < j.val := hij
@@ -1783,14 +1783,14 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
             ↓reduceIte, A1, Matrix.updateRow_apply, r0_noCorner, hjlast]
           rw [hM_apply]
           have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
-          rw [h0val, Fin.val_succ, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+          rw [h0val, Fin.val_succ, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
       · have hi0_val : i.val ≠ 0 := fun h => hi0 (Fin.ext h)
         have hne0 : last.succAbove i ≠ 0 := by
           intro h; apply hi0_val; have := congrArg Fin.val h; simpa [hsucc] using this
         simp only [S3, submatrix_apply, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
           ↓reduceIte, A1, Matrix.updateRow_apply, hne0]
         rw [hM_apply]
-        rw [hsucc, Fin.val_succ, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [hsucc, Fin.val_succ, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
     have hS3_det : S3.det = u ^ (2 * m - 1) := by
       rw [← Matrix.det_transpose, Matrix.det_of_isUpperTriangular (fun i j hij => by
         simp only [transpose_apply]; exact hS3_lower hij)]
@@ -1813,7 +1813,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
             rw [Nat.mod_eq_of_lt (by omega : 1 < (2 * m - 1) + 1)] at this; omega
           have h1_eq : Fin.succ (0 : Fin (2 * m - 1)) = (1 : Fin ((2 * m - 1) + 1)) := by
             ext; rw [Fin.val_succ, Fin.val_zero, h1val]
-          simp only [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
+          simp only [S3, submatrix_apply, h0_eq, M3, Matrix.updateCol_apply, 
             h1_eq, ↓reduceIte, A1, Matrix.updateRow_apply, r0_noCorner, h1last]
           rw [hM_apply]
           have h0val : (0 : Fin ((2 * m - 1) + 1)).val = 0 := rfl
@@ -1824,7 +1824,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
           simp only [S3, submatrix_apply, M3, Matrix.updateCol_apply, Fin.succ_ne_zero,
             ↓reduceIte, A1, Matrix.updateRow_apply, hne0]
           rw [hM_apply]
-          rw [hsucc, Fin.val_succ, if_neg (by omega), if_pos (Or.inl rfl)]
+          rw [hsucc, Fin.val_succ, ite_eq_right (by omega), ite_eq_left (Or.inl rfl)]
       simp only [hdiag, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     rw [hM3_last0, hpow, hS3_det] at h1
     rw [h1]; ring
@@ -1856,8 +1856,8 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         simp only [Fin.succAbove]
         split_ifs with h
         · rfl
-        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, finCongr_apply, Fin.val_cast,
-            Fin.val_zero, last]; omega
+        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, 
+            last]; omega
       have h0_eq' : last.succAbove 0 = 0 := by simpa using h0_eq
       have hilast : ((finCongr h2m1).symm i).succ ≠ last := by
         intro h; apply hi; ext
@@ -1876,8 +1876,8 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         simp only [Fin.succAbove]
         split_ifs with h
         · rfl
-        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, finCongr_apply, Fin.val_cast,
-            Fin.val_zero, last]; omega
+        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, 
+            last]; omega
       have hlast'_eq : last'.succ = last := by
         ext; dsimp [last', last]; omega
       simp only [S4', Matrix.reindex_apply, last'', Equiv.symm_apply_apply, S4, submatrix_apply,
@@ -1893,7 +1893,7 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
       ext i j
       have hsymm : ∀ x : Fin (2 * m - 2), ((finCongr h2m1).symm (last''.succAbove x)).val = x.val := by
         intro x
-        simp only [finCongr_apply, Fin.val_cast, Fin.succAbove]
+        simp only [Fin.succAbove]
         split_ifs with h
         · rfl
         · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, hlast''_val]
@@ -1903,8 +1903,8 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
         simp only [Fin.succAbove]
         split_ifs with h
         · rfl
-        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, finCongr_apply, Fin.val_cast,
-            Fin.val_succ, last]
+        · exfalso; apply h; simp only [Fin.lt_def, Fin.val_castSucc, 
+            last]
           have := j.isLt; omega
       have hne0 : last.succAbove ((finCongr h2m1).symm ((finCongr h2m2).symm j).succ) ≠ 0 := by
         intro h; have := congrArg Fin.val h; rw [hsucc1, Fin.val_zero] at this; omega

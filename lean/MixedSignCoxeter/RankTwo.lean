@@ -266,7 +266,7 @@ theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j
       · by_cases hxj : x = j
         · rw [hxj]
           by_cases hrj : r = j <;> by_cases hri : r = i <;>
-            simp [hrj, hri, hxi, hne, Ne.symm hne, hBii, hc_def] <;> ring
+            simp [hrj, hri, hne, Ne.symm hne, hBii, hc_def] <;> ring
         · by_cases hrx : r = x <;> by_cases hri : r = i <;>
             simp [hrx, hri, hxi, hxj]
     rw [Finset.sum_congr rfl fun x _ => hsplit x, Finset.sum_sub_distrib]
@@ -288,7 +288,7 @@ theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j
     rw [hsum1, hsum2]
     by_cases hri : r = i
     · subst hri
-      simp [s0PM, Fin.sum_univ_two, hne]
+      simp [s0PM, Fin.sum_univ_two]
       ring
     · by_cases hrj : r = j
       · subst hrj

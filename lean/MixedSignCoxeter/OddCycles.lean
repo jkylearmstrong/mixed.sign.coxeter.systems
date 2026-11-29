@@ -79,7 +79,7 @@ theorem exists_path_same_parity_or_odd_cycle [DecidableEq V] :
           by_cases hq : q₀.length % 2 = 0
           · have hr0 : r₀.length % 2 = 0 := hpar.mpr hq
             have hb1 : b.length % 2 = 1 := by omega
-            simp [hq, hb1]; omega
+            simp [hb1]; omega
           · have hq1 : q₀.length % 2 = 1 := Nat.mod_two_ne_zero.mp hq
             have hr1 : r₀.length % 2 = 1 := Nat.mod_two_ne_zero.mp (fun h => hq (hpar.mp h))
             have hb0 : b.length % 2 = 0 := by omega

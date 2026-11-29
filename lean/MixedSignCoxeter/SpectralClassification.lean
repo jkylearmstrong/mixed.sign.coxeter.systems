@@ -242,7 +242,7 @@ lemma qf_bipForm (x : Fin p → ℝ) (y : Fin q → ℝ) :
       2 * (x ⬝ᵥ x) - 2 * ((Aᵀ *ᵥ x) ⬝ᵥ y) + 2 * (y ⬝ᵥ y) := by
   simp only [qf, bipForm, fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
     sumElim_dotProduct_sumElim, smul_mulVec, one_mulVec, neg_mulVec, dotProduct_add,
-    dotProduct_neg, dotProduct_smul, smul_eq_mul]
+    dotProduct_neg, dotProduct_smul]
   have h1 : x ⬝ᵥ (A *ᵥ y) = (Aᵀ *ᵥ x) ⬝ᵥ y := by
     rw [dotProduct_mulVec, mulVec_transpose]
   have h2 : y ⬝ᵥ (Aᵀ *ᵥ x) = (Aᵀ *ᵥ x) ⬝ᵥ y := dotProduct_comm _ _
@@ -387,7 +387,7 @@ theorem eigen_analysis {lam : ℂ} (h : HasEigenC (bipCoxeter A) lam) (hlam : la
     apply hx0
     funext i
     have := congr_fun E3 i
-    simp only [Pi.zero_apply, Pi.smul_apply, smul_eq_mul, h0, zero_add, one_pow,
+    simp only [Pi.zero_apply, Pi.smul_apply, smul_eq_mul, zero_add, one_pow,
       one_mul] at this
     exact this.symm
   set ν : ℂ := (lam + 1) ^ 2 / lam
@@ -523,7 +523,7 @@ lemma real_eigen_gt_one_of_indefinite (hind : FormIndefinite (bipForm A)) :
   obtain ⟨_, v, hv⟩ := hind
   -- `4 - A Aᵀ` is not positive semidefinite
   set N : Matrix (Fin p) (Fin p) ℝ := (4 : ℝ) • 1 - A * Aᵀ
-  have hNt : Nᵀ = N := by simp [N, transpose_sub, AAt_transpose]
+  have hNt : Nᵀ = N := by simp [N, transpose_sub]
   have hN := isHermitian_of_transpose_eq hNt
   have hnot : ¬ N.PosSemidef := by
     intro hpsd
@@ -858,7 +858,7 @@ theorem theorem_3_28_interlacing {p' q' : ℕ} (f : Fin p' → Fin p) (g : Fin q
     linarith
   -- an eigenvalue `ν ≥ ν'` of `A Aᵀ`
   set N : Matrix (Fin p) (Fin p) ℝ := ν' • 1 - A * Aᵀ
-  have hNt : Nᵀ = N := by simp [N, transpose_sub, AAt_transpose]
+  have hNt : Nᵀ = N := by simp [N, transpose_sub]
   have hN := isHermitian_of_transpose_eq hNt
   have hnot : ¬ N.PosDef := by
     intro hpd

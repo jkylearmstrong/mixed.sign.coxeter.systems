@@ -427,6 +427,14 @@ noncomputable def k_component_mulEquiv {k : ℕ} (S : ReflectionSystem n) (comp 
       rw [hw, wordProd_split_k_components S comp hsep w]
   exact (MulEquiv.ofBijective φ hbij).symm
 
+/-- **Corollary 2.46, as a proposition.** `W` is isomorphic to the product of the reflection
+groups of its orthogonal components. `Prop` form of `k_component_mulEquiv`, so that
+`lake comparator` can challenge it. -/
+theorem k_component_nonempty_mulEquiv {k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k)
+    (hsep : ∀ i j : Fin n, comp i ≠ comp j → S.B i j = 0) :
+    Nonempty (W_group S ≃* ∀ c : Fin k, W_component S comp c) :=
+  ⟨k_component_mulEquiv S comp hsep⟩
+
 end KComponents
 
 end ReflectionSystem
