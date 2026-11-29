@@ -6,6 +6,8 @@ project:
     - assets/
   render:
     - index.qmd
+    - introduction.qmd
+    - rank-two.qmd
     - dissertation.qmd
     - lean-verification.qmd
     - spectral-results.qmd
@@ -23,6 +25,12 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - text: Start Here
+        menu:
+          - href: introduction.qmd
+            text: The Idea in Ten Minutes
+          - href: rank-two.qmd
+            text: Rank 2 by Hand
       - href: dissertation.qmd
         text: Dissertation
       - href: lean-verification.qmd
