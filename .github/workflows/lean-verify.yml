@@ -22,6 +22,10 @@ jobs:
         step: [check, comparator]
     steps:
       - uses: actions/checkout@v4
+      - name: Add swap (nanoda needs more than the runner's 16 GB for the full Mathlib closure)
+        run: |
+          sudo fallocate -l 24G /mnt/swapfile && sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile && free -g
       - name: Install elan and bubblewrap
         run: |
           sudo apt-get update && sudo apt-get install -y bubblewrap
@@ -33,14 +37,16 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get
       - name: Build
-        run: lake build && lake build Challenge Solution
+        run: |
+          sudo mkdir -p /mnt/lake-tmp && sudo chown "$USER" /mnt/lake-tmp
+          lake build && lake build Challenge Solution
       - name: lake check --paranoid (Lean kernel, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)
         if: matrix.step == 'check'
         env:
-          TMPDIR: ${{ runner.temp }}
+          TMPDIR: /mnt/lake-tmp
         run: lake check --paranoid
       - name: lake comparator --paranoid (110 dissertation statements in Challenge.lean)
         if: matrix.step == 'comparator'
         env:
-          TMPDIR: ${{ runner.temp }}
+          TMPDIR: /mnt/lake-tmp
         run: lake comparator --paranoid

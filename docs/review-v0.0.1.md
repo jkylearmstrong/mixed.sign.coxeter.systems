@@ -15,7 +15,22 @@ and other recommendations (§7).
 
 ## 1. Verdicts
 
-_Pending: kernel runs in progress; this section is filled in when they finish._
+| Check | Target | Result |
+|---|---|---|
+| Clean build from the tag | v0.0.1 | **PASS**: exit 0, 3,662 jobs, as the release claims |
+| `sorry` / `admit` / `axiom` audit | v0.0.1 | **PASS**: none in source; every declaration's axioms are a subset of `propext`, `Classical.choice`, `Quot.sound` (from the compiled environment, §6) |
+| `lake check`, Lean default kernel | v0.0.1, full closure (430,659 declarations) | **PASS** |
+| `leanchecker-paranoid` | same export | **PASS** |
+| `lean4lean` | same export | **PASS** (430,656 declarations checked) |
+| `con-leche` (`--verified`) | same export | **PASS** (430,659 accepted) |
+| `con-ron` (`--verified`) | same export | **PASS** (430,659 accepted) |
+| `nanoda` 0.4.19 | same export | **NO VERDICT here**: killed for lack of memory (exit 137). It did not reject anything. It needs roughly 30 GB to hold the Mathlib closure; with 15 GB RAM plus 35 GB swap it thrashed (about 20 s of CPU in 25 min) and was stopped. See §2.2. |
+| `lake comparator` (Lean kernel) | this PR's head: 112 dissertation theorems | **PASS**: "Your solution is okay!", exit 0 |
+| `con-leche --compare` (master `4d39834`, built from source) | this PR's head: same challenge | **PASS**: 112 holes justified by the solution, both exports accepted in `--verified` mode |
+| `lake build MathlibDraft` | this PR's head | **PASS** (2,810 jobs) |
+
+`lake check --paranoid` as a whole exited 1 only because the nanoda step was killed;
+every kernel that completed accepted.
 
 ## 2. What was run, and what each step establishes
 
@@ -42,7 +57,18 @@ toolchain. A pass means each kernel re-derived every declaration in the closure 
 the export alone and found only the permitted axioms `propext`, `Classical.choice`,
 `Quot.sound`.
 
-_Pending._
+Timings on this machine: export about 3 minutes; Lean default kernel and
+`leanchecker-paranoid` about 20 minutes; `lean4lean` about 15 minutes; `con-leche` and
+`con-ron` (2 workers each) about 4 minutes each, peak RSS 3.8 GiB.
+
+**nanoda.** The first attempt (inside `lake check`) was OOM-killed while other jobs
+were running. Re-run alone from the preserved export with the same configuration
+`lake check` uses (`nat_extension`, `string_extension`, the three standard axioms):
+with 4 threads it reached 11 GB in under 2 minutes and was killed; with 1 thread it
+reached 13.6 GB and was killed; with 2 threads and 35 GB of swap it held 13.7 GB
+resident plus 16.7 GB swapped and made almost no progress, so it was stopped. This is a
+resource limit of the checker on a 15 GB machine, not a finding about the proofs.
+`.github/workflows/lean-verify.yml` adds 24 GB of swap on the runner for this reason.
 
 ### 2.3 `lake comparator` and `con-leche --compare`
 
@@ -73,9 +99,11 @@ so every kernel re-checks them.
 Each statement is pretty-printed from the kernel's own type with fully qualified
 names and explicit numeric types and coercions, re-parsed, re-elaborated and kept
 only if the result is *syntactically identical* (`Expr.eqv`) to the kernel type.
-107 of 112 round-trip in readable form, 4 needed the fully explicit `@`-form, and 1
-(`evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one`, whose statement embeds
-`⟨0, by omega⟩`-style proofs) is accepted up to proof irrelevance. So
+Printings are tried from most to least readable: 101 of 112 round-trip with default
+notation, 5 more with explicit numeral types, 1 with explicit coercions, 4 need the
+fully explicit `@`-form, and 1 (`evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one`,
+whose statement embeds `⟨0, by omega⟩`-style proofs) is accepted up to proof
+irrelevance. So
 `lean/Challenge.lean` is a file a referee can read, and the comparator certifies that
 each statement in it is exactly what the library proves.
 
@@ -85,7 +113,13 @@ cd lean && lake build Challenge Solution
 lake comparator --paranoid
 ```
 
-_Pending._
+`lake comparator` built `Challenge` and `Solution` in its sandbox, exported both, and
+the Lean kernel accepted the solution: "Your solution is okay!" (exit 0).
+`con-leche --compare` (from `leanprover/con-leche` master, which has `--compare`; the
+binary bundled with Lean 4.35.0 does not) reported "accepted 430776 declarations, 112
+axioms justified by the solution". `lake comparator --paranoid` was not run as one
+command because its nanoda step needs the same memory as above; its other kernels are
+the ones that already accepted the full closure.
 
 ## 3. Review of the recent changes (v0.0.1, commits `146c129`..`99c5ef7`)
 
@@ -280,7 +314,7 @@ double quotes) avoids the `$`/`\v` escaping that corrupted it.
 
 The strongest accurate claim for the next release is now: "all 112 dissertation
 theorems in `lean/Challenge.lean` are certified by `lake comparator --paranoid`
-against six independent kernels; the trusted base is Mathlib plus the definitions in
+against the Lean kernel and con-leche, with the full closure accepted by five kernels (six once nanoda is run on a 32 GB machine); the trusted base is Mathlib plus the definitions in
 `lean/MixedSignCoxeter/` that those statements mention." A referee then needs to read
 `Challenge.lean` and the definitions it uses, nothing else.
 
@@ -292,7 +326,7 @@ against six independent kernels; the trusted base is Mathlib plus the definition
    staging library is kernel-checked too.
 3. Convert the 26 modules to the module system (`module` + `public import`), which
    clears the remaining 39 import notes and speeds rebuilds.
-4. Replace the 5 fully explicit challenge statements with readable ones by adding a
+4. Replace the 4 fully explicit challenge statements with readable ones by adding a
    short `notation`/`abbrev` for the objects they mention (for example the
    `tildeAminus2Tail` word in Theorem 1.2), so that every challenge line reads like the
    dissertation.
