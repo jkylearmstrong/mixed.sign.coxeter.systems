@@ -20,19 +20,20 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 
 ## Main results
 * **Example 3.29 (`A_3(+, +, -)`)**:
-  - `det_B_A3_ppm`: `det B(A_3(+, +, -)) = -10 < 0`, so the system is indefinite (hyperbolic).
+  - `det_B_A3_ppm`: `det B(A_3(+, +, -)) = -8 < 0`, so the system is indefinite (hyperbolic).
   - `w_A3_ppm_add_one_cube`: `(s₀ s₁ s₂ + 1)^3 = 0`, so every eigenvalue of the principal
     element is `-1` (spectral radius `1`), yet `w_A3_ppm + 1 ≠ 0` (infinite order).
 * **Theorem 1.7 / Example 3.33 / Table 3.1**:
   - For the 6-node bipartite mixed-sign graph `example_3_33`, the linear principal element
-    `w_lin = s₀ s₁ s₂ s₃ s₄ s₅` has characteristic polynomial
-    `p_lin(x) = x^6 + 8x^5 + 24x^4 + 33x^3 + 24x^2 + 8x + 1`, all of whose real roots satisfy
-    `|λ| < 4` (in fact `ρ ≈ 3.05128`).
-  - The bipartite principal element `w_bp = s₀ s₃ s₅ s₁ s₂ s₄` has characteristic polynomial
-    `p_bp(x) = x^6 + 9x^5 + 24x^4 + 31x^3 + 24x^2 + 9x + 1`, which has a real root
-    `λ_bp ∈ (-6, -4)` (`|λ_bp| > 4`, in fact `ρ ≈ 5.55193`).
-  - Thus the bipartite principal element does NOT minimize the spectral radius among principal
-    elements in mixed-sign Coxeter systems.
+    `w_lin = s₀ s₁ s₂ s₃ s₄ s₅` is annihilated by
+    `p_lin(x) = x^6 + 8x^5 + 24x^4 + 33x^3 + 24x^2 + 8x + 1` (its characteristic polynomial),
+    all of whose real roots satisfy `|λ| < 4` (in fact `ρ ≈ 3.05128`).
+  - The bipartite principal element `w_bp = s₀ s₃ s₅ s₁ s₂ s₄` is annihilated by
+    `p_bp(x) = x^6 + 9x^5 + 24x^4 + 31x^3 + 24x^2 + 9x + 1` (its characteristic polynomial),
+    which has a real root `λ_bp ∈ (-6, -4)` (in fact `ρ ≈ 5.55193`).
+  - The results here are about the polynomials. The eigenvalue and spectral-radius statements
+    (`ρ(w_lin) ≤ 3.7 < 5.5 ≤ ρ(w_bp)`, with the matrices tied to the graph) are
+    `theorem_3_34_eigenvalues` and `theorem_3_34_spectralRadius` in `PrincipalSpectra.lean`.
 -/
 
 open Matrix
@@ -208,10 +209,10 @@ theorem wBpEx333Z_annihilated :
       24 • wBpEx333Z ^ 2 + 9 • wBpEx333Z + 1 = 0 := by
   decide
 
-/-- **Theorem 3.34 / Theorem 1.7**: Explicit body-theorem alias showing that in the
-6-node bipartite graph of Example 3.33, the bipartite principal element has a real
-eigenvalue `λ ∈ [-6, -4]` (`|λ| ≥ 4`), whereas all eigenvalues of the linear principal
-element satisfy `|λ| < 4`. -/
+/-- **Theorem 3.34 / Theorem 1.7 (polynomial facts)**: in Example 3.33, `p_bp` has a real root
+`λ ∈ [-6, -4]`, whereas every real root of `p_lin` satisfies `|λ| < 4`. This is a statement
+about the annihilating polynomials only; the eigenvalue and spectral-radius form of the theorem
+is `theorem_3_34_spectralRadius` in `PrincipalSpectra.lean`. -/
 theorem theorem_3_34_bipartite_exceeds_linear :
     (∀ lam : ℝ, 4 ≤ |lam| → pLinEx333 lam ≠ 0) ∧
     (∃ lam : ℝ, lam ∈ Set.Icc (-6 : ℝ) (-4) ∧ pBpEx333 lam = 0) :=

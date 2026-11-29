@@ -90,7 +90,7 @@ VIEWS: list[tuple[str, list[str]]] = [
      ["Howlett",
       "OddCycleSingleDefect", "EvenCycleSingleDefect", "BipartiteDuality", "TwoDefectCycle"]),
     ("4. Spectral Radius & Classification (Ch. 3.5)",
-     ["SpectralRadius", "SpectralClassification", "AlternatingSquare"]),
+     ["SpectralRadius", "SpectralClassification", "AlternatingSquare", "PrincipalSpectra"]),
     ("5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)",
      ["CyclesAndDeletion", "ParabolicTransfer", "ClassicalDeletion", "CoxeterPresentation",
       "ClassicalCoxeterDeletion", "RootPositivity", "RemarksAndClassical",

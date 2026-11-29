@@ -20,9 +20,12 @@ Formalizes the 4-vertex alternating square $C_4(+, -, +, -)$:
   cyclic principal element `w_circ = s₀ s₁ s₂ s₃` (trace `-7`) are not conjugate in
   `GL₄(ℝ)` (and hence not conjugate in `W(C_4(+,-,+,-))`).
 * **Question 3.35 (Smallest bipartite failure)**: `alternatingSquare_bipartite_not_min`
-  proves that `w_bp` has a real eigenvalue `λ_bp ∈ (-6, -5)` (`|λ_bp| > 5`), whereas every
-  real eigenvalue of `w_circ` satisfies `|λ| < 4`—giving a 4-vertex counterexample (smaller
-  than Example 3.33's 6-vertex graph).
+  proves that the polynomial `p_altSq_bp` annihilating `w_bp` has a real root
+  `λ_bp ∈ (-6, -5)`, whereas every real root of the polynomial `p_altSq_circ` annihilating
+  `w_circ` satisfies `|λ| < 4`. The eigenvalue form (`ρ(w_circ) < 4 < 5.8 ≤ ρ(w_bp)`, with
+  the matrices tied to the graph) is `question_3_35_spectralRadius` in
+  `PrincipalSpectra.lean`. This gives a 4-vertex counterexample, smaller than Example 3.33's
+  6-vertex graph.
 -/
 
 open Matrix
@@ -114,11 +117,15 @@ theorem alternatingSquare_principal_not_conjugate :
   rw [trace_w_altSq_bp] at htr
   norm_num at htr
 
-/-- Characteristic polynomial of `w_altSq_bp`: `(x + 1)^2 (x^2 + 6x + 1)`. -/
+/-- Annihilating polynomial of `w_altSq_bp` (`w_altSq_bp_annihilated`):
+`(x + 1)^2 (x^2 + 6x + 1)`. It is also the characteristic polynomial (checked in Python, not
+proved here). -/
 noncomputable def p_altSq_bp (x : ℝ) : ℝ :=
   (x + 1) ^ 2 * (x ^ 2 + 6 * x + 1)
 
-/-- Characteristic polynomial of `w_altSq_circ`: `x^4 + 7x^3 + 16x^2 + 7x + 1`. -/
+/-- Annihilating polynomial of `w_altSq_circ` (`w_altSq_circ_annihilated`):
+`x^4 + 7x^3 + 16x^2 + 7x + 1`. It is also the characteristic polynomial (checked in Python,
+not proved here). -/
 noncomputable def p_altSq_circ (x : ℝ) : ℝ :=
   x ^ 4 + 7 * x ^ 3 + 16 * x ^ 2 + 7 * x + 1
 
@@ -180,9 +187,10 @@ theorem p_altSq_bp_has_root_lt_neg_five :
     intermediate_value_Icc' (show (-6 : ℝ) ≤ -5 by norm_num) hcont hzero
   exact ⟨lam, hmem, hlam⟩
 
-/-- **Question 3.35 (4-vertex bipartite failure)**: On `C_4(+, -, +, -)`, every real root of
-`p_altSq_circ` satisfies `|λ| < 4`, while `p_altSq_bp` has a real root `λ_bp` with
-`|λ_bp| ≥ 5 > 4`. -/
+/-- **Question 3.35 (4-vertex bipartite failure, polynomial facts)**: On `C_4(+, -, +, -)`,
+every real root of `p_altSq_circ` satisfies `|λ| < 4`, while `p_altSq_bp` has a real root
+`λ_bp` with `|λ_bp| ≥ 5 > 4`. The spectral-radius form is `question_3_35_spectralRadius`
+in `PrincipalSpectra.lean`. -/
 theorem alternatingSquare_bipartite_not_min :
     (∃ lam : ℝ, p_altSq_bp lam = 0 ∧ 5 ≤ |lam|) ∧
       (∀ lam : ℝ, p_altSq_circ lam = 0 → |lam| < 4) := by

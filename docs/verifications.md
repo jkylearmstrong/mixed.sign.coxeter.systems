@@ -25,6 +25,10 @@ Python port of Appendix D. Everything here is reproduced by
 5. Rank-3 mixed-sign rigidity (new, proved in Lean). Every rank-3 mixed-sign graph, with
    edge cosines anywhere in [0, 1], has signature (#plus, #minus, 0) unless it lies on an
    explicit degenerate locus, where the signature is (1, 1, 1). See the last section.
+6. Spectral radii of principal elements (proved in Lean). Theorem 3.34, Question 3.35 and
+   Remark 3.30 are now proved as statements about eigenvalues and `spectralRadius` of the
+   graphs' own principal elements, not only about roots of annihilating polynomials. See
+   "Spectra of principal elements" below.
 
 Nothing found contradicts a stated theorem of the thesis. Item 3 shows that the caption
 of Table A.2 ("Mixed-sign Coxeter graphs with W(Γ) finite") should not be read as a
@@ -239,3 +243,28 @@ The bound c ≤ 1 matters: with c₀₁ = 2 the pattern (+, +, −) has signatur
 proof counts eigenvalue signs: a plus node gives a positive eigenvalue, a minus node a
 negative one, and det B, the product of the three eigenvalues, fixes the rest.
 
+---
+
+## Spectra of principal elements
+
+`lean/MixedSignCoxeter/PrincipalSpectra.lean` turns the polynomial facts of
+`SpectralRadius.lean`, `AlternatingSquare.lean` and `RemarksAndClassical.lean` into
+spectral-radius theorems. A root of an annihilating polynomial need not be an eigenvalue, so
+two steps were missing:
+
+* **Tying the matrices to the graphs.** Each hand-written generator is proved equal to
+  `reflectionMatrix B(Γ) i` for an explicit graph (`example333Graph`, `altSquareGraph`,
+  `A2pmGraph`, `AnegFirstGraph n`).
+* **Getting eigenvalues.** A large eigenvalue comes from an explicit eigenvector: a column of
+  the adjugate of `λ − w`, with polynomial entries in `λ`. An upper bound comes from the fact
+  that every complex eigenvalue is a root of the annihilating polynomial. The roots of the
+  palindromic polynomials are bounded through `y = z + 1/z`.
+
+| Result | Lean | Statement |
+|:---|:---|:---|
+| Theorem 3.34 / 1.7 | `theorem_3_34_spectralRadius` | `ρ(w_lin) ≤ 3.7 < 5.5 ≤ ρ(w_bp)` in Example 3.33 |
+| Question 3.35 | `question_3_35_spectralRadius` | `ρ(w_circ) < 4 < 5.8 ≤ ρ(w_bp)` on `C₄(+,−,+,−)` |
+| Remark 3.30 | `remark_3_30_oscillation` | `ρ(A₂(+,−)) > 2.6`, `ρ(A₃(−,+,+)) = 1`, `ρ(A₄(−,+,+,+)) > 2.15`, `ρ(A₅(−,+,+,+,+)) ≤ 2.13` |
+
+The exact values (Python) are `ρ(w_lin) ≈ 3.0513`, `ρ(w_bp) ≈ 5.5519`, `ρ(w_circ) ≈ 3.5465`,
+`ρ(w_bp) = 3 + 2√2` on the square, and `2.618, 1, 2.1537, 1.8832` along the `A_n` chain.

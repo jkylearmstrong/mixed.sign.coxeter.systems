@@ -247,4 +247,4 @@ elements are conjugate (Theorem 2.58,
 [`theorem_2_58_principal_conj_of_isTree`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TreeConjugacy.lean#L397)),
 so the question needs a cycle. The smallest graph where the bipartite principal
 element fails to minimize is the 4-cycle with alternating signs
-([`alternatingSquare_bipartite_not_min`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L186)).
+([`alternatingSquare_bipartite_not_min`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L194)).

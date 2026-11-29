@@ -25,9 +25,13 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 * `remark_3_26_det_neg_odd_cycle` (**Remark 3.26**): For every odd `m ≥ 3` (i.e. `~A_{-n}` with
   `n = m - 1` even), `det (-B(~A_{-n})) = 4`, proved via the cyclic-shift factorization
   `-B(~A_{-n}) = (I + P)(I + Pᵀ)` and `det (I + P) = 1 + (-1)^{m-1} = 2`.
-* `remark_3_30_oscillation` (**Remark 3.30**): Exact principal polynomials for
-  `A₂(+,-)`, `A₃(-,+,+)`, `A₄(-,+,+,+)`, `A₅(-,+,+,+,+)` and strict spectral-radius oscillation
-  `ρ(A₂(+,-)) > 2.6 > 1 = ρ(A₃(-,+,+)) < 2.15 < ρ(A₄(-,+,+,+))` and `ρ(A₅(-,+,+,+,+)) < 2.13`.
+* **Remark 3.30**: annihilating polynomials for the principal elements of
+  `A₂(+,-)`, `A₃(-,+,+)`, `A₄(-,+,+,+)`, `A₅(-,+,+,+,+)` (`wA2Z_annihilated` …
+  `wA5Z_annihilated`) and bounds on their roots (`remark_3_30_A2_root_gt`,
+  `remark_3_30_A4_root_gt`, `remark_3_30_A5_roots_lt`). The spectral-radius oscillation
+  `ρ(A₂(+,-)) > 2.6 > 1 = ρ(A₃(-,+,+)) < 2.15 < ρ(A₄(-,+,+,+))`, `ρ(A₅(-,+,+,+,+)) ≤ 2.13`,
+  with `sA2` … `sA5` tied to the graphs, is `remark_3_30_oscillation` in
+  `PrincipalSpectra.lean`.
 -/
 
 open Matrix
@@ -446,11 +450,8 @@ end Remark326
 
 section Remark330
 
-private def rem330_A2 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; -1, -2] * !![-2, 0; 1, 1]
-private def rem330_A3 : Matrix (Fin 3) (Fin 3) ℤ :=
-  !![1, 0, 0; -1, 1, 0; 0, -1, 1] * !![-2, 1, 0; 0, 2, 1; 0, 0, 2]
--- Wait: let's use the exact integer principal elements via `reflectionMatrix` on `MixedSignCoxeterGraph.A_n`!
-
+/-- Generating reflections of `A₂(+,-)`; `A2pmGraph_reflectionMatrix` in
+`PrincipalSpectra.lean` proves they are `reflectionMatrix B(A₂(+,-)) i`. -/
 def sA2 (i : Fin 2) : Matrix (Fin 2) (Fin 2) ℤ :=
   match i with
   | 0 => !![-1, 1; 0, 1]
