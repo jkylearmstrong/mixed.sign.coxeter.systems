@@ -2,9 +2,13 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
-import MixedSignCoxeter.TreeConjugacy
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
+public import MixedSignCoxeter.TreeConjugacy
+
+@[expose] public section
 
 /-!
 # A graph is bipartite iff it has no odd cycle (Proposition 2.41)

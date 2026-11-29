@@ -1,27 +1,31 @@
-import MixedSignCoxeter.ReflectionSystem
-import MixedSignCoxeter.Conjugacy
-import MixedSignCoxeter.Bipartite
-import MixedSignCoxeter.ComponentsAndTrees
-import MixedSignCoxeter.Howlett
-import MixedSignCoxeter.MixedSign
-import MixedSignCoxeter.RankTwo
-import MixedSignCoxeter.CyclesAndDeletion
-import MixedSignCoxeter.SpectralRadius
-import MixedSignCoxeter.ClassicalDeletion
+module
 
-import MixedSignCoxeter.TreeConjugacy
-import MixedSignCoxeter.OddCycles
-import MixedSignCoxeter.ParabolicTransfer
-import MixedSignCoxeter.RankTwoRoots
-import MixedSignCoxeter.SpectralClassification
-import MixedSignCoxeter.RemarksAndClassical
-import MixedSignCoxeter.CoxeterPresentation
-import MixedSignCoxeter.ClassicalCoxeterDeletion
-import MixedSignCoxeter.AlternatingSquare
-import MixedSignCoxeter.OddCycleSingleDefect
-import MixedSignCoxeter.EvenCycleSingleDefect
-import MixedSignCoxeter.BipartiteDuality
-import MixedSignCoxeter.TwoDefectCycle
-import MixedSignCoxeter.TildeAminusEvenIso
-import MixedSignCoxeter.RootPositivity
-import MixedSignCoxeter.FiniteReduction
+public import MixedSignCoxeter.ReflectionSystem
+public import MixedSignCoxeter.Conjugacy
+public import MixedSignCoxeter.Bipartite
+public import MixedSignCoxeter.ComponentsAndTrees
+public import MixedSignCoxeter.Howlett
+public import MixedSignCoxeter.MixedSign
+public import MixedSignCoxeter.RankTwo
+public import MixedSignCoxeter.CyclesAndDeletion
+public import MixedSignCoxeter.SpectralRadius
+public import MixedSignCoxeter.ClassicalDeletion
+
+public import MixedSignCoxeter.TreeConjugacy
+public import MixedSignCoxeter.OddCycles
+public import MixedSignCoxeter.ParabolicTransfer
+public import MixedSignCoxeter.RankTwoRoots
+public import MixedSignCoxeter.SpectralClassification
+public import MixedSignCoxeter.RemarksAndClassical
+public import MixedSignCoxeter.CoxeterPresentation
+public import MixedSignCoxeter.ClassicalCoxeterDeletion
+public import MixedSignCoxeter.AlternatingSquare
+public import MixedSignCoxeter.OddCycleSingleDefect
+public import MixedSignCoxeter.EvenCycleSingleDefect
+public import MixedSignCoxeter.BipartiteDuality
+public import MixedSignCoxeter.TwoDefectCycle
+public import MixedSignCoxeter.TildeAminusEvenIso
+public import MixedSignCoxeter.RootPositivity
+public import MixedSignCoxeter.FiniteReduction
+
+@[expose] public section

@@ -2,8 +2,12 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MixedSignCoxeter.Howlett
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import MixedSignCoxeter.Howlett
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-!
 # Even Cycles with a Single Positive Vertex $C_{2m}(+, -, \dots, -)$
@@ -230,9 +234,9 @@ private lemma howlett_neg_one_eq (m : ℕ) (hm : 2 ≤ m) :
       simp only [hlt', hgt, hij, hji, ↓reduceIte, hno1]
       by_cases hadj : j.val + 1 = i.val ∨ (j.val = 0 ∧ i.val = 2 * m - 1)
       · simp only [hadj, ↓reduceIte]
-        split_ifs <;> first | rfl | (norm_num; try omega) | tauto
+        split_ifs <;> (norm_num; try omega)
       · simp only [hadj, ↓reduceIte]
-        split_ifs <;> first | rfl | (norm_num; try omega) | tauto
+        split_ifs <;> (norm_num; try omega)
 
 private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := by
   have : NeZero (2 * m) := ⟨by omega⟩
@@ -774,7 +778,7 @@ private lemma howlett_neg_five_eq (m : ℕ) (hm : 2 ≤ m) :
       by_cases hadj : i.val + 1 = j.val ∨ (i.val = 0 ∧ j.val = 2 * m - 1)
       · have hadj' : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i.val = 0 ∧ j.val = 2 * m - 1) ∨ (j.val = 0 ∧ i.val = 2 * m - 1) := by tauto
-        split_ifs <;> (norm_num; try omega)
+        split_ifs; norm_num
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i.val = 0 ∧ j.val = 2 * m - 1) ∨ (j.val = 0 ∧ i.val = 2 * m - 1)) := by omega
         split_ifs <;> (norm_num; try omega)
@@ -900,7 +904,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
             split_ifs
             all_goals first | omega | norm_num
           rw [hsum]
-          split_ifs <;> first | (simp only [Fin.ext_iff, Fin.val_zero] at *; omega) | tauto | (norm_num; done)
+          split_ifs <;> first | (simp only [Fin.ext_iff, Fin.val_zero] at *; omega) | tauto | norm_num
         · have hj1_lt : 1 ≤ j.val := by omega
           have hj_lt_last : j.val < 2 * m - 1 := by omega
           have hsum : ∑ i ∈ Finset.Ico 1 (2 * m), g i = if j.val = 1 then -5 else 0 := by
@@ -941,7 +945,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
               split_ifs
               all_goals first | omega | ring
           rw [hsum]
-          split_ifs <;> first | (simp only [Fin.ext_iff, Fin.val_zero] at *; omega) | tauto | (norm_num; done)
+          split_ifs <;> first | (simp only [Fin.ext_iff, Fin.val_zero] at *; omega) | tauto | norm_num
     dsimp only [M1]; rw [← hrow_eq]; exact hfull
   -- Step 2: Add 3 * col 0 to col (2*m - 1)
   let M2 : Matrix (Fin (2 * m)) (Fin (2 * m)) ℝ :=

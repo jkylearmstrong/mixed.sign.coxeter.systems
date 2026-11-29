@@ -2,9 +2,13 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Logic.Relation
-import MixedSignCoxeter.Bipartite
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Logic.Relation
+public import MixedSignCoxeter.Bipartite
+
+@[expose] public section
 
 /-!
 # All principal elements of a tree are conjugate (Theorem 2.58, full statement)

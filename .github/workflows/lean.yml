@@ -26,7 +26,9 @@ jobs:
           key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
       - name: Fetch Mathlib cache
         run: lake exe cache get
-      - name: Build
-        run: lake build
-      - name: Build Mathlib staging library and comparator challenge
-        run: lake build MathlibDraft Challenge Solution
+      - name: Build (fails on any warning)
+        run: lake build --wfail
+      - name: Build Mathlib staging library and comparator solution (fails on any warning)
+        run: lake build --wfail MathlibDraft Solution
+      - name: Build comparator challenge (its statements end in `sorry` by design)
+        run: lake build Challenge

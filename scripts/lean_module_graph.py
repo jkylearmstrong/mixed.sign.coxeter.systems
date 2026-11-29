@@ -96,7 +96,7 @@ VIEWS: list[tuple[str, list[str]]] = [
       "TildeAminusEvenIso"]),
 ]
 
-_IMPORT = re.compile(r"(?m)^import\s+MixedSignCoxeter\.(\w+)\s*$")
+_IMPORT = re.compile(r"(?m)^(?:public\s+)?import\s+MixedSignCoxeter\.(\w+)\s*$")
 
 
 def _format_csv_caption(items: list[tuple[str, str]], limit: int = 4) -> str:

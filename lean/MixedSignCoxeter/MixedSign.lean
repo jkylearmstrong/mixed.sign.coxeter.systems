@@ -2,8 +2,12 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import MixedSignCoxeter.Bipartite
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import MixedSignCoxeter.Bipartite
+
+@[expose] public section
 
 /-!
 # Mixed-Sign Coxeter Systems

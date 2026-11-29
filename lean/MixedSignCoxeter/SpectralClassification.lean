@@ -2,10 +2,14 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Complex.Basic
-import MixedSignCoxeter.SpectralRadius
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Complex.Basic
+public import MixedSignCoxeter.SpectralRadius
+
+@[expose] public section
 
 /-!
 # Spectral classification and interlacing for bipartite Coxeter elements
@@ -70,22 +74,27 @@ def FormIndefinite (B : Matrix ι ι ℝ) : Prop :=
 def HasEigenC (M : Matrix ι ι ℝ) (lam : ℂ) : Prop :=
   ∃ v : ι → ℂ, v ≠ 0 ∧ (M.map (↑) : Matrix ι ι ℂ) *ᵥ v = lam • v
 
+omit [DecidableEq ι] in
 lemma dot_self_nonneg (v : ι → ℝ) : 0 ≤ v ⬝ᵥ v :=
   Finset.sum_nonneg fun i _ => mul_self_nonneg (v i)
 
+omit [DecidableEq ι] in
 lemma dot_self_pos {v : ι → ℝ} (hv : v ≠ 0) : 0 < v ⬝ᵥ v :=
   lt_of_le_of_ne (dot_self_nonneg v) (fun h => hv (dotProduct_self_eq_zero.mp h.symm))
 
+omit [DecidableEq ι] in
 lemma mulVec_map_ofReal (M : Matrix ι ι ℝ) (v : ι → ℝ) :
     (M.map (↑) : Matrix ι ι ℂ) *ᵥ (fun i => (v i : ℂ)) = fun i => ((M *ᵥ v) i : ℂ) := by
   funext i
   simp [mulVec, dotProduct]
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma mulVec_map_ofReal' {κ : Type*} [Fintype κ] (M : Matrix ι κ ℝ) (v : κ → ℝ) :
     (M.map (↑) : Matrix ι κ ℂ) *ᵥ (fun i => (v i : ℂ)) = fun i => ((M *ᵥ v) i : ℂ) := by
   funext i
   simp [mulVec, dotProduct]
 
+omit [DecidableEq ι] in
 lemma hasEigenC_of_real {M : Matrix ι ι ℝ} {lam : ℝ} {v : ι → ℝ} (hv : v ≠ 0)
     (h : M *ᵥ v = lam • v) : HasEigenC M lam := by
   refine ⟨fun i => (v i : ℂ), fun h0 => hv (funext fun i => by
@@ -94,14 +103,17 @@ lemma hasEigenC_of_real {M : Matrix ι ι ℝ} {lam : ℝ} {v : ι → ℝ} (hv 
   funext i
   simp
 
+omit [DecidableEq ι] in
 lemma re_mulVec_map (M : Matrix ι ι ℝ) (x : ι → ℂ) (i : ι) :
     (((M.map (↑) : Matrix ι ι ℂ) *ᵥ x) i).re = (M *ᵥ fun j => (x j).re) i := by
   simp [mulVec, dotProduct, Complex.re_sum]
 
+omit [DecidableEq ι] in
 lemma im_mulVec_map (M : Matrix ι ι ℝ) (x : ι → ℂ) (i : ι) :
     (((M.map (↑) : Matrix ι ι ℂ) *ᵥ x) i).im = (M *ᵥ fun j => (x j).im) i := by
   simp [mulVec, dotProduct, Complex.im_sum]
 
+omit [DecidableEq ι] in
 /-- Real form of a complex eigen-equation `M x = ν x`. -/
 lemma real_parts_of_eigen (M : Matrix ι ι ℝ) (x : ι → ℂ) (ν : ℂ)
     (h : (M.map (↑) : Matrix ι ι ℂ) *ᵥ x = ν • x) :
@@ -115,6 +127,7 @@ lemma real_parts_of_eigen (M : Matrix ι ι ℝ) (x : ι → ℂ) (ν : ℂ)
     rw [← im_mulVec_map, h]
     simp [add_comm]
 
+omit [DecidableEq ι] in
 /-- A real symmetric matrix with a complex eigenvector has a real eigenvalue there: the
 eigenvalue is real and the real or imaginary part is a real eigenvector. -/
 lemma real_eigen_of_complex (M : Matrix ι ι ℝ) (hM : Mᵀ = M) (x : ι → ℂ) (hx : x ≠ 0)
@@ -205,6 +218,7 @@ lemma exists_eigen_neg_of_not_posSemidef (N : Matrix ι ι ℝ) (hN : N.IsHermit
   ext j
   simpa using congr_fun h0 j
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma isHermitian_of_transpose_eq {N : Matrix ι ι ℝ} (h : Nᵀ = N) : N.IsHermitian := by
   rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, h]
 

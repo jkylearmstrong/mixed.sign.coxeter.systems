@@ -2,8 +2,12 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.Polynomial.Reverse
-import MixedSignCoxeter.ReflectionSystem
+module
+
+public import Mathlib.Algebra.Polynomial.Reverse
+public import MixedSignCoxeter.ReflectionSystem
+
+@[expose] public section
 
 /-!
 # Generalized Howlett Theorem (Theorem 1.1)

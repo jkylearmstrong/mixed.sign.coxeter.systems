@@ -2,8 +2,12 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MixedSignCoxeter.ClassicalCoxeterDeletion
-import MixedSignCoxeter.RankTwoRoots
+module
+
+public import MixedSignCoxeter.ClassicalCoxeterDeletion
+public import MixedSignCoxeter.RankTwoRoots
+
+@[expose] public section
 
 /-!
 # Proposition 3.10: positive roots and the length function

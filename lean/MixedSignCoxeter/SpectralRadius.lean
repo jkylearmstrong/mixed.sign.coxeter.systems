@@ -2,11 +2,15 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Order.Interval.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import MixedSignCoxeter.MixedSign
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Order.Interval.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import MixedSignCoxeter.MixedSign
+
+@[expose] public section
 
 /-!
 # Spectral Radius Counterexamples (Chapter 3, Sections 3.3 & 3.4)

@@ -2,11 +2,15 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.Tactic
-import MixedSignCoxeter.RemarksAndClassical
-import MixedSignCoxeter.FiniteReduction
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.Tactic
+public import MixedSignCoxeter.RemarksAndClassical
+public import MixedSignCoxeter.FiniteReduction
+
+@[expose] public section
 
 /-!
 # Isomorphism `W(~A_{-n}) ≅ W(D_{n+1})` for Every Even `n ≥ 2`
@@ -166,7 +170,7 @@ private lemma conjT_apply (m : ℕ) (i c : Fin m) :
   simp only [conjT, altDiag, Matrix.diagonal_mul, Matrix.transpose_apply, Matrix.add_apply,
     Matrix.one_apply, shiftMat, Matrix.of_apply]
 
-private lemma orthRefl_conjT_col_lt (m : ℕ) (_hm : 3 ≤ m) (c : Fin m) (hc : c.val + 1 < m) :
+lemma orthRefl_conjT_col_lt (m : ℕ) (_hm : 3 ≤ m) (c : Fin m) (hc : c.val + 1 < m) :
     orthRefl (fun i => conjT m i c) = orthRefl (dSimpleRoot m c) := by
   have hcol : (fun i => conjT m i c) =
       (if c.val % 2 = 0 then (1 : ℝ) else -1) • dSimpleRoot m c := by
@@ -192,7 +196,7 @@ private lemma orthRefl_conjT_col_lt (m : ℕ) (_hm : 3 ≤ m) (c : Fin m) (hc : 
   · simp [h0]
   · simp [h0, orthRefl_neg]
 
-private lemma conjT_col_last (m : ℕ) (hm : 3 ≤ m) (hodd : Odd m)
+lemma conjT_col_last (m : ℕ) (hm : 3 ≤ m) (hodd : Odd m)
     (c : Fin m) (hc : ¬ c.val + 1 < m) :
     (fun i => conjT m i c) =
       fun i => (if i.val = 0 then (1 : ℝ) else 0) + (if i.val = m - 1 then 1 else 0) := by
@@ -216,7 +220,7 @@ private lemma conjT_col_last (m : ℕ) (hm : 3 ≤ m) (hodd : Odd m)
       simp [hci, hi0, him]
 
 /-- Permutation matrix `permMat σ` with `permMat σ i j = 1` iff `i = σ j`. -/
-private def permMat {m : ℕ} (σ : Equiv.Perm (Fin m)) : Matrix (Fin m) (Fin m) ℝ :=
+def permMat {m : ℕ} (σ : Equiv.Perm (Fin m)) : Matrix (Fin m) (Fin m) ℝ :=
   Matrix.of fun i j => if i = σ j then 1 else 0
 
 private lemma permMat_one {m : ℕ} : permMat (1 : Equiv.Perm (Fin m)) = 1 := by
@@ -267,7 +271,7 @@ private lemma adjSwap_eq_permMat {m : ℕ} (j : Fin m) (hj : j.val + 1 < m) :
           split_ifs at h <;> simp_all
         simp [hrj, hrj1, hrc, hne]
 
-private lemma swap_zero_mem_closure (m : ℕ) (hm : 3 ≤ m)
+lemma swap_zero_mem_closure (m : ℕ) (hm : 3 ≤ m)
     (Tsub : Submonoid (Matrix (Fin m) (Fin m) ℝ))
     (h_adj : ∀ j : Fin m, j.val + 1 < m → orthRefl (dSimpleRoot m j) ∈ Tsub)
     (a : ℕ) (ha : a < m) :
@@ -298,7 +302,7 @@ private lemma swap_zero_mem_closure (m : ℕ) (hm : 3 ≤ m)
       rw [hconj, permMat_mul, permMat_mul]
       exact Tsub.mul_mem (Tsub.mul_mem hadj_mem hih) hadj_mem
 
-private lemma permMat_swap_conj_last (m : ℕ) (hm : 3 ≤ m) :
+lemma permMat_swap_conj_last (m : ℕ) (hm : 3 ≤ m) :
     let σ : Equiv.Perm (Fin m) := Equiv.swap ⟨0, by omega⟩ ⟨m - 2, by omega⟩
     let r_last : Fin m → ℝ := fun i =>
       (if i.val = 0 then 1 else 0) + (if i.val = m - 1 then 1 else 0)
@@ -361,7 +365,7 @@ private lemma permMat_swap_conj_last (m : ℕ) (hm : 3 ≤ m) :
   have hij : (σ i = σ j) = (i = j) := propext σ.injective.eq_iff
   simp only [h_iff_0, h_iff_m1, hij]
 
-private lemma permMat_swap_sq {m : ℕ} (a b : Fin m) :
+lemma permMat_swap_sq {m : ℕ} (a b : Fin m) :
     permMat (Equiv.swap a b) * permMat (Equiv.swap a b) = 1 := by
   rw [← permMat_mul, Equiv.swap_mul_self, permMat_one]
 

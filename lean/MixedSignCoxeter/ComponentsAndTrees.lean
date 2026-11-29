@@ -2,7 +2,11 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MixedSignCoxeter.ReflectionSystem
+module
+
+public import MixedSignCoxeter.ReflectionSystem
+
+@[expose] public section
 
 /-!
 # Disconnected Components (Section 2.5) and Tree Principal Elements (Section 2.6)
@@ -327,7 +331,7 @@ private lemma list_prod_mul_list_prod {k : ℕ} (S : ReflectionSystem n) (comp :
       _ = ((f c).1 * (g c).1) * (rest.map fun c' => (f c').1 * (g c').1).prod := by
           rw [ih hL.2, Matrix.mul_assoc]
 
-private lemma list_prod_mulVec_single {k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k)
+lemma list_prod_mulVec_single {k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k)
     (hsep : ∀ i j : Fin n, comp i ≠ comp j → S.B i j = 0)
     (L : List (Fin k)) (hL : L.Nodup)
     (f : ∀ c : Fin k, W_component S comp c) (j : Fin n) (hj : comp j ∈ L) :
@@ -361,7 +365,7 @@ private lemma list_prod_mulVec_single {k : ℕ} (S : ReflectionSystem n) (comp :
       rw [Matrix.mulVec_mulVec, hcomm, ← Matrix.mulVec_mulVec,
         k_component_fixes_other S comp hsep c (f c).2 hc]
 
-private lemma W_group_eq_wordProd (S : ReflectionSystem n) {M : Matrix (Fin n) (Fin n) ℝ}
+lemma W_group_eq_wordProd (S : ReflectionSystem n) {M : Matrix (Fin n) (Fin n) ℝ}
     (hM : M ∈ W_group S) :
     ∃ w : List (Fin n), M = wordProd S w := by
   induction hM using Submonoid.closure_induction with

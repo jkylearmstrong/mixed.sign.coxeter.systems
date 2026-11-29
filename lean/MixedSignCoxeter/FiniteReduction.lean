@@ -2,9 +2,13 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Logic.Relation
-import Mathlib.Tactic
-import MixedSignCoxeter.ReflectionSystem
+module
+
+public import Mathlib.Logic.Relation
+public import Mathlib.Tactic
+public import MixedSignCoxeter.ReflectionSystem
+
+@[expose] public section
 
 /-!
 # Finite Mixed-Sign Reduction & General Corollary 3.18

@@ -2,9 +2,13 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Data.Fin.VecNotation
-import MixedSignCoxeter.Conjugacy
-import MixedSignCoxeter.MixedSign
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import MixedSignCoxeter.Conjugacy
+public import MixedSignCoxeter.MixedSign
+
+@[expose] public section
 
 /-!
 # Odd Cycles and Failure of the Deletion Property (Chapter 3, Section 3.2)
@@ -30,27 +34,27 @@ namespace MixedSignCoxeter
 
 section DeletionFailure
 
-private def s0Z : Matrix (Fin 3) (Fin 3) ℤ :=
+def s0Z : Matrix (Fin 3) (Fin 3) ℤ :=
   !![-1, -1, -1;
       0,  1,  0;
       0,  0,  1]
 
-private def s1Z : Matrix (Fin 3) (Fin 3) ℤ :=
+def s1Z : Matrix (Fin 3) (Fin 3) ℤ :=
   !![ 1,  0,  0;
      -1, -1, -1;
       0,  0,  1]
 
-private def s2Z : Matrix (Fin 3) (Fin 3) ℤ :=
+def s2Z : Matrix (Fin 3) (Fin 3) ℤ :=
   !![ 1,  0,  0;
       0,  1,  0;
      -1, -1, -1]
 
-private def genZ : Fin 3 → Matrix (Fin 3) (Fin 3) ℤ
+def genZ : Fin 3 → Matrix (Fin 3) (Fin 3) ℤ
   | 0 => s0Z
   | 1 => s1Z
   | 2 => s2Z
 
-private def evalZ (w : List (Fin 3)) : Matrix (Fin 3) (Fin 3) ℤ :=
+def evalZ (w : List (Fin 3)) : Matrix (Fin 3) (Fin 3) ℤ :=
   (w.map genZ).prod
 
 private lemma genZ_cast (i : Fin 3) :

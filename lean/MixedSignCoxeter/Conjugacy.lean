@@ -2,7 +2,11 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MixedSignCoxeter.ReflectionSystem
+module
+
+public import MixedSignCoxeter.ReflectionSystem
+
+@[expose] public section
 
 /-!
 # Conjugate Reflection Systems and Reflection Diagrams (Section 2.3)
@@ -271,7 +275,7 @@ theorem example_2_36_form_conjugate (a b c : ℝ) :
 
 /-! ### Remark 2.35: Diagram Isomorphism Induces Reflection Group Isomorphism -/
 
-private lemma signedPerm_toMatrix_mul_transpose (P : SignedPerm n) :
+lemma signedPerm_toMatrix_mul_transpose (P : SignedPerm n) :
     P.toMatrix * P.toMatrixᵀ = 1 := by
   ext r c
   simp only [Matrix.mul_apply, Matrix.transpose_apply, SignedPerm.toMatrix_apply, Matrix.one_apply]

@@ -4,8 +4,12 @@
   Every classical Coxeter system satisfies the Deletion Property.
 -/
 
-import Mathlib.GroupTheory.Coxeter.Inversion
-import MixedSignCoxeter.CoxeterPresentation
+module
+
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import MixedSignCoxeter.CoxeterPresentation
+
+@[expose] public section
 
 namespace MixedSignCoxeter
 
