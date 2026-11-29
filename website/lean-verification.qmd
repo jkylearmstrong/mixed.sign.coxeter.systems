@@ -79,11 +79,11 @@ lake build
 
 ## Independent Kernel Checking
 
-Every release is re-checked by every kernel bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) and by `lake comparator`, which certifies that the 110 human-readable statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean) are exactly what the library proves:
+Every release is re-checked by every kernel bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) and by `lake comparator`, which certifies that the 112 human-readable statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean) are exactly what the library proves:
 
 ```bash
 cd lean
-lake check --paranoid          # whole closure, all six kernels
+lake check --paranoid          # whole closure, all six kernels (nanoda needs 48+ GB RAM)
 lake comparator --paranoid     # Challenge.lean vs Solution.lean
 ```
 
