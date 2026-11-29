@@ -1,0 +1,250 @@
+---
+title: "Rank 2 by Hand"
+subtitle: "Two reflections, one edge label m, and what the signs change"
+jupyter: python3
+---
+
+Rank 2 is the case you can check on paper, and it is where the classical and mixed
+cases differ most sharply. Everything here is Section 3.1 of the dissertation; the
+Lean proofs are in
+[RankTwo.lean](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean)
+and
+[RankTwoRoots.lean](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean).
+If Coxeter groups are new to you, read [The Idea in Ten Minutes](introduction.qmd) first.
+
+## The set-up
+
+Two nodes with signs $\delta_0, \delta_1 \in \{+, -\}$ and one edge label
+$m \in \{2, 3, \dots, \infty\}$. Write $c = B(e_0, e_1) = -2\cos(\pi/m)$ (and $c = -2$
+for $m = \infty$). Then
+$$
+B = \begin{pmatrix} 2\delta_0 & c \\ c & 2\delta_1 \end{pmatrix}, \qquad
+s_0 = \begin{pmatrix} -1 & -c\,\delta_0 \\ 0 & 1 \end{pmatrix}, \qquad
+s_1 = \begin{pmatrix} 1 & 0 \\ -c\,\delta_1 & -1 \end{pmatrix},
+$$
+and everything about the group is decided by the product $s_0 s_1$, whose trace is
+$$
+\operatorname{tr}(s_0 s_1) = \delta_0\delta_1\, c^2 - 2 .
+$$
+
+## How many sign patterns are there?
+
+**Two, not four.** Only the product $\delta_0\delta_1$ appears above, and that is no
+accident:
+
+- $(-,-)$ is the same as $(+,+)$. The rank-2 graph is bipartite, so flipping both
+  signs gives a conjugate system (Theorem 1.4,
+  [`bipartite_conjugation_theorem`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Bipartite.lean#L69)).
+  Concretely, $B(-,-) = -B'$ where $B'$ is the classical form with $c$ replaced by
+  $-c$; negating the whole form does not change the reflections
+  ([`reflectionMatrix_neg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ReflectionSystem.lean#L64)),
+  and replacing $e_1$ by $-e_1$ turns $-c$ back into $c$.
+- $(-,+)$ is the same as $(+,-)$ for the same reason.
+
+So the two cases are **same signs** (classical) and **opposite signs** (mixed). The
+code below checks the trace formula on $(+,+)$, $(-,-)$ and $(+,-)$; $(-,+)$ is $(+,-)$
+with the two nodes swapped.
+
+```{python}
+import sympy as sp
+from mixed_sign_coxeter import MixedSignCoxeterGraph
+
+rows = []
+for m in [2, 3, 4, 6, sp.oo]:
+    for signs in [("+", "+"), ("-", "-"), ("+", "-")]:
+        g = MixedSignCoxeterGraph.I_2(m, signs=signs)
+        s0, s1 = g.generators()
+        rows.append((str(m), "".join(signs), sp.nsimplify(sp.simplify((s0 * s1).trace())),
+                     g.signature().as_tuple(), round(g.spectral_radius([0, 1]), 5)))
+print(f"{'m':>3}  signs  trace(s0 s1)  signature  rho(s0 s1)")
+for m, s, t, sig, rho in rows:
+    print(f"{m:>3}  {s:>5}  {str(t):>12}  {str(sig):>9}  {rho}")
+```
+
+## What does $m$ mean once the signs are in play?
+
+**Same signs.** $\operatorname{tr}(s_0 s_1) = c^2 - 2 = 2\cos(2\pi/m)$, so $s_0 s_1$ is a
+rotation by $2\pi/m$. Its order is exactly $m$, the group is dihedral of order $2m$,
+and $m$ is the order of $s_0 s_1$, as in every textbook (for $m = \infty$ the trace is
+2 and the group is the infinite dihedral group).
+
+**Opposite signs.** $\operatorname{tr}(s_0 s_1) = -c^2 - 2 = -\bigl(4 + 2\cos(2\pi/m)\bigr)$,
+which is at most $-2$. So $s_0 s_1$ is not a rotation but a hyperbolic "boost": its
+eigenvalues are $-\lambda$ and $-1/\lambda$ with
+$$
+\lambda + \frac{1}{\lambda} = 4 + 2\cos\!\left(\frac{2\pi}{m}\right), \qquad
+\rho(s_0 s_1) = \lambda .
+$$
+Here $m$ no longer counts anything. It fixes the off-diagonal entry $c$, and through
+it the **stretch factor** $\lambda$ of the boost:
+
+| $m$ | 2 | 3 | 4 | 6 | $\infty$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $\lambda$ | $1$ | $\varphi^2 = \tfrac{3+\sqrt5}{2} \approx 2.618$ | $2+\sqrt3 \approx 3.732$ | $\tfrac{5+\sqrt{21}}{2} \approx 4.791$ | $3+2\sqrt2 \approx 5.828$ |
+
+$\lambda$ increases with $m$, from the golden ratio squared at $m = 3$ to the silver
+ratio squared at $m = \infty$. The entries of $(s_0 s_1)^k$ satisfy the linear
+recurrence with characteristic polynomial $x^2 + (2 + c^2)x + 1$: for $m = 3$ these
+are the Fibonacci numbers (Example 3.16), and for general $m$ a "metallic mean"
+sequence (see the
+[full writeup](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/mixed_sign_coxeter.qmd)).
+
+For $m = 3$ the dissertation's own matrices (nodes $(+,-)$, $c = -1$) give
+$$
+(s_0 s_1)^k = (-1)^k \begin{pmatrix} F_{2k+1} & F_{2k} \\ F_{2k} & F_{2k-1} \end{pmatrix},
+\qquad\text{for example}\quad (s_0 s_1)^3 = \begin{pmatrix} -13 & -8 \\ -8 & -5 \end{pmatrix},
+$$
+while classically $(s_0 s_1)^3 = I$
+([`a2_pm_3_fibonacci_powers`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L191)).
+
+```{python}
+g = MixedSignCoxeterGraph.I_2(3, signs=("+", "-"))
+s0, s1 = g.generators()
+print("B =", g.B.tolist())
+print("s0 =", s0.tolist(), "  s1 =", s1.tolist())
+for k in range(1, 5):
+    print(f"(s0 s1)^{k} =", ((s0 * s1) ** k).tolist())
+c0, c1 = MixedSignCoxeterGraph.I_2(3).generators()
+print("classical (s0 s1)^3 =", ((c0 * c1) ** 3).tolist())
+```
+
+## Where does the difference vanish?
+
+Only at $m = 2$. There $c = 0$, the two reflections commute, $s_0 s_1 = -I$, and
+$(s_0 s_1)^2 = 1$ whatever the signs
+([`rank2_pm_order_two_of_zero`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L94)).
+For every $m \ge 3$, including $\infty$, $c \neq 0$ and $s_0 s_1$ has infinite order
+([`rank2_pm_infinite_order`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L147);
+Lemmas 3.14 and 3.17). So:
+
+- **The only finite rank-2 group with opposite signs is the commuting one**,
+  $\{1, s_0, s_1, s_0 s_1\}$ at $m = 2$. For $m \ge 3$ the group is the infinite
+  dihedral group, $\langle s_0, s_1 \mid s_0^2 = s_1^2 = 1\rangle$ (Lemma 3.14).
+- **The form is always indefinite.** $\det B = -(4 + c^2) < 0$
+  ([`det_rank2_pm_neg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L88)),
+  so the signature is $(1, 1, 0)$ for every $m$, including $m = 2$. The dissertation
+  notes this as the first example of a rank-2 hyperbolic reflection system
+  (Remark 3.15).
+
+## Roots: what replaces positivity?
+
+The **roots** are the images $w(e_i)$ of the basis vectors under the group. A root
+is *positive* if all its coordinates are $\ge 0$ and *negative* if all are $\le 0$.
+Classically every root is one or the other, and $w(e_i)$ is positive exactly when
+$\ell(w s_i) > \ell(w)$ (Proposition 3.10,
+[`prop_3_10`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L684)).
+Proposition 3.11 is the rank-2 piece: in an infinite dihedral pair, $(s_i s_j)^k e_i$
+stays positive. Its Lean proof
+([`prop_3_11_general`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean#L181))
+needs $B(e_i, e_i) = B(e_j, e_j)$, which is the same-sign case.
+
+With opposite signs **nothing replaces it: positivity simply fails.** Already one
+reflection produces a root that is neither positive nor negative:
+$$
+s_1(e_0) = e_0 - \frac{2B(e_1, e_0)}{B(e_1, e_1)}\, e_1 = e_0 - e_1 \quad (\text{classically } e_0 + e_1).
+$$
+And the powers of $s_0 s_1$ make the whole vector flip sign at every step: both
+coordinates of $(s_0 s_1)^k e_0 = (-1)^k (F_{2k+1}, F_{2k})$ share a sign, and that
+sign alternates with $k$. This is the "root oscillation" of Proposition 3.12
+([`prop_3_12_root_oscillation`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L381)).
+Along the reduced words $s_1,\ s_0 s_1,\ s_1 s_0 s_1, \dots$, each longer than the
+last, the root $w(e_0)$ is classically always positive, but here it is not positive
+infinitely often:
+
+```{python}
+def kind(v):
+    """p = positive root, n = negative root, x = neither."""
+    if all(x >= 0 for x in v): return "p"
+    if all(x <= 0 for x in v): return "n"
+    return "x"
+
+def alternating(k, a, b):
+    """The reduced word of length k ending in b: ... a b a b."""
+    return [b if (k - 1 - i) % 2 == 0 else a for i in range(k)]
+
+e0 = sp.Matrix([1, 0])
+for label, graph in [("classical A_2[inf](+,+)", MixedSignCoxeterGraph.I_2(sp.oo)),
+                     ("mixed     A_2[3](+,-)  ", g)]:
+    t0, t1 = graph.generators()
+    out = []
+    for k in range(1, 7):
+        w = sp.eye(2)
+        for s in alternating(k, t0, t1):
+            w = w * s
+        v = list(w * e0)
+        out.append(f"{v}:{kind(v)}")
+    print(label, " ".join(out))
+```
+
+(`p` positive, `n` negative, `x` neither.)
+
+## Can I draw it?
+
+Yes. Every element of $W$ preserves $B$, so each root stays on the level set of
+$Q(v) = B(v, v)$ it started on: $Q = 2$ for the orbit of a positive node and $Q = -2$
+for a negative one. Classically $B$ is positive definite and these level sets are
+ellipses; with opposite signs they are hyperbolas, and the roots run off to infinity
+along them, jumping between branches. The picture below plots the coordinates of the
+roots in the basis $e_0, e_1$ for $m = 3$.
+
+```{python}
+#| fig-cap: "Roots of A₂[3]. Left: classical (+,+), six roots on the ellipse Q = 2. Right: mixed (+,−), roots w(e₀) on Q = 2 (solid) and w(e₁) on Q = −2 (dashed)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+def orbit(graph, depth):
+    t = graph.generators()
+    seen, frontier = set(), [sp.Matrix([1, 0]), sp.Matrix([0, 1])]
+    for _ in range(depth):
+        nxt = []
+        for v in frontier:
+            key = tuple(v)
+            if key in seen:
+                continue
+            seen.add(key)
+            nxt += [s * v for s in t]
+        frontier = nxt
+    return [tuple(float(x) for x in key) for key in seen]
+
+classical = MixedSignCoxeterGraph.I_2(3)
+X, Y = np.meshgrid(np.linspace(-7, 7, 600), np.linspace(-7, 7, 600))
+fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
+for ax, graph, title in [(axes[0], classical, "classical A₂[3](+,+)"),
+                         (axes[1], g, "mixed A₂[3](+,−)")]:
+    Bf = np.array(graph.B.tolist(), dtype=float)
+    Q = Bf[0, 0] * X**2 + 2 * Bf[0, 1] * X * Y + Bf[1, 1] * Y**2
+    ax.contour(X, Y, Q, levels=[2], colors="C0", linewidths=1.2)
+    if graph is g:
+        ax.contour(X, Y, Q, levels=[-2], colors="C1", linewidths=1.2, linestyles="--")
+    pts = [p for p in orbit(graph, 8) if max(abs(p[0]), abs(p[1])) <= 7]
+    for x, y in pts:
+        colour = "C2" if x >= 0 and y >= 0 else "C3" if x <= 0 and y <= 0 else "C4"
+        ax.plot(x, y, "o", color=colour, ms=6)
+    ax.axhline(0, color="grey", lw=0.5)
+    ax.axvline(0, color="grey", lw=0.5)
+    ax.set_title(title)
+    ax.set_xlabel("coefficient of e₀")
+    ax.set_ylabel("coefficient of e₁")
+    ax.set_aspect("equal")
+    ax.set_xlim(-7, 7)
+    ax.set_ylim(-7, 7)
+fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=c, label=l)
+                    for c, l in [("C2", "positive"), ("C3", "negative"), ("C4", "neither")]],
+           loc="lower center", ncol=3, frameon=False)
+fig.tight_layout(rect=(0, 0.06, 1, 1))
+plt.show()
+```
+
+To experiment, enter a two-node graph in the [Explorer](explorer.qmd) and change the
+signs.
+
+## Does Question 3.35 get off the ground in rank 2?
+
+No. Rank 2 has only two principal elements, $s_0 s_1$ and $s_1 s_0$, and they are
+conjugate: $s_1 s_0 = s_0 (s_0 s_1) s_0$. So they have the same spectral radius, and
+there is nothing to minimize. More generally, when the graph is a tree all principal
+elements are conjugate (Theorem 2.58,
+[`theorem_2_58_principal_conj_of_isTree`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TreeConjugacy.lean#L397)),
+so the question needs a cycle. The smallest graph where the bipartite principal
+element fails to minimize is the 4-cycle with alternating signs
+([`alternatingSquare_bipartite_not_min`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L186)).

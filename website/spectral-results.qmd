@@ -11,10 +11,6 @@ This page summarizes the main spectral and combinatorial phenomena from the diss
 In classical Coxeter systems, bipartite Coxeter elements always minimize the spectral radius among all principal elements. In the 6-node bipartite mixed-sign graph `example_3_33`, the **bipartite** principal element has a strictly *larger* spectral radius than the linear principal element:
 
 ```{python}
-import sys
-sys.path.insert(0, "../src")
-sys.path.insert(0, "src")
-
 from mixed_sign_coxeter import MixedSignCoxeterGraph
 
 g = MixedSignCoxeterGraph.example_3_33()

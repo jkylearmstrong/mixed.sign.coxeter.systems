@@ -9,10 +9,6 @@ All code blocks below execute directly against `src/mixed_sign_coxeter/` during 
 ## 1. Howlett's Formula (Theorem 1.1)
 
 ```{python}
-import sys
-sys.path.insert(0, "../src")
-sys.path.insert(0, "src")
-
 from mixed_sign_coxeter import MixedSignCoxeterGraph
 
 g = MixedSignCoxeterGraph.A_tilde(2, negative=True)

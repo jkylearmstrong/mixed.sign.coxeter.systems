@@ -25,6 +25,13 @@ This portal accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mix
 :::
 :::
 
+::: {.callout-tip}
+## New here?
+Start with [The Idea in Ten Minutes](introduction.qmd), a plain-language introduction, then
+[Rank 2 by Hand](rank-two.qmd), the case you can check on paper. To play without installing
+anything, open the [in-browser Explorer](explorer.qmd).
+:::
+
 ## Explore the Portal
 
 ::: {.grid}
@@ -76,6 +83,8 @@ Build signed Coxeter graphs, compare linear vs. bipartite principal orderings, i
 :::
 
 ## What Is a Mixed-Sign Coxeter System?
+
+This section is the short version for readers who know Coxeter groups; [The Idea in Ten Minutes](introduction.qmd) starts from scratch.
 
 A classical Coxeter system is realized geometrically by a symmetric bilinear form $B$ with **all positive** diagonal entries ($B_{ii} = 2$) and reflections
 $$s_i(v) = v - \frac{2 B(e_i, v)}{B(e_i, e_i)} e_i.$$
