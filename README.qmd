@@ -75,15 +75,6 @@ The [`lean-verify.yml`](.github/workflows/lean-verify.yml) workflow re-checks ev
 
 A referee needs to read `Challenge.lean` and the definitions it uses, and nothing else. [`docs/review-v0.0.1.md`](docs/review-v0.0.1.md) explains what each check establishes and how to reproduce it.
 
-### Upstreaming to Mathlib
-
-The plan is to upstream the general (classical) results to [mathlib4](https://github.com/leanprover-community/mathlib4) one small, hand-written PR at a time, and to keep the mixed-sign material in this repository on top of that base. [`docs/review-v0.0.1.md` §5](docs/review-v0.0.1.md#5-integration-tips) has the details:
-
-1. First, the bipartite / odd-cycle characterization, which closes a TODO in Mathlib's `SimpleGraph/Bipartite.lean` and adds no new structures.
-2. Then a reflection API built on Mathlib's `Module.reflection`.
-3. Then the exchange/deletion → presentation → geometric representation chain, which closes the TODOs in Mathlib's `Coxeter/Basic.lean`.
-
-Each PR stays under about 300 lines and uses Mathlib's names and imports. Mathlib-style drafts are staged in `lean/MathlibDraft/` (`lake build MathlibDraft`), and each file is deleted from there once it lands. [NUS-Math-Formalization/coxeter](https://github.com/NUS-Math-Formalization/coxeter) is used as a reference only, not as a dependency: it has been dormant since 2024, on Lean 4.7. An earlier batch of 11 mathlib4 PRs (opened from `MathlibDraft`, starting with [mathlib4#46496](https://github.com/leanprover-community/mathlib4/pull/46496)) was closed unmerged on 2026-11-27. The plan above follows the Lean Zulip discussion of that batch.
 
 ## Repository Layout
 
