@@ -24,7 +24,7 @@ and other recommendations (§7).
 | `lean4lean` | same export | **PASS** (430,656 declarations checked) |
 | `con-leche` (`--verified`) | same export | **PASS** (430,659 accepted) |
 | `con-ron` (`--verified`) | same export | **PASS** (430,659 accepted) |
-| `nanoda` 0.4.19 | same export | **NO VERDICT here**: killed for lack of memory (exit 137). It did not reject anything. It needs roughly 30 GB to hold the Mathlib closure; with 15 GB RAM plus 35 GB swap it thrashed (about 20 s of CPU in 25 min) and was stopped. See §2.2. |
+| `nanoda` 0.4.19 | same export | **NO VERDICT** (not run to completion): it committed 48 GB or more of memory for this closure. It was stopped on a 15 GB cloud machine and on a 32 GB laptop, swapping, without having rejected anything. See §2.2. |
 | `lake comparator` (Lean kernel) | this PR's head: 112 dissertation theorems | **PASS**: "Your solution is okay!", exit 0 |
 | `con-leche --compare` (master `4d39834`, built from source) | this PR's head: same challenge | **PASS**: 112 holes justified by the solution, both exports accepted in `--verified` mode |
 | `lake build MathlibDraft` | this PR's head | **PASS** (2,810 jobs) |
@@ -68,7 +68,19 @@ with 4 threads it reached 11 GB in under 2 minutes and was killed; with 1 thread
 reached 13.6 GB and was killed; with 2 threads and 35 GB of swap it held 13.7 GB
 resident plus 16.7 GB swapped and made almost no progress, so it was stopped. This is a
 resource limit of the checker on a 15 GB machine, not a finding about the proofs.
-`.github/workflows/lean-verify.yml` adds 24 GB of swap on the runner for this reason.
+A second attempt ran on a Windows laptop with 32 GB of RAM (31.4 GB usable), using the same
+2.81 GB export of `99c5ef7` and one thread, the lowest memory setting. nanoda committed
+48.3 GB (Windows' peak-commit counter read 65.8 GB) against a 24.1 GB peak working set,
+so Windows paged the excess to disk: after 90.6 minutes of wall time it had used only
+23.9 minutes of CPU, with no output and no rejection. An earlier run on the
+same laptop had reached 69.5 minutes before it was terminated from outside (exit
+`0x40010004`) when the host session restarted. The run was then stopped by decision, so
+**nanoda gives no verdict for v0.0.1**; the earlier estimate here of about 30 GB was too
+low. A machine with 64 GB or more should finish it in about an hour from the same export
+(`lake check --from-export <file> --paranoid`).
+
+`.github/workflows/lean-verify.yml` therefore gates on Lean's own kernel (`lake check`,
+`lake comparator`) and runs the `--paranoid` variants as informational steps.
 
 ### 2.3 `lake comparator` and `con-leche --compare`
 
@@ -314,7 +326,7 @@ double quotes) avoids the `$`/`\v` escaping that corrupted it.
 
 The strongest accurate claim for the next release is now: "all 112 dissertation
 theorems in `lean/Challenge.lean` are certified by `lake comparator --paranoid`
-against the Lean kernel and con-leche, with the full closure accepted by five kernels (six once nanoda is run on a 32 GB machine); the trusted base is Mathlib plus the definitions in
+against the Lean kernel and con-leche, with the full closure accepted by five independent kernels (nanoda, the sixth, needs a 64 GB machine); the trusted base is Mathlib plus the definitions in
 `lean/MixedSignCoxeter/` that those statements mention." A referee then needs to read
 `Challenge.lean` and the definitions it uses, nothing else.
 
