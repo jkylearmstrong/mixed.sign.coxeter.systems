@@ -2,11 +2,15 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Topology.Order.IntermediateValue
-import MixedSignCoxeter.Howlett
+module
+
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Topology.Order.IntermediateValue
+public import MixedSignCoxeter.Howlett
+
+@[expose] public section
 
 /-!
 # Two-Defect Cycles `C_k(+, +, -, ..., -)`
@@ -578,10 +582,10 @@ private lemma howlett_oddTwoDefect_eq (m : ℕ) (hm : 1 ≤ m) (x : ℝ) :
       by_cases hadj : i.val + 1 = j.val ∨ (i = 0 ∧ j.val = 2 * m)
       · have hadj' : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m) := by tauto
-        simp [hadj, hadj']; try tauto
+        simp [hadj, hadj']
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m)) := by tauto
-        simp [hadj, hadj', hno2]; try tauto
+        simp [hadj, hadj', hno2]
     · exact absurd heq hij
     · have hlt' : ¬(i < j) := not_lt_of_gt hgt
       have hji : j ≠ i := Ne.symm hij
@@ -1436,8 +1440,8 @@ private lemma det_evenCycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
   have hM_det : (evenCycleTwoDefectM m d u).det = M.det := by
     rw [← Matrix.det_reindex_self (finCongr h2m) (evenCycleTwoDefectM m d u)]
   rw [hM_det]
-  haveI : NeZero (2 * m - 1) := ⟨by omega⟩
-  haveI : NeZero (2 * m - 2) := ⟨by omega⟩
+  have : NeZero (2 * m - 1) := ⟨by omega⟩
+  have : NeZero (2 * m - 2) := ⟨by omega⟩
   let last : Fin ((2 * m - 1) + 1) := ⟨2 * m - 1, by omega⟩
   have hM_apply : ∀ i j : Fin ((2 * m - 1) + 1), M i j =
       if i.val = j.val then (if i.val = 0 ∨ i.val = 1 then -d else d)

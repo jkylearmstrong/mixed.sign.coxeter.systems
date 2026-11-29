@@ -2,7 +2,11 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MixedSignCoxeter.ReflectionSystem
+module
+
+public import MixedSignCoxeter.ReflectionSystem
+
+@[expose] public section
 
 /-!
 # Odd Cycles with a Single Positive Vertex $C_{2m+1}(-, \dots, -, +)$
@@ -35,7 +39,7 @@ def B_oddCycleSinglePlus (m : ℕ) : Matrix (Fin (2 * m + 1)) (Fin (2 * m + 1)) 
     else 0
 
 /-- `B_oddCycleSinglePlus m` defines a valid `ReflectionSystem (2 * m + 1)`. -/
-def oddCycleSinglePlusSystem (m : ℕ) (hm : 1 ≤ m) : ReflectionSystem (2 * m + 1) where
+def oddCycleSinglePlusSystem (m : ℕ) (_hm : 1 ≤ m) : ReflectionSystem (2 * m + 1) where
   B := B_oddCycleSinglePlus m
   B_symm := by
     ext i j
@@ -383,7 +387,7 @@ private lemma w_mulVec_basisV_lt (m : ℕ) (hm : 1 ≤ m) (j : Fin (2 * m)) (hj 
                 simp only [hrt1, ht1, h2le2, hnot_le2_1, hne_end1, h1_ne_end,
                   ↓reduceIte, Pi.sub_apply]
                 simp only [Pi.single_apply, Fin.ext_iff]
-                split_ifs <;> first | ring | (exfalso; omega)
+                split_ifs <;> ring
             · have ht0 : t = 0 := by omega
               have ht1_eq : t + 1 = 1 := by omega
               have hm0 : m ≠ 0 := by omega

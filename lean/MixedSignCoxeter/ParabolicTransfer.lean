@@ -2,7 +2,11 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MixedSignCoxeter.ClassicalDeletion
+module
+
+public import MixedSignCoxeter.ClassicalDeletion
+
+@[expose] public section
 
 /-!
 # Relations of a nondegenerate subdiagram persist in every larger diagram (Theorem 1.2)

@@ -2,10 +2,14 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Topology.Order.IntermediateValue
-import MixedSignCoxeter.SpectralRadius
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Topology.Order.IntermediateValue
+public import MixedSignCoxeter.SpectralRadius
+
+@[expose] public section
 
 /-!
 # Alternating Square $C_4(+, -, +, -)$: Questions 2.59 & 3.35

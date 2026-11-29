@@ -2,8 +2,12 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.GroupTheory.Coxeter.Basic
-import MixedSignCoxeter.CyclesAndDeletion
+module
+
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import MixedSignCoxeter.CyclesAndDeletion
+
+@[expose] public section
 
 /-!
 # Classical Coxeter Quotients, Deletion Property, and Corollary 1.3

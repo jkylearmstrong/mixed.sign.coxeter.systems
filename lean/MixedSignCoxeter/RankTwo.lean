@@ -2,9 +2,13 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Nat.Fib.Basic
-import MixedSignCoxeter.MixedSign
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Nat.Fib.Basic
+public import MixedSignCoxeter.MixedSign
+
+@[expose] public section
 
 /-!
 # Rank-2 Mixed-Sign Coxeter Systems (Chapter 3, Section 3.1)
@@ -66,8 +70,8 @@ lemma rank2_pm_generators (m : Option ℕ) (hm : ∀ k, m = some k → 2 ≤ k) 
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Γ, rank2Graph, MixedSignCoxeterGraph.toBilinearForm,
-        ReflectionSystem.reflectionMatrix_apply, Sign.toReal, s0PM] <;>
-      ring
+        ReflectionSystem.reflectionMatrix_apply, Sign.toReal, s0PM]
+    all_goals ring
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Γ, rank2Graph, MixedSignCoxeterGraph.toBilinearForm,
@@ -102,8 +106,8 @@ private lemma s0PM_mul_s1PM (c : ℝ) :
     s0PM c * s1PM c = (-1 : ℝ) • negProdPM c := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [s0PM, s1PM, negProdPM, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    ring
+    simp [s0PM, s1PM, negProdPM, Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals ring
 
 private lemma negProdPM_pow_form (c : ℝ) (hc : c ≠ 0) :
     ∀ k : ℕ, 1 ≤ k →
@@ -198,8 +202,8 @@ theorem a2_pm_3_fibonacci_powers (k : ℕ) (hk : 1 ≤ k) :
     · subst hk0
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [negProdPM, Nat.fib_add_two, Nat.fib_one, Nat.fib_zero] <;>
-        norm_num
+        simp [negProdPM, Nat.fib_add_two, Nat.fib_one, Nat.fib_zero]
+      all_goals norm_num
     · have hk1 : 1 ≤ k := Nat.pos_of_ne_zero hk0
       rw [pow_succ, ih hk1]
       have hsub1 : 2 * k - 1 + 1 = 2 * k := by omega
@@ -262,11 +266,12 @@ theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j
       intro x
       by_cases hxi : x = i
       · rw [hxi]
-        by_cases hri : r = i <;> simp [hri, hne, hBii] <;> ring
+        by_cases hri : r = i <;> simp [hri, hne, hBii]
+        all_goals ring
       · by_cases hxj : x = j
         · rw [hxj]
           by_cases hrj : r = j <;> by_cases hri : r = i <;>
-            simp [hrj, hri, hne, Ne.symm hne, hBii, hc_def] <;> ring
+            simp [hrj, hri, hne, Ne.symm hne, hBii, hc_def]
         · by_cases hrx : r = x <;> by_cases hri : r = i <;>
             simp [hrx, hri, hxi, hxj]
     rw [Finset.sum_congr rfl fun x _ => hsplit x, Finset.sum_sub_distrib]
@@ -310,10 +315,12 @@ theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j
       by_cases hxi : x = i
       · rw [hxi]
         by_cases hri : r = i <;> by_cases hrj : r = j <;>
-          simp [hri, hrj, hne, Ne.symm hne, hBjj, hBji] <;> ring
+          simp [hri, hrj, hne, Ne.symm hne, hBjj, hBji]
+        all_goals ring
       · by_cases hxj : x = j
         · rw [hxj]
-          by_cases hrj : r = j <;> simp [hrj, Ne.symm hne, hBjj] <;> ring
+          by_cases hrj : r = j <;> simp [hrj, Ne.symm hne, hBjj]
+          all_goals ring
         · by_cases hrx : r = x <;> by_cases hrj : r = j <;>
             simp [hrx, hrj, hxi, hxj]
     rw [Finset.sum_congr rfl fun x _ => hsplit x, Finset.sum_sub_distrib]

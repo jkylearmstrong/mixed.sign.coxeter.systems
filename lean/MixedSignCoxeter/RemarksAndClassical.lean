@@ -2,12 +2,16 @@
 Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Tactic
-import MixedSignCoxeter.CyclesAndDeletion
-import MixedSignCoxeter.SpectralRadius
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Tactic
+public import MixedSignCoxeter.CyclesAndDeletion
+public import MixedSignCoxeter.SpectralRadius
+
+@[expose] public section
 
 /-!
 # Dissertation Remarks 3.23, 3.26, and 3.30
@@ -34,28 +38,28 @@ namespace MixedSignCoxeter
 
 section Remark323
 
-private def s0Z' : Matrix (Fin 3) (Fin 3) ℤ :=
+def s0Z' : Matrix (Fin 3) (Fin 3) ℤ :=
   !![-1, -1, -1;
       0,  1,  0;
       0,  0,  1]
 
-private def s1Z' : Matrix (Fin 3) (Fin 3) ℤ :=
+def s1Z' : Matrix (Fin 3) (Fin 3) ℤ :=
   !![ 1,  0,  0;
      -1, -1, -1;
       0,  0,  1]
 
-private def s2Z' : Matrix (Fin 3) (Fin 3) ℤ :=
+def s2Z' : Matrix (Fin 3) (Fin 3) ℤ :=
   !![ 1,  0,  0;
       0,  1,  0;
      -1, -1, -1]
 
-private def rowVec4 : Fin 4 → (Fin 3 → ℤ)
+def rowVec4 : Fin 4 → (Fin 3 → ℤ)
   | 0 => ![1, 0, 0]
   | 1 => ![0, 1, 0]
   | 2 => ![0, 0, 1]
   | 3 => ![-1, -1, -1]
 
-private def perm4Mat (σ : Equiv.Perm (Fin 4)) : Matrix (Fin 3) (Fin 3) ℤ :=
+def perm4Mat (σ : Equiv.Perm (Fin 4)) : Matrix (Fin 3) (Fin 3) ℤ :=
   Matrix.of fun i j => rowVec4 (σ⁻¹ ⟨i.val, by omega⟩) j
 
 private lemma perm4Mat_swap03 : perm4Mat (Equiv.swap 0 3) = s0Z' := by
@@ -67,7 +71,7 @@ private lemma perm4Mat_swap13 : perm4Mat (Equiv.swap 1 3) = s1Z' := by
 private lemma perm4Mat_swap23 : perm4Mat (Equiv.swap 2 3) = s2Z' := by
   ext i j; fin_cases i <;> fin_cases j <;> decide
 
-private lemma perm4Mat_one : perm4Mat 1 = 1 := by
+lemma perm4Mat_one : perm4Mat 1 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> decide
 
 private lemma perm4Mat_mul_rowVec4 (σ : Equiv.Perm (Fin 4)) (a : Fin 4) :
@@ -88,7 +92,7 @@ private lemma perm4Mat_mul_rowVec4 (σ : Equiv.Perm (Fin 4)) (a : Fin 4) :
       rowVec4 (σ⁻¹ 3) j
     linarith
 
-private lemma perm4Mat_mul (σ τ : Equiv.Perm (Fin 4)) :
+lemma perm4Mat_mul (σ τ : Equiv.Perm (Fin 4)) :
     perm4Mat (σ * τ) = perm4Mat σ * perm4Mat τ := by
   ext i j
   have h := congr_fun (perm4Mat_mul_rowVec4 τ (σ⁻¹ ⟨i.val, by omega⟩)) j
@@ -101,7 +105,7 @@ private lemma rowVec4_injective : Function.Injective rowVec4 := by
   intro a b h
   fin_cases a <;> fin_cases b <;> first | rfl | exact absurd h (by decide)
 
-private lemma perm4Mat_injective : Function.Injective perm4Mat := by
+lemma perm4Mat_injective : Function.Injective perm4Mat := by
   intro σ τ h
   have hinj : ∀ i : Fin 3, σ⁻¹ ⟨i.val, by omega⟩ = τ⁻¹ ⟨i.val, by omega⟩ := fun i =>
     rowVec4_injective (funext fun j => congr_fun (congr_fun h i) j)
@@ -137,7 +141,7 @@ def perm4MonoidHom : Equiv.Perm (Fin 4) →* Matrix (Fin 3) (Fin 3) ℤ where
 def W_tildeAminus2Z : Submonoid (Matrix (Fin 3) (Fin 3) ℤ) :=
   Submonoid.closure {s0Z', s1Z', s2Z'}
 
-private lemma s0Z'_mem : s0Z' ∈ W_tildeAminus2Z := Submonoid.subset_closure (by simp)
+lemma s0Z'_mem : s0Z' ∈ W_tildeAminus2Z := Submonoid.subset_closure (by simp)
 private lemma s1Z'_mem : s1Z' ∈ W_tildeAminus2Z := Submonoid.subset_closure (by simp)
 private lemma s2Z'_mem : s2Z' ∈ W_tildeAminus2Z := Submonoid.subset_closure (by simp)
 
@@ -161,7 +165,7 @@ private lemma perm4Mat_swap_mem_W (a b : Fin 4) :
   · convert s2Z'_mem; ext i j; fin_cases i <;> fin_cases j <;> decide
   · convert Submonoid.one_mem W_tildeAminus2Z; ext i j; fin_cases i <;> fin_cases j <;> decide
 
-private lemma perm4Mat_mem_W (σ : Equiv.Perm (Fin 4)) : perm4Mat σ ∈ W_tildeAminus2Z := by
+lemma perm4Mat_mem_W (σ : Equiv.Perm (Fin 4)) : perm4Mat σ ∈ W_tildeAminus2Z := by
   induction σ using Equiv.Perm.swap_induction_on with
   | one => rw [perm4Mat_one]; exact Submonoid.one_mem _
   | swap_mul σ x y _ ih =>
@@ -447,25 +451,25 @@ private def rem330_A3 : Matrix (Fin 3) (Fin 3) ℤ :=
   !![1, 0, 0; -1, 1, 0; 0, -1, 1] * !![-2, 1, 0; 0, 2, 1; 0, 0, 2]
 -- Wait: let's use the exact integer principal elements via `reflectionMatrix` on `MixedSignCoxeterGraph.A_n`!
 
-private def sA2 (i : Fin 2) : Matrix (Fin 2) (Fin 2) ℤ :=
+def sA2 (i : Fin 2) : Matrix (Fin 2) (Fin 2) ℤ :=
   match i with
   | 0 => !![-1, 1; 0, 1]
   | 1 => !![1, 0; -1, -1]
 
-private def sA3 (i : Fin 3) : Matrix (Fin 3) (Fin 3) ℤ :=
+def sA3 (i : Fin 3) : Matrix (Fin 3) (Fin 3) ℤ :=
   match i with
   | 0 => !![-1, -1, 0; 0, 1, 0; 0, 0, 1]
   | 1 => !![1, 0, 0; 1, -1, 1; 0, 0, 1]
   | 2 => !![1, 0, 0; 0, 1, 0; 0, 1, -1]
 
-private def sA4 (i : Fin 4) : Matrix (Fin 4) (Fin 4) ℤ :=
+def sA4 (i : Fin 4) : Matrix (Fin 4) (Fin 4) ℤ :=
   match i with
   | 0 => !![-1, -1, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1]
   | 1 => !![1, 0, 0, 0; 1, -1, 1, 0; 0, 0, 1, 0; 0, 0, 0, 1]
   | 2 => !![1, 0, 0, 0; 0, 1, 0, 0; 0, 1, -1, 1; 0, 0, 0, 1]
   | 3 => !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 1, -1]
 
-private def sA5 (i : Fin 5) : Matrix (Fin 5) (Fin 5) ℤ :=
+def sA5 (i : Fin 5) : Matrix (Fin 5) (Fin 5) ℤ :=
   match i with
   | 0 => !![-1, -1, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
   | 1 => !![1, 0, 0, 0, 0; 1, -1, 1, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 0, 1]
@@ -473,10 +477,10 @@ private def sA5 (i : Fin 5) : Matrix (Fin 5) (Fin 5) ℤ :=
   | 3 => !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 1, -1, 1; 0, 0, 0, 0, 1]
   | 4 => !![1, 0, 0, 0, 0; 0, 1, 0, 0, 0; 0, 0, 1, 0, 0; 0, 0, 0, 1, 0; 0, 0, 0, 1, -1]
 
-private def wA2Z : Matrix (Fin 2) (Fin 2) ℤ := sA2 0 * sA2 1
-private def wA3Z : Matrix (Fin 3) (Fin 3) ℤ := sA3 0 * sA3 1 * sA3 2
-private def wA4Z : Matrix (Fin 4) (Fin 4) ℤ := sA4 0 * sA4 1 * sA4 2 * sA4 3
-private def wA5Z : Matrix (Fin 5) (Fin 5) ℤ := sA5 0 * sA5 1 * sA5 2 * sA5 3 * sA5 4
+def wA2Z : Matrix (Fin 2) (Fin 2) ℤ := sA2 0 * sA2 1
+def wA3Z : Matrix (Fin 3) (Fin 3) ℤ := sA3 0 * sA3 1 * sA3 2
+def wA4Z : Matrix (Fin 4) (Fin 4) ℤ := sA4 0 * sA4 1 * sA4 2 * sA4 3
+def wA5Z : Matrix (Fin 5) (Fin 5) ℤ := sA5 0 * sA5 1 * sA5 2 * sA5 3 * sA5 4
 
 theorem wA2Z_annihilated : wA2Z ^ 2 + 3 • wA2Z + 1 = 0 := by decide
 theorem wA3Z_annihilated : (wA3Z + 1) ^ 3 = 0 := by decide

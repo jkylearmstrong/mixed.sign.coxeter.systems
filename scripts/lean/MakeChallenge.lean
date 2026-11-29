@@ -56,6 +56,9 @@ run_cmd do
       if found.isSome then break
       let txt ← liftTermElabM <| withOptions (withPP opts) do
         return toString (← ppExpr ci.type)
+      -- Auxiliary declarations (`foo._proof_1`) are not a stable, readable vocabulary.
+      if ["._proof_", ".match_", "._aux"].any (fun aux => (txt.splitOn aux).length > 1) then
+        continue
       match Parser.runParserCategory env `term txt with
       | .error _ => continue
       | .ok stx =>
