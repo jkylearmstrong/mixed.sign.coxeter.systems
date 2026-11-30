@@ -300,7 +300,9 @@ private lemma w_mulVec_altVec (m : ℕ) (hm : 1 ≤ m) :
             simp only [hcur, hprev, ↓reduceIte, altVec]
             have ht1 : t = (t - 1) + 1 := by omega
             have hp1 : (-1 : ℝ) ^ t = -((-1 : ℝ) ^ (t - 1)) := by
-              conv_lhs => rw [ht1, pow_succ]; ring
+              have h := pow_succ (-1 : ℝ) (t - 1)
+              rw [← ht1] at h
+              rw [h]; ring
             have hp2 : (-1 : ℝ) ^ (t + 1) = -((-1 : ℝ) ^ t) := by
               rw [pow_succ]; ring
             linarith
