@@ -4,6 +4,29 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
+## v0.0.5 (2026-11-30)
+
+- Lean (`CosineGraph`): the all-plus rank-3 path with real edge cosines is positive
+  definite exactly when `c₀₁² + c₁₂² < 1`, degenerate on the circle and indefinite outside
+  it, with exact signatures `(3, 0, 0)`, `(2, 0, 1)`, `(2, 1, 0)`
+  (`allPlusPath_isPosDef_iff`, `allPlusPath_signature_of_lt/eq/gt`).
+- Lean: mixed-sign rigidity is a rank-3 fact. `rank4_mixed_signature_not_rigid`: the
+  rank-4 path `(+, +, +, −)` has signature `(3, 1, 0)` at cosines `(1/10, 1/10, 1/10)` and
+  `(2, 2, 0)` at `(9/10, 9/10, 1/10)`.
+- New general spectral lemmas for any reflection system: a plane on which `B` is positive
+  definite gives two positive eigenvalues (`two_le_posEigenCount_of_plane`), positive
+  definite forms have positive eigenvalues, and the sign of `det B` gives the parity of the
+  number of negative eigenvalues.
+- New registry entry `cosine_rank3_signatures` (19 entries). The comparator challenge grows
+  from 120 to 132 theorems (none removed); still 28 Lean modules.
+- Python: `path3_cosine_signature(c1, c2)`.
+- New portal page "Rank 3 with Real Cosines" (the path disk, the triangle angle-sum rule,
+  rank-3 rigidity and the rank-4 counterexample, all computed at build time).
+- Fixed: the "Real Edge Labels" page was in the navbar but missing from the site's render
+  list, so it was never published. A test now checks every navbar page is rendered.
+- The dissertation audit page no longer says Appendix B is verified in Lean: the `A_n` sign
+  tables, the Appendix A catalog completeness and `|W(Ã₋₄)| = 1920` are Python only.
+
 ## v0.0.4 (2026-11-30)
 
 - New Lean module `PrincipalSpectra`: Theorem 3.34, Question 3.35 and Remark 3.30 are

@@ -121,7 +121,19 @@
     "Challenge.ReflectionSystem__principalElement_bipartiteSignFlip",
     "Challenge.MixedSignCoxeter__evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one",
     "Challenge.MixedSignCoxeter__theorem_1_6_tildeAminus_odd_infinite",
-    "Challenge.ReflectionSystem__finite_connected_isDefinite"
+    "Challenge.ReflectionSystem__finite_connected_isDefinite",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank3_mixed_signature",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank3_mixed_signature_degenerate",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank3_det_eq_zero_iff",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_isPosDef_iff",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_isPosSemidefDegenerate_iff",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_isIndefinite_iff",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_signature_of_lt",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_signature_of_eq",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_signature_of_gt",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4Small_signature",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4Large_signature",
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4_mixed_signature_not_rigid"
   ],
   "definition_names": [],
   "permitted_axioms": [

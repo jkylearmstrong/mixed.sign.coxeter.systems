@@ -1,0 +1,262 @@
+---
+title: "Rank 3 with Real Cosines"
+subtitle: "The path and the triangle with any edge cosines in [-1, 1], and where mixed signs stop being rigid"
+jupyter: python3
+---
+
+[Rank 2 by Hand](rank-two.qmd) does one edge. This page does three nodes, with the edge
+labels replaced by arbitrary edge cosines $c \in [-1, 1]$, so the whole parameter space
+can be drawn. Everything here goes through `CosineCoxeterGraph`
+(Lean: [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean)),
+and every number on the page is computed when the site is built.
+
+::: {.callout-note}
+## Positive definite is not "finite group"
+
+With real cosines, "positive definite" is a statement about the form $B$ only. The
+reflections generate the finite Coxeter group with those labels only when every cosine
+is $\cos(\pi/m)$ for a whole number $m$. At an irrational label such as
+$m = 2\sqrt{2}$ the form can be positive definite while the group is infinite, and at a
+rational non-integer label such as $m = 5/2$ the group is finite but is not the Coxeter
+group with that label. This page says "positive definite", "degenerate" and
+"indefinite" for the form, and keeps "finite" for whole-number labels.
+:::
+
+## The set-up
+
+Three nodes with signs $\delta_0, \delta_1, \delta_2 \in \{+1, -1\}$ and cosines $c_1$ on
+edge $(0, 1)$, $c_2$ on $(1, 2)$ and $c_3$ on $(0, 2)$:
+$$
+B = \begin{pmatrix}
+2\delta_0 & -2c_1 & -2c_3 \\
+-2c_1 & 2\delta_1 & -2c_2 \\
+-2c_3 & -2c_2 & 2\delta_2
+\end{pmatrix}.
+$$
+The path is the case $c_3 = 0$; the triangle has all three cosines nonzero. A
+classical label $m$ is $c = \cos(\pi/m) \in [0, 1]$; negative cosines are allowed too.
+The determinant of every such graph is
+$$
+\det B = 8\,\bigl(\delta_0\delta_1\delta_2 - \delta_0 c_2^2 - \delta_1 c_3^2
+  - \delta_2 c_1^2 - 2 c_1 c_2 c_3\bigr),
+$$
+which is [`rank3_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L362)
+in Lean and `rank3_det` in Python.
+
+```{python}
+#| echo: false
+import numpy as np
+import sympy as sp
+from IPython.display import Markdown
+
+from mixed_sign_coxeter.cosine_graph import CosineCoxeterGraph, rank3_det
+
+d0, d1, d2, c1, c2, c3 = sp.symbols("d0 d1 d2 c1 c2 c3")
+B = sp.Matrix([[2 * d0, -2 * c1, -2 * c3], [-2 * c1, 2 * d1, -2 * c2], [-2 * c3, -2 * c2, 2 * d2]])
+formula = 8 * (d0 * d1 * d2 - d0 * c2**2 - d1 * c3**2 - d2 * c1**2 - 2 * c1 * c2 * c3)
+assert sp.expand(B.det() - formula) == 0
+
+
+def sig(signs, cos):
+    """Signature tuple of the cosine graph (exact for rational/cosine inputs)."""
+    return CosineCoxeterGraph(signs, cos).signature().as_tuple()
+
+
+def fmt(x, nd=3):
+    return f"{float(x):.{nd}f}".rstrip("0").rstrip(".")
+
+
+Markdown("Symbolic check: $\\det B$ expands to the formula above (sympy).")
+```
+
+## The all-plus path: a disk
+
+For the path ($c_3 = 0$) with all signs $+$, the leading minors are $2$ and
+$4(1 - c_1^2) \ge 0$, so the signature is decided by
+$\det B = 8(1 - c_1^2 - c_2^2)$:
+
+- **positive definite**, signature $(3, 0, 0)$, when $c_1^2 + c_2^2 < 1$;
+- **degenerate**, signature $(2, 0, 1)$, on the circle $c_1^2 + c_2^2 = 1$;
+- **indefinite**, signature $(2, 1, 0)$, outside it.
+
+In Lean these are [`allPlusPath_isPosDef_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L836),
+[`allPlusPath_isPosSemidefDegenerate_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L867) and
+[`allPlusPath_isIndefinite_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L887) (in the repository's own terms: positive definite,
+positive semidefinite and degenerate, indefinite), and the signatures are
+[`allPlusPath_signature_of_lt`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L912),
+[`allPlusPath_signature_of_eq`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L930) and
+[`allPlusPath_signature_of_gt`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L953). Python:
+`path3_cosine_signature(c1, c2)`.
+
+Writing $c_1 = 2x - 1$, $c_2 = 2y - 1$ for $x, y \in [0, 1]$ turns the square of cosines
+into the unit square, and the positive-definite region into the inscribed disk
+$(x - \tfrac12)^2 + (y - \tfrac12)^2 < \tfrac14$. The Coxeter element $s_0 s_1 s_2$
+preserves $B$, so inside the disk all of its eigenvalues lie on the unit circle; outside,
+its spectral radius $\rho$ is greater than $1$.
+
+```{python}
+#| label: fig-path-disk
+#| fig-cap: "All-plus rank-3 path over the cosine square (c1, c2) = (2x - 1, 2y - 1). Blue: B positive definite. The circle is the degenerate locus. Dots: the classical groups A3, B3, H3 (labels m = 3, 4, 5 on the first edge, 3 on the second)."
+import matplotlib.pyplot as plt
+
+N = 400
+t = (np.arange(N) + 0.5) / N
+X, Y = np.meshgrid(t, t)
+pd = (2 * X - 1) ** 2 + (2 * Y - 1) ** 2 < 1
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
+ax.imshow(pd, origin="lower", extent=(0, 1, 0, 1), cmap="Blues", vmin=0, vmax=1.6,
+          interpolation="nearest")
+th = np.linspace(0, 2 * np.pi, 400)
+ax.plot(0.5 + 0.5 * np.cos(th), 0.5 + 0.5 * np.sin(th), color="#333", lw=1)
+for name, m in [("A3", 3), ("B3", 4), ("H3", 5)]:
+    x = (1 + np.cos(np.pi / m)) / 2
+    ax.plot(x, 0.75, "o", color="#d62728")
+    ax.annotate(name, (x, 0.75), textcoords="offset points", xytext=(-6, 8))
+ax.set_xlabel("x  (c1 = 2x - 1)")
+ax.set_ylabel("y  (c2 = 2y - 1)")
+ax.set_aspect("equal")
+plt.show()
+```
+
+```{python}
+#| echo: false
+rows = [
+    ("centre", None, 0, 0),
+    ("$A_3$", None, sp.cos(sp.pi / 3), sp.cos(sp.pi / 3)),
+    ("$B_3$", None, sp.cos(sp.pi / 4), sp.cos(sp.pi / 3)),
+    ("$H_3$", None, sp.cos(sp.pi / 5), sp.cos(sp.pi / 3)),
+    ("side midpoint", None, 0, -1),
+    ("corner", None, -1, -1),
+    ("near the corner", None, -sp.Rational(4, 5), -sp.Rational(4, 5)),
+]
+lines = ["| point | $(c_1, c_2)$ | $\\det B$ | signature | $\\rho(s_0 s_1 s_2)$ |",
+         "|---|---|---|---|---|"]
+for name, _, a, b in rows:
+    g = CosineCoxeterGraph([1, 1, 1], {(0, 1): a, (1, 2): b})
+    lines.append(f"| {name} | ({fmt(a)}, {fmt(b)}) | {fmt(g.B.det())} | "
+                 f"{g.signature().as_tuple()} | {fmt(g.spectral_radius())} |")
+Markdown("\n".join(lines))
+```
+
+The centre is $B = 2I$: three commuting reflections, the group $(\mathbb Z/2)^3$. The side
+midpoint is degenerate and splits as $A_1 \times \widetilde A_1$. At the corner both
+cosines are $-1$, and $\rho = 3 + 2\sqrt2$.
+
+## The all-plus triangle: the angle-sum rule
+
+With all three cosines nonzero and all signs $+$, positive definiteness is
+$c_1^2 + c_2^2 + c_3^2 + 2c_1c_2c_3 < 1$ (the term is $-2c_1c_2c_3$ in $\det B$ and
+$+2c_1c_2c_3$ in the inequality). With classical cosines $c_i = \cos(\pi/m_i)$ this is
+exactly the triangle-group rule $1/m_1 + 1/m_2 + 1/m_3 > 1$:
+
+```{python}
+#| echo: false
+lines = ["| $(m_1, m_2, m_3)$ | $\\sum 1/m_i$ | $\\det B$ | signature | type |",
+         "|---|---|---|---|---|"]
+for ms in [(2, 3, 3), (2, 3, 4), (2, 3, 5), (2, 3, 6), (2, 4, 4), (3, 3, 3), (2, 3, 7)]:
+    cs = [sp.cos(sp.pi / m) for m in ms]
+    g = CosineCoxeterGraph([1, 1, 1], {(0, 1): cs[0], (1, 2): cs[1], (0, 2): cs[2]})
+    s = g.signature().as_tuple()
+    kind = {(3, 0, 0): "spherical (finite)", (2, 0, 1): "affine",
+            (2, 1, 0): "hyperbolic"}[s]
+    lines.append(f"| {ms} | {fmt(sum(sp.Rational(1, m) for m in ms))} | "
+                 f"{fmt(rank3_det(g))} | {s} | {kind} |")
+Markdown("\n".join(lines))
+```
+
+Here the labels are whole numbers, so "spherical" does mean a finite group. $(2, 3, 7)$ is
+the first hyperbolic triangle group. The surface $c_1^2 + c_2^2 + c_3^2 + 2c_1c_2c_3 = 1$
+pinches at the four points with $c_1c_2c_3 = -1$, where $B$ has rank $1$.
+
+## Mixed signs in rank 3: the signature is fixed
+
+Once the signs are mixed, the cosines cannot change the signature (except on a small
+degenerate set). For the triangle, the determinant factors as a sum of squares:
+
+- one minus, $(+, +, -)$:
+  $\det B / 8 = -(1 - c_1^2)(1 + c_3^2) - (c_2 + c_1c_3)^2 \le 0$;
+- two minuses, $(+, -, -)$:
+  $\det B / 8 = (1 - c_2^2)(1 + c_3^2) + (c_1 - c_2c_3)^2 \ge 0$.
+
+So $\det B$ never crosses $0$. The two equal-sign nodes form a $2 \times 2$ block
+$2\delta\begin{pmatrix}1 & -c\\ -c & 1\end{pmatrix}$, which is semidefinite for every
+$|c| \le 1$, so interlacing pins two eigenvalues to that sign, and the sign of
+$\det B$ pins the third. The Lean theorems cover every rank-3 cosine graph at once,
+path or triangle:
+
+- [`rank3_signProd_mul_det_nonneg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L385):
+  $\delta_0\delta_1\delta_2 \cdot \det B \ge 0$;
+- [`rank3_det_eq_zero_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L417):
+  $\det B = 0$ exactly when the edge between the two equal-sign nodes $i, j$ has
+  $c_{ij} = \pm 1$ and $c_{jk} = -\delta\, c_{ij} c_{ik}$;
+- [`rank3_mixed_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L544)
+  and [`rank3_mixed_signature_degenerate`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L580):
+  the signature is $(\#{+}, \#{-}, 0)$ off that set and $(1, 1, 1)$ on it.
+
+On the path the degenerate set is two points; on the triangle it is two line segments
+on the faces of the cube. For example, for $(+, +, -)$ it is
+$\{c_1 = 1,\ c_2 = -c_3\} \cup \{c_1 = -1,\ c_2 = c_3\}$.
+
+```{python}
+#| echo: false
+g = np.linspace(-1, 1, 21)
+lines = ["| signs | signatures seen on a $21^3$ grid of $(c_1, c_2, c_3)$ |", "|---|---|"]
+for signs in [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)]:
+    seen = set()
+    for a in g:
+        for b in g:
+            for c in g:
+                M = np.array([[2 * signs[0], -2 * a, -2 * c], [-2 * a, 2 * signs[1], -2 * b],
+                              [-2 * c, -2 * b, 2 * signs[2]]])
+                e = np.linalg.eigvalsh(M)
+                seen.add((int((e > 1e-9).sum()), int((e < -1e-9).sum()),
+                          int((abs(e) <= 1e-9).sum())))
+    pretty = ", ".join(str(s) for s in sorted(seen, reverse=True))
+    label = "(" + ", ".join("+" if s > 0 else "-" for s in signs) + ")"
+    lines.append(f"| ${label}$ | {pretty} |")
+Markdown("\n".join(lines))
+```
+
+Only the all-plus pattern has genuine positive-definite, degenerate and indefinite
+regions. Each mixed pattern shows its one generic signature plus $(1, 1, 1)$ on the
+degenerate lines.
+
+## Rank 4 and up: the rigidity stops
+
+The argument above uses the fact that in rank 3 the equal-sign part has at most two
+nodes, and a two-node part cannot change type. With four nodes it can. For a path with
+all signs $+$ and cosines $c_1, \dots, c_{n-1}$, the leading minors satisfy
+$D_k = 2D_{k-1} - 4c_{k-1}^2 D_{k-2}$ ($D_0 = 1$, $D_1 = 2$), so in rank 4
+$$
+\det B = 16\,(1 - c_1^2 - c_2^2 - c_3^2 + c_1^2c_3^2),
+$$
+and an all-plus $A_3$-shaped part can go indefinite by itself. So the mixed path
+$(+, +, +, -)$ changes signature as its cosines move:
+
+```{python}
+#| echo: false
+lines = ["| signs | $(c_1, c_2, c_3)$ | signature |", "|---|---|---|"]
+for cos in [(sp.Rational(1, 10),) * 3, (sp.Rational(9, 10), sp.Rational(9, 10), sp.Rational(1, 10))]:
+    s = sig([1, 1, 1, -1], {(0, 1): cos[0], (1, 2): cos[1], (2, 3): cos[2]})
+    lines.append(f"| $(+, +, +, -)$ | ({', '.join(fmt(c) for c in cos)}) | {s} |")
+Markdown("\n".join(lines))
+```
+
+At $(0.9, 0.9)$ the first three nodes have $c_1^2 + c_2^2 > 1$, so that all-plus path is
+already indefinite, and the fourth node adds another negative direction. The rank-3
+rigidity is a rank-3 fact, not a general property of mixed signs.
+
+Both signatures are proved in Lean ([`rank4Small_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L1007),
+[`rank4Large_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L1028)), and
+[`rank4_mixed_signature_not_rigid`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L1048) packages them: two
+nondegenerate cosine graphs with the same signs $(+, +, +, -)$ and different signatures.
+The proof needs no numerical eigenvalues. At $(1/10, 1/10, 1/10)$ the plane spanned by
+$e_0$ and $e_2$ is positive definite, which forces two positive eigenvalues, and
+$\det B = -9899/625 < 0$ makes the number of negative eigenvalues odd, so it is $1$. At
+$(9/10, 9/10, 1/10)$, $\det B = 6181/625 > 0$ makes that number even, and the nodes $e_0$
+(positive) and $e_3$ (negative) give at least one eigenvalue of each sign, so it is $2$.
+
+## The labels reading
+
+If the edge labels $m$ themselves (rather than the cosines) run over an interval, the
+picture is a pattern of bands instead of a disk; see [Real Edge Labels](label-bands.qmd).

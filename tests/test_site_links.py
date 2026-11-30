@@ -48,3 +48,14 @@ def test_checks_pages_in_subfolders(tmp_path: Path):
     (site / "index.html").write_text('<a href="sub/page.html">p</a>', encoding="utf-8")
     (site / "sub" / "page.html").write_text('<a href="gone.html">g</a>', encoding="utf-8")
     assert links.broken_links(site) == ["sub/page.html: gone.html does not exist"]
+
+
+def test_every_navbar_page_is_rendered():
+    """_quarto.yml has an explicit render list; a navbar page missing from it 404s."""
+    import re
+
+    config = (ROOT / "website" / "_quarto.yml").read_text(encoding="utf-8")
+    render_block = config.split("render:", 1)[1].split("\n\n", 1)[0]
+    rendered = set(re.findall(r"-\s+(\S+\.qmd)", render_block))
+    navbar = set(re.findall(r"href:\s+(\S+\.qmd)", config))
+    assert navbar <= rendered, f"navbar pages not rendered: {sorted(navbar - rendered)}"

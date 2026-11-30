@@ -96,3 +96,30 @@ def test_cosine_minus_one_edge():
     assert g.B.det() == 0
     assert rank3_is_degenerate(g)
     assert CosineCoxeterGraph.from_angles(["+", "-"], {(0, 1): sp.pi}).cosine(0, 1) == -1
+
+
+def test_mixed_sign_rigidity_fails_in_rank_four():
+    """Rank-3 mixed signatures are fixed (rank3_mixed_signature); rank 4 is not."""
+    from fractions import Fraction
+
+    small = {(0, 1): Fraction(1, 10), (1, 2): Fraction(1, 10), (2, 3): Fraction(1, 10)}
+    large = {(0, 1): Fraction(9, 10), (1, 2): Fraction(9, 10), (2, 3): Fraction(1, 10)}
+    signs = [1, 1, 1, -1]
+    assert CosineCoxeterGraph(signs, small).signature().as_tuple() == (3, 1, 0)
+    assert CosineCoxeterGraph(signs, large).signature().as_tuple() == (2, 2, 0)
+
+
+def test_path3_cosine_signature_disk():
+    """Lean allPlusPath_signature_of_lt / _of_eq / _of_gt."""
+    from mixed_sign_coxeter import path3_cosine_signature
+
+    half = sp.Rational(1, 2)
+    assert path3_cosine_signature(half, half).as_tuple() == (3, 0, 0)
+    assert path3_cosine_signature(sp.cos(sp.pi / 5), half).as_tuple() == (3, 0, 0)
+    assert path3_cosine_signature(0, -1).as_tuple() == (2, 0, 1)
+    assert path3_cosine_signature(sp.Rational(3, 5), sp.Rational(-4, 5)).as_tuple() == (2, 0, 1)
+    assert path3_cosine_signature(-1, -1).as_tuple() == (2, 1, 0)
+    for a, b in itertools.product(np.linspace(-1, 1, 9), repeat=2):
+        a, b = sp.nsimplify(a), sp.nsimplify(b)
+        g = CosineCoxeterGraph([1, 1, 1], {(0, 1): a, (1, 2): b})
+        assert path3_cosine_signature(a, b) == g.signature()

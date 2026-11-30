@@ -44,6 +44,16 @@ Nothing existing changes: `MixedSignCoxeterGraph` keeps its `Option ℕ` weights
 * `CosineCoxeterGraph.rank3_mixed_signature_degenerate`: if `det B = 0` the signature is
   `(1, 1, 1)`.
 * `MixedSignCoxeterGraph.rank3_mixed_signature`: the same, for graphs with labels `m : ℕ`.
+* `CosineCoxeterGraph.allPlusPath_isPosDef_iff` (and `_isPosSemidefDegenerate_iff`,
+  `_isIndefinite_iff`, `_signature_of_lt/eq/gt`): the all-plus rank-3 path is positive
+  definite exactly inside the circle `c₀₁² + c₁₂² < 1` (signature `(3, 0, 0)`), degenerate on
+  it (`(2, 0, 1)`) and indefinite outside it (`(2, 1, 0)`).
+* `CosineCoxeterGraph.rank4_mixed_signature_not_rigid`: rank-3 rigidity does not extend to
+  rank 4. The path `(+, +, +, −)` has signature `(3, 1, 0)` at cosines `(1/10, 1/10, 1/10)`
+  (`rank4Small_signature`) and `(2, 2, 0)` at `(9/10, 9/10, 1/10)` (`rank4Large_signature`).
+* Spectral tools used for these, for any reflection system: `two_le_posEigenCount_of_plane`
+  (a positive-definite plane gives two positive eigenvalues), `eigenvalues_pos_of_isPosDef`,
+  and the parity of the number of negative eigenvalues from the sign of `det B`.
 -/
 
 open Matrix
@@ -622,5 +632,431 @@ theorem rank3_mixed_signature (Γ : MixedSignCoxeterGraph 3) (hmix : Γ.toCosine
   exact Γ.toCosineGraph.rank3_mixed_signature hmix (by rwa [Γ.toCosineGraph_toBilinearForm])
 
 end MixedSignCoxeterGraph
+
+end MixedSignCoxeter
+
+
+namespace ReflectionSystem
+
+variable {n : ℕ}
+
+/-- `vᵀ B v = ∑ λᵢ yᵢ²` with the explicit (linear) coordinates `y = Uᴴ v`. -/
+lemma quadForm_eq_sum_eigenvalues_coord (S : ReflectionSystem n) (v : Fin n → ℝ) :
+    quadForm S.B v = ∑ i : Fin n, S.B_isHermitian.eigenvalues i *
+      ((star (S.B_isHermitian.eigenvectorUnitary.1 : Matrix (Fin n) (Fin n) ℝ)) *ᵥ v) i ^ 2 := by
+  set U : Matrix (Fin n) (Fin n) ℝ := S.B_isHermitian.eigenvectorUnitary.1
+  have hU : S.B = U * Matrix.diagonal S.B_isHermitian.eigenvalues * star U :=
+    S.B_isHermitian.spectral_theorem
+  rw [quadForm_eq_dotProduct]
+  conv_lhs => rw [hU]
+  rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    Matrix.dotProduct_mulVec]
+  have hvec : v ᵥ* U = (star U) *ᵥ v := by
+    ext j
+    simp only [Matrix.vecMul, Matrix.mulVec, dotProduct, Matrix.star_apply, star_trivial]
+    exact Finset.sum_congr rfl fun x _ => mul_comm _ _
+  rw [hvec]
+  simp only [dotProduct, Matrix.mulVec_diagonal]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- If `B` is positive definite on the plane spanned by `u` and `w`, then `B` has at least two
+positive eigenvalues. -/
+lemma two_le_posEigenCount_of_plane (S : ReflectionSystem n) (u w : Fin n → ℝ)
+    (h : ∀ α β : ℝ, (α ≠ 0 ∨ β ≠ 0) → 0 < quadForm S.B (α • u + β • w)) :
+    2 ≤ S.posEigenCount := by
+  set e := S.B_isHermitian.eigenvalues
+  set U : Matrix (Fin n) (Fin n) ℝ := S.B_isHermitian.eigenvectorUnitary.1
+  have hq := S.quadForm_eq_sum_eigenvalues_coord
+  by_contra hlt
+  push Not at hlt
+  unfold posEigenCount at hlt
+  rw [Nat.lt_succ_iff, Finset.card_le_one] at hlt
+  -- every positive eigenvalue has the same index `p` (if any)
+  by_cases hex : ∃ p, 0 < e p
+  · obtain ⟨p, hp⟩ := hex
+    have hle : ∀ i, i ≠ p → e i ≤ 0 := by
+      intro i hi
+      by_contra hpos
+      push Not at hpos
+      exact hi (hlt i (by simp [e, hpos]) p (by simp [e, hp]))
+    set a := ((star U) *ᵥ u) p
+    set b := ((star U) *ᵥ w) p
+    obtain ⟨α, β, hne, hzero⟩ : ∃ α β : ℝ, (α ≠ 0 ∨ β ≠ 0) ∧ α * a + β * b = 0 := by
+      by_cases hab : a = 0 ∧ b = 0
+      · exact ⟨1, 0, Or.inl one_ne_zero, by simp [hab.1]⟩
+      · refine ⟨b, -a, ?_, by ring⟩
+        by_contra hc
+        push Not at hc
+        exact hab ⟨by simpa using hc.2, hc.1⟩
+    have hpos := h α β hne
+    rw [hq] at hpos
+    have hlin : ((star U) *ᵥ (α • u + β • w)) p = 0 := by
+      rw [Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul]
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      exact hzero
+    have hnp : ∑ i : Fin n, e i * ((star U) *ᵥ (α • u + β • w)) i ^ 2 ≤ 0 := by
+      refine Finset.sum_nonpos fun i _ => ?_
+      by_cases hi : i = p
+      · subst hi; rw [hlin]; simp
+      · exact mul_nonpos_of_nonpos_of_nonneg (hle i hi) (sq_nonneg _)
+    linarith
+  · push Not at hex
+    have hpos := h 1 0 (Or.inl one_ne_zero)
+    rw [hq] at hpos
+    have : ∑ i : Fin n, e i * ((star U) *ᵥ ((1 : ℝ) • u + (0 : ℝ) • w)) i ^ 2 ≤ 0 :=
+      Finset.sum_nonpos fun i _ => mul_nonpos_of_nonpos_of_nonneg (hex i) (sq_nonneg _)
+    linarith
+
+/-- The product of the eigenvalues is `(-1) ^ q` times a positive number when `B` is
+nondegenerate, where `q` is the number of negative eigenvalues. -/
+lemma det_eq_neg_one_pow_mul (S : ReflectionSystem n) :
+    S.B.det = (-1) ^ S.negEigenCount * ∏ i : Fin n, |S.B_isHermitian.eigenvalues i| := by
+  rw [det_eq_prod_eigenvalues', negEigenCount]
+  have key : ∀ i, S.B_isHermitian.eigenvalues i =
+      (if S.B_isHermitian.eigenvalues i < 0 then -1 else 1) * |S.B_isHermitian.eigenvalues i| :=
+    fun i => by
+      split_ifs with h
+      · rw [abs_of_neg h]; ring
+      · rw [abs_of_nonneg (not_lt.mp h)]; ring
+  rw [Finset.prod_congr rfl (fun i _ => key i), Finset.prod_mul_distrib, Finset.prod_ite,
+    Finset.prod_const, Finset.prod_const_one, mul_one]
+
+/-- A positive definite form has only positive eigenvalues. -/
+lemma eigenvalues_pos_of_isPosDef (S : ReflectionSystem n) (h : S.IsPosDef) (i : Fin n) :
+    0 < S.B_isHermitian.eigenvalues i := by
+  set U : Matrix (Fin n) (Fin n) ℝ := S.B_isHermitian.eigenvectorUnitary.1
+  have hUU : star U * U = 1 := Unitary.coe_star_mul_self S.B_isHermitian.eigenvectorUnitary
+  have hUU' : U * star U = 1 := Unitary.coe_mul_star_self S.B_isHermitian.eigenvectorUnitary
+  set v := U *ᵥ Pi.single i 1
+  have hy : (star U) *ᵥ v = Pi.single i 1 := by
+    rw [Matrix.mulVec_mulVec, hUU, Matrix.one_mulVec]
+  have hv : v ≠ 0 := by
+    intro h0
+    have := congr_arg (fun w => (star U) *ᵥ w) h0
+    simp only [hy, Matrix.mulVec_zero] at this
+    have h1 := congr_fun this i
+    simp at h1
+  have hq := h v hv
+  rw [quadForm_eq_sum_eigenvalues_coord, hy] at hq
+  simpa [Pi.single_apply, Finset.sum_ite_eq'] using hq
+
+/-- A positive semidefinite form has only nonnegative eigenvalues. -/
+lemma eigenvalues_nonneg_of_psd (S : ReflectionSystem n) (h : ∀ v, 0 ≤ quadForm S.B v)
+    (i : Fin n) : 0 ≤ S.B_isHermitian.eigenvalues i := by
+  set U : Matrix (Fin n) (Fin n) ℝ := S.B_isHermitian.eigenvectorUnitary.1
+  have hUU : star U * U = 1 := Unitary.coe_star_mul_self S.B_isHermitian.eigenvectorUnitary
+  have hy : (star U) *ᵥ (U *ᵥ Pi.single i 1) = Pi.single i 1 := by
+    rw [Matrix.mulVec_mulVec, hUU, Matrix.one_mulVec]
+  have hq := h (U *ᵥ Pi.single i 1)
+  rw [quadForm_eq_sum_eigenvalues_coord, hy] at hq
+  simpa [Pi.single_apply, Finset.sum_ite_eq'] using hq
+
+/-- `det B ≠ 0` means no zero eigenvalue. -/
+lemma zeroEigenCount_eq_zero_of_det_ne_zero (S : ReflectionSystem n) (h : S.B.det ≠ 0) :
+    S.zeroEigenCount = 0 := by
+  unfold zeroEigenCount
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro i _ hi
+  apply h
+  rw [det_eq_prod_eigenvalues']
+  exact Finset.prod_eq_zero (Finset.mem_univ i) hi
+
+/-- The sign of `det B` is the parity of the number of negative eigenvalues. -/
+lemma even_negEigenCount_of_det_pos (S : ReflectionSystem n) (h : 0 < S.B.det) :
+    Even S.negEigenCount := by
+  rw [det_eq_neg_one_pow_mul] at h
+  by_contra hodd
+  rw [Nat.not_even_iff_odd] at hodd
+  rw [hodd.neg_one_pow] at h
+  have : 0 ≤ ∏ i : Fin n, |S.B_isHermitian.eigenvalues i| :=
+    Finset.prod_nonneg fun i _ => abs_nonneg _
+  linarith
+
+lemma odd_negEigenCount_of_det_neg (S : ReflectionSystem n) (h : S.B.det < 0) :
+    Odd S.negEigenCount := by
+  rw [det_eq_neg_one_pow_mul] at h
+  by_contra hev
+  rw [Nat.not_odd_iff_even] at hev
+  rw [hev.neg_one_pow, one_mul] at h
+  have : 0 ≤ ∏ i : Fin n, |S.B_isHermitian.eigenvalues i| :=
+    Finset.prod_nonneg fun i _ => abs_nonneg _
+  linarith
+
+lemma one_le_posEigenCount_of_quadForm_pos (S : ReflectionSystem n) {v : Fin n → ℝ}
+    (hv : 0 < quadForm S.B v) : 1 ≤ S.posEigenCount := by
+  obtain ⟨i, hi⟩ := S.exists_eigenvalue_pos_of_quadForm_pos hv
+  exact Finset.card_pos.mpr ⟨i, by simp [hi]⟩
+
+lemma one_le_negEigenCount_of_quadForm_neg (S : ReflectionSystem n) {v : Fin n → ℝ}
+    (hv : quadForm S.B v < 0) : 1 ≤ S.negEigenCount := by
+  obtain ⟨i, hi⟩ := S.exists_eigenvalue_neg_of_quadForm_neg hv
+  exact Finset.card_pos.mpr ⟨i, by simp [hi]⟩
+
+end ReflectionSystem
+
+namespace MixedSignCoxeter
+
+namespace CosineCoxeterGraph
+
+open ReflectionSystem
+
+/-! ### The all-plus rank-3 path: a disk of positive-definite cosines -/
+
+section Path3
+
+variable (Γ : CosineCoxeterGraph 3)
+
+/-- The rank-3 path with all signs `+`: node `0 — 1 — 2`, no edge between `0` and `2`. -/
+def IsAllPlusPath : Prop := (∀ i, Γ.sign i = Sign.pos) ∧ Γ.cosine 0 2 = 0
+
+/-- For the all-plus path, `vᵀ B v = 2 ((v₀ − c₀₁ v₁)² + (v₂ − c₁₂ v₁)² + (1 − c₀₁² − c₁₂²) v₁²)`. -/
+lemma allPlusPath_quadForm (h : Γ.IsAllPlusPath) (v : Fin 3 → ℝ) :
+    quadForm Γ.toReflectionSystem.B v =
+      2 * ((v 0 - Γ.cosine 0 1 * v 1) ^ 2 + (v 2 - Γ.cosine 1 2 * v 1) ^ 2 +
+        (1 - Γ.cosine 0 1 ^ 2 - Γ.cosine 1 2 ^ 2) * v 1 ^ 2) := by
+  obtain ⟨hs, h02⟩ := h
+  simp only [quadForm, Fin.sum_univ_three, toReflectionSystem_B, toBilinearForm, Matrix.of_apply,
+    Fin.isValue, Fin.reduceEq, ite_true, ite_false, hs, Sign.toReal, Γ.cosine_symm 1 0,
+    Γ.cosine_symm 2 0, Γ.cosine_symm 2 1, h02]
+  ring
+
+private lemma allPlusPath_test (h : Γ.IsAllPlusPath) :
+    quadForm Γ.toReflectionSystem.B ![Γ.cosine 0 1, 1, Γ.cosine 1 2] =
+      2 * (1 - Γ.cosine 0 1 ^ 2 - Γ.cosine 1 2 ^ 2) := by
+  rw [Γ.allPlusPath_quadForm h]
+  simp
+
+private lemma allPlusPath_test_ne_zero : ![Γ.cosine 0 1, 1, Γ.cosine 1 2] ≠ 0 := by
+  intro h0
+  have := congr_fun h0 1
+  simp at this
+
+/-- **The disk**: the all-plus rank-3 path is positive definite exactly when
+`c₀₁² + c₁₂² < 1`. With `c = 2x − 1` this is the disk inscribed in the unit square. -/
+theorem allPlusPath_isPosDef_iff (h : Γ.IsAllPlusPath) :
+    Γ.toReflectionSystem.IsPosDef ↔ Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 < 1 := by
+  constructor
+  · intro hpd
+    have := hpd _ (Γ.allPlusPath_test_ne_zero)
+    rw [Γ.allPlusPath_test h] at this
+    linarith
+  · intro hlt v hv
+    rw [Γ.allPlusPath_quadForm h]
+    by_cases h1 : v 1 = 0
+    · have h02 : v 0 ≠ 0 ∨ v 2 ≠ 0 := by
+        by_contra hc
+        push Not at hc
+        apply hv
+        funext i
+        fin_cases i <;> simp [hc.1, hc.2, h1]
+      rw [h1]
+      rcases h02 with h0 | h2
+      · have := pow_pos (abs_pos.mpr h0) 2
+        rw [sq_abs] at this
+        nlinarith [sq_nonneg (v 2)]
+      · have := pow_pos (abs_pos.mpr h2) 2
+        rw [sq_abs] at this
+        nlinarith [sq_nonneg (v 0)]
+    · have := pow_pos (abs_pos.mpr h1) 2
+      rw [sq_abs] at this
+      nlinarith [sq_nonneg (v 0 - Γ.cosine 0 1 * v 1), sq_nonneg (v 2 - Γ.cosine 1 2 * v 1),
+        mul_pos (sub_pos.mpr hlt) this]
+
+/-- The all-plus rank-3 path is positive semidefinite and degenerate exactly on the circle
+`c₀₁² + c₁₂² = 1`. -/
+theorem allPlusPath_isPosSemidefDegenerate_iff (h : Γ.IsAllPlusPath) :
+    Γ.toReflectionSystem.IsPosSemidefDegenerate ↔ Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 = 1 := by
+  constructor
+  · rintro ⟨hpsd, v, hv, hq⟩
+    have h1 := hpsd ![Γ.cosine 0 1, 1, Γ.cosine 1 2]
+    rw [Γ.allPlusPath_test h] at h1
+    by_contra hne
+    have hlt : Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 < 1 := lt_of_le_of_ne (by linarith) hne
+    have := (Γ.allPlusPath_isPosDef_iff h).mpr hlt v hv
+    linarith
+  · intro heq
+    refine ⟨fun v => ?_, _, Γ.allPlusPath_test_ne_zero, ?_⟩
+    · rw [Γ.allPlusPath_quadForm h]
+      have : 1 - Γ.cosine 0 1 ^ 2 - Γ.cosine 1 2 ^ 2 = 0 := by linarith
+      rw [this]
+      nlinarith [sq_nonneg (v 0 - Γ.cosine 0 1 * v 1), sq_nonneg (v 2 - Γ.cosine 1 2 * v 1)]
+    · rw [Γ.allPlusPath_test h]
+      linarith
+
+/-- The all-plus rank-3 path is indefinite exactly outside the circle, `c₀₁² + c₁₂² > 1`. -/
+theorem allPlusPath_isIndefinite_iff (h : Γ.IsAllPlusPath) :
+    Γ.toReflectionSystem.IsIndefinite ↔ 1 < Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 := by
+  constructor
+  · rintro ⟨-, v, hv⟩
+    by_contra hle
+    push Not at hle
+    rw [Γ.allPlusPath_quadForm h] at hv
+    nlinarith [sq_nonneg (v 0 - Γ.cosine 0 1 * v 1), sq_nonneg (v 2 - Γ.cosine 1 2 * v 1),
+      mul_nonneg (sub_nonneg.mpr hle) (sq_nonneg (v 1))]
+  · intro hgt
+    refine ⟨⟨Pi.single 0 1, ?_⟩, ⟨![Γ.cosine 0 1, 1, Γ.cosine 1 2], ?_⟩⟩
+    · rw [quadForm_single]; simp [toBilinearForm, h.1, Sign.toReal]
+    · rw [Γ.allPlusPath_test h]; linarith
+
+/-- On the plane spanned by `e₀` and `e₂` the all-plus path's form is `2α² + 2β²`. -/
+private lemma allPlusPath_plane (h : Γ.IsAllPlusPath) (α β : ℝ) (hαβ : α ≠ 0 ∨ β ≠ 0) :
+    0 < quadForm Γ.toReflectionSystem.B (α • Pi.single 0 1 + β • Pi.single 2 1) := by
+  rw [Γ.allPlusPath_quadForm h]
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_apply, Fin.isValue,
+    Fin.reduceEq, ite_true, ite_false, mul_one, mul_zero, add_zero, zero_add, sub_zero]
+  rcases hαβ with ha | hb
+  · have := pow_pos (abs_pos.mpr ha) 2; rw [sq_abs] at this; nlinarith [sq_nonneg β]
+  · have := pow_pos (abs_pos.mpr hb) 2; rw [sq_abs] at this; nlinarith [sq_nonneg α]
+
+/-- Signature inside the disk: `(3, 0, 0)`. -/
+theorem allPlusPath_signature_of_lt (h : Γ.IsAllPlusPath)
+    (hlt : Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 < 1) :
+    Γ.toReflectionSystem.signature = (3, 0, 0) := by
+  have hpd := (Γ.allPlusPath_isPosDef_iff h).mpr hlt
+  have hpos := Γ.toReflectionSystem.eigenvalues_pos_of_isPosDef hpd
+  have e1 : (Finset.univ.filter fun i : Fin 3 =>
+      0 < Γ.toReflectionSystem.B_isHermitian.eigenvalues i) = Finset.univ :=
+    Finset.filter_true_of_mem fun i _ => hpos i
+  have e2 : (Finset.univ.filter fun i : Fin 3 =>
+      Γ.toReflectionSystem.B_isHermitian.eigenvalues i < 0) = ∅ :=
+    Finset.filter_false_of_mem fun i _ => not_lt.mpr (hpos i).le
+  have e3 : (Finset.univ.filter fun i : Fin 3 =>
+      Γ.toReflectionSystem.B_isHermitian.eigenvalues i = 0) = ∅ :=
+    Finset.filter_false_of_mem fun i _ => (hpos i).ne'
+  simp only [signature, posEigenCount, negEigenCount, zeroEigenCount, e1, e2, e3]
+  simp
+
+/-- Signature on the circle: `(2, 0, 1)`. -/
+theorem allPlusPath_signature_of_eq (h : Γ.IsAllPlusPath)
+    (heq : Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 = 1) :
+    Γ.toReflectionSystem.signature = (2, 0, 1) := by
+  obtain ⟨hpsd, -⟩ := (Γ.allPlusPath_isPosSemidefDegenerate_iff h).mpr heq
+  have hnn := Γ.toReflectionSystem.eigenvalues_nonneg_of_psd hpsd
+  have h2 := Γ.toReflectionSystem.two_le_posEigenCount_of_plane _ _ (Γ.allPlusPath_plane h)
+  have hdet : Γ.toReflectionSystem.B.det = 0 := by
+    rw [toReflectionSystem_B, rank3_det]
+    simp only [h.1, Sign.toReal, h.2]
+    nlinarith
+  have hneg : Γ.toReflectionSystem.negEigenCount = 0 := by
+    unfold negEigenCount
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    exact fun i _ => not_lt.mpr (hnn i)
+  have hzero : 1 ≤ Γ.toReflectionSystem.zeroEigenCount := by
+    rw [det_eq_prod_eigenvalues', Finset.prod_eq_zero_iff] at hdet
+    obtain ⟨i, -, hi⟩ := hdet
+    exact Finset.card_pos.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩⟩
+  have hsum := Γ.toReflectionSystem.signature_sum
+  simp only [signature]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> omega
+
+/-- Signature outside the circle: `(2, 1, 0)`. -/
+theorem allPlusPath_signature_of_gt (h : Γ.IsAllPlusPath)
+    (hgt : 1 < Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2) :
+    Γ.toReflectionSystem.signature = (2, 1, 0) := by
+  have h2 := Γ.toReflectionSystem.two_le_posEigenCount_of_plane _ _ (Γ.allPlusPath_plane h)
+  have hdet : Γ.toReflectionSystem.B.det < 0 := by
+    rw [toReflectionSystem_B, rank3_det]
+    simp only [h.1, Sign.toReal, h.2]
+    nlinarith
+  have hodd := Γ.toReflectionSystem.odd_negEigenCount_of_det_neg hdet
+  have hzero := Γ.toReflectionSystem.zeroEigenCount_eq_zero_of_det_ne_zero hdet.ne
+  have hsum := Γ.toReflectionSystem.signature_sum
+  obtain ⟨k, hk⟩ := hodd
+  simp only [signature]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> omega
+
+end Path3
+
+/-! ### Rank 4: mixed-sign rigidity fails -/
+
+section Rank4
+
+/-- The rank-4 path `0 — 1 — 2 — 3` with signs `sign` and cosines `a, b, c` on its edges. -/
+noncomputable def path4 (sign : Fin 4 → Sign) (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1)
+    (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1) : CosineCoxeterGraph 4 where
+  sign := sign
+  cosine := fun i j => !![0, a, 0, 0; a, 0, b, 0; 0, b, 0, c; 0, 0, c, 0] i j
+  cosine_symm i j := by fin_cases i <;> fin_cases j <;> rfl
+  neg_one_le_cosine i j := by fin_cases i <;> fin_cases j <;> simp <;> linarith
+  cosine_le_one i j := by fin_cases i <;> fin_cases j <;> simp <;> linarith
+
+/-- The sign pattern `(+, +, +, −)`. -/
+def plusPlusPlusMinus : Fin 4 → Sign := ![Sign.pos, Sign.pos, Sign.pos, Sign.neg]
+
+/-- `(+, +, +, −)` with cosines `(1/10, 1/10, 1/10)`. -/
+noncomputable def rank4Small : CosineCoxeterGraph 4 :=
+  path4 plusPlusPlusMinus (1 / 10) (1 / 10) (1 / 10) ⟨by norm_num, by norm_num⟩
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+
+/-- `(+, +, +, −)` with cosines `(9/10, 9/10, 1/10)`. -/
+noncomputable def rank4Large : CosineCoxeterGraph 4 :=
+  path4 plusPlusPlusMinus (9 / 10) (9 / 10) (1 / 10) ⟨by norm_num, by norm_num⟩
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+
+lemma rank4Small_det : rank4Small.toBilinearForm.det = -9899 / 625 := by
+  simp [rank4Small, path4, toBilinearForm, plusPlusPlusMinus, Sign.toReal,
+    Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+  norm_num
+
+lemma rank4Large_det : rank4Large.toBilinearForm.det = 6181 / 625 := by
+  simp [rank4Large, path4, toBilinearForm, plusPlusPlusMinus, Sign.toReal,
+    Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+  norm_num
+
+/-- `(+, +, +, −)` at cosines `(1/10, 1/10, 1/10)` has signature `(3, 1, 0)`. -/
+theorem rank4Small_signature : rank4Small.toReflectionSystem.signature = (3, 1, 0) := by
+  set S := rank4Small.toReflectionSystem
+  have hdet : S.B.det < 0 := by
+    rw [toReflectionSystem_B, rank4Small_det]; norm_num
+  have h2 : 2 ≤ S.posEigenCount := by
+    refine S.two_le_posEigenCount_of_plane (Pi.single 0 1) (Pi.single 2 1) fun α β hαβ => ?_
+    simp only [S, quadForm, Fin.sum_univ_four, toReflectionSystem_B, toBilinearForm,
+      Matrix.of_apply, rank4Small, path4, plusPlusPlusMinus, Pi.add_apply, Pi.smul_apply,
+      smul_eq_mul, Pi.single_apply]
+    simp [Sign.toReal]
+    rcases hαβ with ha | hb
+    · have := pow_pos (abs_pos.mpr ha) 2; rw [sq_abs] at this; nlinarith [sq_nonneg β]
+    · have := pow_pos (abs_pos.mpr hb) 2; rw [sq_abs] at this; nlinarith [sq_nonneg α]
+  have hodd := S.odd_negEigenCount_of_det_neg hdet
+  have hzero := S.zeroEigenCount_eq_zero_of_det_ne_zero hdet.ne
+  have hsum := S.signature_sum
+  obtain ⟨k, hk⟩ := hodd
+  simp only [signature]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> omega
+
+/-- `(+, +, +, −)` at cosines `(9/10, 9/10, 1/10)` has signature `(2, 2, 0)`. -/
+theorem rank4Large_signature : rank4Large.toReflectionSystem.signature = (2, 2, 0) := by
+  set S := rank4Large.toReflectionSystem
+  have hdet : 0 < S.B.det := by
+    rw [toReflectionSystem_B, rank4Large_det]; norm_num
+  have hp : 1 ≤ S.posEigenCount := S.one_le_posEigenCount_of_quadForm_pos (v := Pi.single 0 1)
+    (by rw [quadForm_single]; simp [S, rank4Large, path4, toBilinearForm, plusPlusPlusMinus,
+      Sign.toReal])
+  have hn : 1 ≤ S.negEigenCount := S.one_le_negEigenCount_of_quadForm_neg (v := Pi.single 3 1)
+    (by rw [quadForm_single]; simp [S, rank4Large, path4, toBilinearForm, plusPlusPlusMinus,
+      Sign.toReal])
+  have hev := S.even_negEigenCount_of_det_pos hdet
+  have hzero := S.zeroEigenCount_eq_zero_of_det_ne_zero hdet.ne'
+  have hsum := S.signature_sum
+  obtain ⟨k, hk⟩ := hev
+  simp only [signature]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> omega
+
+/-- **Mixed-sign rigidity fails in rank 4**: two cosine graphs with the same sign pattern
+`(+, +, +, −)`, both nondegenerate, with different signatures. Compare
+`rank3_mixed_signature`, where the signature depends only on the signs. -/
+theorem rank4_mixed_signature_not_rigid :
+    ∃ Γ₁ Γ₂ : CosineCoxeterGraph 4, Γ₁.sign = Γ₂.sign ∧
+      (∃ i, Γ₁.sign i = Sign.pos) ∧ (∃ j, Γ₁.sign j = Sign.neg) ∧
+      Γ₁.toBilinearForm.det ≠ 0 ∧ Γ₂.toBilinearForm.det ≠ 0 ∧
+      Γ₁.toReflectionSystem.signature ≠ Γ₂.toReflectionSystem.signature := by
+  refine ⟨rank4Small, rank4Large, rfl, ⟨0, rfl⟩, ⟨3, rfl⟩, ?_, ?_, ?_⟩
+  · rw [rank4Small_det]; norm_num
+  · rw [rank4Large_det]; norm_num
+  · rw [rank4Small_signature, rank4Large_signature]; decide
+
+end Rank4
+
+end CosineCoxeterGraph
 
 end MixedSignCoxeter
