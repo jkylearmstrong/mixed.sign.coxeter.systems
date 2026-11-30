@@ -43,6 +43,7 @@
     "Challenge.ReflectionSystem__graphIso_conjugates_forms",
     "Challenge.ReflectionSystem__graphIso_iff_perm_conjugate",
     "Challenge.ReflectionSystem__O_conjugate_preserves_diag_and_abs",
+    "Challenge.ReflectionSystem__corollary_2_38_signedPerm_iff",
     "Challenge.ReflectionSystem__exists_orthogonal_diagonal_conj",
     "Challenge.SimpleGraph__isBipartite_iff_no_odd_cycle",
     "Challenge.ReflectionSystem__wordProd_split_components",

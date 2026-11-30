@@ -44,7 +44,7 @@ theorems:
     lean_symbol: "bipartite_principalElements_conjugate"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Bipartite.lean#L212"
     python_ref: "MixedSignCoxeterGraph.bipartite_principal_order"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L185"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L213"
     status: "Verified (Lean 4 + Python)"
     preset: "example_3_33"
 
@@ -66,7 +66,7 @@ theorems:
     lean_symbol: "w_A3_ppm_add_one_cube"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean#L77"
     python_ref: "MixedSignCoxeterGraph.A_n([1, 1, -1])"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L209"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L237"
     status: "Verified (Lean 4)"
     preset: "a3_ppm"
 
@@ -98,7 +98,7 @@ theorems:
     lean_symbol: "theorem_3_34_spectralRadius / theorem_3_34_bipartite_exceeds_linear"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean#L298"
     python_ref: "MixedSignCoxeterGraph.example_3_33"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L281"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L309"
     status: "Verified (Lean 4 + Python)"
     preset: "example_3_33"
 

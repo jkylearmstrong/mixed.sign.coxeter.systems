@@ -23,6 +23,11 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
   `B(e_i, e_j) = -2 cos(π / m(i, j))` (or `-2` for `∞`).
 * `tildeAminus2`: The 3-node negative cycle `~A_{-2}` from Lemma 3.21.
 
+Edge weights here are whole numbers (or `∞`), as in the dissertation. Real labels and
+arbitrary edge cosines are covered by `CosineGraph.lean` (`CosineCoxeterGraph`, with the
+classical case `θ = π / m` via `toCosineGraph`). The Python package accepts any real
+`m ≥ 2` for `MixedSignCoxeterGraph`; see the docstring of `mixed_sign_coxeter.mixed_sign`.
+
 ## Main results
 * `bipartite_mixed_sign_conjugation` (Corollary 1.5): For a bipartite mixed-sign Coxeter
   graph `Γ`, `Pᵀ * B(Γ) * P = -B(Γ_-)`.

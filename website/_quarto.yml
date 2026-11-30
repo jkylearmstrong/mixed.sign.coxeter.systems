@@ -32,6 +32,8 @@ website:
             text: The Idea in Ten Minutes
           - href: rank-two.qmd
             text: Rank 2 by Hand
+          - href: label-bands.qmd
+            text: Real Edge Labels
       - href: dissertation.qmd
         text: Dissertation
       - href: lean-verification.qmd

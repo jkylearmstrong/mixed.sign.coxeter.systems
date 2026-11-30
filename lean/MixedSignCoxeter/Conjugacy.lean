@@ -409,4 +409,149 @@ noncomputable def graphIso_mulEquiv (S₁ S₂ : ReflectionSystem n)
           _ = (P.toMatrixᵀ * M₁.1 * P.toMatrix) * (P.toMatrixᵀ * M₂.1 * P.toMatrix) := by
                 simp [Matrix.mul_assoc] }
 
+/-! ### Corollary 2.38 for signed permutations (`+` conjugacy)
+
+A walk is a start vertex `s` and a list of steps; `walkProd B s w` multiplies the entries of
+`B` along it. `B₂ = Pᵀ B₁ P` for a signed permutation `P` exactly when the absolute-value
+diagrams are isomorphic (via `P.perm`) and the entries are *balanced*: any two walks with
+the same endpoints have the same product ratio. For symmetric forms this is the classical
+condition that every cycle has the same sign product in both diagrams. -/
+
+/-- Product of the entries of `B` along the walk that starts at `s` and visits `w`. -/
+def walkProd (B : Matrix (Fin n) (Fin n) ℝ) : Fin n → List (Fin n) → ℝ
+  | _, [] => 1
+  | s, j :: w => B s j * walkProd B j w
+
+/-- Last vertex of the walk that starts at `s` and visits `w`. -/
+def walkEnd : Fin n → List (Fin n) → Fin n
+  | s, [] => s
+  | _, j :: w => walkEnd j w
+
+lemma walkProd_append (B : Matrix (Fin n) (Fin n) ℝ) (s : Fin n) (w₁ w₂ : List (Fin n)) :
+    walkProd B s (w₁ ++ w₂) = walkProd B s w₁ * walkProd B (walkEnd s w₁) w₂ := by
+  induction w₁ generalizing s with
+  | nil => simp [walkProd, walkEnd]
+  | cons j w ih => simp [walkProd, walkEnd, ih, mul_assoc]
+
+lemma walkEnd_append (s : Fin n) (w₁ w₂ : List (Fin n)) :
+    walkEnd s (w₁ ++ w₂) = walkEnd (walkEnd s w₁) w₂ := by
+  induction w₁ generalizing s with
+  | nil => rfl
+  | cons j w ih => exact ih j
+
+/-- The form `B₁` read through the relabelling `φ`. -/
+def relabel (B₁ : Matrix (Fin n) (Fin n) ℝ) (φ : Equiv.Perm (Fin n)) :
+    Matrix (Fin n) (Fin n) ℝ :=
+  of fun i j => B₁ (φ i) (φ j)
+
+/-- `B₂` and `B₁` are *balanced* through `φ`: walks with the same endpoints have the same
+ratio of products (cross-multiplied, so zero entries are allowed). -/
+def Balanced (B₁ B₂ : Matrix (Fin n) (Fin n) ℝ) (φ : Equiv.Perm (Fin n)) : Prop :=
+  ∀ (s : Fin n) (w₁ w₂ : List (Fin n)), walkEnd s w₁ = walkEnd s w₂ →
+    walkProd B₂ s w₁ * walkProd (relabel B₁ φ) s w₂ =
+      walkProd (relabel B₁ φ) s w₁ * walkProd B₂ s w₂
+
+/-- `B₂` is connected from `r`: every vertex is the end of a walk from `r` with
+nonzero product. -/
+def ConnectedFrom (B : Matrix (Fin n) (Fin n) ℝ) (r : Fin n) : Prop :=
+  ∀ i, ∃ w : List (Fin n), walkEnd r w = i ∧ walkProd B r w ≠ 0
+
+private lemma walkProd_switch {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ} (P : SignedPerm n)
+    (hB : B₂ = P.toMatrixᵀ * B₁ * P.toMatrix) (s : Fin n) (w : List (Fin n)) :
+    walkProd B₂ s w =
+      P.signReal s * P.signReal (walkEnd s w) * walkProd (relabel B₁ P.perm) s w := by
+  induction w generalizing s with
+  | nil => simp [walkProd, walkEnd]
+  | cons j w ih =>
+    show B₂ s j * walkProd B₂ j w = P.signReal s * P.signReal (walkEnd j w) *
+      (relabel B₁ P.perm s j * walkProd (relabel B₁ P.perm) j w)
+    rw [ih j]
+    have hsj : B₂ s j = P.signReal s * P.signReal j * B₁ (P.perm s) (P.perm j) := by
+      rw [hB, P.toMatrix_conj_apply]
+    rw [hsj, show relabel B₁ P.perm s j = B₁ (P.perm s) (P.perm j) from rfl]
+    linear_combination (P.signReal s * P.signReal (walkEnd j w) * B₁ (P.perm s) (P.perm j) *
+      walkProd (relabel B₁ P.perm) j w) * P.signReal_mul_self j
+
+/-- **Corollary 2.38, signed permutations (`⇒`)**: if `B₂ = Pᵀ B₁ P` with `P ∈ 𝒪`, then
+`|B₂ i j| = |B₁ (φ i) (φ j)|` for `φ = P.perm` and the two forms are balanced through `φ`. -/
+theorem signedPerm_conjugate_abs_and_balanced {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ}
+    (P : SignedPerm n) (hB : B₂ = P.toMatrixᵀ * B₁ * P.toMatrix) :
+    (∀ i j, |B₂ i j| = |B₁ (P.perm i) (P.perm j)|) ∧ Balanced B₁ B₂ P.perm := by
+  refine ⟨fun i j => (O_conjugate_preserves_diag_and_abs P hB i j).2, ?_⟩
+  intro s w₁ w₂ hend
+  rw [walkProd_switch P hB s w₁, walkProd_switch P hB s w₂, hend]
+  ring
+
+private lemma abs_walkProd_eq {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ} {φ : Equiv.Perm (Fin n)}
+    (habs : ∀ i j, |B₂ i j| = |B₁ (φ i) (φ j)|) (s : Fin n) (w : List (Fin n)) :
+    |walkProd B₂ s w| = |walkProd (relabel B₁ φ) s w| := by
+  induction w generalizing s with
+  | nil => simp [walkProd]
+  | cons j w ih => simp [walkProd, abs_mul, ih, habs, relabel]
+
+/-- **Corollary 2.38, signed permutations (`⇐`)**: if the absolute-value diagrams are
+isomorphic through `φ`, the forms are balanced through `φ`, and `B₂` is connected, then
+`B₂ = Pᵀ B₁ P` for a signed permutation `P` with `P.perm = φ`. -/
+theorem signedPerm_conjugate_of_abs_balanced {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ}
+    {φ : Equiv.Perm (Fin n)} (r : Fin n) (hconn : ConnectedFrom B₂ r)
+    (habs : ∀ i j, |B₂ i j| = |B₁ (φ i) (φ j)|) (hbal : Balanced B₁ B₂ φ) :
+    ∃ P : SignedPerm n, P.perm = φ ∧ B₂ = P.toMatrixᵀ * B₁ * P.toMatrix := by
+  classical
+  choose W hWend hWne using hconn
+  set f₁ : Fin n → ℝ := fun i => walkProd (relabel B₁ φ) r (W i)
+  set f₂ : Fin n → ℝ := fun i => walkProd B₂ r (W i)
+  let P : SignedPerm n := ⟨φ, fun i => decide (f₂ i ≠ f₁ i)⟩
+  have hf₁ne : ∀ i, f₁ i ≠ 0 := fun i h => hWne i (by
+    have := abs_walkProd_eq habs r (W i)
+    rw [show walkProd (relabel B₁ φ) r (W i) = 0 from h, abs_zero] at this
+    exact abs_eq_zero.mp this)
+  have hsign : ∀ i, f₂ i = P.signReal i * f₁ i := by
+    intro i
+    have h := abs_walkProd_eq habs r (W i)
+    rcases abs_eq_abs.mp h with h' | h'
+    · simp [P, SignedPerm.signReal, f₁, f₂, h']
+    · by_cases h0 : f₂ i = f₁ i
+      · simp [P, SignedPerm.signReal, h0]
+      · simp only [P, SignedPerm.signReal, ne_eq, h0, not_false_eq_true, decide_true,
+          ↓reduceIte]
+        simp [f₁, f₂, h']
+  refine ⟨P, rfl, ?_⟩
+  ext i j
+  rw [P.toMatrix_conj_apply]
+  -- Compare the walk `W i ++ [j]` with `W j`; both end at `j`.
+  have hend : walkEnd r (W i ++ [j]) = walkEnd r (W j) := by
+    rw [walkEnd_append, hWend i, hWend j]; rfl
+  have hb := hbal r (W i ++ [j]) (W j) hend
+  rw [walkProd_append, walkProd_append, hWend i] at hb
+  simp only [walkProd, mul_one, relabel, of_apply] at hb
+  have hi := hsign i
+  have hj := hsign j
+  have hsi := P.signReal_mul_self i
+  have hsj := P.signReal_mul_self j
+  -- hb : f₂ i * B₂ i j * f₁ j = f₁ i * B₁ (φ i) (φ j) * f₂ j
+  change f₂ i * B₂ i j * f₁ j = f₁ i * B₁ (φ i) (φ j) * f₂ j at hb
+  rw [hi, hj] at hb
+  have hne : f₁ i * f₁ j ≠ 0 := mul_ne_zero (hf₁ne i) (hf₁ne j)
+  have key : (f₁ i * f₁ j) * (P.signReal i * B₂ i j - P.signReal j * B₁ (φ i) (φ j)) = 0 := by
+    linear_combination hb
+  have key' := (mul_eq_zero.mp key).resolve_left hne
+  show B₂ i j = P.signReal i * P.signReal j * B₁ (P.perm i) (P.perm j)
+  linear_combination P.signReal i * key' - B₂ i j * hsi
+
+/-- **Corollary 2.38, signed permutations**: for a connected form `B₂`,
+`B₂ = Pᵀ B₁ P` for some `P ∈ 𝒪` if and only if the absolute-value diagrams `|B₁|` and
+`|B₂|` are isomorphic through some `φ` and the two forms are balanced through `φ` (every
+cycle has the same sign product in both diagrams). With `P` a plain permutation this is
+`graphIso_iff_perm_conjugate`. -/
+theorem corollary_2_38_signedPerm_iff {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ} (r : Fin n)
+    (hconn : ConnectedFrom B₂ r) :
+    (∃ P : SignedPerm n, B₂ = P.toMatrixᵀ * B₁ * P.toMatrix) ↔
+      ∃ φ : Equiv.Perm (Fin n), (∀ i j, |B₂ i j| = |B₁ (φ i) (φ j)|) ∧ Balanced B₁ B₂ φ := by
+  constructor
+  · rintro ⟨P, hB⟩
+    exact ⟨P.perm, signedPerm_conjugate_abs_and_balanced P hB⟩
+  · rintro ⟨φ, habs, hbal⟩
+    obtain ⟨P, -, hB⟩ := signedPerm_conjugate_of_abs_balanced r hconn habs hbal
+    exact ⟨P, hB⟩
+
 end ReflectionSystem

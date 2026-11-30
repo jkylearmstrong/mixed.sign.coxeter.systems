@@ -347,6 +347,28 @@ class ReflectionSystem:
             w_np = np.array(w.evalf(), dtype=np.complex128)
             return [complex(z) for z in np.linalg.eigvals(w_np)]
 
+    def spectrum_on_unit_circle(
+        self, order: Sequence[int] | None = None, tol_digits: int = 40
+    ) -> bool:
+        """True if every eigenvalue of w_sigma lies on the unit circle.
+
+        If the principal polynomial has integer coefficients the answer is exact: it is
+        monic with nonzero constant term (w is invertible), so by Kronecker's theorem
+        all its roots lie on the unit circle iff every irreducible factor over Q is
+        cyclotomic. Otherwise the roots are computed with ``tol_digits * 2`` digits and
+        each must satisfy ``||z| - 1| < 10**-tol_digits``.
+        """
+        poly = self.principal_polynomial(order)
+        if all(sp.sympify(c).is_Integer for c in poly.all_coeffs()):
+            _, factors = sp.factor_list(poly.as_expr(), *poly.gens)
+            return all(sp.Poly(f, *poly.gens).is_cyclotomic for f, _ in factors)
+        digits = 2 * tol_digits
+        eps = sp.Float(10, digits) ** (-tol_digits)
+        for r in sp.nroots(poly, n=digits, maxsteps=500):
+            if abs(sp.Abs(r) - 1) >= eps:
+                return False
+        return True
+
     def spectral_radius(self, order: Sequence[int] | None = None) -> float:
         """Compute the spectral radius lambda(w_sigma) = max |lambda_i| (Def. 2.61)."""
         eigvals = self._eigenvalues_high_prec(order)

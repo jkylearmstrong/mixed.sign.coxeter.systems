@@ -1,0 +1,15 @@
+Mixed-Sign Coxeter Systems
+Copyright 2026 Johnathon Kyle Armstrong
+
+The code, the Lean sources and the documentation in this repository are licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+Exception: the text of the dissertation
+
+    J. K. Armstrong, Mixed-sign Coxeter systems (Ph.D. dissertation, 2012)
+
+is not covered by the Apache License. That includes the statements and proofs quoted
+in original/mixed_sign_coxeter_statements.csv,
+original/mixed_sign_coxeter_statements_lean.csv and their copy in docs/assets/, and
+any copy of the dissertation PDF. Copyright (c) 2012 Johnathon Kyle Armstrong. All
+rights reserved. Short quotations with attribution are welcome; see CITATION.cff.
