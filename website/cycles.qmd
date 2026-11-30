@@ -1,0 +1,226 @@
+---
+title: "Cycles by Insertion"
+subtitle: "The triangle, the square, the pentagon, and the rule that decides when a cycle's signature can change"
+jupyter: python3
+---
+
+[Rank 4 by Induction](rank-four-induction.qmd) classified paths by adding one node at a
+time. A cycle is not a path, but deleting one node from a cycle leaves one, and the same
+sign-block theorem decides rigidity. The answer is again a rule about runs of equal signs,
+now read around the cycle. The Lean results are in
+[`SignBlocks.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean);
+the triangle is on the [rank-3 page](rank-three-cosines.qmd).
+
+```{python}
+#| echo: false
+import itertools
+import re
+from pathlib import Path
+
+import numpy as np
+import sympy as sp
+from IPython.display import Markdown
+
+from mixed_sign_coxeter import cycle_graph, cycle_is_rigid, path_graph, sign_runs
+
+LEAN = Path("../lean/MixedSignCoxeter/SignBlocks.lean").read_text(encoding="utf-8").splitlines()
+URL = ("https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/"
+       "lean/MixedSignCoxeter/SignBlocks.lean")
+
+
+def lean(name):
+    pat = re.compile(rf"^(theorem|lemma|noncomputable def|def) {re.escape(name)}\b")
+    line = next(i + 1 for i, s in enumerate(LEAN) if pat.match(s))
+    return f"[`{name}`]({URL}#L{line})"
+
+
+def pm(signs):
+    return "(" + ", ".join("+" if s == 1 else "−" for s in signs) + ")"
+
+
+def fsig(signs, cs):
+    n = len(signs)
+    B = np.diag(2.0 * np.array(signs, dtype=float))
+    for k, c in enumerate(cs):
+        B[k, (k + 1) % n] = B[(k + 1) % n, k] = -2 * c
+    e = np.linalg.eigvalsh(B)
+    return int((e > 1e-9).sum()), int((e < -1e-9).sum()), int((abs(e) <= 1e-9).sum())
+
+
+R = sp.Rational
+rng = np.random.default_rng(2026)
+```
+
+## Delete a node, get a path
+
+Deleting node $v$ from a cycle $C$ leaves a path $P$, a principal submatrix of $B_C$, so
+Cauchy interlacing applies: $q(C)$ is $q(P)$ or $q(P) + 1$. When both determinants are
+nonzero, the parity of $q$ is the sign of the determinant, so
+
+> the cycle has one more negative eigenvalue than the path exactly when
+> $\det B_C$ and $\det B_P$ have opposite signs.
+
+The closing edge contributes the cycle term $-2^n \prod c_i$ to $\det B_C$, and that term is
+what lets the all-plus cycle go one negative further than the all-plus path. By the path
+ceiling, an all-plus cycle on $n$ nodes has $q \le \lfloor (n-1)/3 \rfloor + 1$: it reaches
+$q = 2$ at $n = 4$ (the path needs $n = 6$) and $q = 3$ at $n = 7$.
+
+```{python}
+#| echo: false
+checked = 0
+for _ in range(3000):
+    n = int(rng.integers(3, 8))
+    signs = list(rng.choice([1, -1], size=n))
+    cs = rng.uniform(-1, 1, n)
+    C = np.diag(2.0 * np.array(signs, dtype=float))
+    for k, c in enumerate(cs):
+        C[k, (k + 1) % n] = C[(k + 1) % n, k] = -2 * c
+    v = int(rng.integers(n))
+    keep = [i for i in range(n) if i != v]
+    P = C[np.ix_(keep, keep)]
+    dC, dP = np.linalg.det(C), np.linalg.det(P)
+    if min(abs(dC), abs(dP)) < 1e-6:
+        continue
+    qC = int((np.linalg.eigvalsh(C) < 0).sum())
+    qP = int((np.linalg.eigvalsh(P) < 0).sum())
+    assert qC - qP in (0, 1) and ((qC - qP == 1) == (dC * dP < 0))
+    checked += 1
+w7 = [R(x) for x in ["0.988", "-0.673", "0.969", "0.641", "-0.994", "-0.859", "-0.856"]]
+s7 = cycle_graph([1] * 7, w7).signature().as_tuple()
+assert s7 == (4, 3, 0)
+Markdown(f"Checked at build time on {checked} random cycles (ranks 3 to 7). The all-plus "
+         f"7-cycle at cosines $({', '.join(str(x) for x in w7)})$ has signature {s7} "
+         f"(exact).")
+```
+
+## The square
+
+Lean proves the 4-cycle determinant for any signs ([`cycle4_det`]), with cosines
+$a, b, c$ on the path edges and $d$ on the closing edge:
+$$
+\frac{\det B}{16} = \delta_0\delta_1\delta_2\delta_3 - \delta_2\delta_3 a^2
+  - \delta_0\delta_3 b^2 - \delta_0\delta_1 c^2 - \delta_1\delta_2 d^2
+  + a^2c^2 + b^2d^2 - 2abcd .
+$$
+
+```{python}
+#| echo: false
+rows = [
+    ((1, 1, 1, 1), "changes: $(4,0,0)$, $(3,1,0)$ and $(2,2,0)$",
+     ["cycle4_pppp_signature_two"]),
+    ((1, 1, 1, -1), "changes: $(3,1,0)$, $(2,2,0)$", []),
+    ((1, 1, -1, -1), "rigid $(2,2,0)$; $\\det B \\ge 0$", ["cycle4_ppmm_signature",
+                                                           "cycle4_ppmm_det_nonneg"]),
+    ((1, -1, 1, -1), "rigid $(2,2,0)$; $\\det B/16 = 1 + a^2+b^2+c^2+d^2 + (ac-bd)^2$",
+     ["cycle4_pmpm_signature"]),
+]
+lines = ["| pattern | cyclic runs | verdict | sampled signatures | Lean |", "|---|---|---|---|---|"]
+for signs, verdict, names in rows:
+    seen = {}
+    for _ in range(4000):
+        s = fsig(signs, rng.uniform(-1, 1, 4))
+        if s[2] == 0:
+            seen[s] = seen.get(s, 0) + 1
+    assert (len(seen) == 1) == cycle_is_rigid(signs)
+    runs = ", ".join(str(L) for _, L in sign_runs(signs, cyclic=True))
+    lines.append(f"| {pm(signs)} | {runs} | {verdict} | "
+                 + "; ".join(f"{k}: {v}" for k, v in sorted(seen.items(), reverse=True))
+                 + " | " + (", ".join(lean(x) for x in names) or "—") + " |")
+Markdown("\n".join(lines))
+```
+
+The all-plus square reaches $(2, 2, 0)$, for instance at cosines $(1, 1, 1, -1)$ where
+$\det B = 16$; the all-plus rank-4 path never does
+([`path4_pppp_negEigenCount_le_one`]). The square `(+, +, −, −)` (the drawn pattern, up to
+flip) is rigid: each sign occurs as one edge, a $2 \times 2$ block with $\lvert c\rvert \le 1$.
+
+## The pentagon: the drawn pattern starts to change
+
+With two adjacent minuses, `(−, −, +, +, +)`, the plus run has length $3$ for the first
+time, and the pattern changes. Lean proves both signatures at exact rational cosines
+([`cycle5_mmppp_not_rigid`]):
+
+```{python}
+#| echo: false
+lines = ["| pattern | cosines | $\\det B$ | signature |", "|---|---|---|---|"]
+for signs, cs, expect in [
+    ((-1, -1, 1, 1, 1), [R(1, 10)] * 5, (3, 2, 0)),
+    ((-1, -1, 1, 1, 1), [R(1, 10), R(1, 10), R(9, 10), R(9, 10), R(1, 10)], (2, 3, 0)),
+    ((-1, 1, -1, 1, 1), [R(1, 10), R(1, 10), R(9, 10), R(9, 10), R(1, 10)], (3, 2, 0)),
+]:
+    g = cycle_graph(signs, cs)
+    s = g.signature().as_tuple()
+    assert s == expect
+    lines.append(f"| {pm(signs)} | ({', '.join(str(x) for x in cs)}) | "
+                 f"${sp.latex(g.B.det())}$ | {s} |")
+Markdown("\n".join(lines))
+```
+
+In the second row the plus run $2 - 3 - 4$ has cosines $(9/10, 9/10)$, outside the rank-3
+disk, and turns one more eigenvalue negative. With the minuses separated,
+`(−, +, −, +, +)` has runs of length at most $2$ and is rigid at $(3, 2, 0)$
+([`cycle5_mpmpp_signature`]). The determinant of `(−, −, +, +, +)` is irreducible over the
+rationals, so its boundary is a genuine quintic surface.
+
+## The rule
+
+::: {.callout-note}
+## Cycles: rigid exactly when every cyclic run has length at most 2
+
+A cycle sign pattern is rigid (signature $(\#\text{plus}, \#\text{minus}, 0)$ at every
+nondegenerate choice of cosines) exactly when every maximal run of equal signs, read
+around the cycle, has length at most $2$. The all-plus and all-minus cycles are one run
+of length $n \ge 3$, so they change.
+:::
+
+"Rigid" is sign-block rigidity, proved in Lean for any graph whose same-sign pieces have
+at most two nodes. "Changes" is the converse: a run of three contains an all-plus or
+all-minus rank-3 path that can leave the disk. The table checks the rule on every pattern
+up to rank 7:
+
+```{python}
+#| echo: false
+lines = ["| rank | patterns (first sign $+$) | rigid by the rule | agree with sampling |",
+         "|---|---|---|---|"]
+for n in range(3, 8):
+    pats = [s for s in itertools.product([1, -1], repeat=n) if s[0] == 1]
+    agree = 0
+    for s in pats:
+        seen = set()
+        for _ in range(500):
+            t = fsig(s, rng.uniform(-1, 1, n))
+            if t[2] == 0:
+                seen.add(t)
+        rigid = cycle_is_rigid(s)
+        ok = (seen == {(s.count(1), s.count(-1), 0)}) if rigid else len(seen) >= 2
+        assert ok, s
+        agree += ok
+    lines.append(f"| {n} | {len(pats)} | {sum(cycle_is_rigid(s) for s in pats)} | "
+                 f"{agree} / {len(pats)} |")
+Markdown("\n".join(lines))
+```
+
+::: {.callout-warning}
+## A correction to the earlier notes
+
+The draft said a cycle is rigid exactly when every *plus* block between consecutive
+minuses has length at most $2$, with the all-plus cycle as the one exception. Minus runs
+count too: the square `(+, −, −, −)` has a single plus node, so the draft rule calls it
+rigid, but it is the flip of `(−, +, +, +)` and takes both $(1, 3, 0)$ and $(2, 2, 0)$. With
+runs of both signs counted, the all-plus cycle is no longer an exception.
+:::
+
+```{python}
+#| echo: false
+seen = set()
+for _ in range(4000):
+    t = fsig((1, -1, -1, -1), rng.uniform(-1, 1, 4))
+    if t[2] == 0:
+        seen.add(t)
+assert {(1, 3, 0), (2, 2, 0)} <= seen and not cycle_is_rigid((1, -1, -1, -1))
+```
+
+[`cycle4_det`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L501
+[`cycle5_mmppp_not_rigid`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L939
+[`cycle5_mpmpp_signature`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L949
+[`path4_pppp_negEigenCount_le_one`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L708

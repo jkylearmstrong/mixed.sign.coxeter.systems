@@ -10,6 +10,9 @@ project:
     - rank-two.qmd
     - label-bands.qmd
     - rank-three-cosines.qmd
+    - rank-four-induction.qmd
+    - cycles.qmd
+    - node-addition.qmd
     - dissertation.qmd
     - lean-verification.qmd
     - spectral-results.qmd
@@ -36,6 +39,12 @@ website:
             text: Rank 2 by Hand
           - href: rank-three-cosines.qmd
             text: Rank 3 with Real Cosines
+          - href: rank-four-induction.qmd
+            text: Rank 4 by Induction
+          - href: cycles.qmd
+            text: Cycles by Insertion
+          - href: node-addition.qmd
+            text: Adding One Node
           - href: label-bands.qmd
             text: Real Edge Labels
       - href: dissertation.qmd

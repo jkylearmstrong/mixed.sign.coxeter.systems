@@ -1213,3 +1213,201 @@ theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4_mixed_signature_no
             Γ₁.toBilinearForm.det ≠ 0 ∧
               Γ₂.toBilinearForm.det ≠ 0 ∧ Γ₁.toReflectionSystem.signature ≠ Γ₂.toReflectionSystem.signature := by
   sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__signature_of_sameSignDominant :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n),
+      Γ.SameSignDominant →
+        Γ.toReflectionSystem.posEigenCount ≤ (Γ.signNodes MixedSignCoxeter.Sign.pos).card ∧
+          Γ.toReflectionSystem.negEigenCount ≤ (Γ.signNodes MixedSignCoxeter.Sign.neg).card ∧
+            (Γ.toBilinearForm.det ≠ 0 →
+              Γ.toReflectionSystem.signature =
+                ((Γ.signNodes MixedSignCoxeter.Sign.pos).card, (Γ.signNodes MixedSignCoxeter.Sign.neg).card, 0)) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.sameSignDominant_of_matching
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__sameSignDominant_of_matching :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n),
+      (∀ (i j k : Fin n),
+          j ≠ i → k ≠ i → j ≠ k → Γ.sign j = Γ.sign i → Γ.sign k = Γ.sign i → Γ.cosine i j ≠ 0 → Γ.cosine i k = 0) →
+        Γ.SameSignDominant := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path_signature_of_runs_le_two
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path_signature_of_runs_le_two :
+    ∀ {n : ℕ} (sign : Fin n → MixedSignCoxeter.Sign) (c : ℕ → ℝ) (hc : ∀ (k : ℕ), (-1 : ℝ) ≤ c k ∧ c k ≤ (1 : ℝ)),
+      (∀ (a b d : Fin n), ↑b = ↑a + (1 : ℕ) → ↑d = ↑b + (1 : ℕ) → ¬(sign a = sign b ∧ sign b = sign d)) →
+        (MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).toBilinearForm.det ≠ (0 : ℝ) →
+          (MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).toReflectionSystem.signature =
+            (((MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).signNodes MixedSignCoxeter.Sign.pos).card,
+              ((MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).signNodes MixedSignCoxeter.Sign.neg).card, (0 : ℕ)) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path_allPlus_negEigenCount_le
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path_allPlus_negEigenCount_le :
+    ∀ {n : ℕ} (sign : Fin n → MixedSignCoxeter.Sign) (c : ℕ → ℝ) (hc : ∀ (k : ℕ), -1 ≤ c k ∧ c k ≤ 1),
+      (∀ (i : Fin n), sign i = MixedSignCoxeter.Sign.pos) →
+        (MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).toReflectionSystem.negEigenCount ≤ n / 3 := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_det
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_det :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1) (sign : Fin 4 → MixedSignCoxeter.Sign),
+      (MixedSignCoxeter.CosineCoxeterGraph.path4 sign a b c ha hb hc).toBilinearForm.det =
+        16 *
+          ((sign 0).toReal * (sign 1).toReal * (sign 2).toReal * (sign 3).toReal -
+                  (sign 2).toReal * (sign 3).toReal * a ^ 2 -
+                (sign 0).toReal * (sign 3).toReal * b ^ 2 -
+              (sign 0).toReal * (sign 1).toReal * c ^ 2 +
+            a ^ 2 * c ^ 2) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_pppp_signature_of_det_pos
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_pppp_signature_of_det_pos :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      0 <
+          (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.pppp a b c ha hb
+                hc).toBilinearForm.det →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.pppp a b c ha hb
+                hc).toReflectionSystem.signature =
+          (4, 0, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_pppp_signature_of_det_neg
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_pppp_signature_of_det_neg :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.pppp a b c ha hb
+                hc).toBilinearForm.det <
+          0 →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.pppp a b c ha hb
+                hc).toReflectionSystem.signature =
+          (3, 1, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_pppm_signature_of_det_neg
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_pppm_signature_of_det_neg :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.plusPlusPlusMinus a b c ha hb
+                hc).toBilinearForm.det <
+          0 →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.plusPlusPlusMinus a b c ha hb
+                hc).toReflectionSystem.signature =
+          (3, 1, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_pppm_signature_of_det_pos
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_pppm_signature_of_det_pos :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      0 <
+          (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.plusPlusPlusMinus a b c ha hb
+                hc).toBilinearForm.det →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.plusPlusPlusMinus a b c ha hb
+                hc).toReflectionSystem.signature =
+          (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_ppmp_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_ppmp_signature :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      ¬(a ^ 2 = 1 ∧ b = 0) →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.ppmp a b c ha hb
+                hc).toReflectionSystem.signature =
+          (3, 1, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_ppmm_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_ppmm_signature :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      ¬(b = 0 ∧ (a ^ 2 = 1 ∨ c ^ 2 = 1)) →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.ppmm a b c ha hb
+                hc).toReflectionSystem.signature =
+          (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_pmpm_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_pmpm_signature :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.pmpm a b c ha hb
+              hc).toReflectionSystem.signature =
+        (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.path4_pmmp_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path4_pmmp_signature :
+    ∀ (a b c : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1),
+      ¬(a = 0 ∧ c = 0 ∧ b ^ 2 = 1) →
+        (MixedSignCoxeter.CosineCoxeterGraph.path4 MixedSignCoxeter.CosineCoxeterGraph.pmmp a b c ha hb
+                hc).toReflectionSystem.signature =
+          (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.cycle4_det
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle4_det :
+    ∀ (a b c d : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1) (hd : -1 ≤ d ∧ d ≤ 1)
+      (sign : Fin 4 → MixedSignCoxeter.Sign),
+      (MixedSignCoxeter.CosineCoxeterGraph.cycle4 sign a b c d ha hb hc hd).toBilinearForm.det =
+        16 *
+          ((sign 0).toReal * (sign 1).toReal * (sign 2).toReal * (sign 3).toReal -
+                        (sign 2).toReal * (sign 3).toReal * a ^ 2 -
+                      (sign 0).toReal * (sign 3).toReal * b ^ 2 -
+                    (sign 0).toReal * (sign 1).toReal * c ^ 2 -
+                  (sign 1).toReal * (sign 2).toReal * d ^ 2 +
+                a ^ 2 * c ^ 2 +
+              b ^ 2 * d ^ 2 -
+            2 * a * b * c * d) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.cycle4_ppmm_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle4_ppmm_signature :
+    ∀ (a b c d : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1) (hd : -1 ≤ d ∧ d ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.cycle4 MixedSignCoxeter.CosineCoxeterGraph.ppmm a b c d ha hb hc
+                hd).toBilinearForm.det ≠
+          0 →
+        (MixedSignCoxeter.CosineCoxeterGraph.cycle4 MixedSignCoxeter.CosineCoxeterGraph.ppmm a b c d ha hb hc
+                hd).toReflectionSystem.signature =
+          (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.cycle4_pmpm_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle4_pmpm_signature :
+    ∀ (a b c d : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1) (hd : -1 ≤ d ∧ d ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.cycle4 MixedSignCoxeter.CosineCoxeterGraph.pmpm a b c d ha hb hc
+              hd).toReflectionSystem.signature =
+        (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.cycle4_pppp_signature_two
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle4_pppp_signature_two :
+    MixedSignCoxeter.CosineCoxeterGraph.square₁.toReflectionSystem.signature = (4, 0, 0) ∧
+      MixedSignCoxeter.CosineCoxeterGraph.square₂.toReflectionSystem.signature = (3, 1, 0) ∧
+        MixedSignCoxeter.CosineCoxeterGraph.square₃.toReflectionSystem.signature = (2, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.cycle5_mmppp_not_rigid
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle5_mmppp_not_rigid :
+    MixedSignCoxeter.CosineCoxeterGraph.pentagon₁.sign = MixedSignCoxeter.CosineCoxeterGraph.pentagon₂.sign ∧
+      MixedSignCoxeter.CosineCoxeterGraph.pentagon₁.toBilinearForm.det ≠ 0 ∧
+        MixedSignCoxeter.CosineCoxeterGraph.pentagon₂.toBilinearForm.det ≠ 0 ∧
+          MixedSignCoxeter.CosineCoxeterGraph.pentagon₁.toReflectionSystem.signature = (3, 2, 0) ∧
+            MixedSignCoxeter.CosineCoxeterGraph.pentagon₂.toReflectionSystem.signature = (2, 3, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.cycle5_mpmpp_signature
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle5_mpmpp_signature :
+    ∀ (a b c d e : ℝ) (ha : -1 ≤ a ∧ a ≤ 1) (hb : -1 ≤ b ∧ b ≤ 1) (hc : -1 ≤ c ∧ c ≤ 1) (hd : -1 ≤ d ∧ d ≤ 1)
+      (he : -1 ≤ e ∧ e ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.cycle5 MixedSignCoxeter.CosineCoxeterGraph.mpmpp a b c d e ha hb hc hd
+                he).toBilinearForm.det ≠
+          0 →
+        (MixedSignCoxeter.CosineCoxeterGraph.cycle5 MixedSignCoxeter.CosineCoxeterGraph.mpmpp a b c d e ha hb hc hd
+                he).toReflectionSystem.signature =
+          (3, 2, 0) := by
+  sorry
+
+-- MixedSignCoxeter.CosineCoxeterGraph.nodeAddition_det
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__nodeAddition_det :
+    ∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) [Invertible B] (u : Fin n → ℝ) (δ : ℝ),
+      (Matrix.fromBlocks B (Matrix.replicateCol Unit u) (Matrix.replicateRow Unit u)
+            (Matrix.of fun (x x_1 : Unit) => 2 * δ)).det =
+        B.det * (2 * δ - u ⬝ᵥ B⁻¹.mulVec u) := by
+  sorry

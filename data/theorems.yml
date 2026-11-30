@@ -212,3 +212,14 @@ theorems:
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L123"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
+
+  - id: sign_block_rigidity
+    dissertation_ref: "Beyond the dissertation (real edge cosines)"
+    title: "Sign-Block Rigidity; Rank-4 Paths, Rank-4 and Rank-5 Cycles"
+    statement: "For any cosine graph in which every node's cosines to the other nodes of its own sign satisfy sum |c| <= 1 (for example, every node has at most one same-sign neighbour), p <= #plus and q <= #minus for all cosines, and the signature is (#plus, #minus, 0) whenever det B != 0. Hence a path or cycle whose runs of equal signs (cyclically, for a cycle) have length at most 2 is rigid. An all-plus path on n nodes has at most floor(n/3) negative eigenvalues. All six rank-4 path patterns are classified: (+,+,+,+) is (4,0,0) or (3,1,0) and (+,+,+,-) is (3,1,0) or (2,2,0) by the sign of det B; (+,+,-,+), (+,+,-,-), (+,-,+,-), (+,-,-,+) are rigid off explicit degenerate sets. The all-plus square takes (4,0,0), (3,1,0) and (2,2,0); the pentagon (-,-,+,+,+) takes (3,2,0) and (2,3,0). Adding a node multiplies det B by the Schur complement."
+    lean_symbol: "signature_of_sameSignDominant / sameSignDominant_of_matching / path_signature_of_runs_le_two / path_allPlus_negEigenCount_le / path4_det / path4_pppp_signature_of_det_pos / path4_pppp_signature_of_det_neg / path4_pppm_signature_of_det_neg / path4_pppm_signature_of_det_pos / path4_ppmp_signature / path4_ppmm_signature / path4_pmpm_signature / path4_pmmp_signature / cycle4_det / cycle4_ppmm_signature / cycle4_pmpm_signature / cycle4_pppp_signature_two / cycle5_mmppp_not_rigid / cycle5_mpmpp_signature / nodeAddition_det"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L334"
+    python_ref: "sign_block_signature / path_negative_range / cycle_is_rigid / node_addition / edge_addition"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L78"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"

@@ -10,6 +10,29 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   the exact formulas at build time) and the rank-4 classical paths A₄, B₄, F₄, H₄ and C̃₃
   with exact determinants and signatures.
 
+## v0.0.6 (unreleased)
+
+- Lean (new module `SignBlocks`, 29 modules, no `sorry`): **sign-block rigidity**. For any
+  cosine graph whose nodes have same-sign cosine sums `∑ |c| ≤ 1` (for example, every node
+  has at most one neighbour of its own sign), `p ≤ #plus`, `q ≤ #minus`, and the signature
+  is `(#plus, #minus, 0)` whenever `det B ≠ 0` (`signature_of_sameSignDominant`). Behind it
+  is a general dimension count for any reflection system: a semidefinite coordinate block of
+  size `|T|` bounds the opposite eigenvalue count by `n - |T|`.
+- Lean: paths of any length with no three consecutive equal signs are rigid
+  (`path_signature_of_runs_le_two`); an all-plus path on `n` nodes has at most `⌊n/3⌋`
+  negative eigenvalues (`path_allPlus_negEigenCount_le`).
+- Lean: all six rank-4 path sign patterns, with the determinant for any signs
+  (`path4_det`); the 4-cycle determinant (`cycle4_det`), the rigid squares `(+,+,−,−)` and
+  `(+,−,+,−)`, and the all-plus square taking `(4,0,0)`, `(3,1,0)` and `(2,2,0)`; the
+  pentagon `(−,−,+,+,+)` taking `(3,2,0)` and `(2,3,0)` while `(−,+,−,+,+)` is rigid;
+  the node-addition determinant (Schur complement).
+- Python: new module `sign_blocks` (`path_graph`, `cycle_graph`, `sign_runs`,
+  `is_same_sign_dominant`, `sign_block_signature`, `path_is_rigid`, `cycle_is_rigid`,
+  `path_negative_range`, `path_pivots`, `node_addition`, `edge_addition`).
+- New portal pages "Rank 4 by Induction" and "Cycles by Insertion".
+- New registry entry `sign_block_rigidity` (20 entries). The comparator challenge grows
+  from 132 to 152 theorems (none removed).
+
 ## v0.0.5 (2026-11-30)
 
 - Lean (`CosineGraph`): the all-plus rank-3 path with real edge cosines is positive

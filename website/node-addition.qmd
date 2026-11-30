@@ -1,0 +1,282 @@
+---
+title: "Adding One Node"
+subtitle: "The general formula for growing a mixed Coxeter graph — one Schur complement decides the determinant, the signature, the characteristic polynomial and the eigenvalues"
+jupyter: python3
+---
+
+[Rank 4 by Induction](rank-four-induction.qmd) classified the path by adding
+one node at a time, and [Cycles by Insertion](cycles.qmd) grew the triangle
+into the square and the pentagon the same way. Both were special cases of one
+formula. This page states it in full: add a single signed node, with any
+weights, to any mixed Coxeter graph, and everything you would want to know
+about the new graph follows from the old one — no fresh diagonalization.
+Together with its companion for adding an edge, it builds any graph from a
+single node, one step at a time.
+
+## The set-up
+
+Let $\Gamma$ have $n$ nodes with form $B$ ($B_{ii} = 2\delta_i$,
+$B_{ij} = -2c_{ij}$ on edges). Add one new node with sign $\delta$ and edge
+cosines $c_i$ to a subset $S$ of the old nodes. Write $c$ for the $n$-vector
+with entries $c_i$ on $S$ and $0$ elsewhere, and $u = -2c$. Then
+
+$$B' = \begin{pmatrix} B & u \\ u^T & 2\delta \end{pmatrix}.$$
+
+## Node addition: the Schur complement
+
+The one number that decides everything is the Schur complement — the new
+pivot:
+
+$$s = 2\delta - u^T B^{-1} u = 2\delta - 4\, c^T B^{-1} c.$$
+
+**Determinant.**
+$$\det B' = \det B \cdot s = 2\delta \det B - 4\, c^T \mathrm{adj}(B)\, c.$$
+The first form is proved in Lean as [`nodeAddition_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean)
+(for invertible $B$).
+The second form needs no inverse: $c^T \mathrm{adj}(B)\, c$ is a polynomial
+in the cosines and the minors of $B$, so it stays meaningful even when $B$
+itself is singular and $s$ is undefined.
+
+**Signature** (Haynsworth inertia additivity). If $\det B \ne 0$, so $B$ has
+signature $(p, q, 0)$, then $B'$ has signature $(p+1, q, 0)$ if $s > 0$,
+$(p, q+1, 0)$ if $s < 0$, and $(p, q, 1)$ if $s = 0$. One new eigenvalue, whose
+sign is the sign of $s$. When $B$ is singular, $s$ is undefined and the rule
+does not apply; interlacing still says the counts move by at most one.
+
+**Characteristic polynomial.**
+$$\chi_{B'}(\lambda) = (2\delta-\lambda)\, \chi_B(\lambda) - 4\, c^T \mathrm{adj}(B - \lambda I)\, c.$$
+
+**Single edge.** If the new node attaches to one old node $i$ only, with
+cosine $c$, the adjugate term collapses to the minor deleting $i$:
+$$\chi_{B'}(\lambda) = (2\delta-\lambda)\, \chi_B(\lambda) - 4c^2\, \chi_{B \setminus i}(\lambda).$$
+
+**Eigenvalues.** They interlace with $B$'s, and every eigenvalue of $B'$ that is
+not already an eigenvalue of $B$ is a root of
+$$2\delta - \lambda - \sum_j \frac{(u^T v_j)^2}{\lambda_j - \lambda} = 0,$$
+where $(\lambda_j, v_j)$ are the eigenpairs of $B$ — the standard
+rank-one-update (arrowhead) equation. So the spectrum of $B'$ is
+computable from the spectrum of $B$ and the overlaps $u^T v_j$.
+
+## The path and cycle rules are special cases
+
+The [rank-4 induction page](rank-four-induction.qmd) is this formula with
+$c$ supported on one endpoint: the Schur complement is twice the new pivot,
+$s = 2p_{n+1}$, and the four-case automaton is the sign of $s$ read off the
+previous pivot. The [cycle induction](cycles.qmd) is the same formula read
+backwards — deleting a node from a cycle leaves a path, and the cycle's
+signature is the path's plus at most one, decided by the sign of the
+determinant ratio, which is the sign of $s$ for the deleted node.
+
+## Edge addition: the companion formula
+
+Adding an edge $(i, j)$ with cosine $c$ between two existing nodes is a
+rank-2 update, $B' = B - 2c(e_i e_j^T + e_j e_i^T)$. With
+$a = (B^{-1})_{ij}$, $b = (B^{-1})_{ii}$, $d = (B^{-1})_{jj}$:
+
+**Determinant.**
+$$\det B' = \det B \cdot \det K, \qquad
+K = \begin{pmatrix} 1 - 2ca & -2cd \\ -2cb & 1 - 2ca \end{pmatrix}.$$
+
+**Signature.** With the symmetric $2 \times 2$ matrix
+$L = \begin{pmatrix} -b & 1/(2c) - a \\ 1/(2c) - a & -d \end{pmatrix}$,
+$$\mathrm{sig}(B') = \mathrm{sig}(B) + \mathrm{sig}(L) - (1, 1, 0).$$
+So an added edge changes the number of negative eigenvalues by $-1$, $0$ or $+1$,
+according as $L$ has signature $(2,0,0)$, $(1,1,0)$ or $(0,2,0)$. All three
+happen. Closing the all-plus path with cosines $(4/5, 4/5)$, which is
+$(2,1,0)$, by an edge with cosine $-4/5$ gives a triangle with signature
+$(3,0,0)$: here $L$ is $(2,0,0)$ and the edge *removes* a negative eigenvalue.
+This is how the cycle comes from the path: the closing edge's $L$ decides whether
+the cycle has one more, the same, or one fewer negative eigenvalue than the path.
+
+::: {.callout-warning}
+## A mistake worth recording
+The first attempt at the edge-addition signature rule used the eigenvalues
+of $K$ itself — and was wrong in 27 of 300 random graphs. $K$ is not
+symmetric, so its "signature" is meaningless. The correct matrix is the
+symmetric $L$ above, and with it the rule holds in all 300 cases.
+:::
+
+## Worked example: building the `++-` triangle
+
+Start from one $+$ node: $B = [2]$, $\det = 2$, signature $(1,0,0)$.
+Add a $+$ node with edge $c = 0.5$: $s = 2 - 4(0.5)^2(1/2) = 1.5 > 0$,
+so the signature is $(2,0,0)$ and $\det = 2 \cdot 1.5 = 3$.
+Add a $-$ node with edges $c = 0.3$ to node 0 and $c = 0.7$ to node 1:
+$s = -2 - 4\, c^T B^{-1} c = -4.1067 < 0$, so the signature is $(2,1,0)$
+and $\det = 3 \cdot (-4.1067) = -12.32$ — which is exactly the triangle
+determinant formula $\det B/8 = -1.54$.
+
+## What this gives
+
+Any mixed Coxeter graph is built from a single node by successive node
+additions and edge additions. At each step the two formulas above give the
+new determinant, signature, characteristic polynomial and eigenvalues from
+the old graph's data alone — no fresh diagonalization. The path automaton
+is the node-addition formula with $c$ supported on one endpoint; the cycle
+induction is the node-addition formula read backwards (delete a node); the
+cycle-from-path step is the edge-addition formula. So this computes the
+determinant, signature and spectrum one node (or one edge) at a time, as long as
+each intermediate form is nondegenerate. The Python versions are `node_addition`
+and `edge_addition` in `mixed_sign_coxeter.sign_blocks`.
+
+```{python}
+#| echo: false
+import numpy as np
+from IPython.display import Markdown
+
+from mixed_sign_coxeter.cosine_graph import CosineCoxeterGraph
+
+
+def B_of(signs, edges):
+    """Form matrix: 2*sign on the diagonal, -2c on edges."""
+    n = len(signs)
+    B = np.zeros((n, n))
+    for i in range(n):
+        B[i, i] = 2 * signs[i]
+    for (i, j), c in edges.items():
+        B[i, j] = B[j, i] = -2 * c
+    return B
+
+
+def sig_of(B, tol=1e-8):
+    ev = np.linalg.eigvalsh(B)
+    return (int(np.sum(ev > tol)), int(np.sum(ev < -tol)),
+            int(np.sum(np.abs(ev) <= tol)))
+
+
+def add_sig(sig, s, tol=1e-8):
+    p, q, r = sig
+    if s > tol:
+        return (p + 1, q, r)
+    if s < -tol:
+        return (p, q + 1, r)
+    return (p, q, r + 1)
+
+
+rng = np.random.default_rng(11)
+
+# Node addition: determinant (both forms) and signature, on random graphs.
+# Near-singular B makes s ill-defined, so those are skipped.
+n_node = 0
+for _ in range(60):
+    n = int(rng.integers(2, 6))
+    signs = [int(x) for x in rng.choice([-1, 1], size=n)]
+    edges = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            if rng.random() < 0.4:
+                edges[(i, j)] = float(rng.uniform(-1, 1))
+    B = B_of(signs, edges)
+    if abs(np.linalg.det(B)) < 1e-3:
+        continue
+    delta = int(rng.choice([-1, 1]))
+    c = np.zeros(n)
+    for i in range(n):
+        if rng.random() < 0.5:
+            c[i] = float(rng.uniform(-1, 1))
+    s = 2 * delta - 4 * c @ np.linalg.solve(B, c)
+    Bp = np.block([[B, -2 * c[:, None]], [-2 * c[None, :],
+                                           np.array([[2 * delta]])]])
+    assert abs(np.linalg.det(Bp) - np.linalg.det(B) * s) < 1e-8
+    adj = np.linalg.det(B) * np.linalg.inv(B)
+    assert abs(np.linalg.det(Bp)
+               - (2 * delta * np.linalg.det(B) - 4 * c @ adj @ c)) < 1e-8
+    assert sig_of(Bp) == add_sig(sig_of(B), s)
+    n_node += 1
+assert n_node >= 40
+
+# Characteristic polynomial, single-edge form, checked at sample lambdas
+# through det(B - lambda I) directly.
+for _ in range(20):
+    n = int(rng.integers(2, 5))
+    signs = [int(x) for x in rng.choice([-1, 1], size=n)]
+    edges = {(i, i + 1): float(rng.uniform(-1, 1)) for i in range(n - 1)}
+    B = B_of(signs, edges)
+    i = int(rng.integers(0, n))
+    delta = int(rng.choice([-1, 1]))
+    c = float(rng.uniform(-1, 1))
+    Bp = np.block([[B, np.zeros((n, 1))], [np.zeros((1, n)),
+                                            np.array([[2 * delta]])]])
+    Bp[i, n] = Bp[n, i] = -2 * c
+    keep = [k for k in range(n) if k != i]
+    Bm = B[np.ix_(keep, keep)]
+    for lam in [-1.5, -0.3, 0.7, 2.0]:
+        lhs = np.linalg.det(Bp - lam * np.eye(n + 1))
+        rhs = ((2 * delta - lam) * np.linalg.det(B - lam * np.eye(n))
+               - 4 * c**2 * np.linalg.det(Bm - lam * np.eye(n - 1)))
+        assert abs(lhs - rhs) < 1e-8
+
+# Path recovery: s is twice the new pivot p_{n+1} from the induction page.
+for _ in range(20):
+    n = int(rng.integers(2, 5))
+    signs = [int(x) for x in rng.choice([-1, 1], size=n)]
+    cs = [float(rng.uniform(-1, 1)) for _ in range(n)]
+    d = [1.0, float(signs[0])]
+    for k in range(2, n + 1):
+        d.append(signs[k - 1] * d[k - 1] - cs[k - 2] ** 2 * d[k - 2])
+    if abs(d[-2]) < 1e-3:
+        continue
+    p_next = signs[-1] - cs[-1] ** 2 / (d[-1] / d[-2]) if abs(d[-1]) > 1e-9 else None
+    B = B_of(signs, {(i, i + 1): cs[i] for i in range(n - 1)})
+    c = np.zeros(n)
+    c[-1] = cs[-1]
+    s = 2 * signs[-1] - 4 * c @ np.linalg.solve(B, c)
+    assert p_next is not None and abs(s - 2 * p_next) < 1e-8
+
+# Edge addition: determinant via K and signature via L, on random graphs.
+n_edge = 0
+for _ in range(60):
+    n = int(rng.integers(3, 6))
+    signs = [int(x) for x in rng.choice([-1, 1], size=n)]
+    edges = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            if rng.random() < 0.35:
+                edges[(i, j)] = float(rng.uniform(-1, 1))
+    missing = [(i, j) for i in range(n) for j in range(i + 1, n)
+               if (i, j) not in edges]
+    if not missing:
+        continue
+    i, j = missing[int(rng.integers(0, len(missing)))]
+    c = float(rng.uniform(-1, 1))
+    if abs(c) < 0.1:
+        continue
+    B = B_of(signs, edges)
+    if abs(np.linalg.det(B)) < 1e-3:
+        continue
+    Bp = B.copy()
+    Bp[i, j] = Bp[j, i] = -2 * c
+    Binv = np.linalg.inv(B)
+    a, b, dd = Binv[i, j], Binv[i, i], Binv[j, j]
+    K = np.array([[1 - 2 * c * a, -2 * c * dd], [-2 * c * b, 1 - 2 * c * a]])
+    assert abs(np.linalg.det(Bp) - np.linalg.det(B) * np.linalg.det(K)) < 1e-8
+    L = np.array([[-b, 1 / (2 * c) - a], [1 / (2 * c) - a, -dd]])
+    ls = sig_of(L)
+    expect = tuple(x + y - z for x, y, z in zip(sig_of(B), ls, (1, 1, 0)))
+    assert sig_of(Bp) == expect
+    n_edge += 1
+assert n_edge >= 30
+
+# The worked example, step by step, cross-checked with the package.
+B1 = B_of([1], {})
+assert sig_of(B1) == (1, 0, 0) and abs(np.linalg.det(B1) - 2) < 1e-12
+B2 = B_of([1, 1], {(0, 1): 0.5})
+assert sig_of(B2) == (2, 0, 0) and abs(np.linalg.det(B2) - 3) < 1e-12
+tri = CosineCoxeterGraph([1, 1, -1], {(0, 1): 0.5, (0, 2): 0.3, (1, 2): 0.7})
+assert tri.signature().as_tuple() == (2, 1, 0)
+assert abs(float(tri.B.det()) - (-12.32)) < 1e-6
+
+# Edge addition can remove a negative eigenvalue.
+P = B_of([1, 1, 1], {(0, 1): 0.8, (1, 2): 0.8})
+T = B_of([1, 1, 1], {(0, 1): 0.8, (1, 2): 0.8, (0, 2): -0.8})
+Pinv = np.linalg.inv(P)
+cc = -0.8
+L = np.array([[-Pinv[0, 0], 1 / (2 * cc) - Pinv[0, 2]], [1 / (2 * cc) - Pinv[0, 2], -Pinv[2, 2]]])
+assert sig_of(P) == (2, 1, 0) and sig_of(T) == (3, 0, 0) and sig_of(L) == (2, 0, 0)
+
+Markdown("Checked at build time: the node-addition determinant and "
+         "signature rules on random graphs, the single-edge characteristic "
+         "polynomial identity, the path recovery $s = 2p_{n+1}$, the "
+         "edge-addition determinant and signature rules (including an edge that "
+         "removes a negative eigenvalue), and the `++-` triangle worked example.")
+```
