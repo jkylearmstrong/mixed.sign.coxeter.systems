@@ -4,8 +4,20 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
-## Unreleased
+## v0.0.4 (2026-11-30)
 
+- New Lean module `PrincipalSpectra`: Theorem 3.34, Question 3.35 and Remark 3.30 are
+  proved as statements about the eigenvalues and spectral radius of the graphs' principal
+  elements, not only about roots of annihilating polynomials.
+- New Lean module `CosineGraph`: mixed-sign graphs with real edge cosines in [−1, 1], and
+  the rank-3 signature theorem with its exact degenerate locus (`rank3_det_eq_zero_iff`).
+  Python mirror in `mixed_sign_coxeter.cosine_graph`.
+- The comparator challenge grows from 113 to 117 theorems (none removed); 28 Lean modules.
+- Known printed errata for Corollary 2.38, Theorem 3.9 and Theorem 3.28 documented in
+  `original/code/README.md`; the Lean-linked CSV marks them "Verified (corrected
+  statement)".
+- Fixed the in-browser explorer's principal element (the Howlett `U` has diagonal ±1/2).
+- Lean docstrings and `data/theorems.yml` now say exactly what each theorem proves.
 - Added a plain-language introduction ("The Idea in Ten Minutes") and a rank-2 page
   ("Rank 2 by Hand") to the portal, and a "Start Here" path to the README.
 - The README examples no longer need `sys.path` changes: install the package with
@@ -27,7 +39,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 ## v0.0.2 (2026-11-29)
 
 - Independent kernel verification of v0.0.1, and the comparator challenge
-  (`lean/Challenge.lean`) stating 113 dissertation theorems.
+  (`lean/Challenge.lean`) stating 113 challenge theorems.
 - `MathlibDraft/ReflectionSystem.lean` revised after the mathlib4 review; the 11
   upstream PRs were closed unmerged on 2026-11-27.
 - Whole-repository dependency graph; extraction audit for all 107 statements; build
