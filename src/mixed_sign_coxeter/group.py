@@ -94,6 +94,12 @@ def find_two_deletions(
 def is_positive_vector(v: sp.Matrix) -> bool:
     """True if v != 0 and all entries v_i >= 0 (Definition 2.13)."""
     entries = [sp.simplify(x) for x in v]
+    symbols = set().union(*(x.free_symbols for x in entries))
+    if symbols:
+        raise ValueError(
+            "is_positive_vector() needs numeric entries, got free symbols "
+            f"{sorted(map(str, symbols))}."
+        )
     if all(x == 0 for x in entries):
         return False
     return all(bool(x >= 0) for x in entries)
@@ -104,8 +110,14 @@ def generate_roots(
 ) -> tuple[list[sp.Matrix], list[sp.Matrix]]:
     """Generate roots Phi = W Pi^+ up to `max_word_length`.
 
-    Returns (all_roots, positive_roots).
+    Returns (all_roots, positive_roots). B must be numeric: positivity of a root
+    is not decidable for a symbolic B.
     """
+    if system.B.free_symbols:
+        raise ValueError(
+            "generate_roots() needs a numeric matrix B, got free symbols "
+            f"{sorted(map(str, system.B.free_symbols))}."
+        )
     gens = system.generators()
     n = system.n
     seen: dict[tuple[sp.Expr, ...], sp.Matrix] = {}

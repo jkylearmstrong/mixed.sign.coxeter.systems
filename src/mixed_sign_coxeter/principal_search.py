@@ -22,12 +22,14 @@ Candidate "types" tested against the minimum:
 from __future__ import annotations
 
 import itertools
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass, field
 from functools import lru_cache
 
 import numpy as np
 import sympy as sp
+
+from ._graph_utils import connected, two_colouring
 
 _X = sp.Symbol("x")
 TOL = 1e-9
@@ -78,36 +80,8 @@ def radius_of_polynomial(coeffs: tuple[int, ...]) -> float:
     return best
 
 
-def _connected(n, edges) -> bool:
-    adj = defaultdict(set)
-    for a, b in edges:
-        adj[a].add(b)
-        adj[b].add(a)
-    seen, stack = {0}, [0]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in seen:
-                seen.add(v)
-                stack.append(v)
-    return len(seen) == n
-
-
-def _two_colouring(n, edges) -> dict[int, int] | None:
-    adj = defaultdict(set)
-    for a, b in edges:
-        adj[a].add(b)
-        adj[b].add(a)
-    col, stack = {0: 0}, [0]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in col:
-                col[v] = 1 - col[u]
-                stack.append(v)
-            elif col[v] == col[u]:
-                return None
-    return col
+_connected = connected
+_two_colouring = two_colouring
 
 
 def cyclic_graphs(n: int):
@@ -254,12 +228,13 @@ def cycle_radius_by_circulation(signs: tuple[int, ...]) -> dict[int, float]:
     On a cycle of length k, conjugacy classes of principal elements are labelled by the
     circulation (#edges oriented forwards - #backwards), which lies in
     {-(k-2), ..., k-2}. Reversal (c -> -c) gives an element with the same radius
-    whenever B is nondegenerate, so only |c| is reported.
+    whenever B is nondegenerate, so only |c| is reported. If two orientations with the
+    same |c| disagree (possible when B is degenerate), the larger radius is reported.
     """
     k = len(signs)
     edges = [(i, (i + 1) % k) for i in range(k)]
     out: dict[int, float] = {}
     for o, (r, p) in orientation_radii(signs, edges).items():
         c = abs(sum(1 if f else -1 for f in o))
-        out.setdefault(c, r)
+        out[c] = max(out.get(c, 0.0), r)
     return dict(sorted(out.items()))

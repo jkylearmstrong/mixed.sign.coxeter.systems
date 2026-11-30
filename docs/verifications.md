@@ -107,6 +107,12 @@ infinite. The type is read off from (rank, |W|, number of reflections). At rank 
 indefinite graphs were also enumerated, and none is finite, which confirms the reduction.
 No finite graph uses weight 6.
 
+The breadth-first search works in floating point, with matrix entries rounded to 1e-6
+to identify elements. As a cross-check, `tests/test_package_validation.py` enumerates the
+same groups exactly in SymPy and gets the same orders: every rank-3 group of type A or B
+in CI, and with `MSC_SLOW=1` also H3 and every rank-4 group up to F4 (order 1152). The
+H4 orders (14400) rest on the floating-point search alone.
+
 Besides Tables A.1 and A.2, the finite connected graphs are:
 
 **Rank 3** (5 graphs, all nodes negative)
@@ -163,7 +169,7 @@ read off from the number of roots. Among connected all-negative simply-laced gra
 | 5 | A₅, D₅ | 5 of type A₅, 7 of type D₅ (one of them Ã₋₄) |
 | 6 | A₆, D₆, E₆ | 10 of type A₆, 16 of type D₆, 19 of type E₆ |
 
-(`simply_laced_negative_finite(n)`; rank 5 is in the tests, rank 6 takes about a minute.)
+(`simply_laced_negative_finite(n)`; rank 5 is in the tests, and rank 6, which takes about half a minute, runs with `MSC_SLOW=1`.)
 
 ## 4. Question 3.35: which principal elements minimize the spectral radius?
 

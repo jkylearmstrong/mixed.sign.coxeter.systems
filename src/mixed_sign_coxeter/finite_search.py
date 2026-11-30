@@ -36,10 +36,11 @@ from __future__ import annotations
 
 import itertools
 import math
-from collections import defaultdict
 from dataclasses import dataclass, field
 
 import numpy as np
+
+from ._graph_utils import connected, two_colouring
 
 #: (rank, |W|, number of reflections) -> Coxeter type of a finite irreducible group.
 FINITE_IRREDUCIBLE_TYPES: dict[tuple[int, int, int], str] = {
@@ -127,37 +128,11 @@ def bounded_group_order(B: np.ndarray, cap: int) -> tuple[int, int] | None:
     return len(seen), refl
 
 
-def _connected(n: int, edges) -> bool:
-    adj = defaultdict(set)
-    for i, j in edges:
-        adj[i].add(j)
-        adj[j].add(i)
-    seen, stack = {0}, [0]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in seen:
-                seen.add(v)
-                stack.append(v)
-    return len(seen) == n
+_connected = connected
 
 
 def _is_bipartite(n: int, edges) -> bool:
-    adj = defaultdict(set)
-    for i, j in edges:
-        adj[i].add(j)
-        adj[j].add(i)
-    col = {0: 0}
-    stack = [0]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in col:
-                col[v] = 1 - col[u]
-                stack.append(v)
-            elif col[v] == col[u]:
-                return False
-    return True
+    return two_colouring(n, edges) is not None
 
 
 def canonical_form(signs, weights) -> tuple:
@@ -316,6 +291,12 @@ def simply_laced_negative_finite(n: int) -> list[tuple[tuple[tuple[int, int], ..
     preserves the lattice Z^n. If -B is positive definite W is finite (a discrete
     subgroup of a compact group); otherwise it is infinite by the reduction. The
     type is read off from the number of roots. Returns (edges, type, bipartite).
+
+    Only m in {2, 3} is searched. Graphs with an edge of weight 4, 5 or 6 are not
+    covered at these ranks. The bipartite ones among them reduce to Table A.1 by
+    Theorem 1.4, so the finite ones are the Table A.2 entries (B_5, B_6, ...); whether a
+    non-bipartite, non-simply-laced all-negative graph of rank 5 or 6 can be finite is
+    not decided here.
     """
     out = []
     for e in _simple_graphs(n):

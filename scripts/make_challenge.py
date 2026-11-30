@@ -101,8 +101,11 @@ def main(argv: list[str] | None = None) -> int:
     NAMES.write_text(names_text, encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, CHALLENGE_NAMES=str(NAMES), CHALLENGE_OUT=tmp)
-        subprocess.run([lake, "env", "lean", str(GENERATOR)], cwd=LEAN, env=env, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        res = subprocess.run([lake, "env", "lean", str(GENERATOR)], cwd=LEAN, env=env,
+                             capture_output=True, text=True)
+        if res.returncode != 0:
+            print(res.stdout, res.stderr, sep="\n", file=sys.stderr)
+            raise SystemExit(f"lean {GENERATOR.name} failed with exit code {res.returncode}")
         failed = Path(tmp, "challenge_failed.txt").read_text(encoding="utf-8").strip()
         if failed:
             print(failed, file=sys.stderr)

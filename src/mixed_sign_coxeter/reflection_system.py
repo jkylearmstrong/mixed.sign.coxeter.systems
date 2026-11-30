@@ -27,7 +27,12 @@ class Signature:
         return (self.positive, self.negative, self.zero)
 
     def classify(self) -> str:
-        """Classify an irreducible reflection system by signature (Def. 2.51)."""
+        """Type name of a signature (Def. 2.51).
+
+        The names are meant for irreducible systems; this method only looks at the
+        three numbers and does not check irreducibility (``ReflectionSystem.classify``
+        does). B and -B get the same name.
+        """
         n = self.positive + self.negative + self.zero
         p, q, l = self.positive, self.negative, self.zero
         if (p, q, l) in ((n, 0, 0), (0, n, 0)):
@@ -266,15 +271,60 @@ class ReflectionSystem:
             expr = expr / sp.det(U)
         return sp.Poly(sp.expand(sp.simplify(expr)), x)
 
-    def signature(self, tol: float = 1e-9) -> Signature:
-        """Compute the signature (p, q, l) of B (Definition 2.47)."""
-        eigvals = np.linalg.eigvalsh(self.B_numpy())
-        p = int(np.sum(eigvals > tol))
-        q = int(np.sum(eigvals < -tol))
-        l = self._n - p - q
-        return Signature(positive=p, negative=q, zero=l)
+    def _has_float_entries(self) -> bool:
+        return any(entry.has(sp.Float) for entry in self._B)
 
-    def classify(self, tol: float = 1e-9) -> str:
+    def signature(self, tol: float | None = None) -> Signature:
+        """Compute the signature (p, q, l) of B (Definition 2.47).
+
+        When B is exact (integers, rationals, cosines such as ``cos(pi/m)``), the
+        eigenvalues are computed with mpmath at a working precision that is raised
+        until every eigenvalue is either clearly nonzero or below ``10**-(dps - 10)``.
+        Double precision is not enough: for ``I_2(m)`` the small eigenvalue is
+        ``2 - 2 cos(pi/m)``, about ``(pi/m)**2``, which falls below any fixed
+        tolerance once ``m`` is large (``I_2(10**5)`` used to be called affine).
+
+        When B holds floating-point entries, or when ``tol`` is given, the old
+        double-precision rule is used: eigenvalues with ``|lambda| <= tol`` count as
+        zero (default ``tol = 1e-9``).
+        """
+        if self._B.free_symbols:
+            raise ValueError("signature() needs a numeric matrix B, got free symbols "
+                             f"{sorted(map(str, self._B.free_symbols))}.")
+        if tol is not None or self._has_float_entries():
+            tol = 1e-9 if tol is None else tol
+            eigvals = np.linalg.eigvalsh(self.B_numpy())
+            p = int(np.sum(eigvals > tol))
+            q = int(np.sum(eigvals < -tol))
+            return Signature(positive=p, negative=q, zero=self._n - p - q)
+        return self._exact_signature()
+
+    def _exact_signature(self, max_dps: int = 1600) -> Signature:
+        import mpmath
+
+        dps = 50
+        while True:
+            with mpmath.workdps(dps):
+                M = mpmath.matrix(self._n, self._n)
+                for i in range(self._n):
+                    for j in range(self._n):
+                        M[i, j] = mpmath.mpf(str(sp.N(self._B[i, j], dps + 10)))
+                eigvals = mpmath.eigsy(M, eigvals_only=True)
+                zero_cut = mpmath.mpf(10) ** (-(dps - 10))
+                clear_cut = mpmath.mpf(10) ** (-(dps // 2))
+                p = sum(1 for x in eigvals if x > clear_cut)
+                q = sum(1 for x in eigvals if x < -clear_cut)
+                z = sum(1 for x in eigvals if abs(x) < zero_cut)
+            if p + q + z == self._n:
+                return Signature(positive=p, negative=q, zero=z)
+            if dps >= max_dps:
+                raise ArithmeticError(
+                    f"signature(): an eigenvalue of B could not be separated from 0 "
+                    f"at {dps} digits."
+                )
+            dps *= 2
+
+    def classify(self, tol: float | None = None) -> str:
         """Classify an irreducible reflection system (Definition 2.51)."""
         if not self.is_irreducible():
             raise ValueError("Classification by signature in Def. 2.51 requires irreducible system.")

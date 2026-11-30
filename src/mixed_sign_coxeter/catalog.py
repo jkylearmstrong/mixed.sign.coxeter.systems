@@ -43,7 +43,14 @@ def mahler_measure(poly: sp.Poly | sp.Expr, var: sp.Symbol | None = None) -> flo
 
 
 def classify_signature(system: ReflectionSystem) -> str:
-    """Classify a ReflectionSystem by its bilinear-form signature (Defs. 2.47–2.51)."""
+    """Name the bilinear-form signature of a ReflectionSystem (Defs. 2.47–2.51).
+
+    This is the vocabulary of the Appendix A catalogs and describes the form itself:
+    ``"positive_definite"``, ``"negative_definite"``, ``"positive_semidefinite_degenerate"``,
+    ``"hyperbolic"`` or ``"indefinite"``. ``ReflectionSystem.classify()`` uses the
+    dissertation's type names instead, which identify B with -B: both definite cases are
+    ``"spherical"``, (n-1, 0, 1) and (0, n-1, 1) are ``"affine"``, and so on.
+    """
     sig = system.signature()
     n = system.n
     if sig.positive == n:
@@ -114,6 +121,8 @@ def table_a1(max_rank: int = 8) -> dict[str, MixedSignCoxeterGraph]:
 
     Includes A_n (n=1..max_rank), B_n (n=2..max_rank), D_n (n=4..max_rank),
     E_6, E_7, E_8 (when max_rank >= 6/7/8), F_4, H_3, H_4, and I_2[m] (m=3..8).
+    The dihedral family I_2[m] is finite for every integer m >= 3; m = 3..8 is only a
+    sample of it (the cutoff is this function's choice, not the dissertation's).
     """
     catalog: dict[str, MixedSignCoxeterGraph] = {}
     for n in range(1, max_rank + 1):
@@ -144,10 +153,21 @@ def table_a2(max_rank: int = 8) -> dict[str, MixedSignCoxeterGraph]:
     return {f"{name}_neg": g.negate_signs() for name, g in table_a1(max_rank=max_rank).items()}
 
 
+def has_integer_generators(system: ReflectionSystem) -> bool:
+    """True if every generating reflection of ``system`` has integer entries."""
+    for g in system.generators():
+        arr = np.array(g.tolist(), dtype=np.float64)
+        if not np.allclose(arr, np.rint(arr), atol=1e-9):
+            return False
+    return True
+
+
 def fast_integer_group_order(system: ReflectionSystem, max_elements: int = 500_000) -> int | None:
     """Compute |W(B)| via NumPy int64 BFS when all generator matrices are integer-valued.
 
-    Returns None if any generator has non-integer entries or if max_elements is exceeded.
+    Returns None in two different cases: some generator has a non-integer entry (this
+    method does not apply), or the group has more than ``max_elements`` elements (it
+    may be infinite). Call ``has_integer_generators`` first to tell them apart.
     """
     gens_np: list[np.ndarray] = []
     for g in system.generators():
