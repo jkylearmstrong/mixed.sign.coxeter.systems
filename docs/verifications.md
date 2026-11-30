@@ -169,7 +169,7 @@ read off from the number of roots. Among connected all-negative simply-laced gra
 | 5 | A₅, D₅ | 5 of type A₅, 7 of type D₅ (one of them Ã₋₄) |
 | 6 | A₆, D₆, E₆ | 10 of type A₆, 16 of type D₆, 19 of type E₆ |
 
-(`simply_laced_negative_finite(n)`; rank 5 is in the tests, rank 6 takes about a minute.)
+(`simply_laced_negative_finite(n)`; rank 5 is in the tests, and rank 6, which takes about half a minute, runs with `MSC_SLOW=1`.)
 
 ## 4. Question 3.35: which principal elements minimize the spectral radius?
 

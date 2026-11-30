@@ -76,3 +76,17 @@ def test_has_integer_generators_separates_the_two_none_cases():
     a_tilde = G.A_tilde(2)  # integer generators, infinite group
     assert has_integer_generators(a_tilde) and fast_integer_group_order(a_tilde, 1000) is None
     assert fast_integer_group_order(G.A_n(3)) == 24
+
+
+@pytest.mark.skipif(not SLOW, reason="about 35 s; set MSC_SLOW=1")
+def test_rank_6_simply_laced_negative_matches_docs():
+    """The rank-6 row of the table in docs/verifications.md (#33)."""
+    from collections import Counter
+
+    from mixed_sign_coxeter.finite_search import simply_laced_negative_finite
+
+    found = simply_laced_negative_finite(6)
+    assert Counter((t, b) for _, t, b in found) == Counter({
+        ("A6", True): 1, ("D6", True): 1, ("E6", True): 1,
+        ("A6", False): 10, ("D6", False): 16, ("E6", False): 19,
+    })
