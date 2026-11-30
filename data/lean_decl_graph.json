@@ -8032,10 +8032,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 909,
+   "end_line": 911,
    "has_doc": true,
    "kind": "theorem",
-   "line": 869,
+   "line": 871,
    "module": "MixedSignCoxeter.OddCycleSingleDefect",
    "name": "MixedSignCoxeter.oddCycleSinglePlus_eigenvalue_mem",
    "uses": [
@@ -8051,10 +8051,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 856,
+   "end_line": 858,
    "has_doc": true,
    "kind": "theorem",
-   "line": 819,
+   "line": 821,
    "module": "MixedSignCoxeter.OddCycleSingleDefect",
    "name": "MixedSignCoxeter.oddCycleSinglePlus_minimal_poly",
    "uses": [
@@ -8063,7 +8063,7 @@
     "ReflectionSystem.reflectionMatrix"
    ],
    "uses_external": [],
-   "uses_external_count": 645
+   "uses_external_count": 641
   },
   {
    "axioms": [
@@ -8071,10 +8071,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 867,
+   "end_line": 869,
    "has_doc": true,
    "kind": "theorem",
-   "line": 858,
+   "line": 860,
    "module": "MixedSignCoxeter.OddCycleSingleDefect",
    "name": "MixedSignCoxeter.oddCycleSinglePlus_ne_neg_one_poly",
    "uses": [
@@ -8083,7 +8083,7 @@
     "ReflectionSystem.reflectionMatrix"
    ],
    "uses_external": [],
-   "uses_external_count": 627
+   "uses_external_count": 623
   },
   {
    "axioms": [

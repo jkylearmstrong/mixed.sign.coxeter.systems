@@ -9,6 +9,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - "Rank 3 with Real Cosines": a 3D figure of the det B = 0 set for the triangle (drawn from
   the exact formulas at build time) and the rank-4 classical paths A₄, B₄, F₄, H₄ and C̃₃
   with exact determinants and signatures.
+- "Rank 2 by Hand": new section "What if m is not a whole number?" (rational m = p/q gives the
+  dihedral group of order 2p, irrational m a dense infinite group; signature and spectral
+  radius cannot tell them apart), with a table and a unit-circle figure computed at build time.
+- Lean: `OddCycleSingleDefect.lean` no longer relies on `ring` falling back to `ring_nf`.
 
 ## v0.0.6 (unreleased)
 
