@@ -135,10 +135,16 @@ Three limits are worth stating plainly.
   perturbed cosines (for the triangle, $1 - \varepsilon$), where every intermediate form is
   nondegenerate, and read off the final signature. That is a limiting argument, not the
   exact update rule.
-- **The steps see the form, not the group.** Determinant, signature, characteristic
-  polynomial and eigenvalues are properties of $B$. Whether the group is finite is not
-  decided by them once a label is not a whole number: a positive definite form can come
-  with an infinite group (see [Rank 3 with Real Cosines](rank-three-cosines.qmd)).
+- **The steps see the form, not the whole group.** Determinant, signature,
+  characteristic polynomial and eigenvalues are properties of $B$. Two facts about
+  finiteness need no update step at all. A connected graph with both a `+` node and a
+  `−` node always generates an infinite group (Corollary 3.18; Lean:
+  [`mixed_sign_infinite`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean)),
+  whatever the cosines. For a single sign and whole-number labels, the classical
+  theorem applies: the group is finite exactly when the form is definite. What the
+  steps cannot decide is finiteness for a single sign with a label that is not a whole
+  number: a positive definite form can come with an infinite group (see
+  [Rank 3 with Real Cosines](rank-three-cosines.qmd)).
 
 Only the node-addition determinant (for invertible $B$) is proved in Lean
 ([`nodeAddition_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean));
