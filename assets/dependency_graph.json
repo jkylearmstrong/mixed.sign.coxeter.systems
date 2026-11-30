@@ -15757,6 +15757,16 @@
   },
   {
    "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem._exact_signature",
+   "target": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem.signature"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem._has_float_entries",
+   "target": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem.signature"
+  },
+  {
+   "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem.adjacency_list",
    "target": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem.bipartition"
   },
@@ -15889,6 +15899,11 @@
    "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.reflection_system.Signature",
    "target": "py:mixed_sign_coxeter.cosine_graph.rank3_mixed_signature"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.reflection_system.Signature",
+   "target": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem._exact_signature"
   },
   {
    "kind": "python-calls",
@@ -28922,9 +28937,31 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem._eigenvalues_high_prec",
    "layer": "python",
-   "line": 283,
+   "line": 328,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L283"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L328"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/reflection_system.py",
+   "has_doc": false,
+   "id": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem._exact_signature",
+   "kind": "method",
+   "label": "reflection_system.ReflectionSystem._exact_signature",
+   "layer": "python",
+   "line": 297,
+   "module": "mixed_sign_coxeter.reflection_system",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L297"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/reflection_system.py",
+   "has_doc": false,
+   "id": "py:mixed_sign_coxeter.reflection_system.ReflectionSystem._has_float_entries",
+   "kind": "method",
+   "label": "reflection_system.ReflectionSystem._has_float_entries",
+   "layer": "python",
+   "line": 269,
+   "module": "mixed_sign_coxeter.reflection_system",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L269"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
@@ -28977,9 +29014,9 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem.classify",
    "layer": "python",
-   "line": 277,
+   "line": 322,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L277"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L322"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
@@ -29043,9 +29080,9 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem.is_conjugate_by_O",
    "layer": "python",
-   "line": 335,
+   "line": 380,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L335"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L380"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
@@ -29076,9 +29113,9 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem.minimal_spectral_radius",
    "layer": "python",
-   "line": 312,
+   "line": 357,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L312"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L357"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
@@ -29164,9 +29201,9 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem.roots_outside_unit_disk",
    "layer": "python",
-   "line": 305,
+   "line": 350,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L305"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L350"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
@@ -29175,9 +29212,9 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem.signature",
    "layer": "python",
-   "line": 269,
+   "line": 272,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L269"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L272"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
@@ -29186,9 +29223,9 @@
    "kind": "method",
    "label": "reflection_system.ReflectionSystem.spectral_radius",
    "layer": "python",
-   "line": 300,
+   "line": 345,
    "module": "mixed_sign_coxeter.reflection_system",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L300"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L345"
   },
   {
    "file": "src/mixed_sign_coxeter/reflection_system.py",
