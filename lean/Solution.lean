@@ -1010,3 +1010,74 @@ theorem Challenge.MixedSignCoxeter__theorem_1_6_tildeAminus_odd_infinite :
 theorem Challenge.ReflectionSystem__finite_connected_isDefinite :
     ∀ {n : ℕ} (S : ReflectionSystem n), 0 < n → S.IsConnected → Finite ↥S.W_group → S.IsPosDef ∨ S.IsNegDef :=
   @ReflectionSystem.finite_connected_isDefinite
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank3_mixed_signature :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsMixed → Γ.toBilinearForm.det ≠ 0 → Γ.toReflectionSystem.signature = (Γ.posCount, Γ.negCount, 0) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.rank3_mixed_signature
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank3_mixed_signature_degenerate :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsMixed → Γ.toBilinearForm.det = 0 → Γ.toReflectionSystem.signature = (1, 1, 1) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.rank3_mixed_signature_degenerate
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank3_det_eq_zero_iff :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsMixed →
+        (Γ.toBilinearForm.det = 0 ↔
+          ∃ (i : Fin 3) (j : Fin 3) (k : Fin 3),
+            i ≠ j ∧
+              j ≠ k ∧
+                i ≠ k ∧
+                  Γ.sign i = Γ.sign j ∧
+                    Γ.sign k ≠ Γ.sign i ∧
+                      (Γ.cosine i j = 1 ∨ Γ.cosine i j = -1) ∧
+                        Γ.cosine j k = -((Γ.sign i).toReal * Γ.cosine i j * Γ.cosine i k)) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.rank3_det_eq_zero_iff
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_isPosDef_iff :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsAllPlusPath → (Γ.toReflectionSystem.IsPosDef ↔ Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 < 1) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_isPosDef_iff
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_isPosSemidefDegenerate_iff :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsAllPlusPath → (Γ.toReflectionSystem.IsPosSemidefDegenerate ↔ Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 = 1) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_isPosSemidefDegenerate_iff
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_isIndefinite_iff :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsAllPlusPath → (Γ.toReflectionSystem.IsIndefinite ↔ 1 < Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_isIndefinite_iff
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_signature_of_lt :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsAllPlusPath → Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 < 1 → Γ.toReflectionSystem.signature = (3, 0, 0) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_lt
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_signature_of_eq :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsAllPlusPath → Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 = 1 → Γ.toReflectionSystem.signature = (2, 0, 1) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_eq
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__allPlusPath_signature_of_gt :
+    ∀ (Γ : MixedSignCoxeter.CosineCoxeterGraph 3),
+      Γ.IsAllPlusPath → 1 < Γ.cosine 0 1 ^ 2 + Γ.cosine 1 2 ^ 2 → Γ.toReflectionSystem.signature = (2, 1, 0) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_gt
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4Small_signature :
+    MixedSignCoxeter.CosineCoxeterGraph.rank4Small.toReflectionSystem.signature = (3, 1, 0) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.rank4Small_signature
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4Large_signature :
+    MixedSignCoxeter.CosineCoxeterGraph.rank4Large.toReflectionSystem.signature = (2, 2, 0) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.rank4Large_signature
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__rank4_mixed_signature_not_rigid :
+    ∃ (Γ₁ : MixedSignCoxeter.CosineCoxeterGraph 4) (Γ₂ : MixedSignCoxeter.CosineCoxeterGraph 4),
+      Γ₁.sign = Γ₂.sign ∧
+        (∃ (i : Fin 4), Γ₁.sign i = MixedSignCoxeter.Sign.pos) ∧
+          (∃ (j : Fin 4), Γ₁.sign j = MixedSignCoxeter.Sign.neg) ∧
+            Γ₁.toBilinearForm.det ≠ 0 ∧
+              Γ₂.toBilinearForm.det ≠ 0 ∧ Γ₁.toReflectionSystem.signature ≠ Γ₂.toReflectionSystem.signature :=
+  @MixedSignCoxeter.CosineCoxeterGraph.rank4_mixed_signature_not_rigid

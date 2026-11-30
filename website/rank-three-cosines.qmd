@@ -40,7 +40,7 @@ $$
 \det B = 8\,\bigl(\delta_0\delta_1\delta_2 - \delta_0 c_2^2 - \delta_1 c_3^2
   - \delta_2 c_1^2 - 2 c_1 c_2 c_3\bigr),
 $$
-which is [`rank3_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L352)
+which is [`rank3_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L362)
 in Lean and `rank3_det` in Python.
 
 ```{python}
@@ -78,6 +78,15 @@ $\det B = 8(1 - c_1^2 - c_2^2)$:
 - **positive definite**, signature $(3, 0, 0)$, when $c_1^2 + c_2^2 < 1$;
 - **degenerate**, signature $(2, 0, 1)$, on the circle $c_1^2 + c_2^2 = 1$;
 - **indefinite**, signature $(2, 1, 0)$, outside it.
+
+In Lean these are [`allPlusPath_isPosDef_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L836),
+[`allPlusPath_isPosSemidefDegenerate_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L867) and
+[`allPlusPath_isIndefinite_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L887) (in the repository's own terms: positive definite,
+positive semidefinite and degenerate, indefinite), and the signatures are
+[`allPlusPath_signature_of_lt`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L912),
+[`allPlusPath_signature_of_eq`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L930) and
+[`allPlusPath_signature_of_gt`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L953). Python:
+`path3_cosine_signature(c1, c2)`.
 
 Writing $c_1 = 2x - 1$, $c_2 = 2y - 1$ for $x, y \in [0, 1]$ turns the square of cosines
 into the unit square, and the positive-definite region into the inscribed disk
@@ -175,13 +184,13 @@ $|c| \le 1$, so interlacing pins two eigenvalues to that sign, and the sign of
 $\det B$ pins the third. The Lean theorems cover every rank-3 cosine graph at once,
 path or triangle:
 
-- [`rank3_signProd_mul_det_nonneg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L375):
+- [`rank3_signProd_mul_det_nonneg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L385):
   $\delta_0\delta_1\delta_2 \cdot \det B \ge 0$;
-- [`rank3_det_eq_zero_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L407):
+- [`rank3_det_eq_zero_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L417):
   $\det B = 0$ exactly when the edge between the two equal-sign nodes $i, j$ has
   $c_{ij} = \pm 1$ and $c_{jk} = -\delta\, c_{ij} c_{ik}$;
-- [`rank3_mixed_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L534)
-  and [`rank3_mixed_signature_degenerate`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L570):
+- [`rank3_mixed_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L544)
+  and [`rank3_mixed_signature_degenerate`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L580):
   the signature is $(\#{+}, \#{-}, 0)$ off that set and $(1, 1, 1)$ on it.
 
 On the path the degenerate set is two points; on the triangle it is two line segments
@@ -236,6 +245,16 @@ Markdown("\n".join(lines))
 At $(0.9, 0.9)$ the first three nodes have $c_1^2 + c_2^2 > 1$, so that all-plus path is
 already indefinite, and the fourth node adds another negative direction. The rank-3
 rigidity is a rank-3 fact, not a general property of mixed signs.
+
+Both signatures are proved in Lean ([`rank4Small_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L1007),
+[`rank4Large_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L1028)), and
+[`rank4_mixed_signature_not_rigid`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L1048) packages them: two
+nondegenerate cosine graphs with the same signs $(+, +, +, -)$ and different signatures.
+The proof needs no numerical eigenvalues. At $(1/10, 1/10, 1/10)$ the plane spanned by
+$e_0$ and $e_2$ is positive definite, which forces two positive eigenvalues, and
+$\det B = -9899/625 < 0$ makes the number of negative eigenvalues odd, so it is $1$. At
+$(9/10, 9/10, 1/10)$, $\det B = 6181/625 > 0$ makes that number even, and the nodes $e_0$
+(positive) and $e_3$ (negative) give at least one eigenvalue of each sign, so it is $2$.
 
 ## The labels reading
 

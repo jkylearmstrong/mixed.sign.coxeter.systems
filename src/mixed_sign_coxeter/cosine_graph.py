@@ -130,6 +130,20 @@ def rank3_mixed_signature(g: CosineCoxeterGraph) -> Signature:
     return Signature(g.signs.count(1), g.signs.count(-1), 0)
 
 
+def path3_cosine_signature(c1: object, c2: object) -> Signature:
+    """Lean ``allPlusPath_signature_of_lt`` / ``_of_eq`` / ``_of_gt``.
+
+    The all-plus rank-3 path 0 - 1 - 2 with edge cosines c1, c2 in [-1, 1] has
+    det B = 8 (1 - c1^2 - c2^2): signature (3, 0, 0) inside the circle c1^2 + c2^2 = 1
+    (positive definite), (2, 0, 1) on it and (2, 1, 0) outside it. Exact for sympy inputs.
+    """
+    g = CosineCoxeterGraph([1, 1, 1], {(0, 1): c1, (1, 2): c2})
+    s = sp.simplify(g.cosine(0, 1) ** 2 + g.cosine(1, 2) ** 2 - 1)
+    if s == 0:
+        return Signature(2, 0, 1)
+    return Signature(3, 0, 0) if bool(s < 0) else Signature(2, 1, 0)
+
+
 def path3_label_map(m1, m2):
     """Classify the all-positive rank-3 path with real labels m1, m2 (issue #47).
 

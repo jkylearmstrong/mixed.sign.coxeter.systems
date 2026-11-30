@@ -4,7 +4,7 @@ title: "Mixed-Sign Coxeter Systems: Python Library, Lean 4 Formalization, and Re
 authors:
   - family-names: Armstrong
     given-names: Johnathon Kyle
-version: "0.0.4"
+version: "0.0.5"
 license: Apache-2.0
 repository-code: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"
 url: "https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/"

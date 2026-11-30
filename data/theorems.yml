@@ -201,3 +201,14 @@ theorems:
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L277"
     status: "Verified (Lean 4)"
     preset: "a3_ppm"
+
+  - id: cosine_rank3_signatures
+    dissertation_ref: "Beyond the dissertation (real edge cosines)"
+    title: "Rank-3 Signatures with Real Cosines; Mixed-Sign Rigidity Fails in Rank 4"
+    statement: "For a rank-3 cosine graph with both signs (edge cosines in [-1, 1]), the signature is (#plus, #minus, 0) off an explicit degenerate locus and (1, 1, 1) on it. The all-plus rank-3 path is positive definite exactly when c01^2 + c12^2 < 1 (signature (3, 0, 0)), positive semidefinite and degenerate on the circle (2, 0, 1), and indefinite outside it (2, 1, 0). In rank 4 the signs no longer fix the signature: the path (+, +, +, -) has signature (3, 1, 0) at cosines (1/10, 1/10, 1/10) and (2, 2, 0) at (9/10, 9/10, 1/10). Positive definite here is a statement about the form, not a finite group."
+    lean_symbol: "rank3_mixed_signature / rank3_mixed_signature_degenerate / rank3_det_eq_zero_iff / allPlusPath_isPosDef_iff / allPlusPath_isPosSemidefDegenerate_iff / allPlusPath_isIndefinite_iff / allPlusPath_signature_of_lt / allPlusPath_signature_of_eq / allPlusPath_signature_of_gt / rank4Small_signature / rank4Large_signature / rank4_mixed_signature_not_rigid"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L544"
+    python_ref: "rank3_mixed_signature / path3_cosine_signature"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L123"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"

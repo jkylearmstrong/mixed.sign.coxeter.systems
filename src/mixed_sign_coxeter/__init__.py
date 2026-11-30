@@ -13,6 +13,7 @@ from .catalog import (
 )
 from .cosine_graph import (
     CosineCoxeterGraph,
+    path3_cosine_signature,
     rank3_det,
     rank3_is_degenerate,
     rank3_mixed_signature,
@@ -49,6 +50,7 @@ __all__ = [
     "is_positive_vector",
     "length_table",
     "mahler_measure",
+    "path3_cosine_signature",
     "rank3_det",
     "rank3_is_degenerate",
     "rank3_mixed_signature",

@@ -99,7 +99,7 @@ For **v0.0.2** ([run 46223312842](https://github.com/jkylearmstrong/mixed.sign.c
 
 For **v0.0.3** ([run 46236446831](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46236446831)):
 
-- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release (the challenge now has 120).
+- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release (the challenge now has 132).
 - On the whole closure, `lake check` (Lean's kernel), `leanchecker-paranoid` and `lean4lean` passed. nanoda again has no verdict for lack of memory.
 
 ## Whole-Repository Dependency Graph
@@ -280,4 +280,4 @@ flowchart TB
 | [`TildeAminusEvenIso.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean) | Ch. 1 (1.6 Rem.) & App. D | `theorem_1_6_tildeAminus_iso_D` ($W(\widetilde{A}_{-n}) \cong W(D_{n+1})$ for all even $n \ge 2$), `appendixD_relators_hold` |
 | [`FiniteReduction.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean) | App. A (Rem. A.3) & Cor. 3.18 | `finite_connected_isDefinite`, `corollary_3_18_mixed_sign_infinite` |
 | [`PrincipalSpectra.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean) | Ch. 1 (1.7), 3 (3.5) | `theorem_3_34_spectralRadius` (Thm. 1.7 / 3.34), `question_3_35_spectralRadius` (Q. 3.35), `remark_3_30_oscillation` (Rem. 3.30): eigenvalues and spectral radii of the graphs' own principal elements |
-| [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) | Beyond the dissertation | `CosineCoxeterGraph`, `toCosineGraph`, `rank3_det_eq_zero_iff`, `rank3_mixed_signature` (rank-3 signature with real edge cosines) |
+| [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) | Beyond the dissertation | `CosineCoxeterGraph`, `toCosineGraph`, `rank3_det_eq_zero_iff`, `rank3_mixed_signature` (rank-3 signature with real edge cosines), `allPlusPath_isPosDef_iff` and `allPlusPath_signature_of_lt/eq/gt` (the all-plus path's disk), `rank4_mixed_signature_not_rigid` (the rigidity fails in rank 4) |

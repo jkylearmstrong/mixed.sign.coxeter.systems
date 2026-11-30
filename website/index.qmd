@@ -28,7 +28,8 @@ This portal accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mix
 ::: {.callout-tip}
 ## New here?
 Start with [The Idea in Ten Minutes](introduction.qmd), a plain-language introduction, then
-[Rank 2 by Hand](rank-two.qmd), the case you can check on paper. To play without installing
+[Rank 2 by Hand](rank-two.qmd), the case you can check on paper, and
+[Rank 3 with Real Cosines](rank-three-cosines.qmd). To play without installing
 anything, open the [in-browser Explorer](explorer.qmd).
 :::
 

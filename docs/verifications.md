@@ -247,6 +247,16 @@ cosine):
   between the minus nodes and the same label m to the plus node, for every m.
 * `rank3_mixed_signature`: off that locus the signature is (#plus, #minus, 0).
   `rank3_mixed_signature_degenerate`: on it the signature is (1, 1, 1).
+* `allPlusPath_isPosDef_iff`, `allPlusPath_isPosSemidefDegenerate_iff`,
+  `allPlusPath_isIndefinite_iff`: the all-plus path 0 — 1 — 2 is positive definite exactly
+  when c₀₁² + c₁₂² < 1, degenerate on the circle and indefinite outside it, with signatures
+  (3, 0, 0), (2, 0, 1) and (2, 1, 0) (`allPlusPath_signature_of_lt/eq/gt`). Positive definite
+  is a statement about the form; the group is finite only for whole-number labels.
+* `rank4_mixed_signature_not_rigid`: the rigidity is a rank-3 fact. The rank-4 path
+  (+, +, +, −) has signature (3, 1, 0) at cosines (1/10, 1/10, 1/10) and (2, 2, 0) at
+  (9/10, 9/10, 1/10) (`rank4Small_signature`, `rank4Large_signature`). The proofs use a
+  plane on which B is positive definite (two positive eigenvalues) and the sign of det B
+  (the parity of the number of negative eigenvalues).
 
 The bound c ≤ 1 matters: with c₀₁ = 2 the pattern (+, +, −) has signature (1, 2, 0). The
 proof counts eigenvalue signs: a plus node gives a positive eigenvalue, a minus node a
