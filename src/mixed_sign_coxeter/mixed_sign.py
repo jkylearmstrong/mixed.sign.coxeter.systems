@@ -83,6 +83,15 @@ def _edge_entry(m: int | sp.Expr) -> sp.Expr:
     return -2 * sp.cos(sp.pi / sp.sympify(m))
 
 
+def _family_signs(signs: Sequence[SignLike] | None, n: int, name: str) -> Sequence[SignLike]:
+    """Default all-'+' signs for a named family, or check that `signs` has length n."""
+    if signs is None:
+        return ["+"] * n
+    if len(signs) != n:
+        raise ValueError(f"{name} has {n} nodes, got {len(signs)} signs.")
+    return signs
+
+
 class MixedSignCoxeterGraph(ReflectionSystem):
     """A mixed-sign Coxeter graph Gamma and its reflection system (W, S, B(Gamma)).
 
@@ -230,7 +239,7 @@ class MixedSignCoxeterGraph(ReflectionSystem):
         """B_n = C_n (n >= 2): path with edge (0, 1) weighted 4."""
         if n < 2:
             raise ValueError("B_n requires n >= 2.")
-        s = ["+"] * n if signs is None else signs
+        s = _family_signs(signs, n, f"B_{n}")
         edges = [(0, 1, 4)] + [(i, i + 1, 3) for i in range(1, n - 1)]
         return cls(s, edges)
 
@@ -239,23 +248,23 @@ class MixedSignCoxeterGraph(ReflectionSystem):
         """D_n (n >= 4): node 0 and 1 connected to node 2, then path 2..n-1."""
         if n < 4:
             raise ValueError("D_n requires n >= 4.")
-        s = ["+"] * n if signs is None else signs
+        s = _family_signs(signs, n, f"D_{n}")
         edges = [(0, 2, 3), (1, 2, 3)] + [(i, i + 1, 3) for i in range(2, n - 1)]
         return cls(s, edges)
 
     @classmethod
     def F_4(cls, signs: Sequence[SignLike] | None = None) -> MixedSignCoxeterGraph:
-        s = ["+"] * 4 if signs is None else signs
+        s = _family_signs(signs, 4, f"F_{4}")
         return cls(s, [(0, 1, 3), (1, 2, 4), (2, 3, 3)])
 
     @classmethod
     def H_3(cls, signs: Sequence[SignLike] | None = None) -> MixedSignCoxeterGraph:
-        s = ["+"] * 3 if signs is None else signs
+        s = _family_signs(signs, 3, f"H_{3}")
         return cls(s, [(0, 1, 5), (1, 2, 3)])
 
     @classmethod
     def H_4(cls, signs: Sequence[SignLike] | None = None) -> MixedSignCoxeterGraph:
-        s = ["+"] * 4 if signs is None else signs
+        s = _family_signs(signs, 4, f"H_{4}")
         return cls(s, [(0, 1, 5), (1, 2, 3), (2, 3, 3)])
 
     @classmethod
@@ -263,7 +272,7 @@ class MixedSignCoxeterGraph(ReflectionSystem):
         """E_6, E_7, E_8 (or general E_n for n >= 6)."""
         if n < 6:
             raise ValueError("E_n requires n >= 6.")
-        s = ["+"] * n if signs is None else signs
+        s = _family_signs(signs, n, f"E_{n}")
         # Main chain 0-1-2-..-(n-2), branch node (n-1) attached to node 2
         edges = [(i, i + 1, 3) for i in range(n - 2)] + [(2, n - 1, 3)]
         return cls(s, edges)

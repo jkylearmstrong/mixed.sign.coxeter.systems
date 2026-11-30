@@ -32,7 +32,7 @@ theorems:
     lean_symbol: "theorem_1_6_tildeAminus_iso_D / theorem_1_6_tildeAminus_nonempty_iso_D"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L374"
     python_ref: "verify_a_tilde_minus_isomorphism"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L117"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L109"
     status: "Verified (Lean 4 + Python)"
     preset: "a_tilde_minus_2"
 
@@ -43,7 +43,7 @@ theorems:
     lean_symbol: "bipartite_principalElements_conjugate"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Bipartite.lean#L212"
     python_ref: "MixedSignCoxeterGraph.bipartite_principal_order"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L176"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L185"
     status: "Verified (Lean 4 + Python)"
     preset: "example_3_33"
 
@@ -65,7 +65,7 @@ theorems:
     lean_symbol: "w_A3_ppm_add_one_cube"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean#L77"
     python_ref: "MixedSignCoxeterGraph.A_n([1, 1, -1])"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L200"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L209"
     status: "Verified (Lean 4)"
     preset: "a3_ppm"
 
@@ -87,7 +87,7 @@ theorems:
     lean_symbol: "prop_3_10 / classical_graph_isClassicalCoxeter"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L684"
     python_ref: "verify_prop_3_10"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L165"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L177"
     status: "Verified (Lean 4 + Python)"
     preset: "e_6_plus"
   - id: example_3_33_benchmark
@@ -97,7 +97,7 @@ theorems:
     lean_symbol: "theorem_3_34_spectralRadius / theorem_3_34_bipartite_exceeds_linear"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean#L298"
     python_ref: "MixedSignCoxeterGraph.example_3_33"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L272"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L281"
     status: "Verified (Lean 4 + Python)"
     preset: "example_3_33"
 
@@ -108,7 +108,7 @@ theorems:
     lean_symbol: "alternatingSquare_principal_not_conjugate / question_3_35_spectralRadius"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L108"
     python_ref: "principal_search.alternating_square"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L240"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L214"
     status: "Verified (Lean 4 + Python)"
     preset: "a_n_alt_4"
 
@@ -119,7 +119,7 @@ theorems:
     lean_symbol: "oddCycleSinglePlus_minimal_poly"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L824"
     python_ref: "principal_search.cycle_radius_by_circulation"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L251"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
     status: "Verified (Lean 4 + Python)"
     preset: "a_n_alt_4"
 
@@ -130,7 +130,7 @@ theorems:
     lean_symbol: "evenCycleSinglePlus_has_eigenvalue_lt_neg_one"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1300"
     python_ref: "principal_search.cycle_radius_by_circulation"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L251"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
     status: "Verified (Lean 4 + Python)"
     preset: "a_n_alt_4"
 
@@ -142,7 +142,7 @@ theorems:
     lean_symbol: "principalElement_bipartiteSignFlip"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/BipartiteDuality.lean#L145"
     python_ref: "principal_search.cycle_radius_by_circulation"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L251"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
     status: "Verified (Lean 4 + Python)"
     preset: "a_n_alt_4"
 
@@ -153,7 +153,7 @@ theorems:
     lean_symbol: "evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TwoDefectCycle.lean#L2068"
     python_ref: "principal_search.cycle_radius_by_circulation"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L251"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
     status: "Verified (Lean 4 + Python)"
     preset: "a_n_alt_4"
 
@@ -164,7 +164,7 @@ theorems:
     lean_symbol: "theorem_1_6_tildeAminus_odd_infinite"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L643"
     python_ref: "a_tilde_minus_is_finite"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L163"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L155"
     status: "Verified (Lean 4 + Python)"
     preset: "a_tilde_minus_2"
 
@@ -175,7 +175,7 @@ theorems:
     lean_symbol: "finite_connected_isDefinite"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean#L197"
     python_ref: "search_finite_graphs"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L221"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L196"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
 
@@ -186,7 +186,7 @@ theorems:
     lean_symbol: "appendixD_relators_hold"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L539"
     python_ref: "appendix_d_relators_hold"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L205"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L197"
     status: "Verified (Lean 4 + Python)"
     preset: "a_tilde_minus_2"
 

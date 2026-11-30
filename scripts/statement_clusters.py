@@ -1,8 +1,9 @@
 """Semantic TF-IDF clustering of the 107 dissertation statements.
 
-Ports the TF-IDF + cosine-distance + complete-linkage hierarchical clustering
-analysis to pure Python + NumPy (no scikit-learn or SciPy required) and compares
-the resulting latent semantic clusters against both:
+Ports the TF-IDF + cosine-distance + agglomerative hierarchical clustering
+analysis to pure Python + NumPy (no scikit-learn or SciPy required). The default
+linkage is Ward; complete and average linkage are also supported. It compares the
+resulting latent semantic clusters against both:
 
 1. The dissertation's linear section structure (Chapters 1--3), and
 2. The Lean 4 module dependency-graph views defined in

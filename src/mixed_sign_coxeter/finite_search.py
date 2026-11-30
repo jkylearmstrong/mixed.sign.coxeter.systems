@@ -36,10 +36,11 @@ from __future__ import annotations
 
 import itertools
 import math
-from collections import defaultdict
 from dataclasses import dataclass, field
 
 import numpy as np
+
+from ._graph_utils import connected, two_colouring
 
 #: (rank, |W|, number of reflections) -> Coxeter type of a finite irreducible group.
 FINITE_IRREDUCIBLE_TYPES: dict[tuple[int, int, int], str] = {
@@ -127,37 +128,11 @@ def bounded_group_order(B: np.ndarray, cap: int) -> tuple[int, int] | None:
     return len(seen), refl
 
 
-def _connected(n: int, edges) -> bool:
-    adj = defaultdict(set)
-    for i, j in edges:
-        adj[i].add(j)
-        adj[j].add(i)
-    seen, stack = {0}, [0]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in seen:
-                seen.add(v)
-                stack.append(v)
-    return len(seen) == n
+_connected = connected
 
 
 def _is_bipartite(n: int, edges) -> bool:
-    adj = defaultdict(set)
-    for i, j in edges:
-        adj[i].add(j)
-        adj[j].add(i)
-    col = {0: 0}
-    stack = [0]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in col:
-                col[v] = 1 - col[u]
-                stack.append(v)
-            elif col[v] == col[u]:
-                return False
-    return True
+    return two_colouring(n, edges) is not None
 
 
 def canonical_form(signs, weights) -> tuple:

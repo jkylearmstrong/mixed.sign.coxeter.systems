@@ -37,14 +37,6 @@ import sympy as sp
 from .mixed_sign import MixedSignCoxeterGraph
 
 
-def _int_generators(g: MixedSignCoxeterGraph) -> list[np.ndarray]:
-    out = []
-    for s in g.generators():
-        arr = np.array(s.tolist(), dtype=object)
-        out.append(np.array([[int(v) for v in row] for row in arr], dtype=np.int64))
-    return out
-
-
 def d_root_system(rank: int) -> set[tuple[int, ...]]:
     """Roots of D_rank: +-eps_i +- eps_j (i < j), as integer tuples."""
     roots: set[tuple[int, ...]] = set()
