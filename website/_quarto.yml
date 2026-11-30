@@ -8,6 +8,8 @@ project:
     - index.qmd
     - introduction.qmd
     - rank-two.qmd
+    - label-bands.qmd
+    - rank-three-cosines.qmd
     - dissertation.qmd
     - lean-verification.qmd
     - spectral-results.qmd
@@ -32,6 +34,8 @@ website:
             text: The Idea in Ten Minutes
           - href: rank-two.qmd
             text: Rank 2 by Hand
+          - href: rank-three-cosines.qmd
+            text: Rank 3 with Real Cosines
           - href: label-bands.qmd
             text: Real Edge Labels
       - href: dissertation.qmd

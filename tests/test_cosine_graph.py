@@ -96,3 +96,14 @@ def test_cosine_minus_one_edge():
     assert g.B.det() == 0
     assert rank3_is_degenerate(g)
     assert CosineCoxeterGraph.from_angles(["+", "-"], {(0, 1): sp.pi}).cosine(0, 1) == -1
+
+
+def test_mixed_sign_rigidity_fails_in_rank_four():
+    """Rank-3 mixed signatures are fixed (rank3_mixed_signature); rank 4 is not."""
+    from fractions import Fraction
+
+    small = {(0, 1): Fraction(1, 10), (1, 2): Fraction(1, 10), (2, 3): Fraction(1, 10)}
+    large = {(0, 1): Fraction(9, 10), (1, 2): Fraction(9, 10), (2, 3): Fraction(1, 10)}
+    signs = [1, 1, 1, -1]
+    assert CosineCoxeterGraph(signs, small).signature().as_tuple() == (3, 1, 0)
+    assert CosineCoxeterGraph(signs, large).signature().as_tuple() == (2, 2, 0)
