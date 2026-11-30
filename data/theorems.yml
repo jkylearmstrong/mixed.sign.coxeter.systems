@@ -1,6 +1,7 @@
 # Structured traceability registry connecting:
 #   Dissertation Result -> Lean 4 Theorem -> Python Implementation -> Interactive Preset
-# Used by lean-verification.qmd (Quarto audit page) and explorer/app.py (Theorem Checker).
+# Used by lean-verification.qmd (Quarto audit page) and by explorer/app.py, which lists the
+# entries for the selected preset under its theorem hints.
 
 theorems:
   - id: howlett_formula
@@ -74,7 +75,7 @@ theorems:
     title: "Classical Coxeter Equivalence (Deletion / Exchange / Coxeter Presentation)"
     statement: "The generators of a reflection system give a faithful Coxeter presentation if and only if it satisfies the Deletion Property, if and only if it satisfies the Exchange Property. (Read 'classical' in this sense; with the form of Definition 3.4 the iff fails, e.g. I_2(5) built with cos(2 pi/5).)"
     lean_symbol: "theorem_3_9_classical_iff_deletion"
-    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ClassicalCoxeterDeletion.lean#L411"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ClassicalCoxeterDeletion.lean#L416"
     python_ref: "find_two_deletions"
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L72"
     status: "Verified (Lean 4)"
@@ -114,7 +115,7 @@ theorems:
 
   - id: odd_cycle_single_defect
     dissertation_ref: "General C_{2m+1}(+,-,...,-)"
-    title: "Single-Defect Odd Cycle Minimal Polynomial & Spectral Radius"
+    title: "Single-Defect Odd Cycle Annihilating Polynomial & Spectral Radius"
     statement: "For every m >= 1, the principal element w of C_{2m+1}(+,-,...,-) satisfies (w + I)^2 (w^(2m) - I) = 0 with (w + I)(w^(2m) - I) != 0, so every real eigenvalue is +-1."
     lean_symbol: "oddCycleSinglePlus_minimal_poly"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L824"
@@ -149,9 +150,9 @@ theorems:
   - id: two_defect_cycles
     dissertation_ref: "Two-Defect Cycles C_k(+,+,-,...,-)"
     title: "Two-Defect Cycle Hyperbolicity (Adjacent, All C_n, n ≥ 3; Non-Adjacent C_4, C_5)"
-    statement: "Every adjacent two-defect cycle C_n(+,+,-,...,-) (n ≥ 3) has spectral radius > 1: odd cycles C_{2m+1} (m ≥ 1) have a real eigenvalue in (-10, -2) via IVT, while even cycles C_{2m} (m ≥ 2) have det(xI - w) = x^{2m} + 3x^{2m-1} + 8 sum_{k=2}^{2m-2} x^k + 3x + 1 and a complex root with ||z|| > 1 (plus non-adjacent C_4, C_5)."
+    statement: "Every adjacent two-defect cycle C_n(+,+,-,...,-) (n ≥ 3) has spectral radius > 1: odd cycles C_{2m+1} (m ≥ 1) have a real eigenvalue below -1 (located in (-10, -2) by the IVT in the proof), while even cycles C_{2m} (m ≥ 2) have det(xI - w) = x^{2m} + 3x^{2m-1} + 8 sum_{k=2}^{2m-2} x^k + 3x + 1 and a complex root with ||z|| > 1 (plus non-adjacent C_4, C_5)."
     lean_symbol: "evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one"
-    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TwoDefectCycle.lean#L2068"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TwoDefectCycle.lean#L2072"
     python_ref: "principal_search.cycle_radius_by_circulation"
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
     status: "Verified (Lean 4 + Python)"

@@ -407,7 +407,12 @@ theorem theorem_3_9_deletion_of_isClassicalCoxeter {n : ℕ} (S : ReflectionSyst
   rw [← hmap (deleteTwo w i j), ← hmap w, hdel]
 
 /-- **Theorem 3.9 (`(1) ⇔ (2)`)**: A reflection system `S` is a classical Coxeter system
-if and only if it satisfies the Deletion Property. -/
+if and only if it satisfies the Deletion Property.
+Here "classical Coxeter system" means a faithful Coxeter presentation: an injective
+`φ : W(M) →* GL` sending the simple generators to the reflections of `S`. It does not mean
+that `B` is the Definition 3.4 form of a Coxeter graph; with that reading the equivalence
+fails (e.g. `I₂(5)` with `B₀₁ = -2 cos(2π/5)`; see the Theorem 3.9 erratum in
+`original/code/README.md`). -/
 theorem theorem_3_9_classical_iff_deletion {n : ℕ} (S : ReflectionSystem n) :
     (∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
       Function.Injective φ ∧
@@ -417,7 +422,12 @@ theorem theorem_3_9_classical_iff_deletion {n : ℕ} (S : ReflectionSystem n) :
     theorem_3_9_isClassicalCoxeter S⟩
 
 /-- **Theorem 3.9 (`(1) ⇔ (3)`)**: A reflection system `S` is a classical Coxeter system
-if and only if it satisfies the Exchange Property. -/
+if and only if it satisfies the Exchange Property.
+Here "classical Coxeter system" means a faithful Coxeter presentation: an injective
+`φ : W(M) →* GL` sending the simple generators to the reflections of `S`. It does not mean
+that `B` is the Definition 3.4 form of a Coxeter graph; with that reading the equivalence
+fails (e.g. `I₂(5)` with `B₀₁ = -2 cos(2π/5)`; see the Theorem 3.9 erratum in
+`original/code/README.md`). -/
 theorem theorem_3_9_classical_iff_exchange {n : ℕ} (S : ReflectionSystem n) :
     (∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
       Function.Injective φ ∧

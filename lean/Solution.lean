@@ -40,12 +40,29 @@ theorem Challenge.MixedSignCoxeter__corollary_1_3_not_conjugate_to_classical :
                 P.toMatrix.transpose * Γ.toBilinearForm * P.toMatrix :=
   @MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical
 
-theorem Challenge.MixedSignCoxeter__corollary_1_3_not_conjugate_to_deletion :
+theorem Challenge.MixedSignCoxeter__corollary_1_3_not_pm_conjugate_to_classical :
+    ∀ (k : ℕ),
+      (¬∃ (S₁ : ReflectionSystem (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+            (∃ (M : CoxeterMatrix (Fin (3 + k))) (φ : M.Group →* Matrix (Fin (3 + k)) (Fin (3 + k)) ℝ),
+                Function.Injective ⇑φ ∧
+                  ∀ (i : Fin (3 + k)), φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S₁.B i) ∧
+              ((MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = P.toMatrix.transpose * S₁.B * P.toMatrix ∨
+                (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = -(P.toMatrix.transpose * S₁.B * P.toMatrix))) ∧
+        ¬∃ (Γ : MixedSignCoxeter.MixedSignCoxeterGraph (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+            Γ.IsClassical ∧
+              ((MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm =
+                  P.toMatrix.transpose * Γ.toBilinearForm * P.toMatrix ∨
+                (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm =
+                  -(P.toMatrix.transpose * Γ.toBilinearForm * P.toMatrix)) :=
+  @MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_classical
+
+theorem Challenge.MixedSignCoxeter__corollary_1_3_not_pm_conjugate_to_deletion :
     ∀ (k : ℕ) (S₁ : ReflectionSystem (3 + k)),
       MixedSignCoxeter.SatisfiesDeletionProperty S₁ →
         ¬∃ (P : ReflectionSystem.SignedPerm (3 + k)),
-            (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = P.toMatrix.transpose * S₁.B * P.toMatrix :=
-  @MixedSignCoxeter.corollary_1_3_not_conjugate_to_deletion
+            (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = P.toMatrix.transpose * S₁.B * P.toMatrix ∨
+              (MixedSignCoxeter.tildeAminus2Extended k).toBilinearForm = -(P.toMatrix.transpose * S₁.B * P.toMatrix) :=
+  @MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_deletion
 
 theorem Challenge.ReflectionSystem__bipartite_conjugation_theorem :
     ∀ {n : ℕ} (G : ReflectionSystem.BipartiteReflectionSystem n),
@@ -824,6 +841,10 @@ theorem Challenge.MixedSignCoxeter__tildeA2_infinite_order :
 theorem Challenge.MixedSignCoxeter__remark_3_23_card :
     Nat.card ↥MixedSignCoxeter.W_tildeAminus2Z = 24 :=
   @MixedSignCoxeter.remark_3_23_card
+
+theorem Challenge.MixedSignCoxeter__lemma_3_25_not_isomorphic :
+    IsEmpty (↥MixedSignCoxeter.W_tildeA2Z ≃* ↥MixedSignCoxeter.W_tildeAminus2Z) :=
+  @MixedSignCoxeter.lemma_3_25_not_isomorphic
 
 theorem Challenge.MixedSignCoxeter__appendixD_relators_hold :
     ∀ r ∈ MixedSignCoxeter.appendixDRelators, MixedSignCoxeter.appendixDWord r = 1 :=

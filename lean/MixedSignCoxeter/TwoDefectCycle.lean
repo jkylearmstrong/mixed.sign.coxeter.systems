@@ -132,7 +132,8 @@ theorem c3_twoDefect_trace :
   simp [Matrix.trace, Fin.sum_univ_succ, w_c3_twoDefect_explicit]
   norm_num
 
-/-- `C_3(+, +, -)` has a real eigenvalue `μ < -1` (in `(-10, -2)`), hence `ρ(w) > 1`. -/
+/-- `C_3(+, +, -)` has a real eigenvalue `μ < -1` (the proof
+locates one in `(-10, -2)`; the statement records only `μ < -1`), hence `ρ(w) > 1`. -/
 theorem c3_twoDefect_has_eigenvalue_lt_neg_one :
     ∃ μ : ℝ, μ < -1 ∧ ∃ v : Fin 3 → ℝ, v ≠ 0 ∧
       (w_cycleTwoDefect 3 (by decide) 0 1).mulVec v = μ • v := by
@@ -270,7 +271,8 @@ private lemma w_c5_adjTwoDefect_eq :
       Matrix.mul_apply, Fin.sum_univ_succ, w_c5_adjTwoDefect_explicit] <;>
     norm_num
 
-/-- `C_5(+, +, -, -, -)` has a real eigenvalue `μ < -1` (in `(-10, -2)`), hence `ρ(w) > 1`. -/
+/-- `C_5(+, +, -, -, -)` has a real eigenvalue `μ < -1` (the proof
+locates one in `(-10, -2)`; the statement records only `μ < -1`), hence `ρ(w) > 1`. -/
 theorem c5_adjTwoDefect_has_eigenvalue_lt_neg_one :
     ∃ μ : ℝ, μ < -1 ∧ ∃ v : Fin 5 → ℝ, v ≠ 0 ∧
       (w_cycleTwoDefect 5 (by decide) 0 1).mulVec v = μ • v := by
@@ -390,7 +392,8 @@ private lemma w_c5_nonadjTwoDefect_eq :
       Matrix.mul_apply, Fin.sum_univ_succ, w_c5_nonadjTwoDefect_explicit] <;>
     norm_num
 
-/-- `C_5(+, -, +, -, -)` has a real eigenvalue `μ < -1` (in `(-10, -2)`), hence `ρ(w) > 1`. -/
+/-- `C_5(+, -, +, -, -)` has a real eigenvalue `μ < -1` (the proof
+locates one in `(-10, -2)`; the statement records only `μ < -1`), hence `ρ(w) > 1`. -/
 theorem c5_nonadjTwoDefect_has_eigenvalue_lt_neg_one :
     ∃ μ : ℝ, μ < -1 ∧ ∃ v : Fin 5 → ℝ, v ≠ 0 ∧
       (w_cycleTwoDefect 5 (by decide) 0 2).mulVec v = μ • v := by
@@ -1224,7 +1227,8 @@ private lemma det_cycleTwoDefectM (m : ℕ) (hm : 2 ≤ m) (d u : ℝ) :
 
 /-- **General Odd Two-Defect Cycle Hyperbolicity**: For every `m ≥ 1`, the principal element
 `w_cycleTwoDefect (2 * m + 1) _ 0 1` of `C_{2m+1}(+, +, -, ..., -)` has a real eigenvalue
-`μ < -1` (in `(-10, -2)`), hence spectral radius `ρ(w) > 1`. -/
+`μ < -1` (the proof locates one in `(-10, -2)`; the statement records only `μ < -1`),
+hence spectral radius `ρ(w) > 1`. -/
 theorem oddCycleAdjTwoDefect_has_eigenvalue_lt_neg_one (m : ℕ) (hm : 1 ≤ m) :
     ∃ μ : ℝ, μ < -1 ∧ ∃ v : Fin (2 * m + 1) → ℝ, v ≠ 0 ∧
       (w_cycleTwoDefect (2 * m + 1) (by omega) 0 1).mulVec v = μ • v := by

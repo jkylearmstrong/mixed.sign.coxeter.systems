@@ -181,9 +181,10 @@ theorem deletion_invariant_of_O_conjugate {n : ℕ} (S₁ S₂ : ReflectionSyste
   rw [← hconj (deleteTwo w i j), ← hconj w,
     ← deleteTwo_map P.perm w i j, hdel]
 
-/-- **Corollary 1.3**: For every `k : ℕ`, `(tildeAminus2Extended k).toReflectionSystem`
-is not `𝒪`-conjugate to any reflection system `S₁` satisfying the Deletion Property
-(and hence, by Theorem 3.9, not conjugate to any classical Coxeter system). -/
+/-- **Corollary 1.3** (`+` sign): For every `k : ℕ`, `(tildeAminus2Extended k).toReflectionSystem`
+is not `+`-conjugate (`B = Pᵀ B₁ P`, `P ∈ 𝒪`) to any reflection system `S₁` satisfying the
+Deletion Property (and hence, by Theorem 3.9, not conjugate to any classical Coxeter system).
+For the `±` conjugacy of Definition 2.29 see `corollary_1_3_not_pm_conjugate_to_deletion`. -/
 theorem corollary_1_3_not_conjugate_to_deletion (k : ℕ)
     (S₁ : ReflectionSystem (3 + k)) (hdel : SatisfiesDeletionProperty S₁) :
     ¬ ∃ P : SignedPerm (3 + k),
@@ -193,6 +194,53 @@ theorem corollary_1_3_not_conjugate_to_deletion (k : ℕ)
   have h2 := deletion_invariant_of_O_conjugate S₁
     (tildeAminus2Extended k).toReflectionSystem P hB hdel
   exact tildeAminus2Extended_not_deletion k h2
+
+/-- The reflection system with form `-B`. By Lemma 2.31 (`reflectionMatrix_neg`) it has the
+same generating reflections as `S`. -/
+def negSystem {n : ℕ} (S : ReflectionSystem n) : ReflectionSystem n where
+  B := -S.B
+  B_symm := S.B_symm.neg
+  B_diag_ne_zero i := by simpa using S.B_diag_ne_zero i
+
+/-- Negating the form does not change any word product (Lemma 2.31). -/
+theorem negSystem_wordProd {n : ℕ} (S : ReflectionSystem n) (w : List (Fin n)) :
+    (negSystem S).wordProd w = S.wordProd w := by
+  simp only [wordProd, negSystem]
+  congr 1
+  exact List.map_congr_left fun i _ => reflectionMatrix_neg S.B i
+
+/-- The Deletion Property passes from `S` to the system with form `-B`. -/
+theorem deletion_negSystem {n : ℕ} {S : ReflectionSystem n}
+    (h : SatisfiesDeletionProperty S) : SatisfiesDeletionProperty (negSystem S) := by
+  intro w hw
+  simp only [negSystem_wordProd] at hw ⊢
+  exact h w hw
+
+/-- The Deletion Property is invariant under `±`-conjugacy (Definition 2.29):
+`B₂ = Pᵀ B₁ P` or `B₂ = -(Pᵀ B₁ P)` with `P ∈ 𝒪`. -/
+theorem deletion_invariant_of_O_pm_conjugate {n : ℕ} (S₁ S₂ : ReflectionSystem n)
+    (P : SignedPerm n)
+    (hB : S₂.B = P.toMatrixᵀ * S₁.B * P.toMatrix ∨ S₂.B = -(P.toMatrixᵀ * S₁.B * P.toMatrix))
+    (h1 : SatisfiesDeletionProperty S₁) :
+    SatisfiesDeletionProperty S₂ := by
+  rcases hB with hB | hB
+  · exact deletion_invariant_of_O_conjugate S₁ S₂ P hB h1
+  · refine deletion_invariant_of_O_conjugate (negSystem S₁) S₂ P ?_ (deletion_negSystem h1)
+    rw [hB]
+    simp [negSystem]
+
+/-- **Corollary 1.3** (`±` form, Definition 2.29): for every `k : ℕ`,
+`(tildeAminus2Extended k).toReflectionSystem` is not `±`-conjugate (`B = ±Pᵀ B₁ P`,
+`P ∈ 𝒪`) to any reflection system `S₁` satisfying the Deletion Property. This strengthens
+`corollary_1_3_not_conjugate_to_deletion`, which covers the `+` sign only. -/
+theorem corollary_1_3_not_pm_conjugate_to_deletion (k : ℕ)
+    (S₁ : ReflectionSystem (3 + k)) (hdel : SatisfiesDeletionProperty S₁) :
+    ¬ ∃ P : SignedPerm (3 + k),
+      (tildeAminus2Extended k).toBilinearForm = P.toMatrixᵀ * S₁.B * P.toMatrix ∨
+        (tildeAminus2Extended k).toBilinearForm = -(P.toMatrixᵀ * S₁.B * P.toMatrix) := by
+  rintro ⟨P, hB⟩
+  exact tildeAminus2Extended_not_deletion k
+    (deletion_invariant_of_O_pm_conjugate S₁ _ P hB hdel)
 
 /-! ### Proposition 3.8 & Theorem 3.9: Exchange Property from Deletion -/
 

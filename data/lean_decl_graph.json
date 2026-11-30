@@ -854,10 +854,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 201,
+   "end_line": 249,
    "has_doc": true,
    "kind": "def",
-   "line": 199,
+   "line": 247,
    "module": "MixedSignCoxeter.ClassicalDeletion",
    "name": "MixedSignCoxeter.IsReducedWord",
    "uses": [
@@ -2792,10 +2792,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 209,
+   "end_line": 257,
    "has_doc": true,
    "kind": "def",
-   "line": 203,
+   "line": 251,
    "module": "MixedSignCoxeter.ClassicalDeletion",
    "name": "MixedSignCoxeter.SatisfiesExchangeProperty",
    "uses": [
@@ -2936,6 +2936,24 @@
    ],
    "uses_external": [],
    "uses_external_count": 13
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 215,
+   "has_doc": true,
+   "kind": "def",
+   "line": 213,
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "name": "MixedSignCoxeter.W_tildeA2Z",
+   "uses": [
+    "MixedSignCoxeter.sA2TildeZ"
+   ],
+   "uses_external": [],
+   "uses_external_count": 15
   },
   {
    "axioms": [
@@ -3432,7 +3450,7 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 143,
+   "end_line": 144,
    "has_doc": true,
    "kind": "theorem",
    "line": 135,
@@ -3494,10 +3512,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 184,
+   "end_line": 185,
    "has_doc": true,
    "kind": "theorem",
-   "line": 177,
+   "line": 178,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_adjTwoDefect_charpoly",
    "uses": [
@@ -3519,10 +3537,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 252,
+   "end_line": 253,
    "has_doc": true,
    "kind": "theorem",
-   "line": 197,
+   "line": 198,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_adjTwoDefect_complex_eigenvalue_norm_gt_one",
    "uses": [],
@@ -3535,10 +3553,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 195,
+   "end_line": 196,
    "has_doc": true,
    "kind": "theorem",
-   "line": 186,
+   "line": 187,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_adjTwoDefect_no_real_eigenvalue",
    "uses": [
@@ -3554,10 +3572,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 168,
+   "end_line": 169,
    "has_doc": true,
    "kind": "theorem",
-   "line": 163,
+   "line": 164,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_adjTwoDefect_trace",
    "uses": [
@@ -3579,10 +3597,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 175,
+   "end_line": 176,
    "has_doc": true,
    "kind": "theorem",
-   "line": 170,
+   "line": 171,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_adjTwoDefect_trace_sq",
    "uses": [
@@ -3604,10 +3622,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 317,
+   "end_line": 319,
    "has_doc": true,
    "kind": "theorem",
-   "line": 310,
+   "line": 312,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_nonadjTwoDefect_charpoly",
    "uses": [
@@ -3629,10 +3647,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 374,
+   "end_line": 376,
    "has_doc": true,
    "kind": "theorem",
-   "line": 319,
+   "line": 321,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_nonadjTwoDefect_complex_eigenvalue_norm_gt_one",
    "uses": [],
@@ -3645,10 +3663,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 308,
+   "end_line": 310,
    "has_doc": true,
    "kind": "theorem",
-   "line": 303,
+   "line": 305,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c4_nonadjTwoDefect_trace",
    "uses": [
@@ -3670,10 +3688,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 283,
+   "end_line": 285,
    "has_doc": true,
    "kind": "theorem",
-   "line": 273,
+   "line": 274,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c5_adjTwoDefect_has_eigenvalue_lt_neg_one",
    "uses": [
@@ -3695,10 +3713,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 403,
+   "end_line": 406,
    "has_doc": true,
    "kind": "theorem",
-   "line": 393,
+   "line": 395,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.c5_nonadjTwoDefect_has_eigenvalue_lt_neg_one",
    "uses": [
@@ -3938,7 +3956,7 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 195,
+   "end_line": 196,
    "has_doc": true,
    "kind": "theorem",
    "line": 184,
@@ -3958,6 +3976,71 @@
    ],
    "uses_external": [],
    "uses_external_count": 20
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 982,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 960,
+   "module": "MixedSignCoxeter.RootPositivity",
+   "name": "MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_classical",
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.IsClassical",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.RootPositivity.classical_graph_isClassicalCoxeter",
+    "MixedSignCoxeter.SatisfiesDeletionProperty",
+    "MixedSignCoxeter.SatisfiesExchangeProperty",
+    "MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_deletion",
+    "MixedSignCoxeter.theorem_3_9_classical_iff_deletion",
+    "MixedSignCoxeter.tildeAminus2Extended",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.SignedPerm",
+    "ReflectionSystem.SignedPerm.toMatrix",
+    "ReflectionSystem.reflectionMatrix"
+   ],
+   "uses_external": [
+    "CoxeterMatrix",
+    "CoxeterMatrix.Group",
+    "CoxeterMatrix.instGroupGroup",
+    "CoxeterMatrix.toCoxeterSystem",
+    "CoxeterSystem.simple"
+   ],
+   "uses_external_count": 47
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 243,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 232,
+   "module": "MixedSignCoxeter.ClassicalDeletion",
+   "name": "MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_deletion",
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.SatisfiesDeletionProperty",
+    "MixedSignCoxeter.deletion_invariant_of_O_pm_conjugate",
+    "MixedSignCoxeter.tildeAminus2Extended",
+    "MixedSignCoxeter.tildeAminus2Extended_not_deletion",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.SignedPerm",
+    "ReflectionSystem.SignedPerm.toMatrix"
+   ],
+   "uses_external": [],
+   "uses_external_count": 24
   },
   {
    "axioms": [
@@ -4190,10 +4273,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 366,
+   "end_line": 414,
    "has_doc": true,
    "kind": "theorem",
-   "line": 362,
+   "line": 410,
    "module": "MixedSignCoxeter.ClassicalDeletion",
    "name": "MixedSignCoxeter.deletion_iff_exchange",
    "uses": [
@@ -4235,6 +4318,54 @@
    ],
    "uses_external": [],
    "uses_external_count": 125
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 230,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 219,
+   "module": "MixedSignCoxeter.ClassicalDeletion",
+   "name": "MixedSignCoxeter.deletion_invariant_of_O_pm_conjugate",
+   "uses": [
+    "MixedSignCoxeter.SatisfiesDeletionProperty",
+    "MixedSignCoxeter.deletion_invariant_of_O_conjugate",
+    "MixedSignCoxeter.deletion_negSystem",
+    "MixedSignCoxeter.negSystem",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.SignedPerm",
+    "ReflectionSystem.SignedPerm.toMatrix"
+   ],
+   "uses_external": [],
+   "uses_external_count": 38
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 217,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 212,
+   "module": "MixedSignCoxeter.ClassicalDeletion",
+   "name": "MixedSignCoxeter.deletion_negSystem",
+   "uses": [
+    "MixedSignCoxeter.SatisfiesDeletionProperty",
+    "MixedSignCoxeter.deleteTwo",
+    "MixedSignCoxeter.negSystem",
+    "MixedSignCoxeter.negSystem_wordProd",
+    "ReflectionSystem",
+    "ReflectionSystem.wordProd"
+   ],
+   "uses_external": [],
+   "uses_external_count": 17
   },
   {
    "axioms": [
@@ -4298,10 +4429,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 360,
+   "end_line": 408,
    "has_doc": true,
    "kind": "theorem",
-   "line": 336,
+   "line": 384,
    "module": "MixedSignCoxeter.ClassicalDeletion",
    "name": "MixedSignCoxeter.deletion_of_exchange",
    "uses": [
@@ -4713,10 +4844,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 2028,
+   "end_line": 2032,
    "has_doc": true,
    "kind": "theorem",
-   "line": 1961,
+   "line": 1965,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.evenCycleAdjTwoDefect_charpoly",
    "uses": [
@@ -4740,10 +4871,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 2296,
+   "end_line": 2300,
    "has_doc": true,
    "kind": "theorem",
-   "line": 2065,
+   "line": 2069,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one",
    "uses": [
@@ -4964,10 +5095,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 334,
+   "end_line": 382,
    "has_doc": true,
    "kind": "theorem",
-   "line": 306,
+   "line": 354,
    "module": "MixedSignCoxeter.ClassicalDeletion",
    "name": "MixedSignCoxeter.exchange_of_deletion",
    "uses": [
@@ -5487,6 +5618,28 @@
   },
   {
    "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 234,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 217,
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "name": "MixedSignCoxeter.lemma_3_25_not_isomorphic",
+   "uses": [
+    "MixedSignCoxeter.W_tildeA2Z",
+    "MixedSignCoxeter.W_tildeAminus2Z",
+    "MixedSignCoxeter.remark_3_23_tildeAminus2_iso_S4",
+    "MixedSignCoxeter.sA2TildeZ",
+    "MixedSignCoxeter.tildeA2_infinite_order"
+   ],
+   "uses_external": [],
+   "uses_external_count": 99
+  },
+  {
+   "axioms": [
     "propext"
    ],
    "end_line": 65,
@@ -5555,10 +5708,54 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 302,
+   "end_line": 203,
+   "has_doc": true,
+   "kind": "def",
+   "line": 198,
+   "module": "MixedSignCoxeter.ClassicalDeletion",
+   "name": "MixedSignCoxeter.negSystem",
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.B_diag_ne_zero",
+    "ReflectionSystem.B_symm"
+   ],
+   "uses_external": [],
+   "uses_external_count": 25
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 210,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 205,
+   "module": "MixedSignCoxeter.ClassicalDeletion",
+   "name": "MixedSignCoxeter.negSystem_wordProd",
+   "uses": [
+    "MixedSignCoxeter.negSystem",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix",
+    "ReflectionSystem.reflectionMatrix_neg",
+    "ReflectionSystem.wordProd"
+   ],
+   "uses_external": [],
+   "uses_external_count": 25
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 325,
    "has_doc": false,
    "kind": "theorem",
-   "line": 248,
+   "line": 271,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.neg_cycleNegForm_eq",
    "uses": [
@@ -5675,10 +5872,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 1293,
+   "end_line": 1297,
    "has_doc": true,
    "kind": "theorem",
-   "line": 1225,
+   "line": 1228,
    "module": "MixedSignCoxeter.TwoDefectCycle",
    "name": "MixedSignCoxeter.oddCycleAdjTwoDefect_has_eigenvalue_lt_neg_one",
    "uses": [
@@ -6873,10 +7070,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 375,
+   "end_line": 423,
    "has_doc": true,
    "kind": "theorem",
-   "line": 368,
+   "line": 416,
    "module": "MixedSignCoxeter.ClassicalDeletion",
    "name": "MixedSignCoxeter.reflectionSystem_isLiftable_of_orders",
    "uses": [
@@ -6942,10 +7139,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 447,
+   "end_line": 470,
    "has_doc": true,
    "kind": "theorem",
-   "line": 431,
+   "line": 454,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.remark_3_26_det_neg_odd_cycle",
    "uses": [
@@ -6962,10 +7159,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 504,
+   "end_line": 527,
    "has_doc": true,
    "kind": "theorem",
-   "line": 494,
+   "line": 517,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.remark_3_30_A2_root_gt",
    "uses": [],
@@ -6978,10 +7175,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 516,
+   "end_line": 539,
    "has_doc": true,
    "kind": "theorem",
-   "line": 506,
+   "line": 529,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.remark_3_30_A4_root_gt",
    "uses": [],
@@ -6994,10 +7191,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 546,
+   "end_line": 569,
    "has_doc": true,
    "kind": "theorem",
-   "line": 518,
+   "line": 541,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.remark_3_30_A5_roots_lt",
    "uses": [],
@@ -7408,10 +7605,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 460,
+   "end_line": 483,
    "has_doc": true,
    "kind": "def",
-   "line": 455,
+   "line": 478,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.sA2",
    "uses": [],
@@ -7438,10 +7635,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 466,
+   "end_line": 489,
    "has_doc": false,
    "kind": "def",
-   "line": 462,
+   "line": 485,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.sA3",
    "uses": [],
@@ -7453,10 +7650,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 473,
+   "end_line": 496,
    "has_doc": false,
    "kind": "def",
-   "line": 468,
+   "line": 491,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.sA4",
    "uses": [],
@@ -7468,10 +7665,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 481,
+   "end_line": 504,
    "has_doc": false,
    "kind": "def",
-   "line": 475,
+   "line": 498,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.sA5",
    "uses": [],
@@ -7531,10 +7728,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 221,
+   "end_line": 244,
    "has_doc": true,
    "kind": "def",
-   "line": 219,
+   "line": 242,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.shiftMat",
    "uses": [],
@@ -7998,7 +8195,7 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 417,
+   "end_line": 422,
    "has_doc": true,
    "kind": "theorem",
    "line": 409,
@@ -8027,10 +8224,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 426,
+   "end_line": 436,
    "has_doc": true,
    "kind": "theorem",
-   "line": 419,
+   "line": 424,
    "module": "MixedSignCoxeter.ClassicalCoxeterDeletion",
    "name": "MixedSignCoxeter.theorem_3_9_classical_iff_exchange",
    "uses": [
@@ -8465,10 +8662,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 483,
+   "end_line": 506,
    "has_doc": false,
    "kind": "def",
-   "line": 483,
+   "line": 506,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA2Z",
    "uses": [
@@ -8483,10 +8680,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 488,
+   "end_line": 511,
    "has_doc": false,
    "kind": "theorem",
-   "line": 488,
+   "line": 511,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA2Z_annihilated",
    "uses": [
@@ -8588,10 +8785,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 484,
+   "end_line": 507,
    "has_doc": false,
    "kind": "def",
-   "line": 484,
+   "line": 507,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA3Z",
    "uses": [
@@ -8606,10 +8803,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 489,
+   "end_line": 512,
    "has_doc": false,
    "kind": "theorem",
-   "line": 489,
+   "line": 512,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA3Z_annihilated",
    "uses": [
@@ -8735,10 +8932,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 485,
+   "end_line": 508,
    "has_doc": false,
    "kind": "def",
-   "line": 485,
+   "line": 508,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA4Z",
    "uses": [
@@ -8753,10 +8950,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 490,
+   "end_line": 513,
    "has_doc": false,
    "kind": "theorem",
-   "line": 490,
+   "line": 513,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA4Z_annihilated",
    "uses": [
@@ -8858,10 +9055,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 486,
+   "end_line": 509,
    "has_doc": false,
    "kind": "def",
-   "line": 486,
+   "line": 509,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA5Z",
    "uses": [
@@ -8876,10 +9073,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 492,
+   "end_line": 515,
    "has_doc": false,
    "kind": "theorem",
-   "line": 491,
+   "line": 514,
    "module": "MixedSignCoxeter.RemarksAndClassical",
    "name": "MixedSignCoxeter.wA5Z_annihilated",
    "uses": [
