@@ -1,6 +1,16 @@
 """Mixed-sign Coxeter graphs and standard families.
 
 Implements Chapter 3, Appendix A, and Appendix B of Armstrong (2012).
+
+Edge weights. The group only sees the form B, and B only sees cos(pi / m), so this
+package accepts any real weight m >= 2 (integers, fractions such as 5/2, floats and
+real SymPy expressions) as well as oo. The classical theory (and the dissertation's
+finiteness statements) are about whole-number m. The Lean library mirrors this split:
+its core graphs (`MixedSign.lean`, `edgeEntry : Option ℕ → ℝ`) use whole-number m,
+and `CosineGraph.lean` covers arbitrary real edge cosines in [-1, 1], with the
+classical case as theta = pi / m. For a graph with a non-integer weight,
+`classify()` reports "positive definite" or "positive semidefinite" instead of
+"spherical" or "affine", since those names promise a finite or affine Coxeter group.
 """
 
 from __future__ import annotations
@@ -96,7 +106,8 @@ class MixedSignCoxeterGraph(ReflectionSystem):
     """A mixed-sign Coxeter graph Gamma and its reflection system (W, S, B(Gamma)).
 
     Nodes are indexed 0, ..., n-1 with signs in {+1, -1} and edge weights m(i, j) >= 2
-    (default 2 = no edge, oo = parallel/infinite label).
+    (default 2 = no edge, oo = parallel/infinite label). Weights may be any real
+    number >= 2; see the module docstring for how this relates to the Lean library.
     """
 
     def __init__(
@@ -148,6 +159,23 @@ class MixedSignCoxeterGraph(ReflectionSystem):
     def is_classical(self) -> bool:
         """True iff all nodes are positive (Proposition 3.5)."""
         return all(s == 1 for s in self._signs)
+
+    def has_integer_weights(self) -> bool:
+        """True if every edge weight is a whole number or oo (the classical setting)."""
+        return all(m == sp.oo or (sp.sympify(m).is_Integer is True) for m in self._edges.values())
+
+    def classify(self, tol: float | None = None) -> str:
+        """Classify by signature (Definition 2.51), honest about non-integer weights.
+
+        With whole-number weights this is ``ReflectionSystem.classify``. If some weight
+        is not a whole number, "spherical" becomes "positive definite" and "affine"
+        becomes "positive semidefinite": the signature is the same, but the group need
+        not be a finite or affine Coxeter group (for example I_2(5/2) is infinite).
+        """
+        name = super().classify(tol=tol)
+        if self.has_integer_weights():
+            return name
+        return {"spherical": "positive definite", "affine": "positive semidefinite"}.get(name, name)
 
     def negate_signs(self) -> MixedSignCoxeterGraph:
         """Return Gamma_-, the graph with all node signs negated (Def. 2.43)."""

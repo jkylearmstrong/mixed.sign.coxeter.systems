@@ -414,6 +414,13 @@ theorem Challenge.ReflectionSystem__O_conjugate_preserves_diag_and_abs :
         ∀ (i j : Fin n), B₂ i i = B₁ (P.perm i) (P.perm i) ∧ |B₂ i j| = |B₁ (P.perm i) (P.perm j)| :=
   @ReflectionSystem.O_conjugate_preserves_diag_and_abs
 
+theorem Challenge.ReflectionSystem__corollary_2_38_signedPerm_iff :
+    ∀ {n : ℕ} {B₁ B₂ : Matrix (Fin n) (Fin n) ℝ} (r : Fin n),
+      ReflectionSystem.ConnectedFrom B₂ r →
+        ((∃ (P : ReflectionSystem.SignedPerm n), B₂ = P.toMatrix.transpose * B₁ * P.toMatrix) ↔
+          ∃ (φ : Equiv.Perm (Fin n)), (∀ (i j : Fin n), |B₂ i j| = |B₁ (φ i) (φ j)|) ∧ ReflectionSystem.Balanced B₁ B₂ φ) :=
+  @ReflectionSystem.corollary_2_38_signedPerm_iff
+
 theorem Challenge.ReflectionSystem__exists_orthogonal_diagonal_conj :
     ∀ {n : ℕ} (S : ReflectionSystem n),
       ∃ (U : Matrix (Fin n) (Fin n) ℝ),

@@ -99,7 +99,7 @@ For **v0.0.2** ([run 46223312842](https://github.com/jkylearmstrong/mixed.sign.c
 
 For **v0.0.3** ([run 46236446831](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46236446831)):
 
-- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release (the challenge now has 119).
+- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release (the challenge now has 120).
 - On the whole closure, `lake check` (Lean's kernel), `leanchecker-paranoid` and `lean4lean` passed. nanoda again has no verdict for lack of memory.
 
 ## Whole-Repository Dependency Graph

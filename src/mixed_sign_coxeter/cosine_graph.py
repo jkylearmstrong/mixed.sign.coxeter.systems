@@ -128,3 +128,25 @@ def rank3_mixed_signature(g: CosineCoxeterGraph) -> Signature:
     if rank3_is_degenerate(g):
         return Signature(1, 1, 1)
     return Signature(g.signs.count(1), g.signs.count(-1), 0)
+
+
+def path3_label_map(m1, m2):
+    """Classify the all-positive rank-3 path with real labels m1, m2 (issue #47).
+
+    The labels enter only through c_k = cos(pi / m_k), so any real m != 0 makes sense.
+    B = [[2, -2 c1, 0], [-2 c1, 2, -2 c2], [0, -2 c2, 2]] has leading minors 2,
+    4 (1 - c1^2) and det B = 8 (1 - c1^2 - c2^2), so B is positive definite exactly
+    when c1^2 + c2^2 < 1 (then c1^2 < 1 too). Works elementwise on NumPy arrays.
+
+    Returns an integer array: 1 = positive definite, 0 = degenerate
+    (c1^2 + c2^2 = 1 up to 1e-12), -1 = indefinite, -2 = undefined (m = 0).
+    """
+    import numpy as np
+
+    m1 = np.asarray(m1, dtype=float)
+    m2 = np.asarray(m2, dtype=float)
+    bad = (np.abs(m1) < 1e-12) | (np.abs(m2) < 1e-12)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s = np.cos(np.pi / np.where(bad, 1.0, m1)) ** 2 + np.cos(np.pi / np.where(bad, 1.0, m2)) ** 2
+    out = np.where(s < 1 - 1e-12, 1, np.where(s <= 1 + 1e-12, 0, -1))
+    return np.where(bad, -2, out)
