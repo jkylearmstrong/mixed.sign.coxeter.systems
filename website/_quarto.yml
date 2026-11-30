@@ -8,6 +8,10 @@ project:
     - index.qmd
     - introduction.qmd
     - rank-two.qmd
+    - label-bands.qmd
+    - i3-disk.qmd
+    - i3-further.qmd
+    - mixed-sign-cycle.qmd
     - dissertation.qmd
     - lean-verification.qmd
     - spectral-results.qmd
@@ -34,6 +38,12 @@ website:
             text: Rank 2 by Hand
           - href: label-bands.qmd
             text: Real Edge Labels
+          - href: i3-disk.qmd
+            text: "The I₃ Family: A Disk"
+          - href: i3-further.qmd
+            text: Pushing the I₃ Family Further
+          - href: mixed-sign-cycle.qmd
+            text: The Mixed-Sign Cycle
       - href: dissertation.qmd
         text: Dissertation
       - href: lean-verification.qmd

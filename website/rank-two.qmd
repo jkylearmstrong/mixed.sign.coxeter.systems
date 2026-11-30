@@ -108,6 +108,37 @@ c0, c1 = MixedSignCoxeterGraph.I_2(3).generators()
 print("classical (s0 s1)^3 =", ((c0 * c1) ** 3).tolist())
 ```
 
+## What if $m$ is not a whole number?
+
+The form $B$ only ever sees $m$ through $\cos(\pi/m)$, so nothing in the
+machinery says $m$ has to be an integer. With same signs, $s_0 s_1$ is a rotation
+by $2\pi/m$ — and that stays true for any real $m > 2$. What changes is what the
+rotation does:
+
+- **Rational $m = p/q$ in lowest terms.** The rotation has order $p$, so the
+  group is the dihedral group $D_p$ of order $2p$, preserving a regular $p$-gon.
+  The denominator disappears: $m = 7/2$ gives $D_7$, $m = 9/2$ gives $D_9$,
+  $m = 10/3$ gives $D_{10}$, and $m = 5/2$ gives $D_5$ — the same abstract group
+  as $m = 5$, but a different, non-conjugate reflection representation.
+- **Irrational $m$.** The rotation has infinite order, the group is the infinite
+  dihedral group, dense in $O(2)$, and there is no polygon at all.
+
+So sliding $m$ from $3$ to $4$ visits the polygons $3, 13, 10, 7, 11, 15, 4$:
+
+| $m$ | $3$ | $13/4$ | $10/3$ | $7/2$ | $11/3$ | $15/4$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p$ | $3$ | $13$ | $10$ | $7$ | $11$ | $15$ | $4$ |
+| rotation $2\pi/m$ | $120°$ | $110.8°$ | $108°$ | $102.9°$ | $98.2°$ | $96°$ | $90°$ |
+
+![](assets/i2-unit-circles-3-to-4.png){fig-align="center" fig-alt="Seven unit circles, one for each m from 3 to 4, each with the regular p-gon the group preserves inscribed: triangle, 13-gon, 10-gon, heptagon, 11-gon, 15-gon, square."}
+
+And here is the catch: $B$ is positive definite for every $m > 2$, so the
+package reports signature $(2, 0, 0)$ — "spherical" — and $\rho = 1$ in *all* of
+these cases. Signature and spectral radius cannot distinguish the finite $D_7$
+from the infinite dense group. That is the same warning as on the
+[Real Edge Labels](label-bands.qmd) page: the words "spherical" and "finite"
+only keep their classical meaning at whole-number $m$.
+
 ## Where does the difference vanish?
 
 Only at $m = 2$. There $c = 0$, the two reflections commute, $s_0 s_1 = -I$, and

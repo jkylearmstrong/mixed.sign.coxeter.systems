@@ -80,6 +80,19 @@ Build signed Coxeter graphs, compare linear vs. bipartite principal orderings, i
 :::
 :::
 
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### 🔭 Continuous Parameters
+Let the edge labels and cosines vary continuously: an inscribed disk of finite
+groups, the rank-4 ellipse, the triangle classification, and rigid mixed-sign
+maps.
+
+[The I₃ Family →](i3-disk.qmd) · [Pushing Further →](i3-further.qmd) · [The Mixed-Sign Cycle →](mixed-sign-cycle.qmd) · [Real Edge Labels →](label-bands.qmd)
+:::
+:::
+:::
+
 :::
 
 ## What Is a Mixed-Sign Coxeter System?
