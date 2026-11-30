@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="J Kyle Armstrong, PhD">
+
+<title>Python API Reference – Mixed-Sign Coxeter Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/hex-sticker.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-442fcd69684410e828fae3cdcd1ff1f1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/hex-sticker.png" alt="" class="navbar-logo light-content">
+    <img src="./assets/hex-sticker.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mixed-Sign Coxeter Systems</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-start-here" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Start Here</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-start-here">    
+        <li>
+    <a class="dropdown-item" href="./introduction.html">
+ <span class="dropdown-text">The Idea in Ten Minutes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./rank-two.html">
+ <span class="dropdown-text">Rank 2 by Hand</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./dissertation.html"> 
+<span class="menu-text">Dissertation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lean-verification.html"> 
+<span class="menu-text">Lean Proofs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./spectral-results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./examples.html"> 
+<span class="menu-text">Examples</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./reference.html" aria-current="page"> 
+<span class="menu-text">API Reference</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorer.html"> 
+<span class="menu-text">Explorer</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#quick-index" id="toc-quick-index" class="nav-link active" data-scroll-target="#quick-index">Quick Index</a>
+  <ul class="collapse">
+  <li><a href="#core-reflection-systems-signed-graphs" id="toc-core-reflection-systems-signed-graphs" class="nav-link" data-scroll-target="#core-reflection-systems-signed-graphs">Core Reflection Systems &amp; Signed Graphs</a></li>
+  <li><a href="#group-words-roots-deletion-property" id="toc-group-words-roots-deletion-property" class="nav-link" data-scroll-target="#group-words-roots-deletion-property">Group Words, Roots &amp; Deletion Property</a></li>
+  <li><a href="#catalogs-signatures-mahler-measure" id="toc-catalogs-signatures-mahler-measure" class="nav-link" data-scroll-target="#catalogs-signatures-mahler-measure">Catalogs, Signatures &amp; Mahler Measure</a></li>
+  <li><a href="#isomorphisms-appendix-d" id="toc-isomorphisms-appendix-d" class="nav-link" data-scroll-target="#isomorphisms-appendix-d">Isomorphisms &amp; Appendix D</a></li>
+  <li><a href="#exhaustive-searches-remark-a.3-question-3.35" id="toc-exhaustive-searches-remark-a.3-question-3.35" class="nav-link" data-scroll-target="#exhaustive-searches-remark-a.3-question-3.35">Exhaustive Searches (Remark A.3 &amp; Question 3.35)</a></li>
+  </ul></li>
+  <li><a href="#live-examples" id="toc-live-examples" class="nav-link" data-scroll-target="#live-examples">Live Examples</a>
+  <ul class="collapse">
+  <li><a href="#core-reflection-systems-howletts-formula-spectral-radius" id="toc-core-reflection-systems-howletts-formula-spectral-radius" class="nav-link" data-scroll-target="#core-reflection-systems-howletts-formula-spectral-radius">1. Core Reflection Systems, Howlett’s Formula &amp; Spectral Radius</a></li>
+  <li><a href="#group-words-deletion-failure-widetildea_-2-proposition-3.10" id="toc-group-words-deletion-failure-widetildea_-2-proposition-3.10" class="nav-link" data-scroll-target="#group-words-deletion-failure-widetildea_-2-proposition-3.10">2. Group Words, Deletion Failure (<span class="math inline">\(\widetilde{A_{-2}}\)</span>) &amp; Proposition 3.10</a></li>
+  <li><a href="#appendix-catalogs-isomorphisms-wwidetildea_-4-cong-wd_5-question-3.35" id="toc-appendix-catalogs-isomorphisms-wwidetildea_-4-cong-wd_5-question-3.35" class="nav-link" data-scroll-target="#appendix-catalogs-isomorphisms-wwidetildea_-4-cong-wd_5-question-3.35">3. Appendix Catalogs, Isomorphisms (<span class="math inline">\(W(\widetilde{A_{-4}}) \cong W(D_5)\)</span>) &amp; Question 3.35</a></li>
+  </ul></li>
+  <li><a href="#detailed-api-dictionary" id="toc-detailed-api-dictionary" class="nav-link" data-scroll-target="#detailed-api-dictionary">Detailed API Dictionary</a></li>
+  <li><a href="#core-systems" id="toc-core-systems" class="nav-link" data-scroll-target="#core-systems">Core Reflection Systems &amp; Signed Graphs</a>
+  <ul class="collapse">
+  <li><a href="#api-reflectionsystem" id="toc-api-reflectionsystem" class="nav-link" data-scroll-target="#api-reflectionsystem"><code>ReflectionSystem</code></a></li>
+  <li><a href="#api-signature" id="toc-api-signature" class="nav-link" data-scroll-target="#api-signature"><code>Signature</code></a></li>
+  <li><a href="#api-mixedsigncoxetergraph" id="toc-api-mixedsigncoxetergraph" class="nav-link" data-scroll-target="#api-mixedsigncoxetergraph"><code>MixedSignCoxeterGraph</code></a></li>
+  <li><a href="#api-cosinecoxetergraph" id="toc-api-cosinecoxetergraph" class="nav-link" data-scroll-target="#api-cosinecoxetergraph"><code>CosineCoxeterGraph</code></a></li>
+  <li><a href="#api-rank3-det" id="toc-api-rank3-det" class="nav-link" data-scroll-target="#api-rank3-det"><code>rank3_det</code></a></li>
+  <li><a href="#api-rank3-is-degenerate" id="toc-api-rank3-is-degenerate" class="nav-link" data-scroll-target="#api-rank3-is-degenerate"><code>rank3_is_degenerate</code></a></li>
+  <li><a href="#api-rank3-mixed-signature" id="toc-api-rank3-mixed-signature" class="nav-link" data-scroll-target="#api-rank3-mixed-signature"><code>rank3_mixed_signature</code></a></li>
+  </ul></li>
+  <li><a href="#group-words" id="toc-group-words" class="nav-link" data-scroll-target="#group-words">Group Words, Roots &amp; Deletion Property</a>
+  <ul class="collapse">
+  <li><a href="#api-evaluate-word" id="toc-api-evaluate-word" class="nav-link" data-scroll-target="#api-evaluate-word"><code>evaluate_word</code></a></li>
+  <li><a href="#api-element-order" id="toc-api-element-order" class="nav-link" data-scroll-target="#api-element-order"><code>element_order</code></a></li>
+  <li><a href="#api-enumerate-group" id="toc-api-enumerate-group" class="nav-link" data-scroll-target="#api-enumerate-group"><code>enumerate_group</code></a></li>
+  <li><a href="#api-length-table" id="toc-api-length-table" class="nav-link" data-scroll-target="#api-length-table"><code>length_table</code></a></li>
+  <li><a href="#api-generate-roots" id="toc-api-generate-roots" class="nav-link" data-scroll-target="#api-generate-roots"><code>generate_roots</code></a></li>
+  <li><a href="#api-is-positive-vector" id="toc-api-is-positive-vector" class="nav-link" data-scroll-target="#api-is-positive-vector"><code>is_positive_vector</code></a></li>
+  <li><a href="#api-find-two-deletions" id="toc-api-find-two-deletions" class="nav-link" data-scroll-target="#api-find-two-deletions"><code>find_two_deletions</code></a></li>
+  <li><a href="#api-verify-prop-3-10" id="toc-api-verify-prop-3-10" class="nav-link" data-scroll-target="#api-verify-prop-3-10"><code>verify_prop_3_10</code></a></li>
+  </ul></li>
+  <li><a href="#catalogs" id="toc-catalogs" class="nav-link" data-scroll-target="#catalogs">Catalogs, Signatures &amp; Mahler Measure</a>
+  <ul class="collapse">
+  <li><a href="#api-classify-signature" id="toc-api-classify-signature" class="nav-link" data-scroll-target="#api-classify-signature"><code>classify_signature</code></a></li>
+  <li><a href="#api-mahler-measure" id="toc-api-mahler-measure" class="nav-link" data-scroll-target="#api-mahler-measure"><code>mahler_measure</code></a></li>
+  <li><a href="#api-a-n-sign-table" id="toc-api-a-n-sign-table" class="nav-link" data-scroll-target="#api-a-n-sign-table"><code>A_n_sign_table</code></a></li>
+  <li><a href="#api-antableentry" id="toc-api-antableentry" class="nav-link" data-scroll-target="#api-antableentry"><code>AnTableEntry</code></a></li>
+  <li><a href="#api-table-a1" id="toc-api-table-a1" class="nav-link" data-scroll-target="#api-table-a1"><code>table_a1</code></a></li>
+  <li><a href="#api-table-a2" id="toc-api-table-a2" class="nav-link" data-scroll-target="#api-table-a2"><code>table_a2</code></a></li>
+  <li><a href="#api-has-integer-generators" id="toc-api-has-integer-generators" class="nav-link" data-scroll-target="#api-has-integer-generators"><code>has_integer_generators</code></a></li>
+  <li><a href="#api-fast-integer-group-order" id="toc-api-fast-integer-group-order" class="nav-link" data-scroll-target="#api-fast-integer-group-order"><code>fast_integer_group_order</code></a></li>
+  <li><a href="#api-finite-even-odd-cycle-determinants" id="toc-api-finite-even-odd-cycle-determinants" class="nav-link" data-scroll-target="#api-finite-even-odd-cycle-determinants"><code>finite_even_odd_cycle_determinants</code></a></li>
+  </ul></li>
+  <li><a href="#isomorphisms" id="toc-isomorphisms" class="nav-link" data-scroll-target="#isomorphisms">Isomorphisms &amp; Appendix D</a>
+  <ul class="collapse">
+  <li><a href="#api-isomorphismcertificate" id="toc-api-isomorphismcertificate" class="nav-link" data-scroll-target="#api-isomorphismcertificate"><code>IsomorphismCertificate</code></a></li>
+  <li><a href="#api-verify-a-tilde-minus-isomorphism" id="toc-api-verify-a-tilde-minus-isomorphism" class="nav-link" data-scroll-target="#api-verify-a-tilde-minus-isomorphism"><code>verify_a_tilde_minus_isomorphism</code></a></li>
+  <li><a href="#api-a-tilde-minus-is-finite" id="toc-api-a-tilde-minus-is-finite" class="nav-link" data-scroll-target="#api-a-tilde-minus-is-finite"><code>a_tilde_minus_is_finite</code></a></li>
+  <li><a href="#api-a-tilde-minus-to-d-roots" id="toc-api-a-tilde-minus-to-d-roots" class="nav-link" data-scroll-target="#api-a-tilde-minus-to-d-roots"><code>a_tilde_minus_to_d_roots</code></a></li>
+  <li><a href="#api-d-simple-roots" id="toc-api-d-simple-roots" class="nav-link" data-scroll-target="#api-d-simple-roots"><code>d_simple_roots</code></a></li>
+  <li><a href="#api-d-root-system" id="toc-api-d-root-system" class="nav-link" data-scroll-target="#api-d-root-system"><code>d_root_system</code></a></li>
+  <li><a href="#api-orthogonal-reflection" id="toc-api-orthogonal-reflection" class="nav-link" data-scroll-target="#api-orthogonal-reflection"><code>orthogonal_reflection</code></a></li>
+  <li><a href="#api-appendix-d-matches-package" id="toc-api-appendix-d-matches-package" class="nav-link" data-scroll-target="#api-appendix-d-matches-package"><code>appendix_d_matches_package</code></a></li>
+  <li><a href="#api-appendix-d-relators-hold" id="toc-api-appendix-d-relators-hold" class="nav-link" data-scroll-target="#api-appendix-d-relators-hold"><code>appendix_d_relators_hold</code></a></li>
+  <li><a href="#api-appendix-d-subgroup-index" id="toc-api-appendix-d-subgroup-index" class="nav-link" data-scroll-target="#api-appendix-d-subgroup-index"><code>appendix_d_subgroup_index</code></a></li>
+  <li><a href="#api-appendix-d-presentation-is-faithful" id="toc-api-appendix-d-presentation-is-faithful" class="nav-link" data-scroll-target="#api-appendix-d-presentation-is-faithful"><code>appendix_d_presentation_is_faithful</code></a></li>
+  </ul></li>
+  <li><a href="#searches" id="toc-searches" class="nav-link" data-scroll-target="#searches">Exhaustive Searches (Remark A.3 &amp; Question 3.35)</a>
+  <ul class="collapse">
+  <li><a href="#api-finitegraph" id="toc-api-finitegraph" class="nav-link" data-scroll-target="#api-finitegraph"><code>FiniteGraph</code></a></li>
+  <li><a href="#api-finitesearchresult" id="toc-api-finitesearchresult" class="nav-link" data-scroll-target="#api-finitesearchresult"><code>FiniteSearchResult</code></a></li>
+  <li><a href="#api-search-finite-graphs" id="toc-api-search-finite-graphs" class="nav-link" data-scroll-target="#api-search-finite-graphs"><code>search_finite_graphs</code></a></li>
+  <li><a href="#api-simply-laced-negative-finite" id="toc-api-simply-laced-negative-finite" class="nav-link" data-scroll-target="#api-simply-laced-negative-finite"><code>simply_laced_negative_finite</code></a></li>
+  <li><a href="#api-is-definite" id="toc-api-is-definite" class="nav-link" data-scroll-target="#api-is-definite"><code>is_definite</code></a></li>
+  <li><a href="#api-gram-matrix" id="toc-api-gram-matrix" class="nav-link" data-scroll-target="#api-gram-matrix"><code>gram_matrix</code></a></li>
+  <li><a href="#api-reflections" id="toc-api-reflections" class="nav-link" data-scroll-target="#api-reflections"><code>reflections</code></a></li>
+  <li><a href="#api-bounded-group-order" id="toc-api-bounded-group-order" class="nav-link" data-scroll-target="#api-bounded-group-order"><code>bounded_group_order</code></a></li>
+  <li><a href="#api-root-count" id="toc-api-root-count" class="nav-link" data-scroll-target="#api-root-count"><code>root_count</code></a></li>
+  <li><a href="#api-canonical-form" id="toc-api-canonical-form" class="nav-link" data-scroll-target="#api-canonical-form"><code>canonical_form</code></a></li>
+  <li><a href="#api-graphrecord" id="toc-api-graphrecord" class="nav-link" data-scroll-target="#api-graphrecord"><code>GraphRecord</code></a></li>
+  <li><a href="#api-searchsummary" id="toc-api-searchsummary" class="nav-link" data-scroll-target="#api-searchsummary"><code>SearchSummary</code></a></li>
+  <li><a href="#api-alternating-square" id="toc-api-alternating-square" class="nav-link" data-scroll-target="#api-alternating-square"><code>alternating_square</code></a></li>
+  <li><a href="#api-search-question-3-35" id="toc-api-search-question-3-35" class="nav-link" data-scroll-target="#api-search-question-3-35"><code>search_question_3_35</code></a></li>
+  <li><a href="#api-orientation-radii" id="toc-api-orientation-radii" class="nav-link" data-scroll-target="#api-orientation-radii"><code>orientation_radii</code></a></li>
+  <li><a href="#api-cycle-radius-by-circulation" id="toc-api-cycle-radius-by-circulation" class="nav-link" data-scroll-target="#api-cycle-radius-by-circulation"><code>cycle_radius_by_circulation</code></a></li>
+  <li><a href="#api-cyclic-graphs" id="toc-api-cyclic-graphs" class="nav-link" data-scroll-target="#api-cyclic-graphs"><code>cyclic_graphs</code></a></li>
+  <li><a href="#api-integer-generators" id="toc-api-integer-generators" class="nav-link" data-scroll-target="#api-integer-generators"><code>integer_generators</code></a></li>
+  <li><a href="#api-integer-charpoly" id="toc-api-integer-charpoly" class="nav-link" data-scroll-target="#api-integer-charpoly"><code>integer_charpoly</code></a></li>
+  <li><a href="#api-radius-of-polynomial" id="toc-api-radius-of-polynomial" class="nav-link" data-scroll-target="#api-radius-of-polynomial"><code>radius_of_polynomial</code></a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/reference.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Python API Reference</h1>
+<p class="subtitle lead">Live pkgdown/quartodoc-style dictionary for <code>mixed_sign_coxeter</code> with executable examples</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliations</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">J Kyle Armstrong, PhD <a href="mailto:j.kyle.armstrong@temple.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0002-4269-0121" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Lewis Katz School of Medicine at Temple University Center for Biostatistics &amp; Epidemiology
+          </p>
+        <p class="affiliation">
+            Florida State University
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The <code>mixed_sign_coxeter</code> package lives in <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/src/mixed_sign_coxeter"><code>src/mixed_sign_coxeter/</code></a>. Install it locally with:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every signature, docstring, and <code>[source]</code> link below is introspected directly from the package at render time so the documentation stays synchronized with the code.</p>
+<section id="quick-index" class="level2">
+<h2 class="anchored" data-anchor-id="quick-index">Quick Index</h2>
+<section id="core-reflection-systems-signed-graphs" class="level3">
+<h3 class="anchored" data-anchor-id="core-reflection-systems-signed-graphs"><a href="#core-systems">Core Reflection Systems &amp; Signed Graphs</a></h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-reflectionsystem"><code>ReflectionSystem</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">A reflection system (W, S, B) on R^n (Definition 2.18).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-signature"><code>Signature</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Signature (p, q, l) of a symmetric bilinear form.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-mixedsigncoxetergraph"><code>MixedSignCoxeterGraph</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">A mixed-sign Coxeter graph Gamma and its reflection system (W, S, B(Gamma)).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-cosinecoxetergraph"><code>CosineCoxeterGraph</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Signs plus symmetric edge cosines in [-1, 1] (Lean: <code>CosineCoxeterGraph</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-rank3-det"><code>rank3_det</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Lean <code>rank3_det</code>: 8 (d0 d1 d2 - d0 c12^2 - d1 c02^2 - d2 c01^2 - 2 c01 c12 c02).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-rank3-is-degenerate"><code>rank3_is_degenerate</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Lean <code>rank3_det_eq_zero_iff</code>, for mixed signs.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-rank3-mixed-signature"><code>rank3_mixed_signature</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Lean <code>rank3_mixed_signature</code> / <code>rank3_mixed_signature_degenerate</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="group-words-roots-deletion-property" class="level3">
+<h3 class="anchored" data-anchor-id="group-words-roots-deletion-property"><a href="#group-words">Group Words, Roots &amp; Deletion Property</a></h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-evaluate-word"><code>evaluate_word</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Evaluate a word [i_0, i_1, …, i_{k-1}] as s_{i_0} … s_{i_{k-1}}.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-element-order"><code>element_order</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Compute the multiplicative order of matrix M, or None if &gt; max_order.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-enumerate-group"><code>enumerate_group</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Enumerate elements of W(B) via BFS on generating reflections.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-length-table"><code>length_table</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Map every element of W(B) of length &lt;= <code>max_length</code> to (matrix, length).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-generate-roots"><code>generate_roots</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Generate roots Phi = W Pi^+ up to <code>max_word_length</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-is-positive-vector"><code>is_positive_vector</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">True if v != 0 and all entries v_i &gt;= 0 (Definition 2.13).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-find-two-deletions"><code>find_two_deletions</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Find all pairs (i, j) with i &lt; j such that deleting word[i] and word[j]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-verify-prop-3-10"><code>verify_prop_3_10</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Check Proposition 3.10, w(e_i) in Phi+ &lt;=&gt; l(w s_i) &gt; l(w), by enumeration.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="catalogs-signatures-mahler-measure" class="level3">
+<h3 class="anchored" data-anchor-id="catalogs-signatures-mahler-measure"><a href="#catalogs">Catalogs, Signatures &amp; Mahler Measure</a></h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-classify-signature"><code>classify_signature</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Name the bilinear-form signature of a ReflectionSystem (Defs. 2.47–2.51).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-mahler-measure"><code>mahler_measure</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Compute the Mahler measure M(P) = |a_d| * prod_{|alpha_i| &gt; 1} |alpha_i|.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-a-n-sign-table"><code>A_n_sign_table</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Generate the Appendix B table of A_n mixed-sign Coxeter systems.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-antableentry"><code>AnTableEntry</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">One row of the Appendix B A_n-type mixed-sign table.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-table-a1"><code>table_a1</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Return the Appendix A Table A.1 catalog of finite all-positive Coxeter graphs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-table-a2"><code>table_a2</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Return the Appendix A Table A.2 catalog of finite all-negative Coxeter graphs.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-has-integer-generators"><code>has_integer_generators</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">True if every generating reflection of <code>system</code> has integer entries.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-fast-integer-group-order"><code>fast_integer_group_order</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Compute |W(B)| via NumPy int64 BFS when all generator matrices are integer-valued.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-finite-even-odd-cycle-determinants"><code>finite_even_odd_cycle_determinants</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Verify Remark 3.26: det(-B(~A_{-n})) = 4 for even n (strictly negative definite).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isomorphisms-appendix-d" class="level3">
+<h3 class="anchored" data-anchor-id="isomorphisms-appendix-d"><a href="#isomorphisms">Isomorphisms &amp; Appendix D</a></h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-isomorphismcertificate"><code>IsomorphismCertificate</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">IsomorphismCertificate(n: ‘int’, gram_matches: ‘bool’, det_T: ‘int’, conjugates_generators: ‘bool’, root_orbit_is_D: ‘bool’, contains_D_simple_reflections: ‘bool’, order_W_D: ‘int’)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-verify-a-tilde-minus-isomorphism"><code>verify_a_tilde_minus_isomorphism</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Certify W(~A_{-n}) = W(D_{n+1}) via the explicit conjugating matrix T (n even).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-a-tilde-minus-is-finite"><code>a_tilde_minus_is_finite</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">W(~A_{-n}) is finite iff n is even.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-a-tilde-minus-to-d-roots"><code>a_tilde_minus_to_d_roots</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">The roots r_0, …, r_n of D_{n+1} that the generators of W(~A_{-n}) map to.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-d-simple-roots"><code>d_simple_roots</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Standard simple roots eps_i - eps_{i+1} (i &lt; rank) and eps_{rank-1} + eps_rank.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-d-root-system"><code>d_root_system</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Roots of D_rank: +-eps_i +- eps_j (i &lt; j), as integer tuples.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-orthogonal-reflection"><code>orthogonal_reflection</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Matrix of x -&gt; x - (x . r) r for a norm-2 integer vector r.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-appendix-d-matches-package"><code>appendix_d_matches_package</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">The Appendix D matrices are the package’s generators of W(~A_{-4}).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-appendix-d-relators-hold"><code>appendix_d_relators_hold</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Every relator from Appendix D evaluates to the identity on the matrices.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-appendix-d-subgroup-index"><code>appendix_d_subgroup_index</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Index of H = &lt;f1, f2, f3, f4&gt; in G = &lt;f1..f5 | Appendix D relators&gt;.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-appendix-d-presentation-is-faithful"><code>appendix_d_presentation_is_faithful</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Show &lt;f1..f5 | Appendix D relators&gt; is a presentation of W(~A_{-4}).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exhaustive-searches-remark-a.3-question-3.35" class="level3">
+<h3 class="anchored" data-anchor-id="exhaustive-searches-remark-a.3-question-3.35"><a href="#searches">Exhaustive Searches (Remark A.3 &amp; Question 3.35)</a></h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-finitegraph"><code>FiniteGraph</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">FiniteGraph(signs: ‘tuple[int, …]’, weights: ‘tuple[tuple[tuple[int, int], int], …]’, order: ‘int’, n_reflections: ‘int’, coxeter_type: ‘str’, bipartite: ‘bool’)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-finitesearchresult"><code>FiniteSearchResult</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">FiniteSearchResult(rank: ‘int’, weights: ‘tuple[int, …]’, graphs_examined: ‘int’ = 0, definite: ‘int’ = 0, finite: ‘list[FiniteGraph]’ = <factory>, indefinite_but_finite: ‘int’ = 0)</factory></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-search-finite-graphs"><code>search_finite_graphs</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">All connected mixed-sign graphs of the given rank (3 or 4) with W finite.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-simply-laced-negative-finite"><code>simply_laced_negative_finite</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Connected all-negative simply-laced graphs of rank n with W finite.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-is-definite"><code>is_definite</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-gram-matrix"><code>gram_matrix</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">B(Gamma) as floats: diagonal 2*sign, off-diagonal -2 cos(pi / m).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-reflections"><code>reflections</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Generating reflections s_i(v) = v - (2 B(v, e_i) / B_ii) e_i as matrices.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-bounded-group-order"><code>bounded_group_order</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">(|W(B)|, #reflections in W) by breadth-first search, or None if |W| &gt; cap.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-root-count"><code>root_count</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">|W . {e_i}| for an integral positive definite Gram matrix Q with Q_ii = 2.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-canonical-form"><code>canonical_form</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Lexicographically least relabelling of a signed, weighted graph.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-graphrecord"><code>GraphRecord</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">GraphRecord(signs: ‘tuple[int, …]’, edges: ‘tuple[tuple[int, int], …]’, minimum: ‘float’, maximum: ‘float’, argmin: ‘tuple[int, …]’, bipartite_radius: ‘float | None’, sign_sorted_minimum: ‘float | None’)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-searchsummary"><code>SearchSummary</code></a></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">SearchSummary(n: ‘int’, graphs: ‘int’ = 0, constant: ‘int’ = 0, records: ‘list[GraphRecord]’ = <factory>)</factory></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-alternating-square"><code>alternating_square</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">The 4-cycle r0 - r1 - r2 - r3 - r0 with signs (+, -, +, -).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-search-question-3-35"><code>search_question_3_35</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Run the search on all cyclic simply-laced graphs with n nodes (n &lt;= 6 is quick).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-orientation-radii"><code>orientation_radii</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Map each acyclic orientation (realised by some order) to (radius, an order).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-cycle-radius-by-circulation"><code>cycle_radius_by_circulation</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">For the cycle with the given node signs: |circulation| -&gt; spectral radius.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-cyclic-graphs"><code>cyclic_graphs</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Connected simple graphs on n nodes with at least one cycle, up to isomorphism.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-integer-generators"><code>integer_generators</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Reflections of a simply-laced mixed-sign graph (all edge weights 3).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#api-integer-charpoly"><code>integer_charpoly</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Coefficients of det(xI - M), highest degree first, by Faddeev-LeVerrier.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#api-radius-of-polynomial"><code>radius_of_polynomial</code></a></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Largest modulus of a root, computed factor by factor over Q.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="live-examples" class="level2">
+<h2 class="anchored" data-anchor-id="live-examples">Live Examples</h2>
+<section id="core-reflection-systems-howletts-formula-spectral-radius" class="level3">
+<h3 class="anchored" data-anchor-id="core-reflection-systems-howletts-formula-spectral-radius">1. Core Reflection Systems, Howlett’s Formula &amp; Spectral Radius</h3>
+<div id="6712b6b4" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(<span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> (Path(<span class="st">".."</span>), Path(<span class="st">"."</span>)) <span class="cf">if</span> (p <span class="op">/</span> <span class="st">"src"</span>).exists()) <span class="op">/</span> <span class="st">"src"</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mixed_sign_coxeter <span class="im">import</span> (</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    MixedSignCoxeterGraph,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    ReflectionSystem,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    classify_signature,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    mahler_measure,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the hyperbolic mixed-sign system A_2(+, -)[3]</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> MixedSignCoxeterGraph.I_2(<span class="dv">3</span>, signs<span class="op">=</span>(<span class="st">"+"</span>, <span class="st">"-"</span>))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> g.howlett_U()</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> g.principal_element()</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Bilinear form B:</span><span class="ch">\n</span><span class="st">"</span>, g.B)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Signature:"</span>, g.signature(), <span class="st">"-&gt;"</span>, classify_signature(g))</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Principal polynomial:"</span>, g.principal_polynomial())</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Spectral radius:"</span>, <span class="ss">f"</span><span class="sc">{</span>g<span class="sc">.</span>spectral_radius()<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Howlett check (w == -U^{-1} U^T):"</span>, sp.simplify(w <span class="op">-</span> (<span class="op">-</span>U.inv() <span class="op">*</span> U.T)) <span class="op">==</span> sp.zeros(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Bilinear form B:
+ Matrix([[2, -1], [-1, -2]])
+Signature: Signature(positive=1, negative=1, zero=0) -&gt; hyperbolic
+Principal polynomial: Poly(x**2 + 3*x + 1, x, domain='ZZ')
+Spectral radius: 2.618034
+Howlett check (w == -U^{-1} U^T): True</code></pre>
+</div>
+</div>
+</section>
+<section id="group-words-deletion-failure-widetildea_-2-proposition-3.10" class="level3">
+<h3 class="anchored" data-anchor-id="group-words-deletion-failure-widetildea_-2-proposition-3.10">2. Group Words, Deletion Failure (<span class="math inline">\(\widetilde{A_{-2}}\)</span>) &amp; Proposition 3.10</h3>
+<div id="7fed9940" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mixed_sign_coxeter <span class="im">import</span> (</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    MixedSignCoxeterGraph,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    enumerate_group,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    find_two_deletions,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    verify_prop_3_10,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Negative triangle ~A_{-2}: finite group of order 24 (~ S_4), yet fails Deletion!</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>tri <span class="op">=</span> MixedSignCoxeterGraph.A_tilde(<span class="dv">2</span>, negative<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>elems, complete <span class="op">=</span> enumerate_group(tri, max_elements<span class="op">=</span><span class="dv">50</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>]  <span class="co"># non-reduced word of length 5 (equals [1, 2, 1] of length 3)</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"|W(~A_</span><span class="ch">{{</span><span class="ss">-2</span><span class="ch">}}</span><span class="ss">)| = </span><span class="sc">{</span><span class="bu">len</span>(elems)<span class="sc">}</span><span class="ss"> (complete=</span><span class="sc">{</span>complete<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Two-letter deletions of [0,1,2,0,1]:"</span>, find_two_deletions(tri, w))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Proposition 3.10 holds for classical B_3, fails for mixed-sign A_2(-, +)</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>b3 <span class="op">=</span> MixedSignCoxeterGraph([<span class="st">"+"</span>, <span class="st">"+"</span>, <span class="st">"+"</span>], [(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">4</span>), (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)])</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>a2_mp <span class="op">=</span> MixedSignCoxeterGraph.I_2(<span class="dv">3</span>, signs<span class="op">=</span>(<span class="st">"-"</span>, <span class="st">"+"</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Prop. 3.10 on B_3:"</span>, verify_prop_3_10(b3, max_length<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Prop. 3.10 on A_2(-,+):"</span>, verify_prop_3_10(a2_mp, max_length<span class="op">=</span><span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>|W(~A_{-2})| = 24 (complete=True)
+Two-letter deletions of [0,1,2,0,1]: [(0, 4)]
+Prop. 3.10 on B_3: {'elements': 16, 'checked': 27, 'failures': 0, 'not_sign_coherent': 0}
+Prop. 3.10 on A_2(-,+): {'elements': 7, 'checked': 10, 'failures': 3, 'not_sign_coherent': 3}</code></pre>
+</div>
+</div>
+</section>
+<section id="appendix-catalogs-isomorphisms-wwidetildea_-4-cong-wd_5-question-3.35" class="level3">
+<h3 class="anchored" data-anchor-id="appendix-catalogs-isomorphisms-wwidetildea_-4-cong-wd_5-question-3.35">3. Appendix Catalogs, Isomorphisms (<span class="math inline">\(W(\widetilde{A_{-4}}) \cong W(D_5)\)</span>) &amp; Question 3.35</h3>
+<div id="e2ad1e4e" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mixed_sign_coxeter <span class="im">import</span> A_n_sign_table, table_a1, table_a2</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mixed_sign_coxeter.isomorphisms <span class="im">import</span> (</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    appendix_d_relators_hold,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    verify_a_tilde_minus_isomorphism,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mixed_sign_coxeter.principal_search <span class="im">import</span> alternating_square, orientation_radii</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Table A.1 count:"</span>, <span class="bu">len</span>(table_a1()), <span class="st">"| Table A.2 count:"</span>, <span class="bu">len</span>(table_a2()))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> A_n_sign_table(<span class="dv">3</span>)[:<span class="dv">3</span>]:</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  A_3 </span><span class="sc">{</span>row<span class="sc">.</span>signs<span class="sc">}</span><span class="ss">: sig=</span><span class="sc">{</span>row<span class="sc">.</span>signature<span class="sc">}</span><span class="ss">, rho=</span><span class="sc">{</span>row<span class="sc">.</span>spectral_radius<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>cert <span class="op">=</span> verify_a_tilde_minus_isomorphism(<span class="dv">4</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"W(~A_</span><span class="ch">{{</span><span class="ss">-4</span><span class="ch">}}</span><span class="ss">) ~= W(D_5): gram=</span><span class="sc">{</span>cert<span class="sc">.</span>gram_matches<span class="sc">}</span><span class="ss">, "</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"conj=</span><span class="sc">{</span>cert<span class="sc">.</span>conjugates_generators<span class="sc">}</span><span class="ss">, |W|=</span><span class="sc">{</span>cert<span class="sc">.</span>order_W_D<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Appendix D 16 GAP relators hold:"</span>, appendix_d_relators_hold())</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>signs, edges <span class="op">=</span> alternating_square()</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>radii <span class="op">=</span> orientation_radii(signs, edges)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"C_4(+,-,+,-): distinct principal spectral radii = </span><span class="sc">{</span><span class="bu">sorted</span>({<span class="bu">round</span>(r, <span class="dv">4</span>) <span class="cf">for</span> r, _ <span class="kw">in</span> radii.values()})<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Table A.1 count: 32 | Table A.2 count: 32
+  A_3 +++: sig=(3, 0, 0), rho=1.0000
+  A_3 ++-: sig=(2, 1, 0), rho=1.0000
+  A_3 +-+: sig=(2, 1, 0), rho=3.7321
+W(~A_{-4}) ~= W(D_5): gram=True, conj=True, |W|=1920
+Appendix D 16 GAP relators hold: True
+C_4(+,-,+,-): distinct principal spectral radii = [3.5465, 5.8284]</code></pre>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="detailed-api-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="detailed-api-dictionary">Detailed API Dictionary</h2>
+</section>
+<section id="core-systems" class="level2">
+<h2 class="anchored" data-anchor-id="core-systems">Core Reflection Systems &amp; Signed Graphs</h2>
+<section id="api-reflectionsystem" class="level3">
+<h3 class="anchored" data-anchor-id="api-reflectionsystem"><code>ReflectionSystem</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.reflection_system</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L47">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ReflectionSystem(B: <span class="st">'sp.Matrix | Sequence[Sequence[object]] | np.ndarray'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A reflection system (W, S, B) on R^n (Definition 2.18).</p>
+<p>B is represented as an exact SymPy Matrix (n x n, symmetric, with B[i, i] != 0).</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>B</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>B_numpy</code></td>
+<td style="text-align: left;"><code>B_numpy(self) -&gt; 'np.ndarray'</code></td>
+<td style="text-align: left;">Return B as a float64 NumPy array.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>adjacency_list</code></td>
+<td style="text-align: left;"><code>adjacency_list(self) -&gt; 'list[list[int]]'</code></td>
+<td style="text-align: left;">Adjacency list of the underlying reflection diagram Gamma (Def. 2.25).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bilinear</code></td>
+<td style="text-align: left;"><code>bilinear(self, u: 'Sequence[object] | sp.Matrix', v: 'Sequence[object] | sp.Matrix') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Compute B(u, v) = u^T B v.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bipartite_conjugator</code></td>
+<td style="text-align: left;"><code>bipartite_conjugator(self) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return P in O such that P^T B(Gamma) P = -B(Gamma_-) (Theorem 1.4).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bipartition</code></td>
+<td style="text-align: left;"><code>bipartition(self) -&gt; 'tuple[list[int], list[int]] | None'</code></td>
+<td style="text-align: left;">Return (N1, N2) bipartition if the reflection diagram is bipartite, else None.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>classify</code></td>
+<td style="text-align: left;"><code>classify(self, tol: 'float | None' = None) -&gt; 'str'</code></td>
+<td style="text-align: left;">Classify an irreducible reflection system (Definition 2.51).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>connected_components</code></td>
+<td style="text-align: left;"><code>connected_components(self) -&gt; 'list[list[int]]'</code></td>
+<td style="text-align: left;">Return connected components of the reflection diagram.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>generators</code></td>
+<td style="text-align: left;"><code>generators(self) -&gt; 'list[sp.Matrix]'</code></td>
+<td style="text-align: left;">Return the list of generating reflection matrices S = [s_0, …, s_{n-1}].</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>generators_numpy</code></td>
+<td style="text-align: left;"><code>generators_numpy(self) -&gt; 'list[np.ndarray]'</code></td>
+<td style="text-align: left;">Return generating reflections as float64 NumPy arrays.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>howlett_U</code></td>
+<td style="text-align: left;"><code>howlett_U(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Construct the upper-triangular matrix U from Theorem 1.1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is_bipartite</code></td>
+<td style="text-align: left;"><code>is_bipartite(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is bipartite (Definition 2.40).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_conjugate_by_O</code></td>
+<td style="text-align: left;"><code>is_conjugate_by_O(self, other: 'ReflectionSystem') -&gt; 'sp.Matrix | None'</code></td>
+<td style="text-align: left;">Check if two reflection systems are conjugate by P in O (Def. 2.29).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is_irreducible</code></td>
+<td style="text-align: left;"><code>is_irreducible(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is connected (Definition 2.44).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_tree</code></td>
+<td style="text-align: left;"><code>is_tree(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is connected and acyclic.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>minimal_spectral_radius</code></td>
+<td style="text-align: left;"><code>minimal_spectral_radius(self) -&gt; 'tuple[float, tuple[int, ...]]'</code></td>
+<td style="text-align: left;">Compute Lambda(Gamma) = min{lambda(w)} over principal elements (Def. 2.62).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>n</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>negate_node_weights</code></td>
+<td style="text-align: left;"><code>negate_node_weights(self) -&gt; 'ReflectionSystem'</code></td>
+<td style="text-align: left;">Return the reflection system for Gamma_- (negated diagonal entries, Def. 2.43).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>preserves_form</code></td>
+<td style="text-align: left;"><code>preserves_form(self, M: 'sp.Matrix') -&gt; 'bool'</code></td>
+<td style="text-align: left;">Check whether M^T B M == B (Definition 2.14 / Proposition 2.17).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>principal_element</code></td>
+<td style="text-align: left;"><code>principal_element(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Compute the principal element w_sigma = s_{sigma(0)} … s_{sigma(n-1)}.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>principal_polynomial</code></td>
+<td style="text-align: left;"><code>principal_polynomial(self, order: 'Sequence[int] | None' = None, var: 'sp.Symbol | None' = None, monic: 'bool' = True) -&gt; 'sp.Poly'</code></td>
+<td style="text-align: left;">Compute the principal polynomial chi(w_sigma, x) = det(xI - w_sigma) (Def. 2.60).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quadratic_form</code></td>
+<td style="text-align: left;"><code>quadratic_form(self, v: 'Sequence[object] | sp.Matrix') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Compute Q(v) = B(v, v) = v^T B v (Definition 2.48).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>reflection_matrix</code></td>
+<td style="text-align: left;"><code>reflection_matrix(self, i: 'int') -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return the generating reflection matrix s_i (Remark 2.7).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>roots_outside_unit_disk</code></td>
+<td style="text-align: left;"><code>roots_outside_unit_disk(self, order: 'Sequence[int] | None' = None, tol: 'float' = 1e-09) -&gt; 'int'</code></td>
+<td style="text-align: left;">Number of eigenvalues of w_sigma with |lambda| &gt; 1 (N(Gamma) in Appendix B).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>signature</code></td>
+<td style="text-align: left;"><code>signature(self, tol: 'float | None' = None) -&gt; 'Signature'</code></td>
+<td style="text-align: left;">Compute the signature (p, q, l) of B (Definition 2.47).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>spectral_radius</code></td>
+<td style="text-align: left;"><code>spectral_radius(self, order: 'Sequence[int] | None' = None) -&gt; 'float'</code></td>
+<td style="text-align: left;">Compute the spectral radius lambda(w_sigma) = max |lambda_i| (Def. 2.61).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-signature" class="level3">
+<h3 class="anchored" data-anchor-id="api-signature"><code>Signature</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.reflection_system</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L18">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Signature(positive: <span class="st">'int'</span>, negative: <span class="st">'int'</span>, zero: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Signature (p, q, l) of a symmetric bilinear form.</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>as_tuple</code></td>
+<td style="text-align: left;"><code>as_tuple(self) -&gt; 'tuple[int, int, int]'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>classify</code></td>
+<td style="text-align: left;"><code>classify(self) -&gt; 'str'</code></td>
+<td style="text-align: left;">Type name of a signature (Def. 2.51).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-mixedsigncoxetergraph" class="level3">
+<h3 class="anchored" data-anchor-id="api-mixedsigncoxetergraph"><code>MixedSignCoxeterGraph</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.mixed_sign</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L95">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>MixedSignCoxeterGraph(signs: <span class="st">'Sequence[SignLike]'</span>, edges: <span class="st">'Mapping[tuple[int, int], WeightLike] | Iterable[tuple[int, int, WeightLike]]'</span> <span class="op">=</span> ())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A mixed-sign Coxeter graph Gamma and its reflection system (W, S, B(Gamma)).</p>
+<p>Nodes are indexed 0, …, n-1 with signs in {+1, -1} and edge weights m(i, j) &gt;= 2 (default 2 = no edge, oo = parallel/infinite label).</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>A_n</code></td>
+<td style="text-align: left;"><code>A_n(signs_or_n: 'int | Sequence[SignLike]') -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">Path graph A_n with optional node signs (default all ‘+’).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>A_tilde</code></td>
+<td style="text-align: left;"><code>A_tilde(n: 'int', negative: 'bool' = False) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">Cycle graph ~A_n (or ~A_{-n}) with n + 1 nodes (Definition 3.24).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>B</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>B_n</code></td>
+<td style="text-align: left;"><code>B_n(n: 'int', signs: 'Sequence[SignLike] | None' = None) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">B_n = C_n (n &gt;= 2): path with edge (0, 1) weighted 4.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>B_numpy</code></td>
+<td style="text-align: left;"><code>B_numpy(self) -&gt; 'np.ndarray'</code></td>
+<td style="text-align: left;">Return B as a float64 NumPy array.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>D_n</code></td>
+<td style="text-align: left;"><code>D_n(n: 'int', signs: 'Sequence[SignLike] | None' = None) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">D_n (n &gt;= 4): node 0 and 1 connected to node 2, then path 2..n-1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>E_n</code></td>
+<td style="text-align: left;"><code>E_n(n: 'int', signs: 'Sequence[SignLike] | None' = None) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">E_6, E_7, E_8 (or general E_n for n &gt;= 6).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>F_4</code></td>
+<td style="text-align: left;"><code>F_4(signs: 'Sequence[SignLike] | None' = None) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>H_3</code></td>
+<td style="text-align: left;"><code>H_3(signs: 'Sequence[SignLike] | None' = None) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>H_4</code></td>
+<td style="text-align: left;"><code>H_4(signs: 'Sequence[SignLike] | None' = None) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>I_2</code></td>
+<td style="text-align: left;"><code>I_2(m: 'WeightLike', signs: 'Sequence[SignLike]' = ('+', '+')) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">Rank-2 graph A_2[m] / I_2[m] with specified node signs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>adjacency_list</code></td>
+<td style="text-align: left;"><code>adjacency_list(self) -&gt; 'list[list[int]]'</code></td>
+<td style="text-align: left;">Adjacency list of the underlying reflection diagram Gamma (Def. 2.25).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bilinear</code></td>
+<td style="text-align: left;"><code>bilinear(self, u: 'Sequence[object] | sp.Matrix', v: 'Sequence[object] | sp.Matrix') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Compute B(u, v) = u^T B v.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bipartite_conjugator</code></td>
+<td style="text-align: left;"><code>bipartite_conjugator(self) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return P in O such that P^T B(Gamma) P = -B(Gamma_-) (Theorem 1.4).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bipartite_principal_element</code></td>
+<td style="text-align: left;"><code>bipartite_principal_element(self) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return a bipartite principal element r*g (Def. 3.31).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bipartite_principal_order</code></td>
+<td style="text-align: left;"><code>bipartite_principal_order(self) -&gt; 'tuple[int, ...]'</code></td>
+<td style="text-align: left;">Return an ordering (N1…, N2…) for a bipartite principal element (Def. 3.31).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bipartition</code></td>
+<td style="text-align: left;"><code>bipartition(self) -&gt; 'tuple[list[int], list[int]] | None'</code></td>
+<td style="text-align: left;">Return (N1, N2) bipartition if the reflection diagram is bipartite, else None.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>classify</code></td>
+<td style="text-align: left;"><code>classify(self, tol: 'float | None' = None) -&gt; 'str'</code></td>
+<td style="text-align: left;">Classify an irreducible reflection system (Definition 2.51).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>connected_components</code></td>
+<td style="text-align: left;"><code>connected_components(self) -&gt; 'list[list[int]]'</code></td>
+<td style="text-align: left;">Return connected components of the reflection diagram.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>delete_node</code></td>
+<td style="text-align: left;"><code>delete_node(self, node: 'int') -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">Return Gamma / (r_node) (Definition 2.56).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>edges</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>example_3_33</code></td>
+<td style="text-align: left;"><code>example_3_33() -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">The 6-node bipartite mixed-sign Coxeter graph from Figure 3.15 / Table 3.1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>factor_principal_polynomial</code></td>
+<td style="text-align: left;"><code>factor_principal_polynomial(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Factor the principal polynomial over Z[x] / Q[x] (Tables B.1, B.2).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>generators</code></td>
+<td style="text-align: left;"><code>generators(self) -&gt; 'list[sp.Matrix]'</code></td>
+<td style="text-align: left;">Return the list of generating reflection matrices S = [s_0, …, s_{n-1}].</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>generators_numpy</code></td>
+<td style="text-align: left;"><code>generators_numpy(self) -&gt; 'list[np.ndarray]'</code></td>
+<td style="text-align: left;">Return generating reflections as float64 NumPy arrays.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>howlett_U</code></td>
+<td style="text-align: left;"><code>howlett_U(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Construct the upper-triangular matrix U from Theorem 1.1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_bipartite</code></td>
+<td style="text-align: left;"><code>is_bipartite(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is bipartite (Definition 2.40).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is_classical</code></td>
+<td style="text-align: left;"><code>is_classical(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True iff all nodes are positive (Proposition 3.5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_conjugate_by_O</code></td>
+<td style="text-align: left;"><code>is_conjugate_by_O(self, other: 'ReflectionSystem') -&gt; 'sp.Matrix | None'</code></td>
+<td style="text-align: left;">Check if two reflection systems are conjugate by P in O (Def. 2.29).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is_irreducible</code></td>
+<td style="text-align: left;"><code>is_irreducible(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is connected (Definition 2.44).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_tree</code></td>
+<td style="text-align: left;"><code>is_tree(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is connected and acyclic.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>join_node</code></td>
+<td style="text-align: left;"><code>join_node(self, target: 'int', sign: 'SignLike' = '+', weight: 'WeightLike' = 3) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">Return Gamma *_{target}^m {r_n} (Definition 2.55).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>minimal_spectral_radius</code></td>
+<td style="text-align: left;"><code>minimal_spectral_radius(self) -&gt; 'tuple[float, tuple[int, ...]]'</code></td>
+<td style="text-align: left;">Compute Lambda(Gamma) = min{lambda(w)} over principal elements (Def. 2.62).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>n</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>negate_node_weights</code></td>
+<td style="text-align: left;"><code>negate_node_weights(self) -&gt; 'ReflectionSystem'</code></td>
+<td style="text-align: left;">Return the reflection system for Gamma_- (negated diagonal entries, Def. 2.43).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>negate_signs</code></td>
+<td style="text-align: left;"><code>negate_signs(self) -&gt; 'MixedSignCoxeterGraph'</code></td>
+<td style="text-align: left;">Return Gamma_-, the graph with all node signs negated (Def. 2.43).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>preserves_form</code></td>
+<td style="text-align: left;"><code>preserves_form(self, M: 'sp.Matrix') -&gt; 'bool'</code></td>
+<td style="text-align: left;">Check whether M^T B M == B (Definition 2.14 / Proposition 2.17).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>principal_element</code></td>
+<td style="text-align: left;"><code>principal_element(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Compute the principal element w_sigma = s_{sigma(0)} … s_{sigma(n-1)}.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>principal_polynomial</code></td>
+<td style="text-align: left;"><code>principal_polynomial(self, order: 'Sequence[int] | None' = None, var: 'sp.Symbol | None' = None, monic: 'bool' = True) -&gt; 'sp.Poly'</code></td>
+<td style="text-align: left;">Compute the principal polynomial chi(w_sigma, x) = det(xI - w_sigma) (Def. 2.60).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quadratic_form</code></td>
+<td style="text-align: left;"><code>quadratic_form(self, v: 'Sequence[object] | sp.Matrix') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Compute Q(v) = B(v, v) = v^T B v (Definition 2.48).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>reflection_matrix</code></td>
+<td style="text-align: left;"><code>reflection_matrix(self, i: 'int') -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return the generating reflection matrix s_i (Remark 2.7).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>roots_outside_unit_disk</code></td>
+<td style="text-align: left;"><code>roots_outside_unit_disk(self, order: 'Sequence[int] | None' = None, tol: 'float' = 1e-09) -&gt; 'int'</code></td>
+<td style="text-align: left;">Number of eigenvalues of w_sigma with |lambda| &gt; 1 (N(Gamma) in Appendix B).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>signature</code></td>
+<td style="text-align: left;"><code>signature(self, tol: 'float | None' = None) -&gt; 'Signature'</code></td>
+<td style="text-align: left;">Compute the signature (p, q, l) of B (Definition 2.47).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>signs</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>spectral_radius</code></td>
+<td style="text-align: left;"><code>spectral_radius(self, order: 'Sequence[int] | None' = None) -&gt; 'float'</code></td>
+<td style="text-align: left;">Compute the spectral radius lambda(w_sigma) = max |lambda_i| (Def. 2.61).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-cosinecoxetergraph" class="level3">
+<h3 class="anchored" data-anchor-id="api-cosinecoxetergraph"><code>CosineCoxeterGraph</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.cosine_graph</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L30">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>CosineCoxeterGraph(signs: <span class="st">'Sequence[SignLike]'</span>, cosines: <span class="st">'Mapping[tuple[int, int], object]'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Signs plus symmetric edge cosines in [-1, 1] (Lean: <code>CosineCoxeterGraph</code>).</p>
+<p>B[i, i] = 2 * sign(i) and B[i, j] = -2 * c(i, j).</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>B</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>B_numpy</code></td>
+<td style="text-align: left;"><code>B_numpy(self) -&gt; 'np.ndarray'</code></td>
+<td style="text-align: left;">Return B as a float64 NumPy array.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>adjacency_list</code></td>
+<td style="text-align: left;"><code>adjacency_list(self) -&gt; 'list[list[int]]'</code></td>
+<td style="text-align: left;">Adjacency list of the underlying reflection diagram Gamma (Def. 2.25).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bilinear</code></td>
+<td style="text-align: left;"><code>bilinear(self, u: 'Sequence[object] | sp.Matrix', v: 'Sequence[object] | sp.Matrix') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Compute B(u, v) = u^T B v.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bipartite_conjugator</code></td>
+<td style="text-align: left;"><code>bipartite_conjugator(self) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return P in O such that P^T B(Gamma) P = -B(Gamma_-) (Theorem 1.4).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bipartition</code></td>
+<td style="text-align: left;"><code>bipartition(self) -&gt; 'tuple[list[int], list[int]] | None'</code></td>
+<td style="text-align: left;">Return (N1, N2) bipartition if the reflection diagram is bipartite, else None.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>classify</code></td>
+<td style="text-align: left;"><code>classify(self, tol: 'float | None' = None) -&gt; 'str'</code></td>
+<td style="text-align: left;">Classify an irreducible reflection system (Definition 2.51).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>connected_components</code></td>
+<td style="text-align: left;"><code>connected_components(self) -&gt; 'list[list[int]]'</code></td>
+<td style="text-align: left;">Return connected components of the reflection diagram.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cosine</code></td>
+<td style="text-align: left;"><code>cosine(self, i: 'int', j: 'int') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>from_angles</code></td>
+<td style="text-align: left;"><code>from_angles(signs: 'Sequence[SignLike]', angles: 'Mapping[tuple[int, int], object]') -&gt; 'CosineCoxeterGraph'</code></td>
+<td style="text-align: left;">Build from edge angles theta in [0, pi] (c = cos theta).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>from_graph</code></td>
+<td style="text-align: left;"><code>from_graph(graph: 'MixedSignCoxeterGraph') -&gt; 'CosineCoxeterGraph'</code></td>
+<td style="text-align: left;">The specialization map (Lean: <code>MixedSignCoxeterGraph.toCosineGraph</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>generators</code></td>
+<td style="text-align: left;"><code>generators(self) -&gt; 'list[sp.Matrix]'</code></td>
+<td style="text-align: left;">Return the list of generating reflection matrices S = [s_0, …, s_{n-1}].</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>generators_numpy</code></td>
+<td style="text-align: left;"><code>generators_numpy(self) -&gt; 'list[np.ndarray]'</code></td>
+<td style="text-align: left;">Return generating reflections as float64 NumPy arrays.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>howlett_U</code></td>
+<td style="text-align: left;"><code>howlett_U(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Construct the upper-triangular matrix U from Theorem 1.1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_bipartite</code></td>
+<td style="text-align: left;"><code>is_bipartite(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is bipartite (Definition 2.40).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is_conjugate_by_O</code></td>
+<td style="text-align: left;"><code>is_conjugate_by_O(self, other: 'ReflectionSystem') -&gt; 'sp.Matrix | None'</code></td>
+<td style="text-align: left;">Check if two reflection systems are conjugate by P in O (Def. 2.29).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_irreducible</code></td>
+<td style="text-align: left;"><code>is_irreducible(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is connected (Definition 2.44).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is_mixed</code></td>
+<td style="text-align: left;"><code>is_mixed(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>is_tree</code></td>
+<td style="text-align: left;"><code>is_tree(self) -&gt; 'bool'</code></td>
+<td style="text-align: left;">True if the reflection diagram is connected and acyclic.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>minimal_spectral_radius</code></td>
+<td style="text-align: left;"><code>minimal_spectral_radius(self) -&gt; 'tuple[float, tuple[int, ...]]'</code></td>
+<td style="text-align: left;">Compute Lambda(Gamma) = min{lambda(w)} over principal elements (Def. 2.62).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>n</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>negate_node_weights</code></td>
+<td style="text-align: left;"><code>negate_node_weights(self) -&gt; 'ReflectionSystem'</code></td>
+<td style="text-align: left;">Return the reflection system for Gamma_- (negated diagonal entries, Def. 2.43).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>preserves_form</code></td>
+<td style="text-align: left;"><code>preserves_form(self, M: 'sp.Matrix') -&gt; 'bool'</code></td>
+<td style="text-align: left;">Check whether M^T B M == B (Definition 2.14 / Proposition 2.17).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>principal_element</code></td>
+<td style="text-align: left;"><code>principal_element(self, order: 'Sequence[int] | None' = None) -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Compute the principal element w_sigma = s_{sigma(0)} … s_{sigma(n-1)}.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>principal_polynomial</code></td>
+<td style="text-align: left;"><code>principal_polynomial(self, order: 'Sequence[int] | None' = None, var: 'sp.Symbol | None' = None, monic: 'bool' = True) -&gt; 'sp.Poly'</code></td>
+<td style="text-align: left;">Compute the principal polynomial chi(w_sigma, x) = det(xI - w_sigma) (Def. 2.60).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quadratic_form</code></td>
+<td style="text-align: left;"><code>quadratic_form(self, v: 'Sequence[object] | sp.Matrix') -&gt; 'sp.Expr'</code></td>
+<td style="text-align: left;">Compute Q(v) = B(v, v) = v^T B v (Definition 2.48).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>reflection_matrix</code></td>
+<td style="text-align: left;"><code>reflection_matrix(self, i: 'int') -&gt; 'sp.Matrix'</code></td>
+<td style="text-align: left;">Return the generating reflection matrix s_i (Remark 2.7).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>roots_outside_unit_disk</code></td>
+<td style="text-align: left;"><code>roots_outside_unit_disk(self, order: 'Sequence[int] | None' = None, tol: 'float' = 1e-09) -&gt; 'int'</code></td>
+<td style="text-align: left;">Number of eigenvalues of w_sigma with |lambda| &gt; 1 (N(Gamma) in Appendix B).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>signature</code></td>
+<td style="text-align: left;"><code>signature(self, tol: 'float | None' = None) -&gt; 'Signature'</code></td>
+<td style="text-align: left;">Compute the signature (p, q, l) of B (Definition 2.47).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>signs</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>spectral_radius</code></td>
+<td style="text-align: left;"><code>spectral_radius(self, order: 'Sequence[int] | None' = None) -&gt; 'float'</code></td>
+<td style="text-align: left;">Compute the spectral radius lambda(w_sigma) = max |lambda_i| (Def. 2.61).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-rank3-det" class="level3">
+<h3 class="anchored" data-anchor-id="api-rank3-det"><code>rank3_det</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.cosine_graph</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L98">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rank3_det(g: <span class="st">'CosineCoxeterGraph'</span>) <span class="op">-&gt;</span> <span class="st">'sp.Expr'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lean <code>rank3_det</code>: 8 (d0 d1 d2 - d0 c12^2 - d1 c02^2 - d2 c01^2 - 2 c01 c12 c02).</p>
+</section>
+<section id="api-rank3-is-degenerate" class="level3">
+<h3 class="anchored" data-anchor-id="api-rank3-is-degenerate"><code>rank3_is_degenerate</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.cosine_graph</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L105">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rank3_is_degenerate(g: <span class="st">'CosineCoxeterGraph'</span>) <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lean <code>rank3_det_eq_zero_iff</code>, for mixed signs.</p>
+<p>det B = 0 iff the edge joining the two equal-sign nodes i, j has cosine +-1 and c(j, k) = -delta * c(i, j) * c(i, k), where delta = +-1 is the sign of i and j.</p>
+</section>
+<section id="api-rank3-mixed-signature" class="level3">
+<h3 class="anchored" data-anchor-id="api-rank3-mixed-signature"><code>rank3_mixed_signature</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.cosine_graph</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L123">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rank3_mixed_signature(g: <span class="st">'CosineCoxeterGraph'</span>) <span class="op">-&gt;</span> <span class="st">'Signature'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lean <code>rank3_mixed_signature</code> / <code>rank3_mixed_signature_degenerate</code>.</p>
+<p>(#plus, #minus, 0) off the degenerate locus, (1, 1, 1) on it.</p>
+</section>
+</section>
+<section id="group-words" class="level2">
+<h2 class="anchored" data-anchor-id="group-words">Group Words, Roots &amp; Deletion Property</h2>
+<section id="api-evaluate-word" class="level3">
+<h3 class="anchored" data-anchor-id="api-evaluate-word"><code>evaluate_word</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L22">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>evaluate_word(system: <span class="st">'ReflectionSystem'</span>, word: <span class="st">'Sequence[int]'</span>) <span class="op">-&gt;</span> <span class="st">'sp.Matrix'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Evaluate a word [i_0, i_1, …, i_{k-1}] as s_{i_0} … s_{i_{k-1}}.</p>
+</section>
+<section id="api-element-order" class="level3">
+<h3 class="anchored" data-anchor-id="api-element-order"><code>element_order</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L33">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>element_order(M: <span class="st">'sp.Matrix'</span>, max_order: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">1000</span>) <span class="op">-&gt;</span> <span class="st">'int | None'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute the multiplicative order of matrix M, or None if &gt; max_order.</p>
+</section>
+<section id="api-enumerate-group" class="level3">
+<h3 class="anchored" data-anchor-id="api-enumerate-group"><code>enumerate_group</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L45">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>enumerate_group(system: <span class="st">'ReflectionSystem'</span>, max_elements: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">5000</span>) <span class="op">-&gt;</span> <span class="st">'tuple[list[sp.Matrix], bool]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Enumerate elements of W(B) via BFS on generating reflections.</p>
+<p>Returns (elements, is_complete). If len(elements) reaches max_elements, is_complete is False.</p>
+</section>
+<section id="api-length-table" class="level3">
+<h3 class="anchored" data-anchor-id="api-length-table"><code>length_table</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L150">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>length_table(system: <span class="st">'ReflectionSystem'</span>, max_length: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'dict[tuple[sp.Expr, ...], tuple[sp.Matrix, int]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Map every element of W(B) of length &lt;= <code>max_length</code> to (matrix, length).</p>
+<p>Lengths are word lengths in the generating reflections, computed by BFS on the Cayley graph, so they are exact for every element in the table.</p>
+</section>
+<section id="api-generate-roots" class="level3">
+<h3 class="anchored" data-anchor-id="api-generate-roots"><code>generate_roots</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L108">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>generate_roots(system: <span class="st">'ReflectionSystem'</span>, max_word_length: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">6</span>) <span class="op">-&gt;</span> <span class="st">'tuple[list[sp.Matrix], list[sp.Matrix]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Generate roots Phi = W Pi^+ up to <code>max_word_length</code>.</p>
+<p>Returns (all_roots, positive_roots). B must be numeric: positivity of a root is not decidable for a symbolic B.</p>
+</section>
+<section id="api-is-positive-vector" class="level3">
+<h3 class="anchored" data-anchor-id="api-is-positive-vector"><code>is_positive_vector</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L94">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>is_positive_vector(v: <span class="st">'sp.Matrix'</span>) <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>True if v != 0 and all entries v_i &gt;= 0 (Definition 2.13).</p>
+</section>
+<section id="api-find-two-deletions" class="level3">
+<h3 class="anchored" data-anchor-id="api-find-two-deletions"><code>find_two_deletions</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L72">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>find_two_deletions(system: <span class="st">'ReflectionSystem'</span>, word: <span class="st">'Sequence[int]'</span>, target: <span class="st">'sp.Matrix | None'</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> <span class="st">'list[tuple[int, int]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Find all pairs (i, j) with i &lt; j such that deleting word[i] and word[j] evaluates to <code>target</code> (defaults to evaluate_word(system, word)).</p>
+<p>Used to test the Deletion Property (Proposition 3.7 / Lemma 3.21).</p>
+</section>
+<section id="api-verify-prop-3-10" class="level3">
+<h3 class="anchored" data-anchor-id="api-verify-prop-3-10"><code>verify_prop_3_10</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.group</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L177">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>verify_prop_3_10(system: <span class="st">'ReflectionSystem'</span>, max_length: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">4</span>) <span class="op">-&gt;</span> <span class="st">'dict[str, int]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check Proposition 3.10, w(e_i) in Phi+ &lt;=&gt; l(w s_i) &gt; l(w), by enumeration.</p>
+<p>Every element w with l(w) &lt; <code>max_length</code> and every generator s_i is tested (then l(w s_i) &lt;= <code>max_length</code>, so both lengths are exact). Also counts roots w(e_i) that are neither positive nor negative, which never happens in a classical Coxeter system (Phi = Phi+ disjoint union -Phi+).</p>
+<p>Returns a summary with the number of elements, (w, i) pairs checked, pairs violating Prop. 3.10, and roots that are neither positive nor negative. The Lean counterpart is <code>prop_3_10</code> in <code>RootPositivity.lean</code>.</p>
+</section>
+</section>
+<section id="catalogs" class="level2">
+<h2 class="anchored" data-anchor-id="catalogs">Catalogs, Signatures &amp; Mahler Measure</h2>
+<section id="api-classify-signature" class="level3">
+<h3 class="anchored" data-anchor-id="api-classify-signature"><code>classify_signature</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L45">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>classify_signature(system: <span class="st">'ReflectionSystem'</span>) <span class="op">-&gt;</span> <span class="st">'str'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Name the bilinear-form signature of a ReflectionSystem (Defs. 2.47–2.51).</p>
+<p>This is the vocabulary of the Appendix A catalogs and describes the form itself: <code>"positive_definite"</code>, <code>"negative_definite"</code>, <code>"positive_semidefinite_degenerate"</code>, <code>"hyperbolic"</code> or <code>"indefinite"</code>. <code>ReflectionSystem.classify()</code> uses the dissertation’s type names instead, which identify B with -B: both definite cases are <code>"spherical"</code>, (n-1, 0, 1) and (0, n-1, 1) are <code>"affine"</code>, and so on.</p>
+</section>
+<section id="api-mahler-measure" class="level3">
+<h3 class="anchored" data-anchor-id="api-mahler-measure"><code>mahler_measure</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L16">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>mahler_measure(poly: <span class="st">'sp.Poly | sp.Expr'</span>, var: <span class="st">'sp.Symbol | None'</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> <span class="st">'float'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute the Mahler measure M(P) = |a_d| * prod_{|alpha_i| &gt; 1} |alpha_i|.</p>
+</section>
+<section id="api-a-n-sign-table" class="level3">
+<h3 class="anchored" data-anchor-id="api-a-n-sign-table"><code>A_n_sign_table</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L79">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>A_n_sign_table(n: <span class="st">'int'</span>, unique_up_to_negation: <span class="st">'bool'</span> <span class="op">=</span> <span class="va">True</span>) <span class="op">-&gt;</span> <span class="st">'list[AnTableEntry]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Generate the Appendix B table of A_n mixed-sign Coxeter systems.</p>
+</section>
+<section id="api-antableentry" class="level3">
+<h3 class="anchored" data-anchor-id="api-antableentry"><code>AnTableEntry</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L67">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>AnTableEntry(signs: <span class="st">'str'</span>, signature: <span class="st">'tuple[int, int, int]'</span>, classification: <span class="st">'str'</span>, principal_polynomial: <span class="st">'sp.Expr'</span>, spectral_radius: <span class="st">'float'</span>, mahler_measure: <span class="st">'float'</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>One row of the Appendix B A_n-type mixed-sign table.</p>
+</section>
+<section id="api-table-a1" class="level3">
+<h3 class="anchored" data-anchor-id="api-table-a1"><code>table_a1</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L119">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>table_a1(max_rank: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">8</span>) <span class="op">-&gt;</span> <span class="st">'dict[str, MixedSignCoxeterGraph]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return the Appendix A Table A.1 catalog of finite all-positive Coxeter graphs.</p>
+<p>Includes A_n (n=1..max_rank), B_n (n=2..max_rank), D_n (n=4..max_rank), E_6, E_7, E_8 (when max_rank &gt;= 6/7/8), F_4, H_3, H_4, and I_2[m] (m=3..8). The dihedral family I_2[m] is finite for every integer m &gt;= 3; m = 3..8 is only a sample of it (the cutoff is this function’s choice, not the dissertation’s).</p>
+</section>
+<section id="api-table-a2" class="level3">
+<h3 class="anchored" data-anchor-id="api-table-a2"><code>table_a2</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L147">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>table_a2(max_rank: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">8</span>) <span class="op">-&gt;</span> <span class="st">'dict[str, MixedSignCoxeterGraph]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Return the Appendix A Table A.2 catalog of finite all-negative Coxeter graphs.</p>
+<p>Obtained by negating every node sign in Table A.1 (Theorem 1.4, since every spherical Coxeter graph is a tree and hence bipartite).</p>
+</section>
+<section id="api-has-integer-generators" class="level3">
+<h3 class="anchored" data-anchor-id="api-has-integer-generators"><code>has_integer_generators</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L156">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>has_integer_generators(system: <span class="st">'ReflectionSystem'</span>) <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>True if every generating reflection of <code>system</code> has integer entries.</p>
+</section>
+<section id="api-fast-integer-group-order" class="level3">
+<h3 class="anchored" data-anchor-id="api-fast-integer-group-order"><code>fast_integer_group_order</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L165">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fast_integer_group_order(system: <span class="st">'ReflectionSystem'</span>, max_elements: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">500000</span>) <span class="op">-&gt;</span> <span class="st">'int | None'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute |W(B)| via NumPy int64 BFS when all generator matrices are integer-valued.</p>
+<p>Returns None in two different cases: some generator has a non-integer entry (this method does not apply), or the group has more than <code>max_elements</code> elements (it may be infinite). Call <code>has_integer_generators</code> first to tell them apart.</p>
+</section>
+<section id="api-finite-even-odd-cycle-determinants" class="level3">
+<h3 class="anchored" data-anchor-id="api-finite-even-odd-cycle-determinants"><code>finite_even_odd_cycle_determinants</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.catalog</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/catalog.py#L108">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>finite_even_odd_cycle_determinants(even_ns: <span class="st">'Iterable[int]'</span> <span class="op">=</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)) <span class="op">-&gt;</span> <span class="st">'dict[int, int]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Verify Remark 3.26: det(-B(~A_{-n})) = 4 for even n (strictly negative definite).</p>
+</section>
+</section>
+<section id="isomorphisms" class="level2">
+<h2 class="anchored" data-anchor-id="isomorphisms">Isomorphisms &amp; Appendix D</h2>
+<section id="api-isomorphismcertificate" class="level3">
+<h3 class="anchored" data-anchor-id="api-isomorphismcertificate"><code>IsomorphismCertificate</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L88">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>IsomorphismCertificate(n: <span class="st">'int'</span>, gram_matches: <span class="st">'bool'</span>, det_T: <span class="st">'int'</span>, conjugates_generators: <span class="st">'bool'</span>, root_orbit_is_D: <span class="st">'bool'</span>, contains_D_simple_reflections: <span class="st">'bool'</span>, order_W_D: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>IsomorphismCertificate(n: ‘int’, gram_matches: ‘bool’, det_T: ‘int’, conjugates_generators: ‘bool’, root_orbit_is_D: ‘bool’, contains_D_simple_reflections: ‘bool’, order_W_D: ‘int’)</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>is_isomorphism</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-verify-a-tilde-minus-isomorphism" class="level3">
+<h3 class="anchored" data-anchor-id="api-verify-a-tilde-minus-isomorphism"><code>verify_a_tilde_minus_isomorphism</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L109">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>verify_a_tilde_minus_isomorphism(n: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'IsomorphismCertificate'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Certify W(~A_{-n}) = W(D_{n+1}) via the explicit conjugating matrix T (n even).</p>
+</section>
+<section id="api-a-tilde-minus-is-finite" class="level3">
+<h3 class="anchored" data-anchor-id="api-a-tilde-minus-is-finite"><code>a_tilde_minus_is_finite</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L155">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>a_tilde_minus_is_finite(n: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>W(~A_{-n}) is finite iff n is even.</p>
+<p>n even: isomorphic to W(D_{n+1}) (verify_a_tilde_minus_isomorphism). n odd: the cycle has an even number of nodes, so it is bipartite, and by Theorem 1.4 W(~A_{-n}) is conjugate to the affine group W(~A_n), which is infinite.</p>
+</section>
+<section id="api-a-tilde-minus-to-d-roots" class="level3">
+<h3 class="anchored" data-anchor-id="api-a-tilde-minus-to-d-roots"><code>a_tilde_minus_to_d_roots</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L65">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>a_tilde_minus_to_d_roots(n: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'list[tuple[int, ...]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The roots r_0, …, r_n of D_{n+1} that the generators of W(~A_{-n}) map to.</p>
+</section>
+<section id="api-d-simple-roots" class="level3">
+<h3 class="anchored" data-anchor-id="api-d-simple-roots"><code>d_simple_roots</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L52">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>d_simple_roots(rank: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'list[tuple[int, ...]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Standard simple roots eps_i - eps_{i+1} (i &lt; rank) and eps_{rank-1} + eps_rank.</p>
+</section>
+<section id="api-d-root-system" class="level3">
+<h3 class="anchored" data-anchor-id="api-d-root-system"><code>d_root_system</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L40">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>d_root_system(rank: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'set[tuple[int, ...]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Roots of D_rank: +-eps_i +- eps_j (i &lt; j), as integer tuples.</p>
+</section>
+<section id="api-orthogonal-reflection" class="level3">
+<h3 class="anchored" data-anchor-id="api-orthogonal-reflection"><code>orthogonal_reflection</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L82">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>orthogonal_reflection(r: <span class="st">'tuple[int, ...]'</span>) <span class="op">-&gt;</span> <span class="st">'np.ndarray'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Matrix of x -&gt; x - (x . r) r for a norm-2 integer vector r.</p>
+</section>
+<section id="api-appendix-d-matches-package" class="level3">
+<h3 class="anchored" data-anchor-id="api-appendix-d-matches-package"><code>appendix_d_matches_package</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L189">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>appendix_d_matches_package() <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The Appendix D matrices are the package’s generators of W(~A_{-4}).</p>
+</section>
+<section id="api-appendix-d-relators-hold" class="level3">
+<h3 class="anchored" data-anchor-id="api-appendix-d-relators-hold"><code>appendix_d_relators_hold</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L197">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>appendix_d_relators_hold() <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every relator from Appendix D evaluates to the identity on the matrices.</p>
+</section>
+<section id="api-appendix-d-subgroup-index" class="level3">
+<h3 class="anchored" data-anchor-id="api-appendix-d-subgroup-index"><code>appendix_d_subgroup_index</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L210">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>appendix_d_subgroup_index() <span class="op">-&gt;</span> <span class="st">'int'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Index of H = &lt;f1, f2, f3, f4&gt; in G = &lt;f1..f5 | Appendix D relators&gt;.</p>
+<p>Computed by SymPy’s Todd-Coxeter coset enumeration (answer: 16).</p>
+</section>
+<section id="api-appendix-d-presentation-is-faithful" class="level3">
+<h3 class="anchored" data-anchor-id="api-appendix-d-presentation-is-faithful"><code>appendix_d_presentation_is_faithful</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.isomorphisms</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L230">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>appendix_d_presentation_is_faithful() <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Show &lt;f1..f5 | Appendix D relators&gt; is a presentation of W(~A_{-4}).</p>
+<p>H = &lt;f1..f4&gt; satisfies the Coxeter relations of the path A_4, so |H| &lt;= 120. Coset enumeration gives [G : H] = 16, so |G| &lt;= 1920. The relators hold on the matrices, so G maps onto W(~A_{-4}), which has order 1920. Hence G = W(~A_{-4}).</p>
+</section>
+</section>
+<section id="searches" class="level2">
+<h2 class="anchored" data-anchor-id="searches">Exhaustive Searches (Remark A.3 &amp; Question 3.35)</h2>
+<section id="api-finitegraph" class="level3">
+<h3 class="anchored" data-anchor-id="api-finitegraph"><code>FiniteGraph</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L153">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>FiniteGraph(signs: <span class="st">'tuple[int, ...]'</span>, weights: <span class="st">'tuple[tuple[tuple[int, int], int], ...]'</span>, order: <span class="st">'int'</span>, n_reflections: <span class="st">'int'</span>, coxeter_type: <span class="st">'str'</span>, bipartite: <span class="st">'bool'</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>FiniteGraph(signs: ‘tuple[int, …]’, weights: ‘tuple[tuple[tuple[int, int], int], …]’, order: ‘int’, n_reflections: ‘int’, coxeter_type: ‘str’, bipartite: ‘bool’)</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>catalog_source</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">Where the thesis lists this graph, or ‘new’.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rank</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sign_class</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-finitesearchresult" class="level3">
+<h3 class="anchored" data-anchor-id="api-finitesearchresult"><code>FiniteSearchResult</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L186">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>FiniteSearchResult(rank: <span class="st">'int'</span>, weights: <span class="st">'tuple[int, ...]'</span>, graphs_examined: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">0</span>, definite: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">0</span>, finite: <span class="st">'list[FiniteGraph]'</span> <span class="op">=</span> <span class="op">&lt;</span>factory<span class="op">&gt;</span>, indefinite_but_finite: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">0</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>FiniteSearchResult(rank: ‘int’, weights: ‘tuple[int, …]’, graphs_examined: ‘int’ = 0, definite: ‘int’ = 0, finite: ‘list[FiniteGraph]’ = <factory>, indefinite_but_finite: ‘int’ = 0)</factory></p>
+</section>
+<section id="api-search-finite-graphs" class="level3">
+<h3 class="anchored" data-anchor-id="api-search-finite-graphs"><code>search_finite_graphs</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L196">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>search_finite_graphs(rank: <span class="st">'int'</span>, weights<span class="op">=</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>), check_indefinite: <span class="st">'bool'</span> <span class="op">=</span> <span class="va">False</span>) <span class="op">-&gt;</span> <span class="st">'FiniteSearchResult'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All connected mixed-sign graphs of the given rank (3 or 4) with W finite.</p>
+<p>Graphs are taken up to relabelling. Edge weights range over <code>weights</code> (2 means no edge and is always allowed). With check_indefinite=True the group order of every indefinite graph is also bounded, confirming none is finite (slow at rank 4).</p>
+</section>
+<section id="api-simply-laced-negative-finite" class="level3">
+<h3 class="anchored" data-anchor-id="api-simply-laced-negative-finite"><code>simply_laced_negative_finite</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L287">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>simply_laced_negative_finite(n: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'list[tuple[tuple[tuple[int, int], ...], str, bool]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Connected all-negative simply-laced graphs of rank n with W finite.</p>
+<p>For m in {2, 3}, -B is an integral Gram matrix with 2 on the diagonal, so W preserves the lattice Z^n.&nbsp;If -B is positive definite W is finite (a discrete subgroup of a compact group); otherwise it is infinite by the reduction. The type is read off from the number of roots. Returns (edges, type, bipartite).</p>
+<p>Only m in {2, 3} is searched. Graphs with an edge of weight 4, 5 or 6 are not covered at these ranks. The bipartite ones among them reduce to Table A.1 by Theorem 1.4, so the finite ones are the Table A.2 entries (B_5, B_6, …); whether a non-bipartite, non-simply-laced all-negative graph of rank 5 or 6 can be finite is not decided here.</p>
+</section>
+<section id="api-is-definite" class="level3">
+<h3 class="anchored" data-anchor-id="api-is-definite"><code>is_definite</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L91">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>is_definite(B: <span class="st">'np.ndarray'</span>, tol: <span class="st">'float'</span> <span class="op">=</span> <span class="fl">1e-09</span>) <span class="op">-&gt;</span> <span class="st">'bool'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="api-gram-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="api-gram-matrix"><code>gram_matrix</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L71">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>gram_matrix(signs: <span class="st">'tuple[int, ...]'</span>, weights: <span class="st">'dict[tuple[int, int], int]'</span>) <span class="op">-&gt;</span> <span class="st">'np.ndarray'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>B(Gamma) as floats: diagonal 2*sign, off-diagonal -2 cos(pi / m).</p>
+</section>
+<section id="api-reflections" class="level3">
+<h3 class="anchored" data-anchor-id="api-reflections"><code>reflections</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L80">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>reflections(B: <span class="st">'np.ndarray'</span>) <span class="op">-&gt;</span> <span class="st">'list[np.ndarray]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Generating reflections s_i(v) = v - (2 B(v, e_i) / B_ii) e_i as matrices.</p>
+</section>
+<section id="api-bounded-group-order" class="level3">
+<h3 class="anchored" data-anchor-id="api-bounded-group-order"><code>bounded_group_order</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L101">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>bounded_group_order(B: <span class="st">'np.ndarray'</span>, cap: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'tuple[int, int] | None'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(|W(B)|, #reflections in W) by breadth-first search, or None if |W| &gt; cap.</p>
+<p>Floating point with entries rounded to 1e-6; adequate because every entry of a finite group element here lies in Z[2 cos(pi/m)] with small coefficients.</p>
+</section>
+<section id="api-root-count" class="level3">
+<h3 class="anchored" data-anchor-id="api-root-count"><code>root_count</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L264">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>root_count(Q: <span class="st">'np.ndarray'</span>) <span class="op">-&gt;</span> <span class="st">'int'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>|W . {e_i}| for an integral positive definite Gram matrix Q with Q_ii = 2.</p>
+</section>
+<section id="api-canonical-form" class="level3">
+<h3 class="anchored" data-anchor-id="api-canonical-form"><code>canonical_form</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.finite_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L138">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>canonical_form(signs, weights) <span class="op">-&gt;</span> <span class="st">'tuple'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lexicographically least relabelling of a signed, weighted graph.</p>
+</section>
+<section id="api-graphrecord" class="level3">
+<h3 class="anchored" data-anchor-id="api-graphrecord"><code>GraphRecord</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L121">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>GraphRecord(signs: <span class="st">'tuple[int, ...]'</span>, edges: <span class="st">'tuple[tuple[int, int], ...]'</span>, minimum: <span class="st">'float'</span>, maximum: <span class="st">'float'</span>, argmin: <span class="st">'tuple[int, ...]'</span>, bipartite_radius: <span class="st">'float | None'</span>, sign_sorted_minimum: <span class="st">'float | None'</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>GraphRecord(signs: ‘tuple[int, …]’, edges: ‘tuple[tuple[int, int], …]’, minimum: ‘float’, maximum: ‘float’, argmin: ‘tuple[int, …]’, bipartite_radius: ‘float | None’, sign_sorted_minimum: ‘float | None’)</p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>bipartite_fails</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mixed</code></td>
+<td style="text-align: left;"><span class="citation" data-cites="property">@property</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-searchsummary" class="level3">
+<h3 class="anchored" data-anchor-id="api-searchsummary"><code>SearchSummary</code></h3>
+<p><em>class in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L140">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>SearchSummary(n: <span class="st">'int'</span>, graphs: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">0</span>, constant: <span class="st">'int'</span> <span class="op">=</span> <span class="dv">0</span>, records: <span class="st">'list[GraphRecord]'</span> <span class="op">=</span> <span class="op">&lt;</span>factory<span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>SearchSummary(n: ‘int’, graphs: ‘int’ = 0, constant: ‘int’ = 0, records: ‘list[GraphRecord]’ = <factory>)</factory></p>
+<p><strong>Methods &amp; Properties</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Member</th>
+<th style="text-align: left;">Signature / Type</th>
+<th style="text-align: left;">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>counts</code></td>
+<td style="text-align: left;"><code>counts(self) -&gt; 'Counter'</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-alternating-square" class="level3">
+<h3 class="anchored" data-anchor-id="api-alternating-square"><code>alternating_square</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L214">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>alternating_square() <span class="op">-&gt;</span> <span class="st">'tuple[tuple[int, ...], list[tuple[int, int]]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The 4-cycle r0 - r1 - r2 - r3 - r0 with signs (+, -, +, -).</p>
+<p>The smallest graph on which a bipartite principal element fails to minimize the spectral radius (four nodes, against six in Example 3.33): the bipartite element s0 s2 s1 s3 has radius 3 + 2 sqrt 2 ~ 5.82843, the maximum, while the circuit s0 s1 s2 s3 has radius ~ 3.54646.</p>
+</section>
+<section id="api-search-question-3-35" class="level3">
+<h3 class="anchored" data-anchor-id="api-search-question-3-35"><code>search_question_3_35</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L166">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>search_question_3_35(n: <span class="st">'int'</span>) <span class="op">-&gt;</span> <span class="st">'SearchSummary'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run the search on all cyclic simply-laced graphs with n nodes (n &lt;= 6 is quick).</p>
+</section>
+<section id="api-orientation-radii" class="level3">
+<h3 class="anchored" data-anchor-id="api-orientation-radii"><code>orientation_radii</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L104">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>orientation_radii(signs, edges) <span class="op">-&gt;</span> <span class="st">'dict[tuple[bool, ...], tuple[float, tuple[int, ...]]]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Map each acyclic orientation (realised by some order) to (radius, an order).</p>
+</section>
+<section id="api-cycle-radius-by-circulation" class="level3">
+<h3 class="anchored" data-anchor-id="api-cycle-radius-by-circulation"><code>cycle_radius_by_circulation</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>cycle_radius_by_circulation(signs: <span class="st">'tuple[int, ...]'</span>) <span class="op">-&gt;</span> <span class="st">'dict[int, float]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For the cycle with the given node signs: |circulation| -&gt; spectral radius.</p>
+<p>On a cycle of length k, conjugacy classes of principal elements are labelled by the circulation (#edges oriented forwards - #backwards), which lies in {-(k-2), …, k-2}. Reversal (c -&gt; -c) gives an element with the same radius whenever B is nondegenerate, so only |c| is reported. If two orientations with the same |c| disagree (possible when B is degenerate), the larger radius is reported.</p>
+</section>
+<section id="api-cyclic-graphs" class="level3">
+<h3 class="anchored" data-anchor-id="api-cyclic-graphs"><code>cyclic_graphs</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L87">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>cyclic_graphs(n: <span class="st">'int'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Connected simple graphs on n nodes with at least one cycle, up to isomorphism.</p>
+</section>
+<section id="api-integer-generators" class="level3">
+<h3 class="anchored" data-anchor-id="api-integer-generators"><code>integer_generators</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L38">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>integer_generators(signs: <span class="st">'tuple[int, ...]'</span>, edges: <span class="st">'list[tuple[int, int]]'</span>) <span class="op">-&gt;</span> <span class="st">'list[np.ndarray]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Reflections of a simply-laced mixed-sign graph (all edge weights 3).</p>
+<p>s_i e_j = e_j - (2 B_ij / B_ii) e_i with B_ij = -1 and B_ii = 2 sign_i, so row i of s_i has -1 on the diagonal and sign_i in each neighbouring column.</p>
+</section>
+<section id="api-integer-charpoly" class="level3">
+<h3 class="anchored" data-anchor-id="api-integer-charpoly"><code>integer_charpoly</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em> · <a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L56">source</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>integer_charpoly(M: <span class="st">'np.ndarray'</span>) <span class="op">-&gt;</span> <span class="st">'tuple[int, ...]'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Coefficients of det(xI - M), highest degree first, by Faddeev-LeVerrier.</p>
+</section>
+<section id="api-radius-of-polynomial" class="level3">
+<h3 class="anchored" data-anchor-id="api-radius-of-polynomial"><code>radius_of_polynomial</code></h3>
+<p><em>function in <code>mixed_sign_coxeter.principal_search</code></em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>radius_of_polynomial(coeffs: <span class="st">'tuple[int, ...]'</span>) <span class="op">-&gt;</span> <span class="st">'float'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Largest modulus of a root, computed factor by factor over Q.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jkylearmstrong\.github\.io\/mixed\.sign\.coxeter\.systems\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/reference.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

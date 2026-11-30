@@ -1,0 +1,313 @@
+---
+title: "Python API Reference"
+subtitle: "Live pkgdown/quartodoc-style dictionary for `mixed_sign_coxeter` with executable examples"
+jupyter: python3
+---
+
+The `mixed_sign_coxeter` package lives in [`src/mixed_sign_coxeter/`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/src/mixed_sign_coxeter). Install it locally with:
+
+```bash
+pip install -e .
+```
+
+Every signature, docstring, and `[source]` link below is introspected directly from the package at render time so the documentation stays synchronized with the code.
+
+```{python}
+#| echo: false
+#| output: asis
+import importlib
+import inspect
+import sys
+from pathlib import Path
+
+repo_root = next(p for p in (Path(".."), Path(".")) if (p / "src" / "mixed_sign_coxeter").exists())
+sys.path.insert(0, str(repo_root / "src"))
+
+REPO_BLOB = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main"
+
+SECTIONS = [
+    (
+        "Core Reflection Systems & Signed Graphs",
+        "core-systems",
+        [
+            ("mixed_sign_coxeter.reflection_system", ["ReflectionSystem", "Signature"]),
+            ("mixed_sign_coxeter.mixed_sign", ["MixedSignCoxeterGraph"]),
+            (
+                "mixed_sign_coxeter.cosine_graph",
+                ["CosineCoxeterGraph", "rank3_det", "rank3_is_degenerate", "rank3_mixed_signature"],
+            ),
+        ],
+    ),
+    (
+        "Group Words, Roots & Deletion Property",
+        "group-words",
+        [
+            (
+                "mixed_sign_coxeter.group",
+                [
+                    "evaluate_word",
+                    "element_order",
+                    "enumerate_group",
+                    "length_table",
+                    "generate_roots",
+                    "is_positive_vector",
+                    "find_two_deletions",
+                    "verify_prop_3_10",
+                ],
+            ),
+        ],
+    ),
+    (
+        "Catalogs, Signatures & Mahler Measure",
+        "catalogs",
+        [
+            (
+                "mixed_sign_coxeter.catalog",
+                [
+                    "classify_signature",
+                    "mahler_measure",
+                    "A_n_sign_table",
+                    "AnTableEntry",
+                    "table_a1",
+                    "table_a2",
+                    "has_integer_generators",
+                    "fast_integer_group_order",
+                    "finite_even_odd_cycle_determinants",
+                ],
+            ),
+        ],
+    ),
+    (
+        "Isomorphisms & Appendix D",
+        "isomorphisms",
+        [
+            (
+                "mixed_sign_coxeter.isomorphisms",
+                [
+                    "IsomorphismCertificate",
+                    "verify_a_tilde_minus_isomorphism",
+                    "a_tilde_minus_is_finite",
+                    "a_tilde_minus_to_d_roots",
+                    "d_simple_roots",
+                    "d_root_system",
+                    "orthogonal_reflection",
+                    "appendix_d_matches_package",
+                    "appendix_d_relators_hold",
+                    "appendix_d_subgroup_index",
+                    "appendix_d_presentation_is_faithful",
+                ],
+            ),
+        ],
+    ),
+    (
+        "Exhaustive Searches (Remark A.3 & Question 3.35)",
+        "searches",
+        [
+            (
+                "mixed_sign_coxeter.finite_search",
+                [
+                    "FiniteGraph",
+                    "FiniteSearchResult",
+                    "search_finite_graphs",
+                    "simply_laced_negative_finite",
+                    "is_definite",
+                    "gram_matrix",
+                    "reflections",
+                    "bounded_group_order",
+                    "root_count",
+                    "canonical_form",
+                ],
+            ),
+            (
+                "mixed_sign_coxeter.principal_search",
+                [
+                    "GraphRecord",
+                    "SearchSummary",
+                    "alternating_square",
+                    "search_question_3_35",
+                    "orientation_radii",
+                    "cycle_radius_by_circulation",
+                    "cyclic_graphs",
+                    "integer_generators",
+                    "integer_charpoly",
+                    "radius_of_polynomial",
+                ],
+            ),
+        ],
+    ),
+]
+
+def source_link(obj) -> str:
+    try:
+        src_file = Path(inspect.getsourcefile(obj)).resolve()
+        _, start_line = inspect.getsourcelines(obj)
+        rel = src_file.relative_to(repo_root.resolve()).as_posix()
+        return f"[source]({REPO_BLOB}/{rel}#L{start_line})"
+    except Exception:
+        return ""
+
+def first_line(obj) -> str:
+    doc = inspect.getdoc(obj) or ""
+    line = doc.splitlines()[0].strip() if doc else "—"
+    return line.replace("|", r"\|")
+
+def slug(name: str) -> str:
+    return f"api-{name.lower().replace('_', '-')}"
+
+print("## Quick Index\n")
+for sec_title, sec_id, mod_specs in SECTIONS:
+    print(f"### [{sec_title}](#{sec_id})\n")
+    print("| Symbol | Kind | Summary |")
+    print("| :--- | :--- | :--- |")
+    for mod_name, names in mod_specs:
+        mod = importlib.import_module(mod_name)
+        for name in names:
+            obj = getattr(mod, name)
+            kind = "class" if inspect.isclass(obj) else "function"
+            print(f"| [`{name}`](#{slug(name)}) | {kind} | {first_line(obj)} |")
+    print()
+```
+
+---
+
+## Live Examples
+
+### 1. Core Reflection Systems, Howlett's Formula & Spectral Radius
+
+```{python}
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in (Path(".."), Path(".")) if (p / "src").exists()) / "src"))
+
+import sympy as sp
+from mixed_sign_coxeter import (
+    MixedSignCoxeterGraph,
+    ReflectionSystem,
+    classify_signature,
+    mahler_measure,
+)
+
+# Build the hyperbolic mixed-sign system A_2(+, -)[3]
+g = MixedSignCoxeterGraph.I_2(3, signs=("+", "-"))
+U = g.howlett_U()
+w = g.principal_element()
+print("Bilinear form B:\n", g.B)
+print("Signature:", g.signature(), "->", classify_signature(g))
+print("Principal polynomial:", g.principal_polynomial())
+print("Spectral radius:", f"{g.spectral_radius():.6f}")
+print("Howlett check (w == -U^{-1} U^T):", sp.simplify(w - (-U.inv() * U.T)) == sp.zeros(2))
+```
+
+### 2. Group Words, Deletion Failure ($\widetilde{A_{-2}}$) & Proposition 3.10
+
+```{python}
+from mixed_sign_coxeter import (
+    MixedSignCoxeterGraph,
+    enumerate_group,
+    find_two_deletions,
+    verify_prop_3_10,
+)
+
+# Negative triangle ~A_{-2}: finite group of order 24 (~ S_4), yet fails Deletion!
+tri = MixedSignCoxeterGraph.A_tilde(2, negative=True)
+elems, complete = enumerate_group(tri, max_elements=50)
+w = [0, 1, 2, 0, 1]  # non-reduced word of length 5 (equals [1, 2, 1] of length 3)
+print(f"|W(~A_{{-2}})| = {len(elems)} (complete={complete})")
+print("Two-letter deletions of [0,1,2,0,1]:", find_two_deletions(tri, w))
+
+# Proposition 3.10 holds for classical B_3, fails for mixed-sign A_2(-, +)
+b3 = MixedSignCoxeterGraph(["+", "+", "+"], [(0, 1, 4), (1, 2, 3)])
+a2_mp = MixedSignCoxeterGraph.I_2(3, signs=("-", "+"))
+print("Prop. 3.10 on B_3:", verify_prop_3_10(b3, max_length=3))
+print("Prop. 3.10 on A_2(-,+):", verify_prop_3_10(a2_mp, max_length=3))
+```
+
+### 3. Appendix Catalogs, Isomorphisms ($W(\widetilde{A_{-4}}) \cong W(D_5)$) & Question 3.35
+
+```{python}
+from mixed_sign_coxeter import A_n_sign_table, table_a1, table_a2
+from mixed_sign_coxeter.isomorphisms import (
+    appendix_d_relators_hold,
+    verify_a_tilde_minus_isomorphism,
+)
+from mixed_sign_coxeter.principal_search import alternating_square, orientation_radii
+
+print("Table A.1 count:", len(table_a1()), "| Table A.2 count:", len(table_a2()))
+for row in A_n_sign_table(3)[:3]:
+    print(f"  A_3 {row.signs}: sig={row.signature}, rho={row.spectral_radius:.4f}")
+
+cert = verify_a_tilde_minus_isomorphism(4)
+print(
+    f"W(~A_{{-4}}) ~= W(D_5): gram={cert.gram_matches}, "
+    f"conj={cert.conjugates_generators}, |W|={cert.order_W_D}"
+)
+print("Appendix D 16 GAP relators hold:", appendix_d_relators_hold())
+
+signs, edges = alternating_square()
+radii = orientation_radii(signs, edges)
+print(f"C_4(+,-,+,-): distinct principal spectral radii = {sorted({round(r, 4) for r, _ in radii.values()})}")
+```
+
+---
+
+## Detailed API Dictionary
+
+```{python}
+#| echo: false
+#| output: asis
+def render_symbol(mod_name: str, name: str, obj) -> None:
+    kind = "class" if inspect.isclass(obj) else "function"
+    src = source_link(obj)
+    src_badge = f" · {src}" if src else ""
+    print(f"### `{name}` {{#{slug(name)}}}\n")
+    print(f"*{kind} in `{mod_name}`*{src_badge}\n")
+    try:
+        sig = str(inspect.signature(obj))
+    except (TypeError, ValueError):
+        sig = "()"
+    print("```python")
+    print(f"{name}{sig}")
+    print("```\n")
+    doc = inspect.getdoc(obj)
+    if doc:
+        print(f"{doc}\n")
+
+    if inspect.isclass(obj):
+        methods = []
+        for mname, mobj in inspect.getmembers(obj):
+            if mname.startswith("_"):
+                continue
+            if not (inspect.isfunction(mobj) or inspect.ismethod(mobj) or isinstance(mobj, property)):
+                continue
+            # Only list methods defined on this class or its mixed_sign_coxeter base
+            owner_mod = getattr(mobj, "__module__", "")
+            if isinstance(mobj, property):
+                owner_mod = getattr(mobj.fget, "__module__", "") if mobj.fget else ""
+            if not owner_mod.startswith("mixed_sign_coxeter"):
+                continue
+            methods.append((mname, mobj))
+        if methods:
+            print("**Methods & Properties**\n")
+            print("| Member | Signature / Type | Summary |")
+            print("| :--- | :--- | :--- |")
+            for mname, mobj in methods:
+                if isinstance(mobj, property):
+                    msig = "@property"
+                    mdoc = (inspect.getdoc(mobj) or inspect.getdoc(mobj.fget) or "—").splitlines()[0]
+                else:
+                    try:
+                        msig = f"`{mname}{inspect.signature(mobj)}`"
+                    except (TypeError, ValueError):
+                        msig = f"`{mname}(...)`"
+                    mdoc = (inspect.getdoc(mobj) or "—").splitlines()[0]
+                mdoc = mdoc.replace("|", r"\|")
+                print(f"| `{mname}` | {msig} | {mdoc} |")
+            print()
+
+for sec_title, sec_id, mod_specs in SECTIONS:
+    print(f"## {sec_title} {{#{sec_id}}}\n")
+    for mod_name, names in mod_specs:
+        mod = importlib.import_module(mod_name)
+        for name in names:
+            render_symbol(mod_name, name, getattr(mod, name))
+```

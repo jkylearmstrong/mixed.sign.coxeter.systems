@@ -12,6 +12,7 @@ project:
     - lean-verification.qmd
     - spectral-results.qmd
     - examples.qmd
+    - reference.qmd
     - explorer.qmd
 
 website:
@@ -39,6 +40,8 @@ website:
         text: Results
       - href: examples.qmd
         text: Examples
+      - href: reference.qmd
+        text: API Reference
       - href: explorer.qmd
         text: Explorer
     right:
