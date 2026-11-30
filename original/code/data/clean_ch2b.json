@@ -77,7 +77,7 @@
   "section": "2.4",
   "statement": "For a reflection diagram \\Gamma, let \\Gamma_{-} be the reflection diagram obtained by negating all the node weights in \\Gamma.",
   "proof": "",
-  "notes": "Dangling sentence about Theorem 1.4 kept as printed after the definition.; dangling Theorem 1.4 restatement sentence dropped"
+  "notes": "The printed sentence after the definition restates Theorem 1.4 and is not part of Definition 2.43, so it is dropped from the statement. Dropped text: \"Theorem 1.4, which states that if \\Gamma is a bipartite reflection diagram then (W, S, B(\\Gamma)) is conjugate to (W, S, B(\\Gamma_{-})) by an element of \\mathcal{O}.\""
  },
  {
   "number": "2.44",

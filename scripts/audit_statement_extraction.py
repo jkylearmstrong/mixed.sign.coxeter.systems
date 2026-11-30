@@ -85,11 +85,18 @@ def _negations(tokens: list[str]) -> dict[str, int]:
     return {w: words.count(w) for w in NEGATIONS if words.count(w)}
 
 
+# Items whose text after the tombstone is proof content and is kept in the CSV proof
+# (see REVIEWED_TAILS in original/code/assemble_csv.py).
+KEPT_TAILS = {"3.21"}
+
+
 def raw_proof_text(item: dict) -> str:
     lines: list[str] = []
     for proof in item["proofs"]:
         lines.append(PROOF_HEADER.sub("", proof["header"]))
         lines.extend(proof["lines"])
+        if item["number"] in KEPT_TAILS:
+            lines.extend(proof["tail"])
     return _join_lines(lines)
 
 

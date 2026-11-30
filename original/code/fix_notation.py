@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Apply notation fixes to clean JSON files (subscript tildes/Gamma-minus, calligraphic O, stray brackets, 2.43 trim)."""
 import json
+import re
+import sys
+
+from paths import WORK
 
 BASE = str(WORK) + '/'
 FILES = ['clean_ch2a.json', 'clean_ch2b.json', 'clean_ch3a.json', 'clean_ch3b.json']
@@ -15,14 +19,28 @@ GLOBAL = [
     ('\\Gamma^-', '\\Gamma_{-}'),
 ]
 
-import re
-from paths import WORK
+# A graph name with any number of signs: A_2(+, -), A_5(-, +, +, +, +), A_{10}(...)
+GRAPH_NAME_BRACKET = re.compile(r'(A_(?:\d|\{\d+\})\(\s*[+-](?:\s*,\s*[+-])*\s*\))\]')
+
+
+def strip_stray_brackets(t):
+    """Drop a ']' right after a graph name, e.g. 'A_3(+, +, -)]', but only when no
+    '[' is open before it, so the closing bracket of '[A_2(+, -)]' is kept (#83)."""
+    out, last = [], 0
+    for m in GRAPH_NAME_BRACKET.finditer(t):
+        before = ''.join(out) + t[last:m.end() - 1]  # text kept so far, up to the ']'
+        if before.count('[') > before.count(']'):
+            continue  # the ']' closes an open '['
+        out.append(t[last:m.end() - 1])
+        last = m.end()
+    out.append(t[last:])
+    return ''.join(out)
+
+
 def fix_text(t):
     for a, b in GLOBAL:
         t = t.replace(a, b)
-    # stray ']' right after graph name parens, e.g. 'A_2(+, -)]'
-    t = re.sub(r'(A_\d\(\s*[+-],\s*[+-]\s*\))\]', r'\1', t)
-    return t
+    return strip_stray_brackets(t)
 
 count = 0
 for n in FILES:
@@ -59,7 +77,8 @@ for (fn, num, field), reps in targeted.items():
     it = next(x for x in arr if x['number'] == num)
     for a, b in reps:
         if a not in it[field]:
-            print('WARN: not found:', fn, num, field, a[:40])
+            if b not in it[field]:
+                print('WARN: not found:', fn, num, field, a[:40])
         else:
             it[field] = it[field].replace(a, b)
             count += 1
@@ -73,13 +92,26 @@ for n in FILES:
             it[f] = fix_text(it[f])
     json.dump(arr, open(BASE + n, 'w'), indent=1, ensure_ascii=False)
 
-# trim dangling meta-sentence in 2.43
+# 2.43: the printed definition is followed by a sentence restating Theorem 1.4. It is
+# not part of Definition 2.43, so it is dropped, and the dropped text is kept in the
+# notes so the trim can be audited from the clean JSON alone (#79).
+DROPPED_243 = ('Theorem 1.4, which states that if \\Gamma is a bipartite reflection diagram '
+               'then (W, S, B(\\Gamma)) is conjugate to (W, S, B(\\Gamma_{-})) by an element '
+               'of \\mathcal{O}.')
+NOTE_243 = ('The printed sentence after the definition restates Theorem 1.4 and is not part '
+            'of Definition 2.43, so it is dropped from the statement. Dropped text: "'
+            + DROPPED_243 + '"')
 arr = json.load(open(BASE + 'clean_ch2b.json'))
 it = next(x for x in arr if x['number'] == '2.43')
 marker = ' Theorem 1.4, which states that'
 if marker in it['statement']:
-    it['statement'] = it['statement'].split(marker)[0].rstrip()
-    it['notes'] = (it['notes'] + '; ' if it['notes'] else '') + 'dangling Theorem 1.4 restatement sentence dropped'
+    head, _, tail = it['statement'].partition(marker)
+    if '.' in tail[:-1]:
+        sys.exit('2.43: text follows the Theorem 1.4 sentence; refusing to trim it')
+    it['statement'] = head.rstrip()
+    count += 1
+if it['notes'] != NOTE_243:
+    it['notes'] = NOTE_243
     count += 1
 json.dump(arr, open(BASE + 'clean_ch2b.json', 'w'), indent=1, ensure_ascii=False)
 
@@ -94,3 +126,5 @@ for n in FILES:
                 print('LEFTOVER:', n, it['number'])
                 bad += 1
 print('leftovers:', bad)
+if bad:
+    sys.exit(1)
