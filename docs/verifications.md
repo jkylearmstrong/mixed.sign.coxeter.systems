@@ -23,7 +23,7 @@ Python port of Appendix D. Everything here is reproduced by
    radius. The smallest graph where the bipartite element fails has 4 nodes (Example
    3.33 has 6), and there the bipartite element is in fact the **maximum**.
 5. Rank-3 mixed-sign rigidity (new, proved in Lean). Every rank-3 mixed-sign graph, with
-   edge cosines anywhere in [0, 1], has signature (#plus, #minus, 0) unless it lies on an
+   edge cosines anywhere in [−1, 1], has signature (#plus, #minus, 0) unless it lies on an
    explicit degenerate locus, where the signature is (1, 1, 1). See the last section.
 6. Spectral radii of principal elements (proved in Lean). Theorem 3.34, Question 3.35 and
    Remark 3.30 are now proved as statements about eigenvalues and `spectralRadius` of the
@@ -218,8 +218,10 @@ They do not suggest a simple replacement; the question stays open.
 ## Rank-3 mixed-sign graphs with real edge cosines
 
 `lean/MixedSignCoxeter/CosineGraph.lean` generalizes the graph layer from labels
-`m : Option ℕ` to edge cosines `c ∈ [0, 1]` (angles `θ ∈ [0, π/2]`, `c = cos θ`). A label
-`m` is the case `c = cos(π/m)`. The map `MixedSignCoxeterGraph.toCosineGraph` gives the same
+`m : Option ℕ` to edge cosines `c ∈ [−1, 1]` (angles `θ ∈ [0, π]`, `c = cos θ`). A label
+`m` is the case `c = cos(π/m)`, so labels give `c ∈ [0, 1]` (`toCosineGraph_cosine_nonneg`,
+`ofAngles_cosine_nonneg`); negative cosines are the further examples the dissertation
+considers. The map `MixedSignCoxeterGraph.toCosineGraph` gives the same
 bilinear form, so no existing definition or theorem changes. Python mirrors it in
 `src/mixed_sign_coxeter/cosine_graph.py`, and `tests/test_cosine_graph.py` checks it.
 
@@ -231,11 +233,12 @@ cosine):
   minus node k, −det B / 8 = (1 − c_ij²)(1 + c_ik²) + (c_jk + c_ij c_ik)². With two minus
   nodes i, j, det B / 8 = (1 − c_ij²)(1 + c_ik²) + (c_jk − c_ij c_ik)².
 * `rank3_det_eq_zero_iff`: det B = 0 exactly when the edge between the two equal-sign nodes
-  has cosine 1 (label ∞) and the third node makes equal cosines with both of them. When the
-  equal-sign pair is the plus pair, those cosines must also be 0. So with one minus node the
-  degenerate set is a single point (Ã₁ plus an isolated minus node). With two minus nodes it
-  is a segment, realized by graphs: for example signs (+, −, −) with m = ∞ between the minus
-  nodes and the same label m to the plus node, for every m.
+  i, j has cosine ±1 and the third node k satisfies c_jk = −δ c_ij c_ik, where δ is the
+  common sign of i and j. For a plus pair joined by c_ij = 1 this says c_jk = −c_ik, so with
+  cosines in [0, 1] only the point c_ik = c_jk = 0 survives (Ã₁ plus an isolated minus node),
+  while in [−1, 1] it is a segment. For a minus pair joined by c_ij = 1 it says
+  c_jk = c_ik, a segment already realized by labelled graphs: signs (+, −, −) with m = ∞
+  between the minus nodes and the same label m to the plus node, for every m.
 * `rank3_mixed_signature`: off that locus the signature is (#plus, #minus, 0).
   `rank3_mixed_signature_degenerate`: on it the signature is (1, 1, 1).
 

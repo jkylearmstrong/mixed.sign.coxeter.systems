@@ -69,7 +69,7 @@ FALLBACK_LABELS: dict[str, str] = {
     "EvenCycleSingleDefect": "C₂ₘ(+,−,…,−): ∃λ ∈ (−5, −1)",
     "BipartiteDuality": "bipartite sign-flip duality",
     "TwoDefectCycle": "Cₙ(+,+,−,…,−): ρ(w) &gt; 1",
-    "CosineGraph": "cosine edges c ∈ [0, 1]; rank-3 signature",
+    "CosineGraph": "cosine edges c ∈ [−1, 1]; rank-3 signature",
 }
 
 # Overview-graph options, persisted in the generated block so that ``--check``

@@ -15,15 +15,17 @@ public import MixedSignCoxeter.FiniteReduction
 
 The bilinear form of a mixed-sign Coxeter graph only sees each edge label `m` through
 `cos (π / m)`. This file generalizes the graph layer from labels `m : Option ℕ` to arbitrary
-edge cosines `c ∈ [0, 1]`, equivalently edge angles `θ ∈ [0, π / 2]` with `c = cos θ`.
-The classical graphs are the special case `θ = π / m` (and `θ = 0` for `m = ∞`).
+edge cosines `c ∈ [-1, 1]`, equivalently edge angles `θ ∈ [0, π]` with `c = cos θ`.
+The classical graphs are the special case `θ = π / m` (and `θ = 0` for `m = ∞`), with
+`c ∈ [0, 1]`; negative cosines give positive off-diagonal entries `B(e_i, e_j) = -2c`.
 
 Nothing existing changes: `MixedSignCoxeterGraph` keeps its `Option ℕ` weights, and
 `MixedSignCoxeterGraph.toCosineGraph` embeds it here with the same bilinear form.
 
 ## Main definitions
-* `CosineCoxeterGraph n`: node signs plus symmetric edge cosines in `[0, 1]`.
-* `CosineCoxeterGraph.ofAngles`: the graph with edge angles `θ ∈ [0, π / 2]`.
+* `CosineCoxeterGraph n`: node signs plus symmetric edge cosines in `[-1, 1]`.
+* `CosineCoxeterGraph.ofAngles`: the graph with edge angles `θ` (`c = cos θ`);
+  `ofAngles_cosine_nonneg` for `θ ∈ [0, π / 2]`.
 * `labelAngle`: the angle `π / m` of a label (`0` for `∞`).
 * `MixedSignCoxeterGraph.toCosineGraph`: the specialization map.
 
@@ -34,8 +36,9 @@ Nothing existing changes: `MixedSignCoxeterGraph` keeps its `Option ℕ` weights
   with the path as the case of a zero cosine).
 * `CosineCoxeterGraph.rank3_signProd_mul_det_nonneg`: for mixed signs the determinant
   never has the "wrong" sign: `δ₀ δ₁ δ₂ · det B ≥ 0`.
-* `CosineCoxeterGraph.rank3_det_eq_zero_iff`: for mixed signs, `det B = 0` exactly when an
-  edge between two nodes of the same sign has cosine `1` and the other two cosines are `0`.
+* `CosineCoxeterGraph.rank3_det_eq_zero_iff`: for mixed signs, `det B = 0` exactly when the
+  edge between the two nodes `i, j` of the same sign has cosine `±1` and
+  `c(j, k) = -δ c(i, j) c(i, k)` (`δ` the sign of `i, j`).
 * `CosineCoxeterGraph.rank3_mixed_signature`: every rank-3 mixed-sign cosine graph with
   `det B ≠ 0` has signature `(#plus, #minus, 0)`.
 * `CosineCoxeterGraph.rank3_mixed_signature_degenerate`: if `det B = 0` the signature is
@@ -274,14 +277,14 @@ lemma labelAngle_mem_Icc (w : Option ℕ) (hw : ∀ m, w = some m → 2 ≤ m) :
     rw [div_le_div_iff₀ hm0 (by norm_num : (0 : ℝ) < 2)]
     nlinarith [Real.pi_pos]
 
-/-- A mixed-sign Coxeter graph whose edges carry cosines `c ∈ [0, 1]` instead of labels.
-The classical labels are `c = cos (π / m)`; `c = 0` is "no edge" (`m = 2`) and `c = 1` is
-`m = ∞`. -/
+/-- A mixed-sign Coxeter graph whose edges carry cosines `c ∈ [-1, 1]` instead of labels.
+The classical labels are `c = cos (π / m) ∈ [0, 1]`; `c = 0` is "no edge" (`m = 2`) and
+`c = 1` is `m = ∞`. -/
 structure CosineCoxeterGraph (n : ℕ) where
   sign : Fin n → Sign
   cosine : Fin n → Fin n → ℝ
   cosine_symm : ∀ i j, cosine i j = cosine j i
-  cosine_nonneg : ∀ i j, 0 ≤ cosine i j
+  neg_one_le_cosine : ∀ i j, -1 ≤ cosine i j
   cosine_le_one : ∀ i j, cosine i j ≤ 1
 
 namespace CosineCoxeterGraph
@@ -313,16 +316,21 @@ noncomputable def toReflectionSystem (Γ : CosineCoxeterGraph n) : ReflectionSys
 @[simp] lemma toReflectionSystem_B (Γ : CosineCoxeterGraph n) :
     Γ.toReflectionSystem.B = Γ.toBilinearForm := rfl
 
-/-- The cosine graph with edge angles `θ(i, j) ∈ [0, π / 2]` (`c = cos θ`). -/
+/-- The cosine graph with edge angles `θ(i, j)` (`c = cos θ`). Any real angle works; the
+range `θ ∈ [0, π]` already gives every cosine in `[-1, 1]`. -/
 noncomputable def ofAngles (sign : Fin n → Sign) (θ : Fin n → Fin n → ℝ)
-    (hsymm : ∀ i j, θ i j = θ j i) (hθ : ∀ i j, 0 ≤ θ i j ∧ θ i j ≤ Real.pi / 2) :
-    CosineCoxeterGraph n where
+    (hsymm : ∀ i j, θ i j = θ j i) : CosineCoxeterGraph n where
   sign := sign
   cosine i j := Real.cos (θ i j)
   cosine_symm i j := by rw [hsymm]
-  cosine_nonneg i j := Real.cos_nonneg_of_mem_Icc
-    ⟨by linarith [(hθ i j).1, Real.pi_pos], (hθ i j).2⟩
+  neg_one_le_cosine i j := Real.neg_one_le_cos _
   cosine_le_one i j := Real.cos_le_one _
+
+/-- With angles in `[0, π / 2]` (as for the classical labels) every cosine is nonnegative. -/
+lemma ofAngles_cosine_nonneg (sign : Fin n → Sign) (θ : Fin n → Fin n → ℝ)
+    (hsymm : ∀ i j, θ i j = θ j i) (hθ : ∀ i j, 0 ≤ θ i j ∧ θ i j ≤ Real.pi / 2) (i j : Fin n) :
+    0 ≤ (ofAngles sign θ hsymm).cosine i j :=
+  Real.cos_nonneg_of_mem_Icc ⟨by linarith [(hθ i j).1, Real.pi_pos], (hθ i j).2⟩
 
 /-- **Corollary 3.18 for cosine graphs**: a connected cosine graph with both signs has an
 infinite group. -/
@@ -368,9 +376,9 @@ theorem rank3_signProd_mul_det_nonneg (hmix : Γ.IsMixed) :
     0 ≤ Γ.signProd * Γ.toBilinearForm.det := by
   rw [rank3_det, signProd]
   obtain ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ := hmix
-  have a0 := Γ.cosine_nonneg 0 1; have a1 := Γ.cosine_le_one 0 1
-  have b0 := Γ.cosine_nonneg 1 2; have b1 := Γ.cosine_le_one 1 2
-  have c0 := Γ.cosine_nonneg 0 2; have c1 := Γ.cosine_le_one 0 2
+  have a0 := Γ.neg_one_le_cosine 0 1; have a1 := Γ.cosine_le_one 0 1
+  have b0 := Γ.neg_one_le_cosine 1 2; have b1 := Γ.cosine_le_one 1 2
+  have c0 := Γ.neg_one_le_cosine 0 2; have c1 := Γ.cosine_le_one 0 2
   set x := Γ.cosine 0 1; set y := Γ.cosine 1 2; set z := Γ.cosine 0 2
   have hx : 0 ≤ 1 - x ^ 2 := by nlinarith
   have hy : 0 ≤ 1 - y ^ 2 := by nlinarith
@@ -391,125 +399,105 @@ theorem rank3_signProd_mul_det_nonneg (hmix : Γ.IsMixed) :
 
 set_option maxHeartbeats 4000000 in
 /-- **The degenerate locus**: for mixed signs, `det B = 0` exactly when the edge joining the
-two nodes `i, j` of equal sign has cosine `1` (label `∞`), the third node `k` makes equal
-cosines with both (`c(i, k) = c(j, k)`), and, when `i, j` are the plus nodes, those cosines are
-`0`. So with one minus node the locus is a single point (`Ã₁` plus an isolated node), while
-with two minus nodes it is a segment: `c(i, j) = 1`, `c(i, k) = c(j, k) ∈ [0, 1]`. -/
+two nodes `i, j` of equal sign has cosine `±1` (angle `0` or `π`) and the third node `k`
+satisfies `c(j, k) = -δ c(i, j) c(i, k)`, where `δ = ±1` is the sign of `i` and `j`.
+With `c(i, j) = 1` this reads `c(j, k) = -c(i, k)` for a plus pair and `c(j, k) = c(i, k)`
+for a minus pair. Each case is a segment of cosines. With nonnegative cosines (the
+labelled graphs) the plus-pair segment shrinks to the point `c(i, k) = c(j, k) = 0`. -/
 theorem rank3_det_eq_zero_iff (hmix : Γ.IsMixed) :
     Γ.toBilinearForm.det = 0 ↔
       ∃ i j k : Fin 3, i ≠ j ∧ j ≠ k ∧ i ≠ k ∧ Γ.sign i = Γ.sign j ∧ Γ.sign k ≠ Γ.sign i ∧
-        Γ.cosine i j = 1 ∧ Γ.cosine i k = Γ.cosine j k ∧
-        (Γ.sign i = Sign.pos → Γ.cosine i k = 0) := by
+        (Γ.cosine i j = 1 ∨ Γ.cosine i j = -1) ∧
+        Γ.cosine j k = -((Γ.sign i).toReal * Γ.cosine i j * Γ.cosine i k) := by
   rw [rank3_det]
   obtain ⟨⟨i₀, hi₀⟩, ⟨j₀, hj₀⟩⟩ := hmix
-  have a0 := Γ.cosine_nonneg 0 1; have a1 := Γ.cosine_le_one 0 1
-  have b0 := Γ.cosine_nonneg 1 2; have b1 := Γ.cosine_le_one 1 2
-  have c0 := Γ.cosine_nonneg 0 2; have c1 := Γ.cosine_le_one 0 2
+  have a0 := Γ.neg_one_le_cosine 0 1; have a1 := Γ.cosine_le_one 0 1
+  have b0 := Γ.neg_one_le_cosine 1 2; have b1 := Γ.cosine_le_one 1 2
+  have c0 := Γ.neg_one_le_cosine 0 2; have c1 := Γ.cosine_le_one 0 2
   have s10 := Γ.cosine_symm 1 0; have s21 := Γ.cosine_symm 2 1
   have s20 := Γ.cosine_symm 2 0
   generalize hxg : Γ.cosine 0 1 = x at *
   generalize hyg : Γ.cosine 1 2 = y at *
   generalize hzg : Γ.cosine 0 2 = z at *
-  -- One minus node: the vanishing sum forces `p = 1`, `q = r = 0`.
-  have key : ∀ p q r : ℝ, 0 ≤ p → p ≤ 1 → 0 ≤ q → q ≤ 1 → 0 ≤ r → r ≤ 1 →
-      ((1 - p ^ 2) * (1 + q ^ 2) + (r + p * q) ^ 2 = 0 ↔ p = 1 ∧ q = 0 ∧ r = 0) := by
-    intro p q r hp0 hp1 hq0 hq1 hr0 hr1
+  -- `(1 - p²)(1 + q²) + (r + ε p q)² = 0` forces `p = ±1` and `r = -ε p q`.
+  have key : ∀ ε p q r : ℝ, -1 ≤ p → p ≤ 1 →
+      ((1 - p ^ 2) * (1 + q ^ 2) + (r + ε * (p * q)) ^ 2 = 0 ↔
+        (p = 1 ∨ p = -1) ∧ r = -(ε * (p * q))) := by
+    intro ε p q r hp0 hp1
     constructor
     · intro h
       have h1 : 0 ≤ (1 - p ^ 2) * (1 + q ^ 2) := mul_nonneg (by nlinarith) (by positivity)
-      have h2 : (r + p * q) ^ 2 = 0 := by nlinarith [sq_nonneg (r + p * q)]
-      have h3 : (1 - p ^ 2) * (1 + q ^ 2) = 0 := by nlinarith [sq_nonneg (r + p * q)]
-      have hrpq : r + p * q = 0 := by simpa using h2
-      have hp : p = 1 := by
+      have h2 : (r + ε * (p * q)) ^ 2 = 0 := by nlinarith [sq_nonneg (r + ε * (p * q))]
+      have h3 : (1 - p ^ 2) * (1 + q ^ 2) = 0 := by nlinarith [sq_nonneg (r + ε * (p * q))]
+      have hr : r + ε * (p * q) = 0 := by simpa using h2
+      have hp : (p - 1) * (p + 1) = 0 := by
         rcases mul_eq_zero.mp h3 with h | h
-        · nlinarith
+        · linear_combination -h
         · nlinarith [sq_nonneg q]
-      subst hp
-      exact ⟨rfl, by nlinarith, by nlinarith⟩
-    · rintro ⟨rfl, rfl, rfl⟩; ring
-  -- Two minus nodes: the vanishing sum forces `p = 1` and `r = q`.
-  have key2 : ∀ p q r : ℝ, 0 ≤ p → p ≤ 1 → 0 ≤ q → q ≤ 1 → 0 ≤ r → r ≤ 1 →
-      ((1 - p ^ 2) * (1 + q ^ 2) + (r - p * q) ^ 2 = 0 ↔ p = 1 ∧ r = q) := by
-    intro p q r hp0 hp1 hq0 hq1 hr0 hr1
-    constructor
+      refine ⟨?_, by linarith⟩
+      rcases mul_eq_zero.mp hp with h | h
+      · left; linarith
+      · right; linarith
+    · rintro ⟨hp, rfl⟩
+      rcases hp with rfl | rfl <;> ring
+  constructor
+  · cases h0 : Γ.sign 0 <;> cases h1 : Γ.sign 1 <;> cases h2 : Γ.sign 2 <;>
+      simp only [Sign.toReal]
+    -- all-plus and all-minus are excluded
+    all_goals try first
+      | (exfalso; fin_cases j₀ <;> simp_all <;> done)
+      | (exfalso; fin_cases i₀ <;> simp_all <;> done)
+    -- (+, +, -): equal-sign edge 01, minus node 2
     · intro h
-      have h1 : 0 ≤ (1 - p ^ 2) * (1 + q ^ 2) := mul_nonneg (by nlinarith) (by positivity)
-      have h2 : (r - p * q) ^ 2 = 0 := by nlinarith [sq_nonneg (r - p * q)]
-      have h3 : (1 - p ^ 2) * (1 + q ^ 2) = 0 := by nlinarith [sq_nonneg (r - p * q)]
-      have hrpq : r - p * q = 0 := by simpa using h2
-      have hp : p = 1 := by
-        rcases mul_eq_zero.mp h3 with h | h
-        · nlinarith
-        · nlinarith [sq_nonneg q]
-      subst hp
-      exact ⟨rfl, by linarith⟩
-    · rintro ⟨rfl, rfl⟩; ring
-  cases h0 : Γ.sign 0 <;> cases h1 : Γ.sign 1 <;> cases h2 : Γ.sign 2 <;>
-    simp only [Sign.toReal]
-  -- all-plus and all-minus are excluded
-  all_goals try first
-    | (exfalso; fin_cases j₀ <;> simp_all <;> done)
-    | (exfalso; fin_cases i₀ <;> simp_all <;> done)
-  -- (+, +, -): equal-sign edge 01, minus node 2
-  · have e : (8 : ℝ) * (1 * 1 * -1 - 1 * y ^ 2 - 1 * z ^ 2 - -1 * x ^ 2 - 2 * x * y * z) =
-        -8 * ((1 - x ^ 2) * (1 + z ^ 2) + (y + x * z) ^ 2) := by ring
-    rw [e, mul_eq_zero, or_iff_right (by norm_num), key x z y a0 a1 c0 c1 b0 b1]
-    constructor
-    · rintro ⟨h1', h2', h3'⟩
-      refine ⟨0, 1, 2, by decide, by decide, by decide, by simp_all, by simp_all, ?_, ?_, ?_⟩ <;>
-        simp_all
-    · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2, hc3⟩
-      fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
-  -- (+, -, +): equal-sign edge 02, minus node 1
-  · have e : (8 : ℝ) * (1 * -1 * 1 - 1 * y ^ 2 - -1 * z ^ 2 - 1 * x ^ 2 - 2 * x * y * z) =
-        -8 * ((1 - z ^ 2) * (1 + x ^ 2) + (y + z * x) ^ 2) := by ring
-    rw [e, mul_eq_zero, or_iff_right (by norm_num), key z x y c0 c1 a0 a1 b0 b1]
-    constructor
-    · rintro ⟨h1', h2', h3'⟩
-      refine ⟨0, 2, 1, by decide, by decide, by decide, by simp_all, by simp_all, ?_, ?_, ?_⟩ <;>
-        simp_all
-    · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2, hc3⟩
-      fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
-  -- (+, -, -): equal-sign edge 12, plus node 0
-  · have e : (8 : ℝ) * (1 * -1 * -1 - 1 * y ^ 2 - -1 * z ^ 2 - -1 * x ^ 2 - 2 * x * y * z) =
-        8 * ((1 - y ^ 2) * (1 + x ^ 2) + (z - y * x) ^ 2) := by ring
-    rw [e, mul_eq_zero, or_iff_right (by norm_num), key2 y x z b0 b1 a0 a1 c0 c1]
-    constructor
-    · rintro ⟨h1', h2'⟩
-      refine ⟨1, 2, 0, by decide, by decide, by decide, by simp_all, by simp_all, ?_, ?_, ?_⟩ <;>
-        simp_all
-    · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2, hc3⟩
-      fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
-  -- (-, +, +): equal-sign edge 12, minus node 0
-  · have e : (8 : ℝ) * (-1 * 1 * 1 - -1 * y ^ 2 - 1 * z ^ 2 - 1 * x ^ 2 - 2 * x * y * z) =
-        -8 * ((1 - y ^ 2) * (1 + x ^ 2) + (z + y * x) ^ 2) := by ring
-    rw [e, mul_eq_zero, or_iff_right (by norm_num), key y x z b0 b1 a0 a1 c0 c1]
-    constructor
-    · rintro ⟨h1', h2', h3'⟩
-      refine ⟨1, 2, 0, by decide, by decide, by decide, by simp_all, by simp_all, ?_, ?_, ?_⟩ <;>
-        simp_all
-    · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2, hc3⟩
-      fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
-  -- (-, +, -): equal-sign edge 02, plus node 1
-  · have e : (8 : ℝ) * (-1 * 1 * -1 - -1 * y ^ 2 - 1 * z ^ 2 - -1 * x ^ 2 - 2 * x * y * z) =
-        8 * ((1 - z ^ 2) * (1 + x ^ 2) + (y - z * x) ^ 2) := by ring
-    rw [e, mul_eq_zero, or_iff_right (by norm_num), key2 z x y c0 c1 a0 a1 b0 b1]
-    constructor
-    · rintro ⟨h1', h2'⟩
-      refine ⟨0, 2, 1, by decide, by decide, by decide, by simp_all, by simp_all, ?_, ?_, ?_⟩ <;>
-        simp_all
-    · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2, hc3⟩
-      fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
-  -- (-, -, +): equal-sign edge 01, plus node 2
-  · have e : (8 : ℝ) * (-1 * -1 * 1 - -1 * y ^ 2 - -1 * z ^ 2 - 1 * x ^ 2 - 2 * x * y * z) =
-        8 * ((1 - x ^ 2) * (1 + z ^ 2) + (y - x * z) ^ 2) := by ring
-    rw [e, mul_eq_zero, or_iff_right (by norm_num), key2 x z y a0 a1 c0 c1 b0 b1]
-    constructor
-    · rintro ⟨h1', h2'⟩
-      refine ⟨0, 1, 2, by decide, by decide, by decide, by simp_all, by simp_all, ?_, ?_, ?_⟩ <;>
-        simp_all
-    · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2, hc3⟩
-      fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
+      have e : (8 : ℝ) * (1 * 1 * -1 - 1 * y ^ 2 - 1 * z ^ 2 - -1 * x ^ 2 - 2 * x * y * z) =
+          -8 * ((1 - x ^ 2) * (1 + z ^ 2) + (y + 1 * (x * z)) ^ 2) := by ring
+      rw [e, mul_eq_zero, or_iff_right (by norm_num), key 1 x z y a0 a1] at h
+      exact ⟨0, 1, 2, by decide, by decide, by decide, by simp_all, by simp_all,
+        by simpa [hxg, hyg, hzg] using h.1, by simpa [hxg, hyg, hzg, h0, Sign.toReal] using h.2⟩
+    -- (+, -, +): equal-sign edge 02, minus node 1
+    · intro h
+      have e : (8 : ℝ) * (1 * -1 * 1 - 1 * y ^ 2 - -1 * z ^ 2 - 1 * x ^ 2 - 2 * x * y * z) =
+          -8 * ((1 - z ^ 2) * (1 + x ^ 2) + (y + 1 * (z * x)) ^ 2) := by ring
+      rw [e, mul_eq_zero, or_iff_right (by norm_num), key 1 z x y c0 c1] at h
+      exact ⟨0, 2, 1, by decide, by decide, by decide, by simp_all, by simp_all,
+        by simpa [hxg, hyg, hzg] using h.1, by simpa [hxg, hyg, hzg, h0, Sign.toReal, s21] using h.2⟩
+    -- (+, -, -): equal-sign edge 12, plus node 0
+    · intro h
+      have e : (8 : ℝ) * (1 * -1 * -1 - 1 * y ^ 2 - -1 * z ^ 2 - -1 * x ^ 2 - 2 * x * y * z) =
+          8 * ((1 - y ^ 2) * (1 + x ^ 2) + (z + -1 * (y * x)) ^ 2) := by ring
+      rw [e, mul_eq_zero, or_iff_right (by norm_num), key (-1) y x z b0 b1] at h
+      exact ⟨1, 2, 0, by decide, by decide, by decide, by simp_all, by simp_all,
+        by simpa [hxg, hyg, hzg] using h.1,
+        by simpa [hxg, hyg, hzg, h1, Sign.toReal, s20, s10] using h.2⟩
+    -- (-, +, +): equal-sign edge 12, minus node 0
+    · intro h
+      have e : (8 : ℝ) * (-1 * 1 * 1 - -1 * y ^ 2 - 1 * z ^ 2 - 1 * x ^ 2 - 2 * x * y * z) =
+          -8 * ((1 - y ^ 2) * (1 + x ^ 2) + (z + 1 * (y * x)) ^ 2) := by ring
+      rw [e, mul_eq_zero, or_iff_right (by norm_num), key 1 y x z b0 b1] at h
+      exact ⟨1, 2, 0, by decide, by decide, by decide, by simp_all, by simp_all,
+        by simpa [hxg, hyg, hzg] using h.1,
+        by simpa [hxg, hyg, hzg, h1, Sign.toReal, s20, s10] using h.2⟩
+    -- (-, +, -): equal-sign edge 02, plus node 1
+    · intro h
+      have e : (8 : ℝ) * (-1 * 1 * -1 - -1 * y ^ 2 - 1 * z ^ 2 - -1 * x ^ 2 - 2 * x * y * z) =
+          8 * ((1 - z ^ 2) * (1 + x ^ 2) + (y + -1 * (z * x)) ^ 2) := by ring
+      rw [e, mul_eq_zero, or_iff_right (by norm_num), key (-1) z x y c0 c1] at h
+      exact ⟨0, 2, 1, by decide, by decide, by decide, by simp_all, by simp_all,
+        by simpa [hxg, hyg, hzg] using h.1, by simpa [hxg, hyg, hzg, h0, Sign.toReal, s21] using h.2⟩
+    -- (-, -, +): equal-sign edge 01, plus node 2
+    · intro h
+      have e : (8 : ℝ) * (-1 * -1 * 1 - -1 * y ^ 2 - -1 * z ^ 2 - 1 * x ^ 2 - 2 * x * y * z) =
+          8 * ((1 - x ^ 2) * (1 + z ^ 2) + (y + -1 * (x * z)) ^ 2) := by ring
+      rw [e, mul_eq_zero, or_iff_right (by norm_num), key (-1) x z y a0 a1] at h
+      exact ⟨0, 1, 2, by decide, by decide, by decide, by simp_all, by simp_all,
+        by simpa [hxg, hyg, hzg] using h.1, by simpa [hxg, hyg, hzg, h0, Sign.toReal] using h.2⟩
+  · rintro ⟨i, j, k, hij, hjk, hik, hs, hk, hc1, hc2⟩
+    fin_cases i <;> fin_cases j <;> fin_cases k <;>
+      simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, ne_eq,
+        not_true_eq_false, hxg, hyg, hzg, s10, s21, s20] at hij hjk hik hs hk hc1 hc2 <;>
+      cases h0 : Γ.sign 0 <;> cases h1 : Γ.sign 1 <;> cases h2 : Γ.sign 2 <;>
+      simp only [h0, h1, h2, Sign.toReal, reduceCtorEq] at hs hk hc2 ⊢ <;>
+      rcases hc1 with rfl | rfl <;> subst hc2 <;> ring
 
 /-- Number of `+` nodes. -/
 def posCount : ℕ := (Finset.univ.filter fun i : Fin 3 => Γ.sign i = Sign.pos).card
@@ -603,7 +591,12 @@ variable {n : ℕ}
 noncomputable def toCosineGraph (Γ : MixedSignCoxeterGraph n) : CosineCoxeterGraph n :=
   CosineCoxeterGraph.ofAngles Γ.sign (fun i j => labelAngle (Γ.weight i j))
     (fun i j => by simp only [Γ.weight_symm i j])
-    (fun i j => labelAngle_mem_Icc _ (Γ.weight_ge_two i j))
+
+/-- The cosines of a labelled graph lie in `[0, 1]`. -/
+lemma toCosineGraph_cosine_nonneg (Γ : MixedSignCoxeterGraph n) (i j : Fin n) :
+    0 ≤ Γ.toCosineGraph.cosine i j :=
+  CosineCoxeterGraph.ofAngles_cosine_nonneg _ _ _
+    (fun i j => labelAngle_mem_Icc _ (Γ.weight_ge_two i j)) i j
 
 /-- The specialization preserves the bilinear form. -/
 theorem toCosineGraph_toBilinearForm (Γ : MixedSignCoxeterGraph n) :
