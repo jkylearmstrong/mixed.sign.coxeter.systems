@@ -89,10 +89,19 @@ Other implementation details worth knowing:
   headers are missed — this was the #1 silent-failure bug.
 - **`sort=False`** in `get_text('dict')`: PyMuPDF re-orders spans by default,
   which scrambles multi-segment display formulas.
-- **State machine**: a `collect` region tracks whether subsequent lines belong
-  to a statement or to a proof; the QED tombstone or the next header closes it.
-- **Validation**: after the walk it checks each chapter for gaps/missing
-  numbers (Ch1: 1–7, Ch2: 1–65, Ch3: 1–35 — none missing).
+- **State machine** (`walk`): a `collect` region tracks whether subsequent lines
+  belong to a statement or to a proof; the QED tombstone or the next header closes
+  it. Each proof records whether a tombstone closed it (`closed`). Text after a
+  tombstone on the same line goes to the proof's `tail`. A bare `Proof.` after a
+  restated header (Theorem 1.1 in 2.6.1) attaches to that item. Every case where
+  text cannot be placed is printed as a `WARNING:` instead of being dropped
+  silently: a proof with no tombstone, a proof header with no item, a tombstone
+  inside a statement, an item with no printed page, and a page-mapping mismatch.
+- **Validation** (`validate`): after the walk it checks each chapter for
+  gaps/missing numbers (Ch1: 1–7, Ch2: 1–65, Ch3: 1–35 — none missing), the
+  total (107) and that every item has a section in its own chapter, and exits
+  non-zero if any check fails. `tests/test_extraction_pipeline.py` exercises the
+  state machine on synthetic lines, so this runs in CI without the PDF.
 
 ## Transcription step (Step 3)
 
@@ -111,6 +120,13 @@ Notation conventions used in the CSV:
 - Display formulas folded inline; multi-line alignment collapsed to one line.
 - Original spelling kept as printed (e.g. "Sylvesters criterion"), typos not corrected.
 - Text physically present after a proof's tombstone but not part of the proof is excluded.
+  The one exception is Lemma 3.21, whose printed proof has a tombstone after the first
+  argument and then gives a second one ("Alternatively, ...", relation (3.21.3)); that
+  argument is kept in the proof. `assemble_csv.py` refuses to run if any other tail says
+  "Alternatively" or cites the item's own equation numbers, until it is reviewed and listed
+  in `REVIEWED_TAILS`.
+- `assemble_csv.py` normalizes each cell: ASCII quotes and minus signs, single spaces, no
+  space before punctuation or after `(` (so `f : X` in the JSON becomes `f: X`).
 
 ## Notation fixes applied (Step 4, `fix_notation.py`)
 
@@ -121,15 +137,22 @@ subscript, not superscript):
 - `\Gamma^-` -> `\Gamma_{-}`
 - stray `]` after `A_n(+, -)` graph names removed
 - standalone group symbol `\mathcal{O}` vs plain `O(V)` disambiguated (rendered-page check)
-- dangling meta-sentence trimmed from 2.43
+- the sentence after Definition 2.43 that restates Theorem 1.4 is dropped from the statement;
+  the dropped text is kept in the item's `notes`
+
+The script is idempotent: run on the committed `data/` it changes nothing and prints
+`leftovers: 0`. `tests/test_extraction_pipeline.py` checks this in CI.
 
 ## QA (Step 6, built into `assemble_csv.py`)
 
-The assembler re-opens the written CSV and checks: duplicates, empty
-statements/sections, malformed page numbers, newline or non-ASCII characters
-in cells, leftover artifacts (■, TODO, XXX, undefined, NaN, 【, U+FFFD), and
-numbering completeness per chapter. It prints `problems: NONE` on the final
-run and also prints sample rows (including 2.38) for spot-checking.
+The assembler writes the CSV to a temporary file, re-opens it and checks:
+duplicates, sections missing from its `SECTIONS` table, empty statements, empty
+proofs where the dissertation prints one, malformed page numbers, newline or
+non-ASCII characters in cells, leftover artifacts (■, TODO, XXX, undefined, NaN, 【,
+U+FFFD), proof tails that look like proof content (see above), the row count (107)
+and numbering completeness per chapter. If any check fails it exits non-zero and the
+CSV is not replaced. On the committed data it prints `problems: NONE`, then sample
+rows (including 2.38) for spot-checking.
 
 ## Known printed errata (kept as printed in the CSV)
 
@@ -141,11 +164,14 @@ statements.
 |------|-------|---------|-------------|
 | Corollary 1.3 | proof, p. 43 | "a reflection system (W, S, B) is a classical Coxeter system if and only if it does not satisfy the Deletion Property" | "... if and only if it satisfies the Deletion Property" (Theorem 3.9) |
 | Corollary 1.3 | proof, p. 43 | "do not have the Deletion Property by 1.6" | "... by Theorem 1.2" |
+| Theorem 1.4 | proof, p. 20 | "P = [-I_{n_1}, 0; 0, I_{n_1+n_2}]" (three times) | "P = [-I_{n_1}, 0; 0, I_{n_2}]": the second part N₂ has n₂ nodes (Remark 2.42), so I_{n_1+n_2} does not fit. With I_{n_2} the identity Pᵀ B(Γ) P = −B(Γ₋) holds. |
+| Theorem 1.6 | proof, p. 44 | "the signature is (0, n, 0)" | "(0, n + 1, 0)": Ã₋ₙ has n + 1 nodes (Definition 3.24). The rest of the definiteness argument is right: for even n the cycle has odd length n + 1, so det B_n = 4 and B_n is positive definite. |
+| Theorem 1.6 | proof, p. 44 | "We show that −B_n is positive definite" | "We show that B_n is positive definite" (B_n = −B(Ã₋ₙ), as the next sentences use it) |
 | Corollary 2.38 | statement, p. 18 | "isomorphic iff ... conjugate reflection systems", with conjugacy as in Definition 2.29 (`B₂ = ± Pᵀ B₁ P`, `P ∈ 𝒪`) | The printed iff holds for `+` conjugacy. With `±`: "Γ₁ ≅ Γ₂, or Γ₁ is bipartite and Γ₂ ≅ (Γ₁)₋" (Corollary 1.5). Smallest witness: a single `+` node and a single `−` node (`B₂ = −B₁`, but `2 ≠ −2`). Lean proves the permutation-matrix case (`graphIso_iff_perm_conjugate`). |
 | Theorem 3.9 | statement, p. 31 | "classical Coxeter system", defined by the form in Definition 3.4 | Read "the generators give a faithful Coxeter presentation" (the sense of [BB05]). With the form definition, even up to conjugacy, ⇐ fails for general reflection systems: `I₂(5)` built with `B₀₁ = −2 cos(2π/5)` has `s₀s₁` of order 5 and the Deletion Property, but `|B₀₁| = 0.618 ≠ 1.618`. Lean proves the presentation version (`theorem_3_9_classical_iff_deletion`). (`A₃(−,−,−)` is not a counterexample: its form is `−B(A₃)`.) |
 | Theorem 3.28 | statement, p. 46 | "λ(w₁) > λ(w₂)" | "λ(w₁) ≥ λ(w₂)", strict only under extra hypotheses. For any spherical or affine graph both sides are 1, e.g. classical `A₃` and `A₂`. Lean proves the weak inequality and the strict one under its hypotheses (`theorem_3_28_interlacing`, `theorem_3_28_strict`). |
 
-The statement of Corollary 1.3 itself is printed correctly. The `lean_status` of the last three rows in the CSV is `Verified (corrected statement)`.
+The statements of Corollary 1.3 and Theorems 1.4 and 1.6 are printed correctly; their slips are in the proofs. The `lean_status` of the last three rows in the CSV is `Verified (corrected statement)`.
 
 ## Re-checking the transcription
 

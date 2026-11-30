@@ -2,7 +2,10 @@
 """Assemble final CSV: number, type, statement, page, section, proof. With full QA."""
 import csv
 import json
+import os
 import re
+import sys
+
 from paths import OUT_CSV, WORK
 
 BASE = str(WORK) + '/'
@@ -30,6 +33,9 @@ SECTIONS = {
 }
 
 def clean_cell(t):
+    """Normalize a cell: ASCII quotes and minus, single spaces, and no space before
+    punctuation or after '(' (so JSON 'f : X' becomes 'f: X'). This is the only
+    rewrite between clean_*.json and the CSV."""
     t = t.replace('\u201c', '"').replace('\u201d', '"').replace('\u2019', "'").replace('\u2018', "'")
     t = t.replace('\u2212', '-')
     t = re.sub(r' +', ' ', t).strip()
@@ -47,9 +53,35 @@ def key(n):
     return (int(ch), int(k))
 items.sort(key=lambda it: key(it['number']))
 
+RAW = json.load(open(BASE + 'items_raw.json'))
+raw_has_proof = {it['number']: bool(it['proofs']) for it in RAW}
+
+# Text after a proof's tombstone is usually connecting prose and is left out. A tail
+# that continues the argument (it says "Alternatively" or cites one of the item's own
+# equation numbers) must be reviewed by hand and listed here with the decision (#77).
+REVIEWED_TAILS = {
+    '3.21': 'second argument ("Alternatively", (3.21.3)) kept in the proof',
+}
+
+
+def tail_looks_like_proof(item):
+    own_eq = re.compile(r'\(' + re.escape(item['number']) + r'\.\d+\)')
+    for p in item['proofs']:
+        tail = ' '.join(p['tail'])
+        if re.search(r'\bAlternatively\b', tail) or own_eq.search(tail):
+            return True
+    return False
+
+problems = []
+for it in RAW:
+    if tail_looks_like_proof(it) and it['number'] not in REVIEWED_TAILS:
+        problems.append(f"{it['number']}: text after the tombstone looks like proof content; "
+                        "review it and add it to REVIEWED_TAILS")
 rows = []
 for it in items:
     sec = it['section']
+    if sec not in SECTIONS:
+        problems.append(f"{it['number']}: unknown section {sec!r}")
     sec_label = f"{sec} {SECTIONS.get(sec, '')}".strip()
     rows.append({
         'number': it['number'],
@@ -60,19 +92,19 @@ for it in items:
         'proof': clean_cell(it['proof']),
     })
 
-with open(OUT, 'w', newline='', encoding='utf-8') as fh:
+# The CSV is written to a temporary file and only replaces OUT if the QA passes.
+TMP = OUT + '.tmp'
+with open(TMP, 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, fieldnames=['number', 'type', 'statement', 'page', 'section', 'proof'],
                        lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
-print('wrote', OUT, 'with', len(rows), 'data rows')
 
 # ---------------- QA ----------------
-with open(OUT, 'r', encoding='utf-8-sig', newline='') as fh:
+with open(TMP, 'r', encoding='utf-8-sig', newline='') as fh:
     rd = list(csv.DictReader(fh))
 print('reopen: rows =', len(rd), '| cols =', list(rd[0].keys()))
 
-problems = []
 seen = set()
 for r in rd:
     n = r['number']
@@ -81,6 +113,10 @@ for r in rd:
     seen.add(n)
     if not r['statement'].strip():
         problems.append(f'{n}: empty statement')
+    if not r['proof'].strip() and raw_has_proof.get(n):
+        problems.append(f'{n}: empty proof, but the dissertation prints one')
+    if n not in raw_has_proof:
+        problems.append(f'{n}: not in items_raw.json')
     if not r['page'].strip().isdigit():
         problems.append(f'{n}: bad page {r["page"]!r}')
     if not r['section'].strip():
@@ -103,13 +139,22 @@ for ch, mx in [(1, 7), (2, 65), (3, 35)]:
     miss = sorted(set(range(1, mx + 1)) - set(have))
     if miss:
         problems.append(f'ch{ch} missing: {miss}')
+if len(rd) != 107:
+    problems.append(f'expected 107 rows, got {len(rd)}')
 
 print('problems:', problems if problems else 'NONE')
+if problems:
+    os.remove(TMP)
+    sys.exit(f'QA failed; {OUT} was not written')
+os.replace(TMP, OUT)
+print('wrote', OUT, 'with', len(rows), 'data rows')
 
 # sample rows
 print()
 for n in ['2.38', '1.1', '3.7']:
-    r = next(x for x in rd if x['number'] == n)
+    r = next((x for x in rd if x['number'] == n), None)
+    if r is None:
+        continue
     print(f"--- {n} | {r['type']} | p{r['page']} | {r['section']}")
     print('  stmt:', r['statement'][:220])
     print('  proof:', (r['proof'][:150] + '...') if len(r['proof']) > 150 else r['proof'])
