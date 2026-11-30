@@ -957,4 +957,28 @@ theorem corollary_1_3_not_conjugate_to_classical (k : ℕ) :
     exact corollary_1_3_not_conjugate_to_deletion k Γ.toReflectionSystem
       (RootPositivity.classical_graph_isClassicalCoxeter hΓ).2.1 ⟨P, hB⟩
 
+/-- **Corollary 1.3** (`±` conjugacy, Definition 2.29): the same family is not `±`-conjugate
+(`B = ±Pᵀ B₁ P`, `P ∈ 𝒪`) to any classical Coxeter system in the sense of Theorem 3.9, nor to
+the reflection system of any classical Coxeter graph. Uses
+`corollary_1_3_not_pm_conjugate_to_deletion`. -/
+theorem corollary_1_3_not_pm_conjugate_to_classical (k : ℕ) :
+    (¬ ∃ (S₁ : ReflectionSystem (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+        (∃ (M : CoxeterMatrix (Fin (3 + k))) (φ : M.Group →* Matrix (Fin (3 + k)) (Fin (3 + k)) ℝ),
+          Function.Injective φ ∧
+            ∀ i, φ (M.toCoxeterSystem.simple i) = ReflectionSystem.reflectionMatrix S₁.B i) ∧
+        ((tildeAminus2Extended k).toBilinearForm = P.toMatrixᵀ * S₁.B * P.toMatrix ∨
+          (tildeAminus2Extended k).toBilinearForm = -(P.toMatrixᵀ * S₁.B * P.toMatrix))) ∧
+    (¬ ∃ (Γ : MixedSignCoxeterGraph (3 + k)) (P : ReflectionSystem.SignedPerm (3 + k)),
+        Γ.IsClassical ∧
+        ((tildeAminus2Extended k).toBilinearForm = P.toMatrixᵀ * Γ.toBilinearForm * P.toMatrix ∨
+          (tildeAminus2Extended k).toBilinearForm =
+            -(P.toMatrixᵀ * Γ.toBilinearForm * P.toMatrix))) := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨S₁, P, hcl, hB⟩
+    exact corollary_1_3_not_pm_conjugate_to_deletion k S₁
+      ((theorem_3_9_classical_iff_deletion S₁).1 hcl) ⟨P, hB⟩
+  · rintro ⟨Γ, P, hΓ, hB⟩
+    exact corollary_1_3_not_pm_conjugate_to_deletion k Γ.toReflectionSystem
+      (RootPositivity.classical_graph_isClassicalCoxeter hΓ).2.1 ⟨P, hB⟩
+
 end MixedSignCoxeter

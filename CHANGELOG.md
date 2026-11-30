@@ -12,7 +12,12 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - New Lean module `CosineGraph`: mixed-sign graphs with real edge cosines in [−1, 1], and
   the rank-3 signature theorem with its exact degenerate locus (`rank3_det_eq_zero_iff`).
   Python mirror in `mixed_sign_coxeter.cosine_graph`.
-- The comparator challenge grows from 113 to 117 theorems (none removed); 28 Lean modules.
+- The comparator challenge grows from 113 to 119 theorems (none removed); 28 Lean modules.
+- Corollary 1.3 is also proved for the `±` conjugacy of Definition 2.29
+  (`corollary_1_3_not_pm_conjugate_to_classical`), and Lemma 3.25's conclusion is stated:
+  `W(Ã₂)` and `W(Ã₋₂)` are not isomorphic (`lemma_3_25_not_isomorphic`).
+- Example 2.36 (the two presentations of `D₈`) is now marked "Not formalized" in the
+  Lean-linked CSV; the Lean identity it pointed to is a generic rank-2 fact.
 - Known printed errata for Corollary 2.38, Theorem 3.9 and Theorem 3.28 documented in
   `original/code/README.md`; the Lean-linked CSV marks them "Verified (corrected
   statement)".
