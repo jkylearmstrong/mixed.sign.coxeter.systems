@@ -106,18 +106,44 @@ $s = -2 - 4\, c^T B^{-1} c = -4.1067 < 0$, so the signature is $(2,1,0)$
 and $\det = 3 \cdot (-4.1067) = -12.32$ — which is exactly the triangle
 determinant formula $\det B/8 = -1.54$.
 
-## What this gives
+## What the two steps give, and what they don't
 
-Any mixed Coxeter graph is built from a single node by successive node
-additions and edge additions. At each step the two formulas above give the
-new determinant, signature, characteristic polynomial and eigenvalues from
-the old graph's data alone — no fresh diagonalization. The path automaton
-is the node-addition formula with $c$ supported on one endpoint; the cycle
-induction is the node-addition formula read backwards (delete a node); the
-cycle-from-path step is the edge-addition formula. So this computes the
-determinant, signature and spectrum one node (or one edge) at a time, as long as
-each intermediate form is nondegenerate. The Python versions are `node_addition`
-and `edge_addition` in `mixed_sign_coxeter.sign_blocks`.
+Any mixed Coxeter graph is built from a single node by node additions and edge
+additions. The path automaton is the node-addition formula with $c$ supported on one
+endpoint, the cycle induction is the same formula read backwards (delete a node), and
+the cycle-from-path step is the edge-addition formula. How much each step can update
+from the old graph alone depends on what "the old graph's data" includes.
+
+| quantity | what the step needs from the old graph | when it works |
+|---|---|---|
+| $\det B'$ | $\det B$ and the cofactors $\operatorname{adj}(B)$ (adjugate form), or $B^{-1}$ | always (adjugate form) |
+| signature of $B'$ | signature of $B$ and the Schur complement $s$ (node) or $L$ (edge) | only when $\det B \ne 0$ |
+| $\chi_{B'}(\lambda)$ | $\chi_B$ and the entries of $\operatorname{adj}(B - \lambda I)$; for one edge to node $i$, $\chi_B$ and $\chi_{B \setminus i}$ | always |
+| eigenvalues of $B'$ | eigenvalues **and eigenvectors** of $B$ (the overlaps $u^T v_j$) | always, as roots of the secular equation (solved numerically) |
+
+Three limits are worth stating plainly.
+
+- **The signature step can get stuck, and reordering does not always help.** The rule
+  needs $\det B \ne 0$ at each intermediate step. Take the all-plus triangle with all three
+  cosines equal to $1$. It is nondegenerate, with signature $(2, 1, 0)$, but every pair of
+  its nodes spans a singular block $\begin{pmatrix} 2 & -2 \\ -2 & 2 \end{pmatrix}$. So every
+  order of node additions, and every order of edge additions starting from three
+  separate nodes, passes through a singular form. When a step is stuck, interlacing
+  still says each eigenvalue count moves by at most one.
+- **There is a way around it when the final form is nondegenerate.** Then its signature
+  does not change under a small perturbation, so you can run the steps with slightly
+  perturbed cosines (for the triangle, $1 - \varepsilon$), where every intermediate form is
+  nondegenerate, and read off the final signature. That is a limiting argument, not the
+  exact update rule.
+- **The steps see the form, not the group.** Determinant, signature, characteristic
+  polynomial and eigenvalues are properties of $B$. Whether the group is finite is not
+  decided by them once a label is not a whole number: a positive definite form can come
+  with an infinite group (see [Rank 3 with Real Cosines](rank-three-cosines.qmd)).
+
+Only the node-addition determinant (for invertible $B$) is proved in Lean
+([`nodeAddition_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean));
+the rest of this page is checked numerically at build time. The Python versions are
+`node_addition` and `edge_addition` in `mixed_sign_coxeter.sign_blocks`.
 
 ```{python}
 #| echo: false
@@ -274,9 +300,23 @@ cc = -0.8
 L = np.array([[-Pinv[0, 0], 1 / (2 * cc) - Pinv[0, 2]], [1 / (2 * cc) - Pinv[0, 2], -Pinv[2, 2]]])
 assert sig_of(P) == (2, 1, 0) and sig_of(T) == (3, 0, 0) and sig_of(L) == (2, 0, 0)
 
+# The stuck triangle: nondegenerate, but every pair block is singular.
+Tri = B_of([1, 1, 1], {(0, 1): 1.0, (1, 2): 1.0, (0, 2): 1.0})
+assert sig_of(Tri) == (2, 1, 0) and abs(np.linalg.det(Tri)) > 1
+for i, j in [(0, 1), (1, 2), (0, 2)]:
+    assert abs(np.linalg.det(Tri[np.ix_([i, j], [i, j])])) < 1e-12
+# Perturbing the cosines gives a path of nondegenerate steps with the same answer.
+eps = 1e-3
+TriE = B_of([1, 1], {(0, 1): 1 - eps})
+assert abs(np.linalg.det(TriE)) > 0
+cE = np.array([1 - eps, 1 - eps])
+sE = 2 - 4 * cE @ np.linalg.solve(TriE, cE)
+assert add_sig(sig_of(TriE), sE) == (2, 1, 0)
+
 Markdown("Checked at build time: the node-addition determinant and "
          "signature rules on random graphs, the single-edge characteristic "
          "polynomial identity, the path recovery $s = 2p_{n+1}$, the "
          "edge-addition determinant and signature rules (including an edge that "
-         "removes a negative eigenvalue), and the `++-` triangle worked example.")
+         "removes a negative eigenvalue), the `++-` triangle worked example, and "
+         "the all-plus triangle with cosines $1$ that every build order gets stuck on.")
 ```
