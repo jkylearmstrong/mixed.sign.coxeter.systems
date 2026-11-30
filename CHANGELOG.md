@@ -39,7 +39,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 ## v0.0.2 (2026-11-29)
 
 - Independent kernel verification of v0.0.1, and the comparator challenge
-  (`lean/Challenge.lean`) stating 113 dissertation theorems.
+  (`lean/Challenge.lean`) stating 113 challenge theorems.
 - `MathlibDraft/ReflectionSystem.lean` revised after the mathlib4 review; the 11
   upstream PRs were closed unmerged on 2026-11-27.
 - Whole-repository dependency graph; extraction audit for all 107 statements; build

@@ -14,6 +14,12 @@ dependencies = [
     "sympy>=1.11",
 ]
 
+[project.urls]
+Homepage = "https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/"
+Repository = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"
+Documentation = "https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/"
+Changelog = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
