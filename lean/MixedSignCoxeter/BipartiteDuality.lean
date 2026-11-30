@@ -18,7 +18,7 @@ For any reflection system `(W, S, B)` on `Fin n` and any sign assignment
    Replacing `B` by `bipartiteSignFlip B ε := -(diagonal ε * B * diagonal ε)`
    conjugates the principal element `w = s_0 s_1 ... s_{n-1}` by `D = diagonal ε`:
    `principalElement (bipartiteSignFlipSystem S ε hε) = D * principalElement S * D`.
-2. **Bipartite sign-flip duality (`bipartiteSignFlip_preserves_offdiag`)**:
+2. **Bipartite sign-flip duality (`bipartiteSignFlip_offdiag`)**:
    When `ε` is a proper 2-coloring of the support graph of `B`
    (`i ≠ j → B i j ≠ 0 → ε i * ε j = -1`), `bipartiteSignFlip B ε` has the exact
    same off-diagonal entries as `B` and negated diagonal entries (`-B i i`).
@@ -27,7 +27,7 @@ For any reflection system `(W, S, B)` on `Fin n` and any sign assignment
 3. **Application to `C_{2m}(-, +, ..., +)` (`evenCycleSingleMinus_has_eigenvalue_lt_neg_one`)**:
    Since `C_{2m}` (`m ≥ 2`) is bipartite, `C_{2m}(-, +, ..., +)` is sign-flip dual to
    `C_{2m}(+, -, ..., -)` (`EvenCycleSingleDefect.lean`), so it likewise has a real
-   eigenvalue `μ ∈ (-5, -1)` and spectral radius `ρ(w) > 1`.
+   eigenvalue `μ < -1` (the proof finds it in `(-5, -1)`), hence spectral radius `ρ(w) > 1`.
 -/
 
 open Matrix BigOperators

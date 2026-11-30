@@ -69,6 +69,7 @@ FALLBACK_LABELS: dict[str, str] = {
     "EvenCycleSingleDefect": "C₂ₘ(+,−,…,−): ∃λ ∈ (−5, −1)",
     "BipartiteDuality": "bipartite sign-flip duality",
     "TwoDefectCycle": "Cₙ(+,+,−,…,−): ρ(w) &gt; 1",
+    "CosineGraph": "cosine edges c ∈ [0, 1]; rank-3 signature",
 }
 
 # Overview-graph options, persisted in the generated block so that ``--check``
@@ -84,12 +85,12 @@ VIEWS: list[tuple[str, list[str]]] = [
     ("1. Reflection Systems & Graph Structure (Ch. 2)",
      ["ReflectionSystem", "Conjugacy", "ComponentsAndTrees", "Bipartite", "TreeConjugacy", "OddCycles"]),
     ("2. Mixed-Sign Systems, Rank Two & Finiteness (Ch. 3.1–3.2)",
-     ["MixedSign", "RankTwo", "RankTwoRoots", "FiniteReduction"]),
+     ["MixedSign", "RankTwo", "RankTwoRoots", "FiniteReduction", "CosineGraph"]),
     ("3. Howlett Matrix & Cycle Families",
      ["Howlett",
       "OddCycleSingleDefect", "EvenCycleSingleDefect", "BipartiteDuality", "TwoDefectCycle"]),
     ("4. Spectral Radius & Classification (Ch. 3.5)",
-     ["SpectralRadius", "SpectralClassification", "AlternatingSquare"]),
+     ["SpectralRadius", "SpectralClassification", "AlternatingSquare", "PrincipalSpectra"]),
     ("5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)",
      ["CyclesAndDeletion", "ParabolicTransfer", "ClassicalDeletion", "CoxeterPresentation",
       "ClassicalCoxeterDeletion", "RootPositivity", "RemarksAndClassical",

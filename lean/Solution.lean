@@ -77,6 +77,24 @@ theorem Challenge.MixedSignCoxeter__oddCycle_not_O_conjugate :
               P.toMatrix.transpose * MixedSignCoxeter.cyclePosForm m * P.toMatrix = -MixedSignCoxeter.cycleNegForm m :=
   @MixedSignCoxeter.oddCycle_not_O_conjugate
 
+theorem Challenge.MixedSignCoxeter__theorem_3_34_spectralRadius :
+    ReflectionSystem.spectralRadius MixedSignCoxeter.wLinEx333 ≤ 3.7 ∧
+      5.5 ≤ ReflectionSystem.spectralRadius MixedSignCoxeter.wBpEx333 ∧
+        ReflectionSystem.spectralRadius MixedSignCoxeter.wLinEx333 <
+          ReflectionSystem.spectralRadius MixedSignCoxeter.wBpEx333 :=
+  @MixedSignCoxeter.theorem_3_34_spectralRadius
+
+theorem Challenge.MixedSignCoxeter__theorem_3_34_eigenvalues :
+    (∃
+        lam ∈
+          Set.Icc (-OfScientific.ofScientific (nat_lit 56) Bool.true (nat_lit 1))
+            (-OfScientific.ofScientific (nat_lit 55) Bool.true (nat_lit 1)),
+        MixedSignCoxeter.HasEigenC MixedSignCoxeter.wBpEx333 (Complex.ofReal lam)) ∧
+      ∀ (μ : ℂ),
+        MixedSignCoxeter.HasEigenC MixedSignCoxeter.wLinEx333 μ →
+          ‖μ‖ < OfScientific.ofScientific (nat_lit 37) Bool.true (nat_lit 1) :=
+  @MixedSignCoxeter.theorem_3_34_eigenvalues
+
 theorem Challenge.MixedSignCoxeter__theorem_3_34_bipartite_exceeds_linear :
     (∀ (lam : ℝ), 4 ≤ |lam| → MixedSignCoxeter.pLinEx333 lam ≠ 0) ∧
       ∃ lam ∈ Set.Icc (-6) (-4), MixedSignCoxeter.pBpEx333 lam = 0 :=
@@ -857,6 +875,13 @@ theorem Challenge.MixedSignCoxeter__w_A3_ppm_eigenvalue_eq_neg_one :
     ∀ (lam : ℝ) (v : Fin 3 → ℝ), v ≠ 0 → MixedSignCoxeter.w_A3_ppm.mulVec v = lam • v → lam = -1 :=
   @MixedSignCoxeter.w_A3_ppm_eigenvalue_eq_neg_one
 
+theorem Challenge.MixedSignCoxeter__remark_3_30_oscillation :
+    2.6 < ReflectionSystem.spectralRadius MixedSignCoxeter.wA2 ∧
+      ReflectionSystem.spectralRadius MixedSignCoxeter.wA3 = 1 ∧
+        2.15 < ReflectionSystem.spectralRadius MixedSignCoxeter.wA4 ∧
+          ReflectionSystem.spectralRadius MixedSignCoxeter.wA5 ≤ 2.13 :=
+  @MixedSignCoxeter.remark_3_30_oscillation
+
 theorem Challenge.MixedSignCoxeter__remark_3_30_A2_root_gt :
     ∃ r < -2.6, r ^ (2 : ℕ) + (3 : ℝ) * r + (1 : ℝ) = (0 : ℝ) :=
   @MixedSignCoxeter.remark_3_30_A2_root_gt
@@ -905,6 +930,11 @@ theorem Challenge.MixedSignCoxeter__pBpEx333_has_root_gt_four :
 theorem Challenge.MixedSignCoxeter__pLinEx333_no_root_ge_four :
     ∀ (lam : ℝ), 4 ≤ |lam| → MixedSignCoxeter.pLinEx333 lam ≠ 0 :=
   @MixedSignCoxeter.pLinEx333_no_root_ge_four
+
+theorem Challenge.MixedSignCoxeter__question_3_35_spectralRadius :
+    ReflectionSystem.spectralRadius MixedSignCoxeter.w_altSq_circ < 4 ∧
+      5.8 ≤ ReflectionSystem.spectralRadius MixedSignCoxeter.w_altSq_bp :=
+  @MixedSignCoxeter.question_3_35_spectralRadius
 
 theorem Challenge.MixedSignCoxeter__alternatingSquare_bipartite_not_min :
     (∃ (lam : ℝ), MixedSignCoxeter.p_altSq_bp lam = 0 ∧ 5 ≤ |lam|) ∧

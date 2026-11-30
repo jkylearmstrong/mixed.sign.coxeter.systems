@@ -20,19 +20,20 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 
 ## Main results
 * **Example 3.29 (`A_3(+, +, -)`)**:
-  - `det_B_A3_ppm`: `det B(A_3(+, +, -)) = -10 < 0`, so the system is indefinite (hyperbolic).
+  - `det_B_A3_ppm`: `det B(A_3(+, +, -)) = -8 < 0`, so the system is indefinite (hyperbolic).
   - `w_A3_ppm_add_one_cube`: `(s₀ s₁ s₂ + 1)^3 = 0`, so every eigenvalue of the principal
     element is `-1` (spectral radius `1`), yet `w_A3_ppm + 1 ≠ 0` (infinite order).
 * **Theorem 1.7 / Example 3.33 / Table 3.1**:
   - For the 6-node bipartite mixed-sign graph `example_3_33`, the linear principal element
-    `w_lin = s₀ s₁ s₂ s₃ s₄ s₅` has characteristic polynomial
-    `p_lin(x) = x^6 + 8x^5 + 24x^4 + 33x^3 + 24x^2 + 8x + 1`, all of whose real roots satisfy
-    `|λ| < 4` (in fact `ρ ≈ 3.05128`).
-  - The bipartite principal element `w_bp = s₀ s₃ s₅ s₁ s₂ s₄` has characteristic polynomial
-    `p_bp(x) = x^6 + 9x^5 + 24x^4 + 31x^3 + 24x^2 + 9x + 1`, which has a real root
-    `λ_bp ∈ (-6, -4)` (`|λ_bp| > 4`, in fact `ρ ≈ 5.55193`).
-  - Thus the bipartite principal element does NOT minimize the spectral radius among principal
-    elements in mixed-sign Coxeter systems.
+    `w_lin = s₀ s₁ s₂ s₃ s₄ s₅` is annihilated by
+    `p_lin(x) = x^6 + 8x^5 + 24x^4 + 33x^3 + 24x^2 + 8x + 1` (its characteristic polynomial),
+    all of whose real roots satisfy `|λ| < 4` (in fact `ρ ≈ 3.05128`).
+  - The bipartite principal element `w_bp = s₀ s₃ s₅ s₁ s₂ s₄` is annihilated by
+    `p_bp(x) = x^6 + 9x^5 + 24x^4 + 31x^3 + 24x^2 + 9x + 1` (its characteristic polynomial),
+    which has a real root `λ_bp ∈ (-6, -4)` (in fact `ρ ≈ 5.55193`).
+  - The results here are about the polynomials. The eigenvalue and spectral-radius statements
+    (`ρ(w_lin) ≤ 3.7 < 5.5 ≤ ρ(w_bp)`, with the matrices tied to the graph) are
+    `theorem_3_34_eigenvalues` and `theorem_3_34_spectralRadius` in `PrincipalSpectra.lean`.
 -/
 
 open Matrix
@@ -208,10 +209,10 @@ theorem wBpEx333Z_annihilated :
       24 • wBpEx333Z ^ 2 + 9 • wBpEx333Z + 1 = 0 := by
   decide
 
-/-- **Theorem 3.34 / Theorem 1.7**: Explicit body-theorem alias showing that in the
-6-node bipartite graph of Example 3.33, the bipartite principal element has a real
-eigenvalue `λ ∈ [-6, -4]` (`|λ| ≥ 4`), whereas all eigenvalues of the linear principal
-element satisfy `|λ| < 4`. -/
+/-- **Theorem 3.34 / Theorem 1.7 (polynomial facts)**: in Example 3.33, `p_bp` has a real root
+`λ ∈ [-6, -4]`, whereas every real root of `p_lin` satisfies `|λ| < 4`. This is a statement
+about the annihilating polynomials only; the eigenvalue and spectral-radius form of the theorem
+is `theorem_3_34_spectralRadius` in `PrincipalSpectra.lean`. -/
 theorem theorem_3_34_bipartite_exceeds_linear :
     (∀ lam : ℝ, 4 ≤ |lam| → pLinEx333 lam ≠ 0) ∧
     (∃ lam : ℝ, lam ∈ Set.Icc (-6 : ℝ) (-4) ∧ pBpEx333 lam = 0) :=
@@ -219,14 +220,20 @@ theorem theorem_3_34_bipartite_exceeds_linear :
 
 end Example3_33
 
-/-! ### Theorems 3.27 & 3.28: Bipartite Graph Eigenvalues & Spectral-Radius Monotonicity -/
+/-! ### Steps in the proofs of Theorems 3.27 & 3.28 (bipartite eigenvectors, root monotonicity)
 
-/-- **Theorem 3.27**: For a classical bipartite Coxeter system with adjacency block
+The theorems themselves are `theorem_3_27_classification` and `theorem_3_28_interlacing` /
+`theorem_3_28_strict` in `SpectralClassification.lean`. -/
+
+/-- **Step in the proof of Theorem 3.27** (the theorem is `theorem_3_27_classification`):
+For a classical bipartite Coxeter system with adjacency block
 `A : Matrix (Fin p) (Fin q) ℝ` (so the bipartite Coxeter element is
 `w = s₊ s₋` with `s₊ = fromBlocks (-1) A 0 1` and `s₋ = fromBlocks 1 0 Aᵀ (-1)`),
 any eigenvector `u` of `A * Aᵀ` with `A * Aᵀ *ᵥ u = μ^2 • u` and any `λ` satisfying
-`λ^2 - (μ^2 - 2) * λ + 1 = 0` yields an eigenvector `Sum.elim ((λ + 1) • u) (Aᵀ *ᵥ u)`
-of `w` with eigenvalue `λ`. -/
+`λ^2 - (μ^2 - 2) * λ + 1 = 0` gives `w v = λ v` for `v = Sum.elim ((λ + 1) • u) (Aᵀ *ᵥ u)`.
+The statement does not assume `u ≠ 0`, and `v` can be `0` (e.g. `μ = 0`, `λ = -1`), so `v` is
+an eigenvector only when it is nonzero; callers such as `real_eigen_of_AAt_gt_four` check
+that separately. -/
 theorem theorem_3_27_bipartite_coxeter_eigenvalue {p q : ℕ}
     (A : Matrix (Fin p) (Fin q) ℝ) (u : Fin p → ℝ) (μ lam : ℝ)
     (hu : (A * Aᵀ).mulVec u = (μ ^ 2) • u)
@@ -267,7 +274,8 @@ theorem theorem_3_27_bipartite_coxeter_eigenvalue {p q : ℕ}
       Matrix.neg_mulVec, Matrix.one_mulVec, Pi.neg_apply, Matrix.mulVec_smul]
     ring
 
-/-- **Theorem 3.28** (Spectral-radius monotonicity): In the bipartite Coxeter eigenvalue
+/-- **Step in the proof of Theorem 3.28** (the theorem is `theorem_3_28_interlacing` /
+`theorem_3_28_strict`): root monotonicity. In the bipartite Coxeter eigenvalue
 equation `λ^2 - (μ^2 - 2) * λ + 1 = 0`, if `2 < μ₁ < μ₂` then the larger real root
 `λ(μ) = ((μ^2 - 2) + √((μ^2 - 2)^2 - 4)) / 2` satisfies `1 < λ(μ₁) < λ(μ₂)`. -/
 theorem theorem_3_28_spectral_radius_strict_mono (μ₁ μ₂ : ℝ)

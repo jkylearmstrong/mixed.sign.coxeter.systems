@@ -22,12 +22,17 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 ## Main results
 * `remark_3_23_card` (**Remark 3.23**): `W(~A_{-2})` is isomorphic to `S₄` (`Equiv.Perm (Fin 4)`),
   hence finite of order `24`.
-* `remark_3_26_det_neg_odd_cycle` (**Remark 3.26**): For every odd `m ≥ 3` (i.e. `~A_{-n}` with
+* `remark_3_26_det_neg_odd_cycle` (an auxiliary determinant used for the `~A_{-n}` groups of
+  Remark 3.26; the remark itself states no determinant): For every odd `m ≥ 3` (i.e. `~A_{-n}` with
   `n = m - 1` even), `det (-B(~A_{-n})) = 4`, proved via the cyclic-shift factorization
   `-B(~A_{-n}) = (I + P)(I + Pᵀ)` and `det (I + P) = 1 + (-1)^{m-1} = 2`.
-* `remark_3_30_oscillation` (**Remark 3.30**): Exact principal polynomials for
-  `A₂(+,-)`, `A₃(-,+,+)`, `A₄(-,+,+,+)`, `A₅(-,+,+,+,+)` and strict spectral-radius oscillation
-  `ρ(A₂(+,-)) > 2.6 > 1 = ρ(A₃(-,+,+)) < 2.15 < ρ(A₄(-,+,+,+))` and `ρ(A₅(-,+,+,+,+)) < 2.13`.
+* **Remark 3.30**: annihilating polynomials for the principal elements of
+  `A₂(+,-)`, `A₃(-,+,+)`, `A₄(-,+,+,+)`, `A₅(-,+,+,+,+)` (`wA2Z_annihilated` …
+  `wA5Z_annihilated`) and bounds on their roots (`remark_3_30_A2_root_gt`,
+  `remark_3_30_A4_root_gt`, `remark_3_30_A5_roots_lt`). The spectral-radius oscillation
+  `ρ(A₂(+,-)) > 2.6 > 1 = ρ(A₃(-,+,+)) < 2.15 < ρ(A₄(-,+,+,+))`, `ρ(A₅(-,+,+,+,+)) ≤ 2.13`,
+  with `sA2` … `sA5` tied to the graphs, is `remark_3_30_oscillation` in
+  `PrincipalSpectra.lean`.
 -/
 
 open Matrix
@@ -207,7 +212,7 @@ theorem remark_3_23_card : Nat.card W_tildeAminus2Z = 24 := by
 
 end Remark323
 
-/-! ### Remark 3.26: `det (-B(~A_{-n})) = 4` for even `n ≥ 2` -/
+/-! ### `det (-B(~A_{-n})) = 4` for even `n ≥ 2` (used for the groups of Remark 3.26) -/
 
 section Remark326
 
@@ -423,7 +428,8 @@ private lemma det_one_add_shiftMat (r : ℕ) (hr : 1 ≤ r) :
     hM₀_det, hM₁_det]
   ring
 
-/-- **Remark 3.26**: For every odd `m ≥ 3` (corresponding to `~A_{-n}` with `n = m - 1` even),
+/-- Auxiliary determinant for Remark 3.26 (the remark is about `|W(~A_{-n})|`, not `det`):
+for every odd `m ≥ 3` (corresponding to `~A_{-n}` with `n = m - 1` even),
 `det (-B(~A_{-n})) = 4`. -/
 theorem remark_3_26_det_neg_odd_cycle (m : ℕ) [NeZero m] (hm : 3 ≤ m) (hodd : Odd m) :
     (-cycleNegForm m).det = 4 := by
@@ -446,11 +452,8 @@ end Remark326
 
 section Remark330
 
-private def rem330_A2 : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; -1, -2] * !![-2, 0; 1, 1]
-private def rem330_A3 : Matrix (Fin 3) (Fin 3) ℤ :=
-  !![1, 0, 0; -1, 1, 0; 0, -1, 1] * !![-2, 1, 0; 0, 2, 1; 0, 0, 2]
--- Wait: let's use the exact integer principal elements via `reflectionMatrix` on `MixedSignCoxeterGraph.A_n`!
-
+/-- Generating reflections of `A₂(+,-)`; `A2pmGraph_reflectionMatrix` in
+`PrincipalSpectra.lean` proves they are `reflectionMatrix B(A₂(+,-)) i`. -/
 def sA2 (i : Fin 2) : Matrix (Fin 2) (Fin 2) ℤ :=
   match i with
   | 0 => !![-1, 1; 0, 1]

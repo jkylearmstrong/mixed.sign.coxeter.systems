@@ -135,7 +135,7 @@ $\ell(w s_i) > \ell(w)$ (Proposition 3.10,
 [`prop_3_10`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L684)).
 Proposition 3.11 is the rank-2 piece: in an infinite dihedral pair, $(s_i s_j)^k e_i$
 stays positive. Its Lean proof
-([`prop_3_11_general`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean#L181))
+([`prop_3_11_general`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean#L182))
 needs $B(e_i, e_i) = B(e_j, e_j)$, which is the same-sign case.
 
 With opposite signs **nothing replaces it: positivity simply fails.** Already one
@@ -146,7 +146,7 @@ $$
 And the powers of $s_0 s_1$ make the whole vector flip sign at every step: both
 coordinates of $(s_0 s_1)^k e_0 = (-1)^k (F_{2k+1}, F_{2k})$ share a sign, and that
 sign alternates with $k$. This is the "root oscillation" of Proposition 3.12
-([`prop_3_12_root_oscillation`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L381)).
+([`prop_3_12_root_oscillation`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L382)).
 Along the reduced words $s_1,\ s_0 s_1,\ s_1 s_0 s_1, \dots$, each longer than the
 last, the root $w(e_0)$ is classically always positive, but here it is not positive
 infinitely often:
@@ -247,4 +247,4 @@ elements are conjugate (Theorem 2.58,
 [`theorem_2_58_principal_conj_of_isTree`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TreeConjugacy.lean#L397)),
 so the question needs a cycle. The smallest graph where the bipartite principal
 element fails to minimize is the 4-cycle with alternating signs
-([`alternatingSquare_bipartite_not_min`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L186)).
+([`alternatingSquare_bipartite_not_min`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L194)).

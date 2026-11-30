@@ -141,8 +141,11 @@ statements.
 |------|-------|---------|-------------|
 | Corollary 1.3 | proof, p. 43 | "a reflection system (W, S, B) is a classical Coxeter system if and only if it does not satisfy the Deletion Property" | "... if and only if it satisfies the Deletion Property" (Theorem 3.9) |
 | Corollary 1.3 | proof, p. 43 | "do not have the Deletion Property by 1.6" | "... by Theorem 1.2" |
+| Corollary 2.38 | statement, p. 18 | "isomorphic iff ... conjugate reflection systems", with conjugacy as in Definition 2.29 (`B₂ = ± Pᵀ B₁ P`, `P ∈ 𝒪`) | The printed iff holds for `+` conjugacy. With `±`: "Γ₁ ≅ Γ₂, or Γ₁ is bipartite and Γ₂ ≅ (Γ₁)₋" (Corollary 1.5). Smallest witness: a single `+` node and a single `−` node (`B₂ = −B₁`, but `2 ≠ −2`). Lean proves the permutation-matrix case (`graphIso_iff_perm_conjugate`). |
+| Theorem 3.9 | statement, p. 31 | "classical Coxeter system", defined by the form in Definition 3.4 | Read "the generators give a faithful Coxeter presentation" (the sense of [BB05]). With the form definition, even up to conjugacy, ⇐ fails for general reflection systems: `I₂(5)` built with `B₀₁ = −2 cos(2π/5)` has `s₀s₁` of order 5 and the Deletion Property, but `|B₀₁| = 0.618 ≠ 1.618`. Lean proves the presentation version (`theorem_3_9_classical_iff_deletion`). (`A₃(−,−,−)` is not a counterexample: its form is `−B(A₃)`.) |
+| Theorem 3.28 | statement, p. 46 | "λ(w₁) > λ(w₂)" | "λ(w₁) ≥ λ(w₂)", strict only under extra hypotheses. For any spherical or affine graph both sides are 1, e.g. classical `A₃` and `A₂`. Lean proves the weak inequality and the strict one under its hypotheses (`theorem_3_28_interlacing`, `theorem_3_28_strict`). |
 
-The statement of Corollary 1.3 itself is printed correctly.
+The statement of Corollary 1.3 itself is printed correctly. The `lean_status` of the last three rows in the CSV is `Verified (corrected statement)`.
 
 ## Re-checking the transcription
 

@@ -13,13 +13,14 @@ public import MixedSignCoxeter.ReflectionSystem
 
 Proves a general infinite-family theorem for single mixed-sign cycles of odd length
 $k = 2m + 1$ ($m \ge 1$) with signs $(-, \dots, -, +)$:
-* `oddCycleSinglePlus_minimal_poly`: the cyclic principal element
+* `oddCycleSinglePlus_minimal_poly` (an annihilating polynomial; minimality is not proved):
+  the cyclic principal element
   $w = s_0 s_1 \cdots s_{2m}$ satisfies $(w + 1)^2 (w^{2m} - 1) = 0$ for every $m \ge 1$.
   Consequently, every complex eigenvalue of $w$ is either $-1$ or a $(2m)$-th root of unity
   (spectral radius $1$).
-* `oddCycleSinglePlus_w_ne_neg_one`: $(w + 1)(w^{2m} - 1) \ne 0$ for every $m \ge 1$,
-  showing $w$ has a non-trivial Jordan block at $-1$ and hence infinite order despite having
-  spectral radius $1$.
+* `oddCycleSinglePlus_ne_neg_one_poly`: $(w + 1)(w^{2m} - 1) \ne 0$ for every $m \ge 1$,
+  showing $w$ has a non-trivial Jordan block at $-1$. That implies $w$ has infinite order
+  despite having spectral radius $1$; the infinite-order corollary is not stated in Lean.
 -/
 
 open Matrix
@@ -815,7 +816,8 @@ private lemma w_poly_mulVec_last (m : ℕ) (hm : 1 ≤ m) :
   have hpow : (-1 : ℝ) ^ (2 * m) = 1 := by rw [pow_mul]; norm_num
   rw [hpow, one_smul, sub_self, sub_zero]
 
-/-- **Minimal annihilating polynomial for the odd-cycle single-defect Coxeter element**:
+/-- **Annihilating polynomial for the odd-cycle single-defect Coxeter element** (despite the
+name, minimality is not proved: the degree `2m + 2` exceeds the dimension `2m + 1`):
 `(w + 1)^2 * (w^(2*m) - 1) = 0` for all `m ≥ 1` (`k = 2 * m + 1 ≥ 3`).
 Every eigenvalue of `w` is `-1` (with Jordan block of size `2`) or a `(2 * m)`-th root of unity,
 so the spectral radius is `1` (quasi-unipotent). -/

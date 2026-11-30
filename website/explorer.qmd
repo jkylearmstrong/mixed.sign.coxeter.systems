@@ -104,8 +104,10 @@ def bipartition(n: int, edges: list[tuple[int, int, float]]):
 
 
 def principal_element(B: np.ndarray, order: list[int]) -> tuple[np.ndarray, np.ndarray]:
+    # Howlett (Theorem 1.1): U has the off-diagonal entries of B above the diagonal and
+    # B(e_i, e_i) / 2 on it. B here is scaled so that B(e_i, e_i) = ±1, so the diagonal is ±1/2.
     P = B[np.ix_(order, order)]
-    U_ord = np.triu(P)
+    U_ord = np.triu(P, 1) + np.diag(np.diag(P) / 2.0)
     w_ord = -np.linalg.inv(U_ord) @ U_ord.T
     inv_perm = np.argsort(order)
     return U_ord, w_ord[np.ix_(inv_perm, inv_perm)]

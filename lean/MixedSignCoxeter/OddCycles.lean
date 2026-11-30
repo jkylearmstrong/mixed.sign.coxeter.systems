@@ -31,7 +31,7 @@ reflection diagrams `Γ(B)` and the `BipartiteReflectionSystem` structure of Def
 * `ReflectionSystem.exists_bipartition_iff_no_odd_cycle` (**Proposition 2.41 for reflection
   diagrams**): the nodes of `Γ(B)` split into two parts with no edges inside either part iff
   `Γ(B)` has no odd cycle.
-* `ReflectionSystem.toBipartite_of_no_odd_cycle`: a reflection system without odd cycles
+* `nonempty_bipartite_of_no_odd_cycle`: a reflection system without odd cycles
   is a `BipartiteReflectionSystem`, so Theorem 1.4 applies to it.
 -/
 

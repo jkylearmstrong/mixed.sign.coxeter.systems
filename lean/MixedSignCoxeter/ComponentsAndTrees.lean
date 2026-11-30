@@ -11,7 +11,7 @@ public import MixedSignCoxeter.ReflectionSystem
 /-!
 # Disconnected Components (Section 2.5) and Tree Principal Elements (Section 2.6)
 
-Formalization of Proposition 2.45 and Theorem 2.58 of:
+Formalization of Proposition 2.45 and the leaf step of Theorem 2.58 of:
 Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FSU, 2012).
 
 ## Main results
@@ -19,7 +19,8 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
   components `N₁` and `N₂`, then every word `w ∈ W(Γ)` factors as `(word in S₁) * (word in S₂)`.
 * `component_fixes_other` (Proposition 2.45): `W(Γ₁)` pointwise fixes `V₂` (i.e. acts as
   the identity on basis vectors `e_j` with `j ∈ N₂`).
-* `leaf_insert_conj` (Theorem 2.58): If node `t` is a leaf (connected to at most one node `i`),
+* `leaf_insert_conj` (leaf step in the proof of Theorem 2.58; the theorem is
+  `theorem_2_58_principal_conj_of_isTree` in `TreeConjugacy.lean`): If node `t` is a leaf (connected to at most one node `i`),
   inserting `s_t` anywhere in a word `w₀` yields an element conjugate to `w₀ * s_t`.
 -/
 
@@ -119,7 +120,7 @@ end Components
 
 section Trees
 
-/-- **Theorem 2.58 (leaf-insertion conjugacy)**: If node `t` is a leaf connected to at most
+/-- **Leaf step in the proof of Theorem 2.58** (leaf-insertion conjugacy): If node `t` is a leaf connected to at most
 one node `i` (`∀ j ≠ i, B t j = 0`), then inserting `s_t` anywhere in a word `u ++ v`
 yields an element conjugate (by `1` or `s_t`) to `(u ++ v) * s_t`. -/
 theorem leaf_insert_conj (S : ReflectionSystem n) (t i : Fin n)

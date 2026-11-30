@@ -156,7 +156,8 @@ theorem reflectionMatrix_comm_of_orthogonal (S : ReflectionSystem n) {i j : Fin 
   simp only [zero_mul, zero_div, mul_zero, ite_self]
   ring
 
-/-- **Proposition 2.21 (det of generator)**: Every generating reflection `s_i` has
+/-- **Step in the proof of Proposition 2.21** (the proposition is `odd_word_ne_one`): Every
+generating reflection `s_i` has
 determinant `-1`. -/
 theorem det_reflectionMatrix (S : ReflectionSystem n) (i : Fin n) :
     (reflectionMatrix S.B i).det = -1 := by
@@ -236,22 +237,25 @@ theorem reflectionMatrix_comm_of_not_adjacent (S : ReflectionSystem n) (i j : Fi
 def quadForm (B : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, ∑ j : Fin n, v i * B i j * v j
 
-/-- **Definition 2.47**: `S` is *positive definite* (spherical / finite type) if
+/-- **Remark 2.50**: `S` is *positive definite* (spherical type in Definition 2.51) if
 `vᵀ B v > 0` for all `v ≠ 0`. -/
 def IsPosDef (S : ReflectionSystem n) : Prop :=
   ∀ v : Fin n → ℝ, v ≠ 0 → 0 < quadForm S.B v
 
-/-- **Definition 2.48**: `S` is *positive semidefinite degenerate* (affine type) if
-`vᵀ B v ≥ 0` for all `v` and `vᵀ B v = 0` for some `v ≠ 0`. -/
+/-- Auxiliary predicate (no dissertation number): `S` is *positive semidefinite and
+degenerate* if `vᵀ B v ≥ 0` for all `v` and `vᵀ B v = 0` for some `v ≠ 0`. For an irreducible
+system of signature `(n - 1, 0, 1)` this is the affine case of Definition 2.51; without
+irreducibility it also covers higher-rank forms (e.g. the zero form). -/
 def IsPosSemidefDegenerate (S : ReflectionSystem n) : Prop :=
   (∀ v : Fin n → ℝ, 0 ≤ quadForm S.B v) ∧ ∃ v : Fin n → ℝ, v ≠ 0 ∧ quadForm S.B v = 0
 
-/-- **Definition 2.49**: `S` is *negative definite* if `vᵀ B v < 0` for all `v ≠ 0`. -/
+/-- Auxiliary predicate (no dissertation number): `S` is *negative definite* if
+`vᵀ B v < 0` for all `v ≠ 0`. -/
 def IsNegDef (S : ReflectionSystem n) : Prop :=
   ∀ v : Fin n → ℝ, v ≠ 0 → quadForm S.B v < 0
 
-/-- **Definition 2.50–2.51**: `S` is *indefinite* (hyperbolic / mixed signature) if
-`B` takes both strictly positive and strictly negative values. -/
+/-- Auxiliary predicate refining Definition 2.51: `S` is *indefinite* if `B` takes both
+strictly positive and strictly negative values (hyperbolic or higher rank with mixed signs). -/
 def IsIndefinite (S : ReflectionSystem n) : Prop :=
   (∃ u : Fin n → ℝ, 0 < quadForm S.B u) ∧ (∃ v : Fin n → ℝ, quadForm S.B v < 0)
 
@@ -271,7 +275,7 @@ theorem isPosDef_not_isIndefinite (S : ReflectionSystem n) (h : S.IsPosDef) :
   · subst hv0; simp [quadForm] at hv
   · exact absurd (h v hv0) (not_lt_of_gt hv)
 
-/-- **Example 2.52 (a)**: `A₂(+, +)` is positive definite. -/
+/-- Illustration of Remark 2.50 / Example 2.52: `A₂(+, +)` is positive definite. -/
 theorem example_2_52_A2_pp_posDef :
     let B : Matrix (Fin 2) (Fin 2) ℝ := !![2, -1; -1, 2]
     ∀ v : Fin 2 → ℝ, v ≠ 0 → 0 < quadForm B v := by
@@ -287,7 +291,8 @@ theorem example_2_52_A2_pp_posDef :
   apply hv
   ext i; fin_cases i <;> assumption
 
-/-- **Example 2.52 (b)**: `A₂(+, -)` is indefinite (hyperbolic). -/
+/-- Illustration of Example 2.52 (cf. Example 3.16, signature `(1, 1, 0)`): `A₂(+, -)` is
+indefinite. -/
 theorem example_2_52_A2_pm_indefinite :
     let B : Matrix (Fin 2) (Fin 2) ℝ := !![2, -1; -1, -2]
     (∃ u : Fin 2 → ℝ, 0 < quadForm B u) ∧ (∃ v : Fin 2 → ℝ, quadForm B v < 0) := by
@@ -485,7 +490,8 @@ theorem bilinForm_add_right (B : Matrix (Fin n) (Fin n) ℝ) (u v₁ v₂ : Fin 
     bilinForm B u (v₁ + v₂) = bilinForm B u v₁ + bilinForm B u v₂ := by
   simp [bilinForm, Matrix.mulVec_add, dotProduct_add]
 
-/-- **Definition 2.3**: Vectors `u` and `v` are orthogonal relative to `B` if `B(v, u) = 0`. -/
+/-- **Definition 2.3**: Vectors `u` and `v` are orthogonal relative to `B` if `B(u, v) = 0`
+(the same as `B(v, u) = 0` when `B` is symmetric). -/
 def IsOrthogonal (B : Matrix (Fin n) (Fin n) ℝ) (u v : Fin n → ℝ) : Prop :=
   bilinForm B u v = 0
 
