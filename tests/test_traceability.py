@@ -25,7 +25,7 @@ registry = _load_script("sync_theorem_registry")
 
 def test_registry_has_required_fields():
     theorems = yaml.safe_load(THEOREMS_PATH.read_text(encoding="utf-8"))["theorems"]
-    assert len(theorems) >= 7
+    assert len(theorems) >= 18  # the registry's size when this bound was last raised
     for entry in theorems:
         for field in ("id", "dissertation_ref", "title", "statement", "python_ref",
                       "python_url", "status", "preset"):

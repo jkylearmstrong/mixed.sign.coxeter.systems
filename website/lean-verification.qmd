@@ -4,7 +4,7 @@ subtitle: "Sorry-free formalization in Lean v4.35.0 + Mathlib"
 jupyter: python3
 ---
 
-The Lean 4 formalization lives in [`lean/MixedSignCoxeter/`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean/MixedSignCoxeter) and builds cleanly (`3662` jobs, zero `sorry`, zero `axiom`) against **Lean `v4.35.0`** and Mathlib.
+The Lean 4 formalization lives in [`lean/MixedSignCoxeter/`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean/MixedSignCoxeter) and builds cleanly (zero `sorry`, zero `axiom` declarations) against **Lean `v4.35.0`** and Mathlib.
 
 ## Formalization Progress
 
@@ -17,12 +17,14 @@ from pathlib import Path
 lean_dir = next(p for p in (Path("../lean/MixedSignCoxeter"), Path("lean/MixedSignCoxeter")) if p.exists())
 lean_files = sorted(lean_dir.glob("*.lean"))
 counts = {"theorem": 0, "lemma": 0, "def": 0, "structure": 0, "sorry": 0}
+# Declarations may carry attributes and modifiers: `@[simp] noncomputable def`, `private theorem`, ...
+MODS = r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|public|partial|unsafe|nonrec)\s+)*"
 for f in lean_files:
     text = f.read_text(encoding="utf-8")
-    counts["theorem"] += len(re.findall(r"(?m)^\s*(?:private\s+)?theorem\b", text))
-    counts["lemma"] += len(re.findall(r"(?m)^\s*(?:private\s+)?lemma\b", text))
-    counts["def"] += len(re.findall(r"(?m)^\s*(?:private\s+)?(?:def|abbrev)\b", text))
-    counts["structure"] += len(re.findall(r"(?m)^\s*structure\b", text))
+    counts["theorem"] += len(re.findall(MODS + r"theorem\b", text))
+    counts["lemma"] += len(re.findall(MODS + r"lemma\b", text))
+    counts["def"] += len(re.findall(MODS + r"(?:def|abbrev)\b", text))
+    counts["structure"] += len(re.findall(MODS + r"structure\b", text))
     counts["sorry"] += len(re.findall(r"\bsorry\b", text))
 
 print("| Metric | Count | Status |")
@@ -47,7 +49,7 @@ flowchart TD
     A --> B --> C --> D
 ```
 
-The table below is generated directly from [`data/theorems.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/theorems.yml), the same registry used by the Shiny Explorer's Theorem Checker. For the full statement-by-statement mapping of all 107 numbered items in Chapters 1–3 of the dissertation, see the [Complete 107-Statement Index](dissertation.qmd#complete-statement-index) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)).
+The table below is generated directly from the registry [`data/theorems.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/theorems.yml), which also drives the whole-repository dependency graph. For the full statement-by-statement mapping of all 107 numbered items in Chapters 1–3 of the dissertation, see the [Complete 107-Statement Index](dissertation.qmd#complete-statement-index) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)).
 
 ```{python}
 #| echo: false
@@ -94,6 +96,11 @@ For **v0.0.2** ([run 46223312842](https://github.com/jkylearmstrong/mixed.sign.c
 - `lake comparator --paranoid` passed with **all six kernels, nanoda included**, for the 113 challenge theorems (54,212 declarations).
 - `lake check`, with Lean's kernel on the whole closure of 430,659 declarations, passed. `leanchecker-paranoid` and `lean4lean` also accepted that closure.
 - nanoda gives no verdict on the whole closure, because it needs more memory than a standard runner has.
+
+For **v0.0.3** ([run 46236446831](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46236446831)):
+
+- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release (the challenge now has 117).
+- On the whole closure, `lake check` (Lean's kernel), `leanchecker-paranoid` and `lean4lean` passed. nanoda again has no verdict for lack of memory.
 
 ## Whole-Repository Dependency Graph
 
@@ -262,41 +269,15 @@ flowchart TB
 | [`ClassicalDeletion.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ClassicalDeletion.lean) | Ch. 1 & 3 | `deletion_iff_exchange` (Prop. 3.8 / Thm. 3.9), `corollary_1_3_not_conjugate_to_deletion` (Cor. 1.3) |
 | [`CoxeterPresentation.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterPresentation.lean) | Ch. 3 | `orderCoxeterMatrix`, `gamma_eq_of_reduced_of_same_length`, `theorem_3_9_coxeter_presentation`, `theorem_3_9_isClassicalCoxeter` (Thm. 3.9, `(2) ⇒ (1)`) |
 | [`ClassicalCoxeterDeletion.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ClassicalCoxeterDeletion.lean) | Ch. 3 | `deletion_of_coxeterSystem`, `theorem_3_9_deletion_of_isClassicalCoxeter` (`(1) ⇒ (2)`), `theorem_3_9_classical_iff_deletion` (`(1) ⇔ (2)`), `theorem_3_9_classical_iff_exchange` (`(1) ⇔ (3)`) |
-| [`SpectralRadius.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean) | Ch. 3 (3.5) | `w_A3_ppm_add_one_cube` (Ex. 3.29), `theorem_3_34_bipartite_exceeds_linear` (Thm. 1.7 / Ex. 3.33) |
+| [`SpectralRadius.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean) | Ch. 3 (3.5) | `w_A3_ppm_add_one_cube` (Ex. 3.29), `theorem_3_34_bipartite_exceeds_linear` (annihilating polynomials of Ex. 3.33) |
 | [`AlternatingSquare.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean) | Open Qs 2.59, 3.35 | `alternatingSquare_principal_not_conjugate`, `alternatingSquare_bipartite_not_min` ($C_4(+,-,+,-)$) |
 | [`OddCycleSingleDefect.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean) | General $C_{2m+1}$ | `oddCycleSinglePlus_minimal_poly`, `oddCycleSinglePlus_ne_neg_one_poly` ($C_{2m+1}(+,-,\dots,-)$) |
 | [`EvenCycleSingleDefect.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean) | General $C_{2m}$ | `evenCycleSinglePlus_charpoly_at_neg_one`, `evenCycleSinglePlus_charpoly_at_neg_five`, `evenCycleSinglePlus_has_eigenvalue_lt_neg_one` ($C_{2m}(+,-,\dots,-)$) |
 | [`BipartiteDuality.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/BipartiteDuality.lean) | General Bipartite | `principalElement_bipartiteSignFlip`, `charpoly_eval_bipartiteSignFlip`, `evenCycleSingleMinus_has_eigenvalue_lt_neg_one` |
 | [`TwoDefectCycle.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TwoDefectCycle.lean) | Two-Defect Cycles | `c3_twoDefect_has_eigenvalue_lt_neg_one`, `c4_adjTwoDefect_complex_eigenvalue_norm_gt_one`, `c5_adjTwoDefect_has_eigenvalue_lt_neg_one`, `oddCycleAdjTwoDefect_has_eigenvalue_lt_neg_one` ($C_{2m+1}(+,+,-,\dots,-)$), `evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one` ($C_{2m}(+,+,-,\dots,-)$) |
 | [`SpectralClassification.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean) | Ch. 2 (2.5–2.6) & 3 (3.5.1) | `signature` & `signatureType` (Defs. 2.47, 2.51), `spectralRadius` (Def. 2.61), `theorem_3_27_classification` (Thm. 3.27), `theorem_3_28_interlacing` & `theorem_3_28_strict` (Thm. 3.28) |
-| [`RemarksAndClassical.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean) | Ch. 3 (3.3–3.5) | `remark_3_23_card` (Rem. 3.23), `remark_3_26_det_neg_odd_cycle` (Rem. 3.26), `remark_3_30_A2_root_gt`–`A5_roots_lt` (Rem. 3.30) |
+| [`RemarksAndClassical.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean) | Ch. 3 (3.3–3.5) | `remark_3_23_card` (Rem. 3.23), `remark_3_26_det_neg_odd_cycle` (Rem. 3.26), `remark_3_30_A2_root_gt`–`A5_roots_lt` (polynomial root bounds behind Rem. 3.30) |
 | [`TildeAminusEvenIso.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean) | Ch. 1 (1.6 Rem.) & App. D | `theorem_1_6_tildeAminus_iso_D` ($W(\widetilde{A}_{-n}) \cong W(D_{n+1})$ for all even $n \ge 2$), `appendixD_relators_hold` |
 | [`FiniteReduction.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean) | App. A (Rem. A.3) & Cor. 3.18 | `finite_connected_isDefinite`, `corollary_3_18_mixed_sign_infinite` |
-
-
-<!-- 
-## Mathlib4 Upstreaming {#mathlib4-upstreaming}
-
-The general Coxeter, graph-theory, and reflection-system results from this formalization are being upstreamed to [`leanprover-community/mathlib4`](https://github.com/leanprover-community/mathlib4) in 11 focused PRs (5 standalone PRs ready for review, plus 6 stacked draft PRs):
-
-### Ready for Review (Standalone)
-
-| PR | Branch | Scope |
-| :--- | :--- | :--- |
-| [mathlib4#46496](https://github.com/leanprover-community/mathlib4/pull/46496) | `coxeter-deletion` | Exchange and Deletion properties for `CoxeterSystem` |
-| [mathlib4#46497](https://github.com/leanprover-community/mathlib4/pull/46497) | `reflection-system` | `ReflectionSystem` over symmetric matrices and faithful `toGL` embedding |
-| [mathlib4#46507](https://github.com/leanprover-community/mathlib4/pull/46507) | `bipartite-no-odd-cycle` | Characterize bipartite `SimpleGraph`s by absence of odd cycles |
-| [mathlib4#46508](https://github.com/leanprover-community/mathlib4/pull/46508) | `coxeter-tree-conjugacy` | Conjugacy of Coxeter elements for acyclic Coxeter graphs |
-| [mathlib4#46513](https://github.com/leanprover-community/mathlib4/pull/46513) | `coxeter-spectral-classification` | Spectral classification and interlacing for bipartite Coxeter elements |
-
-### Stacked Draft PRs
-
-| PR | Branch | Scope |
-| :--- | :--- | :--- |
-| [mathlib4#46498](https://github.com/leanprover-community/mathlib4/pull/46498) | `finite-reduction` | Finiteness reduction for connected reflection systems |
-| [mathlib4#46505](https://github.com/leanprover-community/mathlib4/pull/46505) | `howlett` | Howlett's formula ($w = -U^{-1}U^T$) for `ReflectionSystem` |
-| [mathlib4#46506](https://github.com/leanprover-community/mathlib4/pull/46506) | `coxeter-presentation` | Construct `CoxeterSystem` from Deletion and Exchange properties |
-| [mathlib4#46509](https://github.com/leanprover-community/mathlib4/pull/46509) | `coxeter-geometric-rep` | Faithfulness of the geometric representation |
-| [mathlib4#46510](https://github.com/leanprover-community/mathlib4/pull/46510) | `coxeter-bipartite` | Sign-flip conjugation for bipartite reflection systems |
-| [mathlib4#46512](https://github.com/leanprover-community/mathlib4/pull/46512) | `coxeter-parabolic-transfer` | Subdiagram relation transfer for reflection systems |
- -->
+| [`PrincipalSpectra.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean) | Ch. 1 (1.7), 3 (3.5) | `theorem_3_34_spectralRadius` (Thm. 1.7 / 3.34), `question_3_35_spectralRadius` (Q. 3.35), `remark_3_30_oscillation` (Rem. 3.30): eigenvalues and spectral radii of the graphs' own principal elements |
+| [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) | Beyond the dissertation | `CosineCoxeterGraph`, `toCosineGraph`, `rank3_det_eq_zero_iff`, `rank3_mixed_signature` (rank-3 signature with real edge cosines) |

@@ -1,5 +1,11 @@
 # Independent verification of release v0.0.1
 
+> **Superseded.** This is the original 2026-11-28 record, kept as it was written. The
+> "NO VERDICT" and "BLOCKED" results below were resolved later: the comparator challenge
+> now exists (`lean/Challenge.lean`) and all six kernels accept it. For the current
+> status and how to reproduce every check, see [`review-v0.0.1.md`](review-v0.0.1.md)
+> and the README's "Verification status" section.
+
 **Release:** `v0.0.1` ("Pre-Release for External Verification"), tag `v0.0.1`,
 commit `99c5ef7aaa33b92b01534b307859b4867468cc47`
 ("Add Python TF-IDF statement clustering script and tests", 2026-11-28).

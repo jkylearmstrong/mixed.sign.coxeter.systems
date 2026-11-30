@@ -335,7 +335,7 @@ double quotes) avoids the `$`/`\v` escaping that corrupted it.
 
 ### 7.2 Making the verification claim precise
 
-The strongest accurate claim (as of v0.0.2) is: "all 113 dissertation
+The strongest accurate claim (as of v0.0.2) is: "all 113 challenge
 theorems in `lean/Challenge.lean` are certified by `lake comparator --paranoid`
 with all six bundled kernels (Lean, leanchecker-paranoid, lean4lean, nanoda, con-leche,
 con-ron), and the full closure is accepted by five of them (nanoda needs a 64 GB machine
