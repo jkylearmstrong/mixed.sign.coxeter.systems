@@ -13,12 +13,12 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import sympy as sp
-import yaml
 from shiny import App, reactive, render, ui
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mixed_sign_coxeter import (  # noqa: E402
     A_n_sign_table,
@@ -27,20 +27,18 @@ from mixed_sign_coxeter import (  # noqa: E402
     table_a1,
     table_a2,
 )
+from explorer_helpers import (  # noqa: E402
+    parse_edges_param,
+    parse_weight_str,
+    principal_spectrum,
+    registry_entries_for_preset,
+)
 from mixed_sign_coxeter.isomorphisms import (  # noqa: E402
     verify_a_tilde_minus_isomorphism,
 )
 
-THEOREMS_PATH = ROOT / "data" / "theorems.yml"
 GARNET = "#782F40"
 LEAN_BLUE = "#1E6BD6"
-
-
-def load_theorems() -> list[dict[str, Any]]:
-    if not THEOREMS_PATH.exists():
-        return []
-    data = yaml.safe_load(THEOREMS_PATH.read_text(encoding="utf-8")) or {}
-    return list(data.get("theorems", []))
 
 
 PRESETS: dict[str, tuple[str, MixedSignCoxeterGraph]] = {
@@ -84,43 +82,6 @@ def default_positions(n: int, edges: list[tuple[int, int, Any]]) -> dict[int, tu
         G.add_edge(u, v)
     pos = nx.spring_layout(G, seed=42)
     return {int(k): (float(v[0]), float(v[1])) for k, v in pos.items()}
-
-
-def parse_weight_str(raw: str) -> Any:
-    s = raw.strip().lower()
-    if s in ("oo", "inf", "∞"):
-        return sp.oo
-    try:
-        r = sp.Rational(s)
-        if r >= 2:
-            return int(r) if r.is_Integer else r
-    except (TypeError, ValueError):
-        pass
-    try:
-        f = float(s)
-        if f >= 2.0:
-            return sp.Float(f)
-    except ValueError:
-        pass
-    return 3
-
-
-def parse_edges_param(raw: str, n: int) -> list[tuple[int, int, Any]]:
-    edges: list[tuple[int, int, Any]] = []
-    for item in raw.split(","):
-        item = item.strip()
-        if not item:
-            continue
-        if ":" in item:
-            pair_s, w_s = item.split(":", 1)
-            w = parse_weight_str(w_s)
-        else:
-            pair_s, w = item, 3
-        u_s, v_s = pair_s.split("-", 1)
-        u, v = int(u_s), int(v_s)
-        if 0 <= u < n and 0 <= v < n and u != v:
-            edges.append((min(u, v), max(u, v), w))
-    return edges
 
 
 app_ui = ui.page_navbar(
@@ -234,6 +195,9 @@ def server(input, output, session):
     pos_rv = reactive.value(default_positions(init_g.n, init_edges))
     edge_start_rv = reactive.value(None)
     url_loaded_rv = reactive.value(False)
+    # Set when a share link supplied the graph, so the preset selector's first event
+    # (fired at start-up) does not replace it with the default preset.
+    skip_initial_preset_rv = reactive.value(False)
 
     @reactive.effect
     def _load_from_url_once():
@@ -245,16 +209,24 @@ def server(input, output, session):
             s_raw = qs["signs"][0]
             s_list = [1 if ch == "+" else -1 for ch in s_raw if ch in ("+", "-")]
             if s_list:
-                e_list = parse_edges_param(qs.get("edges", [""])[0], len(s_list))
+                e_list, problems = parse_edges_param(qs.get("edges", [""])[0], len(s_list))
+                if problems:
+                    ui.notification_show("Skipped in the link: " + "; ".join(problems), type="warning")
                 signs_rv.set(s_list)
                 edges_rv.set(e_list)
                 pos_rv.set(default_positions(len(s_list), e_list))
                 edge_start_rv.set(None)
+                skip_initial_preset_rv.set(True)
 
     @reactive.effect
     @reactive.event(input.preset)
     def _on_preset():
         key = input.preset()
+        with reactive.isolate():
+            skip = skip_initial_preset_rv()
+        if skip:
+            skip_initial_preset_rv.set(False)
+            return
         if key in PRESETS:
             g = PRESETS[key][1]
             e_list = [(u, v, w) for (u, v), w in sorted(g.edges.items())]
@@ -352,7 +324,12 @@ def server(input, output, session):
                 if existing:
                     e_list = [item for item in e_list if (item[0], item[1]) != (u, v)]
                 else:
-                    w = parse_weight_str(input.edge_weight())
+                    try:
+                        w = parse_weight_str(input.edge_weight())
+                    except ValueError as exc:
+                        ui.notification_show(str(exc), type="error")
+                        edge_start_rv.set(None)
+                        return
                     e_list.append((u, v, w))
                 edges_rv.set(e_list)
                 edge_start_rv.set(None)
@@ -451,8 +428,7 @@ def server(input, output, session):
     def spectrum_plot():
         g = current_graph()
         order, _ = active_order()
-        w = g.principal_element(order)
-        eigs = np.linalg.eigvals(np.array(w.tolist(), dtype=float))
+        eigs = np.array(principal_spectrum(g, order), dtype=complex)
         fig, ax = plt.subplots(figsize=(5.5, 3.8))
         theta = np.linspace(0, 2 * np.pi, 256)
         ax.plot(np.cos(theta), np.sin(theta), "--", color="#94a3b8", lw=1.2, label="|λ| = 1")
@@ -530,6 +506,11 @@ def server(input, output, session):
                 f"<li>✅ <strong>Theorem 1.6 Remark</strong>: "
                 f"<code>W(~A_-{n_val}) ≅ W(D_{n_val + 1})</code> (order {cert.order_W_D}).</li>"
             )
+        for entry in registry_entries_for_preset(input.preset()):
+            hints.append(
+                f"<li>📘 <strong>{entry['dissertation_ref']}</strong>: {entry['title']} "
+                f"(Lean <a href='{entry['lean_url']}' target='_blank'><code>{entry['lean_symbol']}</code></a>)</li>"
+            )
         return ui.HTML(f"<h6 class='mb-1'>Applicable Results</h6><ul class='mb-0 ps-3 small'>{''.join(hints)}</ul>")
 
     @render.ui
@@ -555,7 +536,7 @@ def server(input, output, session):
         w_np = np.array(w.tolist(), dtype=float)
         u_np = np.array(U.tolist(), dtype=float)
         howlett_ok = bool(np.allclose(w_np, -(np.linalg.inv(u_np) @ u_np.T), atol=1e-9))
-        eigs = sorted(np.linalg.eigvals(w_np), key=lambda z: -abs(z))
+        eigs = sorted(principal_spectrum(g, order), key=lambda z: -abs(z))
         eig_lines = "\n".join(f"  {z.real:+.6f} {z.imag:+.6f}j  (|λ| = {abs(z):.6f})" for z in eigs)
         return (
             f"Active order: {list(order)}\n"
