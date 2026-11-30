@@ -10,7 +10,7 @@ theorems:
     lean_symbol: "howlett_principalElement_eq_neg_inv_mul_transpose"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean#L223"
     python_ref: "ReflectionSystem.principal_element / howlett_U"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L235"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L240"
     status: "Verified (Lean 4)"
     preset: "example_3_33"
 
@@ -21,7 +21,7 @@ theorems:
     lean_symbol: "bipartite_conjugation_theorem"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Bipartite.lean#L69"
     python_ref: "ReflectionSystem.bipartite_conjugator"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L190"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L195"
     status: "Verified (Lean 4)"
     preset: "a_n_alt_4"
 
@@ -197,6 +197,6 @@ theorems:
     lean_symbol: "k_component_mulEquiv / k_component_nonempty_mulEquiv"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ComponentsAndTrees.lean#L384"
     python_ref: "ReflectionSystem.signature / spectral_radius"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L272"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/reflection_system.py#L277"
     status: "Verified (Lean 4)"
     preset: "a3_ppm"

@@ -66,3 +66,13 @@ def test_remark_a3_orders_match_exact_enumeration(rank, max_order):
         g = G(list(f.signs), [(a, b, m) for (a, b), m in f.weights])
         elements, complete = enumerate_group(g, max_elements=f.order + 1)
         assert complete and len(elements) == f.order, f
+
+
+def test_has_integer_generators_separates_the_two_none_cases():
+    from mixed_sign_coxeter import fast_integer_group_order, has_integer_generators
+
+    b3 = G.B_n(3)  # an m = 4 edge: sqrt(2) entries
+    assert not has_integer_generators(b3) and fast_integer_group_order(b3) is None
+    a_tilde = G.A_tilde(2)  # integer generators, infinite group
+    assert has_integer_generators(a_tilde) and fast_integer_group_order(a_tilde, 1000) is None
+    assert fast_integer_group_order(G.A_n(3)) == 24

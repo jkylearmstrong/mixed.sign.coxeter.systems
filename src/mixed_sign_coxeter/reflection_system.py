@@ -27,7 +27,12 @@ class Signature:
         return (self.positive, self.negative, self.zero)
 
     def classify(self) -> str:
-        """Classify an irreducible reflection system by signature (Def. 2.51)."""
+        """Type name of a signature (Def. 2.51).
+
+        The names are meant for irreducible systems; this method only looks at the
+        three numbers and does not check irreducibility (``ReflectionSystem.classify``
+        does). B and -B get the same name.
+        """
         n = self.positive + self.negative + self.zero
         p, q, l = self.positive, self.negative, self.zero
         if (p, q, l) in ((n, 0, 0), (0, n, 0)):

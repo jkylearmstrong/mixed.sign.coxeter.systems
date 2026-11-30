@@ -291,6 +291,12 @@ def simply_laced_negative_finite(n: int) -> list[tuple[tuple[tuple[int, int], ..
     preserves the lattice Z^n. If -B is positive definite W is finite (a discrete
     subgroup of a compact group); otherwise it is infinite by the reduction. The
     type is read off from the number of roots. Returns (edges, type, bipartite).
+
+    Only m in {2, 3} is searched. Graphs with an edge of weight 4, 5 or 6 are not
+    covered at these ranks. The bipartite ones among them reduce to Table A.1 by
+    Theorem 1.4, so the finite ones are the Table A.2 entries (B_5, B_6, ...); whether a
+    non-bipartite, non-simply-laced all-negative graph of rank 5 or 6 can be finite is
+    not decided here.
     """
     out = []
     for e in _simple_graphs(n):
