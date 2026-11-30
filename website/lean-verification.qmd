@@ -157,7 +157,7 @@ flowchart TB
   RankTwo["RankTwo.lean<br/>Prop 3.12; Lem 3.14, 3.17; Ex 3.13 (+2 more)"]
   RankTwoRoots["RankTwoRoots.lean<br/>Prop 3.11"]
   FiniteReduction["FiniteReduction.lean<br/>Cor 3.18; Rem 2.11; Def 2.44"]
-  CosineGraph["CosineGraph.lean<br/>cosine edges c ∈ [0, 1]; rank-3 signature"]
+  CosineGraph["CosineGraph.lean<br/>cosine edges c ∈ [−1, 1]; rank-3 signature"]
   ext_Bipartite -.-> MixedSign
   MixedSign --> RankTwo
   ext_ReflectionSystem -.-> RankTwoRoots

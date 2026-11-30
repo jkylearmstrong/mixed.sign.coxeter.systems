@@ -1,10 +1,11 @@
 """Cosine-weighted (angle) mixed-sign Coxeter graphs.
 
 The bilinear form of a mixed-sign Coxeter graph only sees each edge label m through
-cos(pi / m). ``CosineCoxeterGraph`` takes the edge cosines c in [0, 1] directly
-(equivalently angles theta in [0, pi/2], c = cos theta), matching
+cos(pi / m). ``CosineCoxeterGraph`` takes the edge cosines c in [-1, 1] directly
+(equivalently angles theta in [0, pi], c = cos theta), matching
 ``lean/MixedSignCoxeter/CosineGraph.lean``. A classical label m is the case
-c = cos(pi / m); c = 0 is "no edge" (m = 2) and c = 1 is m = oo.
+c = cos(pi / m) in [0, 1]; c = 0 is "no edge" (m = 2) and c = 1 is m = oo. Negative
+cosines give positive off-diagonal entries B[i, j] = -2c.
 
 A positive-definite form here does not mean a finite group: the group is finite only
 when the angles come from an actual finite Coxeter group (see issue #46). The
@@ -27,7 +28,7 @@ def _as_expr(value: object) -> sp.Expr:
 
 
 class CosineCoxeterGraph(ReflectionSystem):
-    """Signs plus symmetric edge cosines in [0, 1] (Lean: ``CosineCoxeterGraph``).
+    """Signs plus symmetric edge cosines in [-1, 1] (Lean: ``CosineCoxeterGraph``).
 
     B[i, i] = 2 * sign(i) and B[i, j] = -2 * c(i, j).
     """
@@ -47,8 +48,8 @@ class CosineCoxeterGraph(ReflectionSystem):
             val = _as_expr(c)
             if key in cos_map and sp.simplify(cos_map[key] - val) != 0:
                 raise ValueError(f"Edge {key} given two different cosines.")
-            if not (val.is_real and bool(val >= 0) and bool(val <= 1)):
-                raise ValueError(f"Edge cosine must lie in [0, 1], got {c!r} on {key}.")
+            if not (val.is_real and bool(val >= -1) and bool(val <= 1)):
+                raise ValueError(f"Edge cosine must lie in [-1, 1], got {c!r} on {key}.")
             if val != 0:
                 cos_map[key] = val
         self._cosines = cos_map
@@ -63,12 +64,12 @@ class CosineCoxeterGraph(ReflectionSystem):
     def from_angles(
         cls, signs: Sequence[SignLike], angles: Mapping[tuple[int, int], object]
     ) -> CosineCoxeterGraph:
-        """Build from edge angles theta in [0, pi/2] (c = cos theta)."""
+        """Build from edge angles theta in [0, pi] (c = cos theta)."""
         cos_map = {}
         for edge, theta in angles.items():
             t = _as_expr(theta)
-            if not (bool(t >= 0) and bool(t <= sp.pi / 2)):
-                raise ValueError(f"Edge angle must lie in [0, pi/2], got {theta!r} on {edge}.")
+            if not (bool(t >= 0) and bool(t <= sp.pi)):
+                raise ValueError(f"Edge angle must lie in [0, pi], got {theta!r} on {edge}.")
             cos_map[edge] = sp.cos(t)
         return cls(signs, cos_map)
 
@@ -104,19 +105,18 @@ def rank3_det(g: CosineCoxeterGraph) -> sp.Expr:
 def rank3_is_degenerate(g: CosineCoxeterGraph) -> bool:
     """Lean ``rank3_det_eq_zero_iff``, for mixed signs.
 
-    det B = 0 iff the edge joining the two equal-sign nodes i, j has cosine 1,
-    c(i, k) = c(j, k), and those cosines vanish when i, j are the plus nodes.
+    det B = 0 iff the edge joining the two equal-sign nodes i, j has cosine +-1 and
+    c(j, k) = -delta * c(i, j) * c(i, k), where delta = +-1 is the sign of i and j.
     """
     if g.n != 3 or not g.is_mixed():
         raise ValueError("rank3_is_degenerate needs a rank-3 mixed-sign graph.")
     for i, j, k in permutations(range(3)):
         s = g.signs
         if s[i] == s[j] != s[k]:
-            same = sp.simplify(g.cosine(i, k) - g.cosine(j, k)) == 0
-            ok = sp.simplify(g.cosine(i, j) - 1) == 0 and same
-            if s[i] == 1:
-                ok = ok and sp.simplify(g.cosine(i, k)) == 0
-            return bool(ok)
+            cij = g.cosine(i, j)
+            unit = sp.simplify(cij**2 - 1) == 0
+            rel = sp.simplify(g.cosine(j, k) + s[i] * cij * g.cosine(i, k)) == 0
+            return bool(unit and rel)
     raise AssertionError("unreachable: a mixed rank-3 sign pattern has an equal-sign pair")
 
 
