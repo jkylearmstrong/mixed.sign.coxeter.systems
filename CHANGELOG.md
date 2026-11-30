@@ -4,6 +4,12 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
+## Unreleased
+
+- "Rank 3 with Real Cosines": a 3D figure of the det B = 0 set for the triangle (drawn from
+  the exact formulas at build time) and the rank-4 classical paths A₄, B₄, F₄, H₄ and C̃₃
+  with exact determinants and signatures.
+
 ## v0.0.5 (2026-11-30)
 
 - Lean (`CosineGraph`): the all-plus rank-3 path with real edge cosines is positive
