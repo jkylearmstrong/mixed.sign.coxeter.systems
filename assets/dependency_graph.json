@@ -26692,10 +26692,10 @@
    "kind": "theorem",
    "label": "oddCycleSinglePlus_eigenvalue_mem",
    "layer": "lean",
-   "line": 869,
+   "line": 871,
    "module": "OddCycleSingleDefect",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L869"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L871"
   },
   {
    "axioms": [
@@ -26709,10 +26709,10 @@
    "kind": "theorem",
    "label": "oddCycleSinglePlus_minimal_poly",
    "layer": "lean",
-   "line": 819,
+   "line": 821,
    "module": "OddCycleSingleDefect",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L819"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L821"
   },
   {
    "axioms": [
@@ -26726,10 +26726,10 @@
    "kind": "theorem",
    "label": "oddCycleSinglePlus_ne_neg_one_poly",
    "layer": "lean",
-   "line": 858,
+   "line": 860,
    "module": "OddCycleSingleDefect",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L858"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L860"
   },
   {
    "axioms": [
@@ -36373,7 +36373,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "Single-Defect Odd Cycle Annihilating Polynomial & Spectral Radius",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L824"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L826"
   },
   {
    "id": "reg:open_questions_alternating_square",

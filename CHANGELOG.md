@@ -4,12 +4,6 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
-## Unreleased
-
-- "Rank 3 with Real Cosines": a 3D figure of the det B = 0 set for the triangle (drawn from
-  the exact formulas at build time) and the rank-4 classical paths A₄, B₄, F₄, H₄ and C̃₃
-  with exact determinants and signatures.
-
 ## v0.0.6 (unreleased)
 
 - Lean (new module `SignBlocks`, 29 modules, no `sorry`): **sign-block rigidity**. For any
@@ -29,7 +23,14 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - Python: new module `sign_blocks` (`path_graph`, `cycle_graph`, `sign_runs`,
   `is_same_sign_dominant`, `sign_block_signature`, `path_is_rigid`, `cycle_is_rigid`,
   `path_negative_range`, `path_pivots`, `node_addition`, `edge_addition`).
-- New portal pages "Rank 4 by Induction" and "Cycles by Insertion".
+- New portal pages "Rank 4 by Induction", "Cycles by Insertion" and "Adding One Node".
+- "Rank 3 with Real Cosines": a 3D figure of the det B = 0 set for the triangle (drawn from
+  the exact formulas at build time) and the rank-4 classical paths A₄, B₄, F₄, H₄ and C̃₃
+  with exact determinants and signatures.
+- "Rank 2 by Hand": new section "What if m is not a whole number?" (rational m = p/q gives the
+  dihedral group of order 2p, irrational m a dense infinite group; signature and spectral
+  radius cannot tell them apart), with a table and a unit-circle figure computed at build time.
+- Lean: `OddCycleSingleDefect.lean` no longer relies on `ring` falling back to `ring_nf`.
 - New registry entry `sign_block_rigidity` (20 entries). The comparator challenge grows
   from 132 to 152 theorems (none removed).
 

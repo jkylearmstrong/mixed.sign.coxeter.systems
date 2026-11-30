@@ -118,7 +118,7 @@ theorems:
     title: "Single-Defect Odd Cycle Annihilating Polynomial & Spectral Radius"
     statement: "For every m >= 1, the principal element w of C_{2m+1}(+,-,...,-) satisfies (w + I)^2 (w^(2m) - I) = 0 with (w + I)(w^(2m) - I) != 0, so every real eigenvalue is +-1."
     lean_symbol: "oddCycleSinglePlus_minimal_poly"
-    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L824"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean#L826"
     python_ref: "principal_search.cycle_radius_by_circulation"
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
     status: "Verified (Lean 4 + Python)"
