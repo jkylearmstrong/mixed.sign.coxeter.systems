@@ -1,0 +1,90 @@
+---
+title: "The Mixed-Sign Cycle"
+subtitle: "Rigidity, with lines instead of points"
+---
+
+The [I₃ family](i3-disk.qmd) and its [extensions](i3-further.qmd) showed that on a
+path, a single minus sign makes the signature rigid: the sign pattern fixes it
+and the cosines do not matter. The natural next guess was that a cycle would
+restore genuine regions — the $2 c_1 c_2 c_3$ term that makes the all-plus
+triangle interesting should, with mixed signs, move the determinant across zero.
+It does not. What the cycle adds is dimension to the degenerate locus, not
+regions.
+
+## The set-up
+
+The 3-cycle with signs $\delta_0, \delta_1, \delta_2$ on the diagonal and cosines
+$c_1, c_2, c_3$ on the edges ($c_1$ on edge $(0,1)$, $c_2$ on $(1,2)$,
+$c_3$ on $(2,0)$):
+
+$$
+B = \begin{pmatrix} 2 \delta_0 & -2 c_1 & -2 c_3 \\ -2 c_1 & 2 \delta_1 & -2 c_2 \\ -2 c_3 & -2 c_2 & 2 \delta_2 \end{pmatrix}.
+$$
+
+## The determinant
+
+$$
+\det B = 8\,(\delta_0 \delta_1 \delta_2 - \delta_0 c_2^2 - \delta_1 c_3^2 - \delta_2 c_1^2 - 2 c_1 c_2 c_3).
+$$
+
+Verified against direct determinants on 1000 random points over all sign
+patterns: 0 mismatches. The $-2 c_1 c_2 c_3$ term is the only one that does not
+carry a sign — it is the term that makes the cycle different from the path. (For
+all-plus it gives the classical rule: finite iff
+$c_1^2 + c_2^2 + c_3^2 + 2 c_1 c_2 c_3 < 1$, i.e. $1/m_1 + 1/m_2 + 1/m_3 > 1$.)
+
+## The correction to the guess
+
+The guess going in was that the cycle term would make the mixed-sign maps develop
+genuine regions again, as the all-plus case does. It does not. The determinant
+factors as a sum of squares in both mixed cases:
+
+- 1 minus, e.g. $(+, +, -)$:
+  $\det/8 = -(1 - c_1^2)(1 + c_3^2) - (c_2 + c_1 c_3)^2 \le 0$
+- 2 minuses, e.g. $(+, -, -)$:
+  $\det/8 = (1 - c_2^2)(1 + c_3^2) + (c_1 - c_2 c_3)^2 \ge 0$
+
+So the determinant never changes sign, and the signature is constant over the
+whole cube ($31^3$ grid, 0 exceptions beyond the $\det = 0$ locus):
+
+| pattern | signature everywhere | $\det = 0$ locus |
+|:---:|:---|:---|
+| $(+, +, +)$ | $(3, 0, 0)$ inside, $(2, 1, 0)$ outside | the closed surface $\sum c^2 + 2 c_1 c_2 c_3 = 1$ |
+| $(+, +, -)$ | $(2, 1, 0)$ | two line segments in the faces $c_1 = \pm 1$ |
+| $(+, -, -)$ | $(1, 2, 0)$ | two line segments in the faces $c_2 = \pm 1$ |
+
+The reason is the pivots again: for a cycle the signature is still decided by the
+leading principal minors, and a minus on the diagonal forces its pivot negative
+whatever the cosines are. The cycle term can only move the determinant within its
+sign, never across it.
+
+## What does change: the degenerate locus grows
+
+On the path, the degenerate ($\det = 0$) locus was isolated points (e.g.
+$(c_1, c_2) = (\pm 1, 0)$ for $(+, +, -)$). On the cycle it is 1-dimensional:
+
+- $(+, +, -)$: $\det = 0$ exactly on $\{c_1 = 1, c_2 = -c_3\}$ and
+  $\{c_1 = -1, c_2 = c_3\}$ — two line segments across the faces of the cube.
+  On them the signature drops to $(1, 1, 1)$.
+- $(+, -, -)$: $\det = 0$ exactly on $\{c_2 = 1, c_1 = c_3\}$ and
+  $\{c_2 = -1, c_1 = -c_3\}$, signature $(1, 1, 1)$ there.
+
+So the new phenomenon is not regions but lines: the affine subcases of a
+mixed-sign cycle form a 1-parameter family, not isolated points.
+
+![](assets/i3-cycle-det0.png){fig-align="center" fig-alt="The det = 0 locus in the (c1, c2, c3) cube, for the three sign patterns. Left (+,+,+): a closed surface. Middle (+,+,-) and right (+,-,-): two line segments across opposite faces of the cube."}
+
+## A detail in the all-plus case
+
+The boundary surface $\sum c^2 + 2 c_1 c_2 c_3 = 1$ is singular at 4 points — the
+ones with $c_1 c_2 c_3 = -1$, i.e. $(1, 1, -1)$, $(1, -1, 1)$, $(-1, 1, 1)$,
+$(-1, -1, -1)$ — where $B$ has rank 1 (signature $(1, 0, 2)$). The surface pinches
+to a point there, the way a Steiner surface does.
+
+## Bottom line
+
+Mixed sign means rigid, on a path and on a cycle alike: the sign pattern fixes
+the signature and the cosines do not matter. What the cycle adds is dimension to
+the degenerate locus (lines, not points) and, in the all-plus case, the classical
+triangle classification. The only case with genuine finite/affine/indefinite
+regions is all-plus.
