@@ -40,3 +40,11 @@ def test_site_sources_do_not_link_outside_the_project():
         text = re.sub(r"(?s)```\{python\}.*?```", "", text)  # code may read ../src etc.
         text = text.replace("output-dir: ../docs", "")
         assert "../" not in text, f"{path.name} links outside website/"
+
+
+def test_checks_pages_in_subfolders(tmp_path: Path):
+    site = tmp_path / "docs"
+    (site / "sub").mkdir(parents=True)
+    (site / "index.html").write_text('<a href="sub/page.html">p</a>', encoding="utf-8")
+    (site / "sub" / "page.html").write_text('<a href="gone.html">g</a>', encoding="utf-8")
+    assert links.broken_links(site) == ["sub/page.html: gone.html does not exist"]

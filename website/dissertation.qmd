@@ -10,7 +10,7 @@ jupyter: python3
 
 ## Headline Audit Summary
 
-Every numbered theorem, proposition, lemma, corollary, definition, example, and remark in **Chapters 1–3** (where the dissertation ends; there is no Chapter 4+, and **Appendix C** contains no mathematical theorems or proofs) has a `sorry`-free Lean 4 verification (`lake build` in Lean `v4.35.0`). Appendices A (connected finite reduction), B, and D (16-relator check), plus both the even-$n$ and odd-$n$ cases of Theorem 1.6, are also verified in Lean 4 and Python (`pytest`).
+Of the 107 numbered statements in **Chapters 1–3** (where the dissertation ends; there is no Chapter 4+, and **Appendix C** contains no mathematical theorems or proofs), 102 have a `sorry`-free Lean 4 counterpart (`lake build` in Lean `v4.35.0`). Every theorem, lemma and corollary is verified, three of them in a corrected form (see the errata in the [statement index](#complete-statement-index)); every proposition is verified or, for the two that define something, formalized; the definitions, examples and 18 of the remarks are formalized or verified; and the two open questions (2.59, 3.35) are answered by counterexamples. The other 5 (Remarks 2.19, 2.26, 2.42, 2.57 and 3.3) are prose or notation and are marked so in the table. Appendices A (connected finite reduction), B, and D (16-relator check), plus both the even-$n$ and odd-$n$ cases of Theorem 1.6, are also verified in Lean 4 and Python (`pytest`).
 
 ## Dissertation ↔ Lean 4 ↔ Python Audit Table
 

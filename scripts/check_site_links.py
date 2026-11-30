@@ -23,7 +23,8 @@ EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.I)
 def broken_links(site: Path) -> list[str]:
     site = site.resolve()
     problems = []
-    for page in sorted(site.glob("*.html")):
+    for page in sorted(site.rglob("*.html")):
+        name = page.relative_to(site).as_posix()
         html = page.read_text(encoding="utf-8", errors="replace")
         for ref in sorted(set(ATTR.findall(html))):
             if EXTERNAL.match(ref) or "{" in ref:
@@ -33,9 +34,9 @@ def broken_links(site: Path) -> list[str]:
                 continue
             target = (page.parent / path).resolve()
             if site not in target.parents and target != site:
-                problems.append(f"{page.name}: {ref} points outside the published site")
+                problems.append(f"{name}: {ref} points outside the published site")
             elif not target.exists():
-                problems.append(f"{page.name}: {ref} does not exist")
+                problems.append(f"{name}: {ref} does not exist")
     return problems
 
 
@@ -44,7 +45,7 @@ def main(argv: list[str]) -> int:
     problems = broken_links(site)
     for problem in problems:
         print(problem, file=sys.stderr)
-    print(f"checked {len(list(site.glob('*.html')))} pages: {len(problems)} broken links")
+    print(f"checked {len(list(site.rglob('*.html')))} pages: {len(problems)} broken links")
     return 1 if problems else 0
 
 

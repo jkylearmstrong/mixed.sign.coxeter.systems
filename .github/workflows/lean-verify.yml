@@ -53,11 +53,36 @@ jobs:
         run: |
           # Without the cap, nanoda exhausts the runner's 16 GB and the runner itself dies
           # (exit 143), so the checkers after it never run.
+          # The log is kept (artifact + job summary) so each kernel's verdict is on record,
+          # since a green job here says nothing about the individual kernels.
+          set -o pipefail
           sudo systemd-run --scope --quiet -p MemoryMax=12G -p MemorySwapMax=0 -- \
             sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" TMPDIR=/mnt/lake-tmp \
-            lake check --paranoid
-      - name: lake comparator --paranoid (117 dissertation theorems, all six kernels)
+            lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/check-paranoid.log"
+      - name: lake comparator --paranoid (117 challenge theorems, all six kernels)
         if: matrix.step == 'comparator'
         env:
           TMPDIR: /mnt/lake-tmp
-        run: lake comparator --paranoid
+        run: |
+          set -o pipefail
+          lake comparator --paranoid 2>&1 | tee "$RUNNER_TEMP/comparator-paranoid.log"
+      - name: Per-kernel record (job summary)
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          for f in check-paranoid.log comparator-paranoid.log; do
+            [ -f "$f" ] || continue
+            {
+              echo "### $f (exit status of the step is shown above; last 60 lines)"
+              echo '```'
+              tail -n 60 "$f"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Upload kernel logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-logs-${{ matrix.step }}
+          path: ${{ runner.temp }}/*-paranoid.log
+          if-no-files-found: ignore
