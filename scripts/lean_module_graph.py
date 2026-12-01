@@ -70,6 +70,7 @@ FALLBACK_LABELS: dict[str, str] = {
     "BipartiteDuality": "bipartite sign-flip duality",
     "TwoDefectCycle": "Cₙ(+,+,−,…,−): ρ(w) &gt; 1",
     "CosineGraph": "cosine edges c ∈ [−1, 1]; rank-3 signature",
+    "SignBlocks": "sign-block rigidity; rank-4 paths, cycles",
 }
 
 # Overview-graph options, persisted in the generated block so that ``--check``
@@ -85,7 +86,7 @@ VIEWS: list[tuple[str, list[str]]] = [
     ("1. Reflection Systems & Graph Structure (Ch. 2)",
      ["ReflectionSystem", "Conjugacy", "ComponentsAndTrees", "Bipartite", "TreeConjugacy", "OddCycles"]),
     ("2. Mixed-Sign Systems, Rank Two & Finiteness (Ch. 3.1–3.2)",
-     ["MixedSign", "RankTwo", "RankTwoRoots", "FiniteReduction", "CosineGraph"]),
+     ["MixedSign", "RankTwo", "RankTwoRoots", "FiniteReduction", "CosineGraph", "SignBlocks"]),
     ("3. Howlett Matrix & Cycle Families",
      ["Howlett",
       "OddCycleSingleDefect", "EvenCycleSingleDefect", "BipartiteDuality", "TwoDefectCycle"]),

@@ -1,0 +1,339 @@
+---
+title: "Rank 4 by Induction"
+subtitle: "Add one node at a time: one pivot decides the signature, and one theorem says when the signs alone fix it"
+jupyter: python3
+---
+
+[Rank 3 with Real Cosines](rank-three-cosines.qmd) classified the three-node path and
+triangle by computing determinants. This page does rank 4 by induction instead. Adding a
+node to the end of a path adds one step to the leading-minor recursion, and that step
+decides whether the signature can change. The six rank-4 sign patterns fall out of it,
+and so does a general rule for paths of any length. Every rigid case is an instance of one
+Lean theorem, *sign-block rigidity*, proved in
+[`SignBlocks.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean).
+As on the rank-3 page, "positive definite" is about the form $B$, not about a finite group.
+
+```{python}
+#| echo: false
+import itertools
+import re
+from pathlib import Path
+
+import numpy as np
+import sympy as sp
+from IPython.display import Markdown
+
+from mixed_sign_coxeter import (
+    CosineCoxeterGraph,
+    edge_addition,
+    node_addition,
+    path_graph,
+    path_negative_range,
+    path_pivots,
+    sign_runs,
+)
+
+LEAN = Path("../lean/MixedSignCoxeter/SignBlocks.lean").read_text(encoding="utf-8").splitlines()
+URL = ("https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/"
+       "lean/MixedSignCoxeter/SignBlocks.lean")
+
+
+def lean(name):
+    """Markdown link to a declaration in SignBlocks.lean, with its line number."""
+    pat = re.compile(rf"^(theorem|lemma|noncomputable def|def) {re.escape(name)}\b")
+    line = next(i + 1 for i, s in enumerate(LEAN) if pat.match(s))
+    return f"[`{name}`]({URL}#L{line})"
+
+
+def sig(signs, cs):
+    return path_graph(signs, cs).signature().as_tuple()
+
+
+def pm(signs):
+    return "(" + ", ".join("+" if s == 1 else "−" for s in signs) + ")"
+
+
+R = sp.Rational
+```
+
+## The one step
+
+Let $B_n$ be the path matrix with signs $\delta_0, \dots, \delta_{n-1}$ and cosines
+$c_1, \dots, c_{n-1}$ (with $c_k$ on the edge $k-1 \to k$). Write $d_k$ for the leading
+$k \times k$ minor divided by $2^k$, so $d_0 = 1$, $d_1 = \delta_0$ and
+$$
+d_k = \delta_{k-1}\, d_{k-1} - c_{k-1}^2\, d_{k-2}.
+$$
+When no leading minor vanishes, Sylvester's law of inertia says the number of negative
+eigenvalues is the number of negative pivots $p_k = d_k / d_{k-1}$, and dividing the
+recursion by $d_{k-1}$ gives the whole induction in one line:
+$$
+p_k = \delta_{k-1} - \frac{c_{k-1}^2}{p_{k-1}}.
+$$
+The new node adds a negative eigenvalue exactly when its pivot is negative, and that
+depends only on the new sign and the previous pivot:
+
+| new sign | previous pivot | new pivot | effect |
+|---|---|---|---|
+| $+$ | negative | $1 + c^2/\lvert p\rvert \ge 1$ | locked: no new negative eigenvalue |
+| $-$ | positive | $-1 - c^2/p \le -1$ | locked: one new negative eigenvalue |
+| $+$ | positive | $1 - c^2/p$ | free: negative exactly when $c^2 > p$ |
+| $-$ | negative | $-1 + c^2/\lvert p\rvert$ | free: negative exactly when $c^2 < \lvert p\rvert$ |
+
+Since $c^2 \le 1$, a free move whose previous pivot has $\lvert p\rvert \ge 1$ is forced
+too (the **magnitude lemma**). A locked move always produces a pivot of size at least $1$,
+so after a sign change the next move of the same sign is forced, and only the *third*
+node of a run of equal signs can be genuinely free. That is the whole story for paths.
+
+## Rank 4: all six patterns
+
+Up to reversal and the global sign flip there are six rank-4 path patterns. Lean proves
+the determinant for any signs, [`path4_det`]: with cosines $a, b, c$,
+$$
+\det B = 16\,\bigl(\delta_0\delta_1\delta_2\delta_3 - \delta_2\delta_3 a^2
+  - \delta_0\delta_3 b^2 - \delta_0\delta_1 c^2 + a^2c^2\bigr),
+$$
+and then each pattern separately:
+
+```{python}
+#| echo: false
+a, b, c = sp.symbols("a b c")
+rows = [
+    ((1, 1, 1, 1), "$(1-a^2)(1-c^2) - b^2$",
+     "$(4,0,0)$ if $\\det B > 0$, $(3,1,0)$ if $\\det B < 0$",
+     "surface $b^2 = (1-a^2)(1-c^2)$: $(3,0,1)$; the 4 points $(\\pm1, 0, \\pm1)$: $(2,0,2)$",
+     ["path4_pppp_signature_of_det_pos", "path4_pppp_signature_of_det_neg"]),
+    ((1, 1, 1, -1), "$b^2 - (1-a^2)(1+c^2)$",
+     "$(3,1,0)$ if $\\det B < 0$, $(2,2,0)$ if $\\det B > 0$",
+     "surface $b^2 = (1-a^2)(1+c^2)$: $(2,1,1)$",
+     ["path4_pppm_signature_of_det_neg", "path4_pppm_signature_of_det_pos"]),
+    ((1, 1, -1, 1), "$-(1-a^2)(1+c^2) - b^2 \\le 0$", "$(3,1,0)$, rigid",
+     "lines $a = \\pm1,\\ b = 0$: $(2,1,1)$", ["path4_ppmp_signature"]),
+    ((1, 1, -1, -1), "$(1-a^2)(1-c^2) + b^2 \\ge 0$", "$(2,2,0)$, rigid",
+     "$b = 0$ and $a = \\pm 1$: $(1,2,1)$; $b = 0$ and $c = \\pm1$: $(2,1,1)$; both: $(1,1,2)$",
+     ["path4_ppmm_signature"]),
+    ((1, -1, 1, -1), "$(1+a^2)(1+c^2) + b^2 \\ge 1$", "$(2,2,0)$ everywhere",
+     "none", ["path4_pmpm_signature"]),
+    ((1, -1, -1, 1), "$(1+a^2)(1+c^2) - b^2$", "$(2,2,0)$, rigid",
+     "the 2 points $(0, \\pm1, 0)$: $(2,1,1)$", ["path4_pmmp_signature"]),
+]
+lines = ["| pattern | $\\det B / 16$ | signature | degenerate set | Lean |", "|---|---|---|---|---|"]
+d = sp.symbols("d0:4")
+for signs, det_tex, gen, degen, names in rows:
+    B = sp.Matrix(4, 4, lambda i, j: 2 * signs[i] if i == j else
+                  (-2 * [a, b, c][min(i, j)] if abs(i - j) == 1 else 0))
+    expr = sp.sympify(det_tex.replace("$", "").replace("\\le 0", "").replace("\\ge 1", "")
+                      .replace("\\ge 0", "").replace("^", "**").replace(")(", ")*("))
+    assert sp.expand(B.det() / 16 - expr) == 0, signs
+    lines.append(f"| {pm(signs)} | {det_tex} | {gen} | {degen} | "
+                 + ", ".join(lean(n) for n in names) + " |")
+Markdown("\n".join(lines))
+```
+
+The determinant formulas are checked symbolically when the site is built; the degenerate
+signatures are spot-checked exactly below. Only `(+, +, +, +)` and `(+, +, +, −)` change
+signature, and both contain a run of three `+` signs. The other four have runs of length
+at most two and are rigid. The automaton says why in one line each: in `(+, +, −, −)` the
+fourth move is free in principle, but $\lvert p_3\rvert = 1 + b^2/(1 - a^2) \ge 1$; in
+`(+, −, −, +)` the third move is free in principle, but $\lvert p_2\rvert = 1 + a^2 \ge 1$.
+
+```{python}
+#| echo: false
+witness = [
+    ((1, 1, 1, 1), (R(1, 10),) * 3, (4, 0, 0)),
+    ((1, 1, 1, 1), (R(1, 10), R(9, 10), R(9, 10)), (3, 1, 0)),
+    ((1, 1, 1, -1), (R(1, 10),) * 3, (3, 1, 0)),
+    ((1, 1, 1, -1), (R(9, 10), R(9, 10), R(1, 10)), (2, 2, 0)),
+    ((1, 1, -1, 1), (R(1, 2),) * 3, (3, 1, 0)),
+    ((1, 1, -1, -1), (R(1, 2),) * 3, (2, 2, 0)),
+    ((1, -1, 1, -1), (R(1, 2),) * 3, (2, 2, 0)),
+    ((1, -1, -1, 1), (R(1, 2),) * 3, (2, 2, 0)),
+    ((1, 1, 1, 1), (1, 0, 1), (2, 0, 2)),
+    ((1, 1, -1, 1), (1, 0, R(1, 2)), (2, 1, 1)),
+    ((1, 1, -1, -1), (1, 0, R(1, 2)), (1, 2, 1)),
+    ((1, 1, -1, -1), (R(1, 2), 0, 1), (2, 1, 1)),
+    ((1, 1, -1, -1), (1, 0, 1), (1, 1, 2)),
+    ((1, -1, -1, 1), (0, 1, 0), (2, 1, 1)),
+]
+lines = ["| pattern | $(a, b, c)$ | $\\det B$ | signature | negative pivots |", "|---|---|---|---|---|"]
+for signs, cs, expect in witness:
+    g = path_graph(signs, cs)
+    s = g.signature().as_tuple()
+    assert s == expect, (signs, cs, s)
+    piv = path_pivots(signs, cs)
+    npiv = "—" if any(p in (0, sp.zoo) for p in piv) else str(sum(1 for p in piv if p < 0))
+    if npiv != "—":
+        assert int(npiv) == s[1]
+    lines.append(f"| {pm(signs)} | ({', '.join(str(x) for x in cs)}) | ${sp.latex(g.B.det())}$ "
+                 f"| {s} | {npiv} |")
+Markdown("\n".join(lines))
+```
+
+The rows with a dash have a zero leading minor, so the pivots are undefined there; those
+are exactly the degenerate sets.
+
+```{python}
+#| label: fig-rank4-slices
+#| echo: false
+#| fig-cap: "The two changing rank-4 patterns in the (a, b) square at fixed c. Blue (4,0,0), orange (3,1,0), purple (2,2,0); the black curve is det B = 0, drawn from the exact formula. At c = 0 the (+,+,+,+) region is the rank-3 disk; as |c| grows it flattens to the ellipse b^2 < (1 - a^2)(1 - c^2). For (+,+,+,-) the (2,2,0) region b^2 > (1 - a^2)(1 + c^2) grows with |c|."
+#| fig-alt: "Four square panels. Top row: the all-plus path at c = 0 and c = 0.8, a blue disk shrinking to an ellipse inside an orange background. Bottom row: the (+,+,+,-) path at c = 0 and c = 0.8, an orange region bounded by a curve, with purple corners that grow as c grows."
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+
+N = 301
+g = np.linspace(-1, 1, N)
+A, Bv = np.meshgrid(g, g)
+cmap = ListedColormap(["#1f77b4", "#ff7f0e", "#9467bd"])
+fig, axes = plt.subplots(2, 2, figsize=(7.5, 7.5))
+for row, (signs, f) in enumerate([((1, 1, 1, 1), lambda a, b, c: (1 - a**2) * (1 - c**2) - b**2),
+                                  ((1, 1, 1, -1), lambda a, b, c: b**2 - (1 - a**2) * (1 + c**2))]):
+    for col, cval in enumerate([0.0, 0.8]):
+        ax = axes[row, col]
+        D = f(A, Bv, cval)
+        if signs == (1, 1, 1, 1):
+            q = np.where(D > 0, 0, 1)
+        else:
+            q = np.where(D < 0, 1, 2)
+        # spot-check the colouring against the eigenvalues on a coarse grid
+        for i in range(0, N, 50):
+            for j in range(0, N, 50):
+                if abs(D[i, j]) > 1e-6:
+                    Bm = np.diag(2.0 * np.array(signs))
+                    for k, cc in enumerate([A[i, j], Bv[i, j], cval]):
+                        Bm[k, k + 1] = Bm[k + 1, k] = -2 * cc
+                    assert int((np.linalg.eigvalsh(Bm) < 0).sum()) == q[i, j]
+        ax.imshow(q, origin="lower", extent=(-1, 1, -1, 1), cmap=cmap, vmin=0, vmax=2,
+                  interpolation="nearest")
+        ax.contour(A, Bv, D, levels=[0], colors="black", linewidths=1.2)
+        ax.set_title(f"{pm(signs)},  c = {cval}")
+        ax.set_xlabel("a")
+        ax.set_ylabel("b")
+        ax.set_aspect("equal")
+plt.tight_layout()
+plt.show()
+```
+
+## The general rule for paths
+
+The run structure is the whole answer, at every rank.
+
+::: {.callout-note}
+## Paths: which patterns are rigid, and the full range
+
+Cut the sign pattern into maximal runs of equal signs, and let $m$ be the number of
+minus signs.
+
+1. **Rigid paths** ([`path_signature_of_runs_le_two`]).
+   If every run has length at most $2$, the signature is $(\#\text{plus}, \#\text{minus}, 0)$
+   at every choice of cosines with $\det B \ne 0$. Proved in Lean for paths of any length.
+2. **The all-plus ceiling** ([`path_allPlus_negEigenCount_le`]).
+   An all-plus path on $n$ nodes has at most $\lfloor n/3 \rfloor$ negative eigenvalues
+   (equal to $\lceil (n-2)/3 \rceil$), for all cosines in $[-1, 1]$. Proved in Lean.
+3. **The range.** The number of negative eigenvalues $q$ takes exactly the values
+   $$
+   m - \sum_{\text{minus runs}} \Bigl\lfloor \tfrac{L}{3} \Bigr\rfloor \;\le\; q \;\le\;
+   m + \sum_{\text{plus runs}} \Bigl\lfloor \tfrac{L}{3} \Bigr\rfloor .
+   $$
+   The bounds are the Lean argument of item 2 run on each run; every value in between is
+   reached by cutting the path at its sign changes and pushing triples inside each run
+   past the rank-3 disk. Checked in Python for every pattern up to rank 8.
+:::
+
+So a pattern changes exactly when it has a run of three, and a run of length $L$ can
+contribute up to $\lfloor L/3 \rfloor$ extra eigenvalues of its own sign's opposite. For
+example `(+, +, −, +, +, +)` is rigid in ranks 4 and 5 (its prefixes) and changes at
+rank 6, where the third `+` appears.
+
+```{python}
+#| echo: false
+rng = np.random.default_rng(6)
+lines = ["| rank | patterns | rigid | max over patterns of the range width | all-plus $q_{\\max}$ |",
+         "|---|---|---|---|---|"]
+for n in range(3, 9):
+    pats = [s for s in itertools.product([1, -1], repeat=n)]
+    rigid = sum(1 for s in pats if all(L <= 2 for _, L in sign_runs(s)))
+    width = max(path_negative_range(s)[1] - path_negative_range(s)[0] for s in pats)
+    worst = 0
+    for _ in range(400):
+        cs = rng.uniform(-1, 1, n - 1)
+        Bm = np.diag(2.0 * np.ones(n))
+        for k, cc in enumerate(cs):
+            Bm[k, k + 1] = Bm[k + 1, k] = -2 * cc
+        worst = max(worst, int((np.linalg.eigvalsh(Bm) < -1e-9).sum()))
+    assert worst <= n // 3
+    lines.append(f"| {n} | {len(pats)} | {rigid} | {width} | {n // 3} (sampled max {worst}) |")
+Markdown("\n".join(lines))
+```
+
+::: {.callout-warning}
+## A correction to the earlier notes
+
+The draft of this page said that with $m$ minus signs the number of negative eigenvalues
+is always $m$ or $m + 1$ in ranks 3, 4 and 5. That holds only when the long run is a
+plus run. For `(+, −, −, −)` (the flip of `(+, +, +, −)` read backwards), $m = 3$ but at
+cosines $(1/10, 9/10, 9/10)$ the signature is $(2, 2, 0)$, so $q = 2 = m - 1$. The
+range in item 3 is the correct statement.
+:::
+
+```{python}
+#| echo: false
+assert sig((1, -1, -1, -1), (R(1, 10), R(9, 10), R(9, 10))) == (2, 2, 0)
+```
+
+## Why: sign blocks
+
+The Lean proofs of the rigid cases do not use pivots at all. They use one dimension count
+([`card_add_negEigenCount_le`]): if $v^T B v \ge 0$ for every $v$ supported on a set $T$ of
+nodes, then $|T| + q \le n$. A set of `+` nodes qualifies as soon as each of its nodes has
+same-sign cosines with $\sum \lvert c(i, j)\rvert \le 1$, because then $B$ restricted to
+$T$ is weakly diagonally dominant ([`quadForm_nonneg_of_dominant`]). Using all `+` nodes
+and all `−` nodes at once gives:
+
+::: {.callout-note}
+## Sign-block rigidity ([`signature_of_sameSignDominant`])
+
+If every node's cosines to the other nodes of its own sign satisfy
+$\sum_j \lvert c(i, j)\rvert \le 1$, then $p \le \#\text{plus}$ and $q \le \#\text{minus}$
+for every choice of cosines, and the signature is $(\#\text{plus}, \#\text{minus}, 0)$
+whenever $\det B \ne 0$.
+:::
+
+This holds for **any graph**, not only paths and cycles. The condition is automatic when
+every node has at most one neighbour of its own sign ([`sameSignDominant_of_matching`]),
+which on a path or cycle means every run has length at most $2$. It contains the rank-3
+mixed-sign rigidity from the [rank-3 page](rank-three-cosines.qmd), the four rigid rank-4
+patterns above and the rigid cycles on [Cycles by Insertion](cycles.qmd). Conversely, when
+some same-sign piece of the graph has three connected nodes, that piece contains an
+all-plus (or all-minus) rank-3 path, which leaves the disk $c_1^2 + c_2^2 < 1$ when its
+cosines approach $1$, so the pattern is not rigid.
+
+## Adding one node, or one edge
+
+Every step above is a special case of the Schur complement: adding a node with sign
+$\delta$ and column $u = -2c$ to a nondegenerate $B$ multiplies $\det B$ by the new pivot
+$s = 2\delta - u^T B^{-1} u$ (Lean: [`nodeAddition_det`]) and adds one eigenvalue with the
+sign of $s$; for a path, $s = 2p_{n+1}$. [Adding One Node](node-addition.qmd) has the full
+set of update rules, for nodes and for edges.
+
+```{python}
+#| echo: false
+B2 = path_graph([1, 1], [R(1, 2)]).B
+_, s_new, det_new, sig_new = node_addition(B2, -1, [R(3, 10), R(7, 10)])
+tri = CosineCoxeterGraph([1, 1, -1], {(0, 1): R(1, 2), (1, 2): R(7, 10), (0, 2): R(3, 10)})
+assert tri.B.det() == det_new and tri.signature().as_tuple() == sig_new.as_tuple()
+P = path_graph([1, 1, 1], [R(4, 5), R(4, 5)])
+Bn, dn, sn = edge_addition(P.B, 0, 2, R(-4, 5))
+assert sn.as_tuple() == (3, 0, 0) and P.signature().as_tuple() == (2, 1, 0)
+```
+
+The Python functions are `path_pivots`, `path_negative_range`, `node_addition` and
+`edge_addition` in `mixed_sign_coxeter.sign_blocks`, tested in `tests/test_sign_blocks.py`.
+
+[`card_add_negEigenCount_le`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L89
+[`nodeAddition_det`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L969
+[`path4_det`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L472
+[`path_allPlus_negEigenCount_le`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L437
+[`path_signature_of_runs_le_two`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L404
+[`quadForm_nonneg_of_dominant`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L175
+[`sameSignDominant_of_matching`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L319
+[`signature_of_sameSignDominant`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L334
