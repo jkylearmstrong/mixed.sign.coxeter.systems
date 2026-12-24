@@ -14,7 +14,7 @@ signature results below are about the form only.
 
 from __future__ import annotations
 
-from itertools import permutations
+from itertools import combinations, permutations
 from typing import Mapping, Sequence
 
 import sympy as sp
@@ -88,11 +88,40 @@ class CosineCoxeterGraph(ReflectionSystem):
     def signs(self) -> tuple[int, ...]:
         return self._signs
 
+    @property
+    def cosines(self) -> dict[tuple[int, int], sp.Expr]:
+        """The nonzero edge cosines, keyed by (i, j) with i < j."""
+        return dict(self._cosines)
+
     def cosine(self, i: int, j: int) -> sp.Expr:
         return self._cosines.get((min(i, j), max(i, j)), sp.Integer(0))
 
     def is_mixed(self) -> bool:
         return 1 in self._signs and -1 in self._signs
+
+
+def random_cosine(rng, denominator: int = 10) -> sp.Rational:
+    """A random nonzero multiple of 1/denominator in [-1, 1], as an exact rational.
+
+    ``rng`` is a NumPy generator (``numpy.random.default_rng(seed)``).
+    """
+    k = int(rng.integers(1, denominator + 1))
+    return sp.Rational(k if rng.random() < 0.5 else -k, denominator)
+
+
+def random_cosine_graph(
+    n: int, rng, density: float = 0.5, denominator: int = 10
+) -> CosineCoxeterGraph:
+    """A graph with random signs, for testing conjectures with exact arithmetic.
+
+    Each pair of the n nodes is joined with probability ``density``, with a
+    ``random_cosine``. To sample many thousands of graphs use ``numeric`` instead.
+    """
+    signs = [1 if rng.random() < 0.5 else -1 for _ in range(n)]
+    return CosineCoxeterGraph(
+        signs,
+        {e: random_cosine(rng, denominator) for e in combinations(range(n), 2) if rng.random() < density},
+    )
 
 
 def rank3_det(g: CosineCoxeterGraph) -> sp.Expr:

@@ -14,44 +14,25 @@ Lean theorem, *sign-block rigidity*, proved in
 As on the rank-3 page, "positive definite" is about the form $B$, not about a finite group.
 
 ```{python}
-#| echo: false
+#| code-fold: true
 import itertools
-import re
-from pathlib import Path
 
 import numpy as np
 import sympy as sp
+from _site_helpers import lean_link
 from IPython.display import Markdown
 
 from mixed_sign_coxeter import (
     CosineCoxeterGraph,
     edge_addition,
+    format_signs,
     node_addition,
     path_graph,
+    path_is_rigid,
     path_negative_range,
     path_pivots,
-    sign_runs,
 )
-
-LEAN = Path("../lean/MixedSignCoxeter/SignBlocks.lean").read_text(encoding="utf-8").splitlines()
-URL = ("https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/"
-       "lean/MixedSignCoxeter/SignBlocks.lean")
-
-
-def lean(name):
-    """Markdown link to a declaration in SignBlocks.lean, with its line number."""
-    pat = re.compile(rf"^(theorem|lemma|noncomputable def|def) {re.escape(name)}\b")
-    line = next(i + 1 for i, s in enumerate(LEAN) if pat.match(s))
-    return f"[`{name}`]({URL}#L{line})"
-
-
-def sig(signs, cs):
-    return path_graph(signs, cs).signature().as_tuple()
-
-
-def pm(signs):
-    return "(" + ", ".join("+" if s == 1 else "−" for s in signs) + ")"
-
+from mixed_sign_coxeter.numeric import form_signature, path_form
 
 R = sp.Rational
 ```
@@ -96,7 +77,7 @@ $$
 and then each pattern separately:
 
 ```{python}
-#| echo: false
+#| code-fold: true
 a, b, c = sp.symbols("a b c")
 rows = [
     ((1, 1, 1, 1), "$(1-a^2)(1-c^2) - b^2$",
@@ -118,15 +99,15 @@ rows = [
      "the 2 points $(0, \\pm1, 0)$: $(2,1,1)$", ["path4_pmmp_signature"]),
 ]
 lines = ["| pattern | $\\det B / 16$ | signature | degenerate set | Lean |", "|---|---|---|---|---|"]
-d = sp.symbols("d0:4")
 for signs, det_tex, gen, degen, names in rows:
-    B = sp.Matrix(4, 4, lambda i, j: 2 * signs[i] if i == j else
-                  (-2 * [a, b, c][min(i, j)] if abs(i - j) == 1 else 0))
+    B = sp.diag(*(2 * s for s in signs))
+    for k, cosine in enumerate((a, b, c)):
+        B[k, k + 1] = B[k + 1, k] = -2 * cosine
     expr = sp.sympify(det_tex.replace("$", "").replace("\\le 0", "").replace("\\ge 1", "")
                       .replace("\\ge 0", "").replace("^", "**").replace(")(", ")*("))
     assert sp.expand(B.det() / 16 - expr) == 0, signs
-    lines.append(f"| {pm(signs)} | {det_tex} | {gen} | {degen} | "
-                 + ", ".join(lean(n) for n in names) + " |")
+    lines.append(f"| {format_signs(signs)} | {det_tex} | {gen} | {degen} | "
+                 + ", ".join(lean_link(n) for n in names) + " |")
 Markdown("\n".join(lines))
 ```
 
@@ -138,7 +119,7 @@ fourth move is free in principle, but $\lvert p_3\rvert = 1 + b^2/(1 - a^2) \ge 
 `(+, −, −, +)` the third move is free in principle, but $\lvert p_2\rvert = 1 + a^2 \ge 1$.
 
 ```{python}
-#| echo: false
+#| code-fold: true
 witness = [
     ((1, 1, 1, 1), (R(1, 10),) * 3, (4, 0, 0)),
     ((1, 1, 1, 1), (R(1, 10), R(9, 10), R(9, 10)), (3, 1, 0)),
@@ -164,7 +145,7 @@ for signs, cs, expect in witness:
     npiv = "—" if any(p in (0, sp.zoo) for p in piv) else str(sum(1 for p in piv if p < 0))
     if npiv != "—":
         assert int(npiv) == s[1]
-    lines.append(f"| {pm(signs)} | ({', '.join(str(x) for x in cs)}) | ${sp.latex(g.B.det())}$ "
+    lines.append(f"| {format_signs(signs)} | ({', '.join(str(x) for x in cs)}) | ${sp.latex(g.B.det())}$ "
                  f"| {s} | {npiv} |")
 Markdown("\n".join(lines))
 ```
@@ -174,7 +155,7 @@ are exactly the degenerate sets.
 
 ```{python}
 #| label: fig-rank4-slices
-#| echo: false
+#| code-fold: true
 #| fig-cap: "The two changing rank-4 patterns in the (a, b) square at fixed c. Blue (4,0,0), orange (3,1,0), purple (2,2,0); the black curve is det B = 0, drawn from the exact formula. At c = 0 the (+,+,+,+) region is the rank-3 disk; as |c| grows it flattens to the ellipse b^2 < (1 - a^2)(1 - c^2). For (+,+,+,-) the (2,2,0) region b^2 > (1 - a^2)(1 + c^2) grows with |c|."
 #| fig-alt: "Four square panels. Top row: the all-plus path at c = 0 and c = 0.8, a blue disk shrinking to an ellipse inside an orange background. Bottom row: the (+,+,+,-) path at c = 0 and c = 0.8, an orange region bounded by a curve, with purple corners that grow as c grows."
 import matplotlib.pyplot as plt
@@ -198,14 +179,11 @@ for row, (signs, f) in enumerate([((1, 1, 1, 1), lambda a, b, c: (1 - a**2) * (1
         for i in range(0, N, 50):
             for j in range(0, N, 50):
                 if abs(D[i, j]) > 1e-6:
-                    Bm = np.diag(2.0 * np.array(signs))
-                    for k, cc in enumerate([A[i, j], Bv[i, j], cval]):
-                        Bm[k, k + 1] = Bm[k + 1, k] = -2 * cc
-                    assert int((np.linalg.eigvalsh(Bm) < 0).sum()) == q[i, j]
+                    assert form_signature(path_form(signs, [A[i, j], Bv[i, j], cval]))[1] == q[i, j]
         ax.imshow(q, origin="lower", extent=(-1, 1, -1, 1), cmap=cmap, vmin=0, vmax=2,
                   interpolation="nearest")
         ax.contour(A, Bv, D, levels=[0], colors="black", linewidths=1.2)
-        ax.set_title(f"{pm(signs)},  c = {cval}")
+        ax.set_title(f"{format_signs(signs)},  c = {cval}")
         ax.set_xlabel("a")
         ax.set_ylabel("b")
         ax.set_aspect("equal")
@@ -245,21 +223,17 @@ example `(+, +, −, +, +, +)` is rigid in ranks 4 and 5 (its prefixes) and chan
 rank 6, where the third `+` appears.
 
 ```{python}
-#| echo: false
+#| code-fold: true
 rng = np.random.default_rng(6)
 lines = ["| rank | patterns | rigid | max over patterns of the range width | all-plus $q_{\\max}$ |",
          "|---|---|---|---|---|"]
 for n in range(3, 9):
     pats = [s for s in itertools.product([1, -1], repeat=n)]
-    rigid = sum(1 for s in pats if all(L <= 2 for _, L in sign_runs(s)))
+    rigid = sum(path_is_rigid(s) for s in pats)
     width = max(path_negative_range(s)[1] - path_negative_range(s)[0] for s in pats)
     worst = 0
     for _ in range(400):
-        cs = rng.uniform(-1, 1, n - 1)
-        Bm = np.diag(2.0 * np.ones(n))
-        for k, cc in enumerate(cs):
-            Bm[k, k + 1] = Bm[k + 1, k] = -2 * cc
-        worst = max(worst, int((np.linalg.eigvalsh(Bm) < -1e-9).sum()))
+        worst = max(worst, form_signature(path_form([1] * n, rng.uniform(-1, 1, n - 1)))[1])
     assert worst <= n // 3
     lines.append(f"| {n} | {len(pats)} | {rigid} | {width} | {n // 3} (sampled max {worst}) |")
 Markdown("\n".join(lines))
@@ -276,8 +250,9 @@ range in item 3 is the correct statement.
 :::
 
 ```{python}
-#| echo: false
-assert sig((1, -1, -1, -1), (R(1, 10), R(9, 10), R(9, 10))) == (2, 2, 0)
+#| code-fold: true
+g = path_graph((1, -1, -1, -1), (R(1, 10), R(9, 10), R(9, 10)))
+assert g.signature().as_tuple() == (2, 2, 0)
 ```
 
 ## Why: sign blocks
@@ -316,7 +291,7 @@ sign of $s$; for a path, $s = 2p_{n+1}$. [Adding One Node](node-addition.qmd) ha
 set of update rules, for nodes and for edges.
 
 ```{python}
-#| echo: false
+#| code-fold: true
 B2 = path_graph([1, 1], [R(1, 2)]).B
 _, s_new, det_new, sig_new = node_addition(B2, -1, [R(3, 10), R(7, 10)])
 tri = CosineCoxeterGraph([1, 1, -1], {(0, 1): R(1, 2), (1, 2): R(7, 10), (0, 2): R(3, 10)})

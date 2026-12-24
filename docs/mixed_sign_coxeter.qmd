@@ -168,71 +168,7 @@ from mixed_sign_coxeter import (
     evaluate_word,
     find_two_deletions,
 )
-
-def draw_signed_graph(g: MixedSignCoxeterGraph, coords=None, labels=None, title="", ax=None):
-    """Draw a mixed-sign Coxeter graph with '+' (blue) and '-' (red) nodes."""
-    if coords is None:
-        is_path = all(
-            (abs(u - v) == 1) for (u, v), w in g.edges.items() if w != 2
-        )
-        if is_path or g.n <= 2:
-            coords = [(i * 1.2, 0.0) for i in range(g.n)]
-        else:
-            angles = np.linspace(0, 2 * np.pi, g.n, endpoint=False)
-            coords = [(np.cos(a), np.sin(a)) for a in angles]
-    if ax is None:
-        _, ax = plt.subplots(figsize=(4.5, 3.2))
-    coords = np.asarray(coords, dtype=float)
-
-    # Edges
-    edges = g.edges
-    for i in range(g.n):
-        for j in range(i + 1, g.n):
-            w = edges.get((i, j), 2)
-            if w != 2:
-                x0, y0 = coords[i]
-                x1, y1 = coords[j]
-                ax.plot([x0, x1], [y0, y1], color="#333333", lw=2.0, zorder=1)
-                if w == sp.oo or w > 3:
-                    lbl = "∞" if w == sp.oo else str(w)
-                    ax.text(
-                        (x0 + x1) / 2,
-                        (y0 + y1) / 2 + 0.08,
-                        lbl,
-                        ha="center",
-                        va="bottom",
-                        fontsize=10,
-                        fontweight="bold",
-                        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
-                    )
-
-    # Nodes
-    for i in range(g.n):
-        x, y = coords[i]
-        is_pos = g.signs[i] == 1
-        sign_char = "+" if is_pos else "-"
-        color = "#1f77b4" if is_pos else "#d62728"
-        ax.scatter([x], [y], s=520, c=color, edgecolors="black", linewidths=1.5, zorder=3)
-        node_lbl = labels[i] if labels else f"{i+1}({sign_char})"
-        ax.text(
-            x,
-            y,
-            node_lbl,
-            ha="center",
-            va="center",
-            color="white",
-            fontsize=10.5,
-            fontweight="bold",
-            zorder=4,
-        )
-
-    ax.set_title(title, fontsize=12, pad=8)
-    ax.set_aspect("equal")
-    pad = 0.45
-    ax.set_xlim(coords[:, 0].min() - pad, coords[:, 0].max() + pad)
-    ax.set_ylim(coords[:, 1].min() - pad, coords[:, 1].max() + pad)
-    ax.axis("off")
-    return ax
+from mixed_sign_coxeter.plotting import draw_signed_graph
 ```
 
 ## Reflection Systems, Conjugacy, Trees, and Howlett's Theorem
@@ -465,11 +401,7 @@ plt.show()
 g_fib = MixedSignCoxeterGraph.I_2(3, signs=("+", "-"))
 s0, s1 = g_fib.generators()
 
-def gen_fib(a, n):
-    g0, g1 = sp.Integer(0), sp.Integer(1)
-    for _ in range(n):
-        g0, g1 = g1, sp.expand(a * g1 + g0)
-    return g0
+from mixed_sign_coxeter import generalized_fibonacci, mixed_rank_two_power
 
 for k in range(1, 5):
     mat = sp.simplify((s0 * s1) ** k)
@@ -490,13 +422,9 @@ for m_val, label, a_expr in [
     r0, r1 = gm.generators()
     for k in range(1, 5):
         mat = sp.simplify((r0 * r1) ** k)
-        exp = ((-1) ** k) * sp.Matrix([
-            [gen_fib(a_expr, 2 * k + 1), gen_fib(a_expr, 2 * k)],
-            [gen_fib(a_expr, 2 * k), gen_fib(a_expr, 2 * k - 1)],
-        ])
-        assert sp.simplify(mat - exp) == sp.zeros(2)
+        assert sp.simplify(mat - mixed_rank_two_power(m_val, k)) == sp.zeros(2)
     lam = float(((a_expr + sp.sqrt(a_expr**2 + 4)) / 2) ** 2)
-    diag = [sp.simplify(gen_fib(a_expr, 2 * k + 1)) for k in range(1, 5)]
+    diag = [sp.simplify(generalized_fibonacci(a_expr, 2 * k + 1)) for k in range(1, 5)]
     print(f"A2(+,-)[{label}]: G_{{2k+1}} = {diag}, lambda = {lam:.4f} (verified k=1..4)")
 ```
 
@@ -754,9 +682,12 @@ theorem pBpEx333_has_root_gt_four :
 #| tbl-cap: Mixed-Sign Coxeter Statements
 #| tbl-colwidths: [10, 5, 55, 30]
 
-import re
 from pathlib import Path
+
 import pandas as pd
+
+sys.path.insert(0, str(repo_root / "website"))
+from _site_helpers import format_statement
 
 csv_file = next(
     p for p in (
@@ -765,19 +696,6 @@ csv_file = next(
     )
     if p.exists()
 )
-
-# Wrap bare LaTeX macros (and their brace arguments) in $...$ so Pandoc/LuaLaTeX
-# renders them in math mode across HTML, DOCX, and PDF without "Missing $ inserted".
-_BR = r"\{(?:[^{}]|\{[^{}]*\})*\}"
-_BARE_TEX = re.compile(
-    rf"\\(?:frac{_BR}{_BR}|"
-    rf"(?:mathbb|mathcal|mathrm|widetilde|hat|sqrt){_BR}|"
-    r"[A-Za-z]+|[{}])"
-)
-
-def format_statement(s: str) -> str:
-    s = _BARE_TEX.sub(lambda m: f"${m.group(0)}$", s)
-    return s.replace("|", r"\|")
 
 df = pd.read_csv(csv_file)
 table = (
