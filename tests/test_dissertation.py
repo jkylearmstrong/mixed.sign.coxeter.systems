@@ -1,5 +1,6 @@
 """Verification tests against theorems, examples, and tables in Armstrong (2012)."""
 
+import itertools
 import math
 import sympy as sp
 
@@ -314,3 +315,25 @@ def test_rank2_infinity_linear_and_pell_powers():
         assert (a0 * a1) ** k == sp.Matrix([[2 * k + 1, -2 * k], [2 * k, 1 - 2 * k]])
         assert (b0 * b1) ** k == (-1) ** k * sp.Matrix(
             [[pell[2 * k + 1], pell[2 * k]], [pell[2 * k], pell[2 * k - 1]]])
+
+
+def test_rank2_classical_is_quotient_of_mixed():
+    """Lean: rank2_mixed_to_classical_quotient. Words equal in W(+,-)[m] are equal in W(+,+)[m],
+    and (s0 s1)^m is trivial in the second group only."""
+    for m in (3, 4, 6):
+        plus = MixedSignCoxeterGraph.I_2(m).generators()
+        mixed = MixedSignCoxeterGraph.I_2(m, signs=("+", "-")).generators()
+
+        def value(gens, word):
+            out = sp.eye(2)
+            for i in word:
+                out = (out * gens[i]).expand()
+            return sp.ImmutableMatrix(out)
+
+        words = [w for n in range(6) for w in itertools.product((0, 1), repeat=n)]
+        image = {}
+        for w in words:
+            assert image.setdefault(value(mixed, w), value(plus, w)) == value(plus, w)
+        orders = [k for k in range(1, m + 1) if value(plus, (0, 1) * k) == sp.eye(2)]
+        assert orders == [m]
+        assert value(mixed, (0, 1) * m) != sp.eye(2)

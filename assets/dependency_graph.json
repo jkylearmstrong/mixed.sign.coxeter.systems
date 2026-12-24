@@ -3413,6 +3413,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
   },
   {
@@ -3489,6 +3499,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.IsClassical",
    "target": "lean:MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.IsClassical",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -3579,6 +3594,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.det_tildeAminus2"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -3723,6 +3743,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
   },
   {
@@ -3772,6 +3802,11 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_diag_ne_zero",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_symm",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem"
   },
@@ -3779,6 +3814,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_symm",
    "target": "lean:MixedSignCoxeter.adjacent_pm_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_symm",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -3879,6 +3919,26 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
    "target": "lean:MixedSignCoxeter.not_deletion_of_contains_tildeAminus2"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
   },
   {
    "kind": "lean-uses",
@@ -4053,6 +4113,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.weight",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
   },
   {
@@ -4177,6 +4242,11 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.IsCoxeterForm",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.IsPositive",
    "target": "lean:MixedSignCoxeter.RootPositivity.not_pos_and_neg"
   },
@@ -4252,6 +4322,11 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.altList",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.altList_add",
    "target": "lean:MixedSignCoxeter.RootPositivity.len_altList_lt"
   },
@@ -4302,6 +4377,11 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.chebSeq_mul_sin",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.classical_graph_isClassicalCoxeter",
    "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
   },
@@ -4324,6 +4404,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.coeff_symm",
    "target": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList_two_mul"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.coeff_symm",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -4519,6 +4604,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.isCoxeterForm_of_isClassical",
    "target": "lean:MixedSignCoxeter.RootPositivity.prop_3_10_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.isCoxeterForm_of_isClassical",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -4917,6 +5007,11 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.sin_pi_div_pos",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList",
    "target": "lean:MixedSignCoxeter.RootPositivity.rank_two_coeffs"
   },
@@ -4927,8 +5022,18 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList_two_mul",
    "target": "lean:MixedSignCoxeter.RootPositivity.len_altList_lt"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList_two_mul",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -5813,6 +5918,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
   },
   {
@@ -5824,6 +5939,16 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
   },
   {
    "kind": "lean-uses",
@@ -6169,6 +6294,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign.toReal",
    "target": "lean:MixedSignCoxeter.example333Graph_reflectionMatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -7268,6 +7398,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.edgeEntry",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
   },
   {
@@ -7311,6 +7451,11 @@
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toBilinearForm"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry_ne_zero_of_three_le",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.edgeEntry_ne_zero_of_three_le",
    "target": "stmt:3.14"
@@ -7318,7 +7463,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.edgeEntry_none",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry_none",
    "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry_none_ne_zero",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
   },
   {
    "kind": "formalizes",
@@ -8017,6 +8172,36 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.orderOf_rank2_classical",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.orderOf_rank2_classical",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.orderOf_rank2_classical",
+   "target": "reg:rank2_mixed_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.orderOf_rank2_mixed",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.orderOf_rank2_mixed",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.orderOf_rank2_mixed",
+   "target": "reg:rank2_mixed_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.orthRefl",
    "target": "lean:MixedSignCoxeter.W_D"
   },
@@ -8508,7 +8693,27 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.rank2Graph",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2Graph",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2Graph",
    "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2Graph",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2Graph",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
   },
   {
    "kind": "lean-uses",
@@ -8521,6 +8726,21 @@
    "target": "reg:rank2_infinity_pell_powers"
   },
   {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical",
+   "target": "reg:rank2_mixed_classical_quotient"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient",
+   "target": "reg:rank2_mixed_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2_pm_generators",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.rank2_pm_generators",
    "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
@@ -8529,6 +8749,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.rank2_pm_infinite_order",
    "target": "lean:MixedSignCoxeter.adjacent_pm_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2_pm_infinite_order",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
   },
   {
    "kind": "formalizes",
@@ -8693,6 +8918,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.s0PM",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.s0PM",
    "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
@@ -8809,6 +9039,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.s1PM",
    "target": "lean:MixedSignCoxeter.adjacent_pm_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.s1PM",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
   },
   {
    "kind": "lean-uses",
@@ -10763,6 +10998,26 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:MixedSignCoxeter.reflectionSystem_isLiftable_freeCoxeter"
   },
   {
@@ -11123,6 +11378,41 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom_r_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.eigenvalues_nonneg_of_psd"
   },
   {
@@ -11184,6 +11474,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.generatingReflections"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.generator"
   },
   {
    "kind": "lean-uses",
@@ -11333,6 +11628,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.orderOf_rotationUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.posEigenCount"
   },
   {
@@ -11398,6 +11698,36 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_val"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.reflectionMatrix_bipartiteSignFlip"
   },
   {
@@ -11438,6 +11768,21 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.reflectionUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.reflectionUnit_conj_zpow"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.reflectionUnit_mul_self"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.reflection_i_pairVec"
   },
   {
@@ -11469,6 +11814,26 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.roots_quadForm_eq"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rotationOrder"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rotationPow"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rotationPow_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.rotationUnit"
   },
   {
    "kind": "lean-uses",
@@ -12043,6 +12408,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
    "target": "lean:MixedSignCoxeter.reflectionSystem_isLiftable_freeCoxeter"
   },
   {
@@ -12338,6 +12713,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.eigenvalues_nonneg_of_psd"
   },
   {
@@ -12389,6 +12769,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.generatingReflections"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.generator"
   },
   {
    "kind": "lean-uses",
@@ -12553,6 +12938,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.reflectionMatrix_bipartiteSignFlip"
   },
   {
@@ -12593,6 +12983,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.reflectionUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.reflection_i_pairVec"
   },
   {
@@ -12609,6 +13004,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.roots_quadForm_eq"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.rotationOrder"
   },
   {
    "kind": "lean-uses",
@@ -14373,6 +14773,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
    "target": "lean:MixedSignCoxeter.theorem_1_6_tildeAminus_odd_infinite"
   },
   {
@@ -14413,7 +14823,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
    "target": "lean:ReflectionSystem.finite_connected_isDefinite"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.generator"
   },
   {
    "kind": "lean-uses",
@@ -14429,6 +14849,36 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.W_group",
    "target": "lean:ReflectionSystem.k_component_nonempty_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_val"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
   },
   {
    "kind": "lean-uses",
@@ -14449,6 +14899,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.W_group_eq_wordProd",
    "target": "lean:ReflectionSystem.k_component_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.W_group_has_inv",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
   },
   {
    "kind": "lean-uses",
@@ -14508,6 +14963,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.altWord",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.altWord",
    "target": "lean:ReflectionSystem.altWord_even"
   },
   {
@@ -14538,6 +14998,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.altWord_even",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.altWord_even",
    "target": "lean:ReflectionSystem.prop_3_11_general"
   },
   {
@@ -14564,6 +15029,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.alternating_word_root",
    "target": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList_two_mul"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.alternating_word_root",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -14888,6 +15358,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.chebSeq",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.chebSeq",
    "target": "lean:ReflectionSystem.alternating_word_root"
   },
   {
@@ -15117,6 +15592,11 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.det_reflectionMatrix",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:ReflectionSystem.det_wordProd",
    "target": "lean:MixedSignCoxeter.RootPositivity.det_eq_len"
   },
@@ -15199,6 +15679,121 @@
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.diagram",
    "target": "stmt:2.25"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.dihedralHom_r_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_val"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_injective",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_r_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_r_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_one",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_one",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_zero",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_sr_zero",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralHom_val_mem",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.dihedralReduce",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
   },
   {
    "kind": "lean-uses",
@@ -15398,12 +15993,27 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.generatingReflections",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generatingReflections",
    "target": "lean:ReflectionSystem.finite_connected_isDefinite"
   },
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.generatingReflections",
+   "target": "lean:ReflectionSystem.generator"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generatingReflections",
    "target": "lean:ReflectionSystem.graphIso_mulEquiv"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generatingReflections",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
   },
   {
    "kind": "lean-uses",
@@ -15414,6 +16024,36 @@
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.generatingReflections",
    "target": "stmt:2.27"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generator",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generator",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generator",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generator",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generator",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.generator",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
   },
   {
    "kind": "lean-uses",
@@ -16012,6 +16652,16 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.orderOf_rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.orderOf_rotationUnit",
+   "target": "lean:ReflectionSystem.rotationPow_intCast"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:ReflectionSystem.orthHyperplane",
    "target": "lean:ReflectionSystem.reflectionMatrix_fixes_orthHyperplane"
   },
@@ -16039,6 +16689,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.pairVec",
    "target": "lean:MixedSignCoxeter.RootPositivity.wordProd_altList_two_mul"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.pairVec",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -16541,6 +17196,11 @@
    "target": "stmt:3.11"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.prop_3_11_infinite_order",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.prop_3_11_infinite_order",
    "target": "stmt:3.11"
@@ -16902,6 +17562,71 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_val"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "target": "reg:rank2_mixed_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2_quotient_of_infinite_order",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rank2_quotient_of_infinite_order",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:ReflectionSystem.rank2_quotient_of_infinite_order",
+   "target": "reg:rank2_mixed_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflCoeff",
    "target": "lean:ReflectionSystem.reflectionMatrix_comp_eq"
   },
@@ -17258,6 +17983,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
@@ -17443,12 +18178,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:ReflectionSystem.finite_connected_isDefinite"
   },
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:ReflectionSystem.generatingReflections"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:ReflectionSystem.generator"
   },
   {
    "kind": "lean-uses",
@@ -17489,6 +18234,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:ReflectionSystem.prop_3_11_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
   },
   {
    "kind": "lean-uses",
@@ -17558,6 +18308,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:ReflectionSystem.reflectionUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:ReflectionSystem.reflection_i_pairVec"
   },
   {
@@ -17569,6 +18324,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:ReflectionSystem.roots_neg_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:ReflectionSystem.rotationOrder"
   },
   {
    "kind": "lean-uses",
@@ -17853,6 +18613,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix_mul_self",
+   "target": "lean:ReflectionSystem.reflectionUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix_mul_self",
+   "target": "lean:ReflectionSystem.reflectionUnit_mul_self"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix_mul_self",
    "target": "lean:ReflectionSystem.wordProd_mul_reverse"
   },
   {
@@ -17909,6 +18679,91 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix_sub_eq",
    "target": "lean:ReflectionSystem.wordProd_map_eq_one_add"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.reflectionUnit_conj_zpow"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.reflectionUnit_mul_self"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit",
+   "target": "lean:ReflectionSystem.rotationUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit_conj_zpow",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit_mul_self",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit_mul_self",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit_mul_self",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionUnit_mul_self",
+   "target": "lean:ReflectionSystem.reflectionUnit_conj_zpow"
   },
   {
    "kind": "lean-uses",
@@ -17989,6 +18844,191 @@
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.roots_quadForm_eq",
    "target": "stmt:2.12"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_mixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom_r_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.orderOf_rotationUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rank2MulEquivDihedral_val"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rank2_quotient_of_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rotationPow"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationOrder",
+   "target": "lean:ReflectionSystem.rotationPow_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationPow",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationPow",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationPow",
+   "target": "lean:ReflectionSystem.rotationPow_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationPow_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationPow_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_r_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationPow_intCast",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_injective"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_r_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_intCast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_sr_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.dihedralHom_val_mem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.orderOf_rotationUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.reflectionUnit_conj_zpow"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.rotationPow"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.rotationUnit",
+   "target": "lean:ReflectionSystem.rotationPow_intCast"
   },
   {
    "kind": "lean-uses",
@@ -18804,6 +19844,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.wordProd",
    "target": "lean:MixedSignCoxeter.orderCoxeterLift_wordProd"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.wordProd",
+   "target": "lean:MixedSignCoxeter.orderOf_rank2_classical"
   },
   {
    "kind": "lean-uses",
@@ -20464,6 +21509,11 @@
    "kind": "python-checks",
    "source": "py:mixed_sign_coxeter.mixed_sign.MixedSignCoxeterGraph.I_2",
    "target": "reg:rank2_infinity_pell_powers"
+  },
+  {
+   "kind": "python-checks",
+   "source": "py:mixed_sign_coxeter.mixed_sign.MixedSignCoxeterGraph.I_2",
+   "target": "reg:rank2_mixed_classical_quotient"
   },
   {
    "kind": "python-calls",
@@ -26990,6 +28040,40 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.orderOf_rank2_classical",
+   "kind": "theorem",
+   "label": "orderOf_rank2_classical",
+   "layer": "lean",
+   "line": 301,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L301"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.orderOf_rank2_mixed",
+   "kind": "theorem",
+   "label": "orderOf_rank2_mixed",
+   "layer": "lean",
+   "line": 356,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L356"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/TildeAminusEvenIso.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.orthRefl",
@@ -27646,6 +28730,40 @@
    "module": "RankTwo",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L494"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.rank2_inf_mixed_equiv_classical",
+   "kind": "theorem",
+   "label": "rank2_inf_mixed_equiv_classical",
+   "layer": "lean",
+   "line": 393,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L393"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.rank2_mixed_to_classical_quotient",
+   "kind": "theorem",
+   "label": "rank2_mixed_to_classical_quotient",
+   "layer": "lean",
+   "line": 375,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L375"
   },
   {
    "axioms": [
@@ -31950,6 +33068,141 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.dihedralHom",
+   "kind": "def",
+   "label": "ReflectionSystem.dihedralHom",
+   "layer": "lean",
+   "line": 78,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L78"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.dihedralHom_injective",
+   "kind": "theorem",
+   "label": "ReflectionSystem.dihedralHom_injective",
+   "layer": "lean",
+   "line": 129,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L129"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.dihedralHom_r_intCast",
+   "kind": "theorem",
+   "label": "ReflectionSystem.dihedralHom_r_intCast",
+   "layer": "lean",
+   "line": 111,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L111"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.dihedralHom_sr_intCast",
+   "kind": "theorem",
+   "label": "ReflectionSystem.dihedralHom_sr_intCast",
+   "layer": "lean",
+   "line": 115,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L115"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.dihedralHom_sr_one",
+   "kind": "theorem",
+   "label": "ReflectionSystem.dihedralHom_sr_one",
+   "layer": "lean",
+   "line": 123,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L123"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.dihedralHom_sr_zero",
+   "kind": "theorem",
+   "label": "ReflectionSystem.dihedralHom_sr_zero",
+   "layer": "lean",
+   "line": 120,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L120"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.dihedralHom_val_mem",
+   "kind": "theorem",
+   "label": "ReflectionSystem.dihedralHom_val_mem",
+   "layer": "lean",
+   "line": 146,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L146"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.dihedralReduce",
+   "kind": "def",
+   "label": "ReflectionSystem.dihedralReduce",
+   "layer": "lean",
+   "line": 208,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L208"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/CosineGraph.lean",
    "has_doc": true,
    "id": "lean:ReflectionSystem.eigenvalues_nonneg_of_psd",
@@ -32249,6 +33502,23 @@
    "module": "ReflectionSystem",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ReflectionSystem.lean#L308"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.generator",
+   "kind": "def",
+   "label": "ReflectionSystem.generator",
+   "layer": "lean",
+   "line": 193,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L193"
   },
   {
    "axioms": [
@@ -33043,6 +34313,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.orderOf_rotationUnit",
+   "kind": "theorem",
+   "label": "ReflectionSystem.orderOf_rotationUnit",
+   "layer": "lean",
+   "line": 53,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L53"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/ReflectionSystem.lean",
    "has_doc": true,
    "id": "lean:ReflectionSystem.orthHyperplane",
@@ -33400,6 +34687,108 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.rank2MulEquivDihedral",
+   "kind": "def",
+   "label": "ReflectionSystem.rank2MulEquivDihedral",
+   "layer": "lean",
+   "line": 165,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L165"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.rank2MulEquivDihedral_r_one",
+   "kind": "theorem",
+   "label": "ReflectionSystem.rank2MulEquivDihedral_r_one",
+   "layer": "lean",
+   "line": 203,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L203"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_one",
+   "kind": "theorem",
+   "label": "ReflectionSystem.rank2MulEquivDihedral_sr_one",
+   "layer": "lean",
+   "line": 200,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L200"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.rank2MulEquivDihedral_sr_zero",
+   "kind": "theorem",
+   "label": "ReflectionSystem.rank2MulEquivDihedral_sr_zero",
+   "layer": "lean",
+   "line": 197,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L197"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.rank2MulEquivDihedral_val",
+   "kind": "theorem",
+   "label": "ReflectionSystem.rank2MulEquivDihedral_val",
+   "layer": "lean",
+   "line": 190,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L190"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.rank2_quotient_of_infinite_order",
+   "kind": "theorem",
+   "label": "ReflectionSystem.rank2_quotient_of_infinite_order",
+   "layer": "lean",
+   "line": 223,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L223"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/ParabolicTransfer.lean",
    "has_doc": true,
    "id": "lean:ReflectionSystem.reflCoeff",
@@ -33655,6 +35044,57 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.reflectionUnit",
+   "kind": "def",
+   "label": "ReflectionSystem.reflectionUnit",
+   "layer": "lean",
+   "line": 37,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L37"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.reflectionUnit_conj_zpow",
+   "kind": "theorem",
+   "label": "ReflectionSystem.reflectionUnit_conj_zpow",
+   "layer": "lean",
+   "line": 56,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L56"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.reflectionUnit_mul_self",
+   "kind": "theorem",
+   "label": "ReflectionSystem.reflectionUnit_mul_self",
+   "layer": "lean",
+   "line": 42,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L42"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/RankTwoRoots.lean",
    "has_doc": true,
    "id": "lean:ReflectionSystem.reflection_i_pairVec",
@@ -33784,6 +35224,74 @@
    "module": "ReflectionSystem",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ReflectionSystem.lean#L447"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.rotationOrder",
+   "kind": "def",
+   "label": "ReflectionSystem.rotationOrder",
+   "layer": "lean",
+   "line": 49,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L49"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.rotationPow",
+   "kind": "def",
+   "label": "ReflectionSystem.rotationPow",
+   "layer": "lean",
+   "line": 69,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L69"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": false,
+   "id": "lean:ReflectionSystem.rotationPow_intCast",
+   "kind": "theorem",
+   "label": "ReflectionSystem.rotationPow_intCast",
+   "layer": "lean",
+   "line": 73,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L73"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwoGroups.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.rotationUnit",
+   "kind": "def",
+   "label": "ReflectionSystem.rotationUnit",
+   "layer": "lean",
+   "line": 45,
+   "module": "RankTwoGroups",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L45"
   },
   {
    "axioms": [
@@ -36565,6 +38073,15 @@
    "status": "Verified (Lean 4 + Python)",
    "title": "Rank 2 at m = infinity: Linear Powers Against Pell Powers",
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L495"
+  },
+  {
+   "id": "reg:rank2_mixed_classical_quotient",
+   "kind": "registry",
+   "label": "Lemma 3.14 / Beyond the dissertation",
+   "layer": "registry",
+   "status": "Verified (Lean 4 + Python)",
+   "title": "Rank 2: the Classical Group Is a Quotient of the Mixed One",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L379"
   },
   {
    "id": "reg:sign_block_rigidity",

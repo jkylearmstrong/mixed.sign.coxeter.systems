@@ -156,7 +156,12 @@
     "Challenge.MixedSignCoxeter__CosineCoxeterGraph__nodeAddition_det",
     "Challenge.MixedSignCoxeter__rank2Graph_pm_inf_pell_powers",
     "Challenge.MixedSignCoxeter__a2_pm_inf_pell_powers",
-    "Challenge.MixedSignCoxeter__example_3_13_A2_inf_powers"
+    "Challenge.MixedSignCoxeter__example_3_13_A2_inf_powers",
+    "Challenge.MixedSignCoxeter__rank2_mixed_to_classical_quotient",
+    "Challenge.MixedSignCoxeter__rank2_inf_mixed_equiv_classical",
+    "Challenge.ReflectionSystem__rank2_quotient_of_infinite_order",
+    "Challenge.MixedSignCoxeter__orderOf_rank2_classical",
+    "Challenge.MixedSignCoxeter__orderOf_rank2_mixed"
   ],
   "definition_names": [],
   "permitted_axioms": [

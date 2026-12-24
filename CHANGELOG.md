@@ -37,8 +37,13 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - Lean: `OddCycleSingleDefect.lean` no longer relies on `ring` falling back to `ring_nf`.
 - Lean (`RankTwo`): for the mixed pair (+,−) at m = ∞, `(s₀ s₁)^k` is `(-1)^k` times a matrix
   of Pell numbers for every k ≥ 1 (`rank2Graph_pm_inf_pell_powers`).
-- New registry entries `sign_block_rigidity` and `rank2_infinity_pell_powers` (21 entries).
-  The comparator challenge grows from 132 to 155 theorems (none removed).
+- Lean (new module `RankTwoGroups`, 30 modules): every rank-2 reflection group is dihedral
+  (`rank2MulEquivDihedral`). For 3 ≤ m < ∞ the classical group W(+,+)[m] is the quotient of the
+  mixed group W(+,−)[m] by the powers of `(s₀ s₁)^m` (`rank2_mixed_to_classical_quotient`); at
+  m = ∞ the two are isomorphic as abstract groups (`rank2_inf_mixed_equiv_classical`).
+- New registry entries `sign_block_rigidity`, `rank2_infinity_pell_powers` and
+  `rank2_mixed_classical_quotient` (22 entries). The comparator challenge grows from 132 to
+  160 theorems (none removed).
 
 ## v0.0.5 (2026-11-30)
 

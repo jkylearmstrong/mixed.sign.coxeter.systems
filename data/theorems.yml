@@ -234,3 +234,14 @@ theorems:
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
+
+  - id: rank2_mixed_classical_quotient
+    dissertation_ref: "Lemma 3.14 / Beyond the dissertation"
+    title: "Rank 2: the Classical Group Is a Quotient of the Mixed One"
+    statement: "Every rank-2 reflection group is dihedral: W(S) is isomorphic to DihedralGroup N, N the order of s_0 s_1 (0 if infinite). That order is m for W(+, +)[m] and infinite for W(+, -)[m] whenever m is not 2. For 3 <= m < infinity, sending generators to generators is a surjective homomorphism W(+, -)[m] -> W(+, +)[m] whose kernel is exactly the integer powers of (s_0 s_1)^m; for m = infinity it is an isomorphism of abstract groups."
+    lean_symbol: "rank2_mixed_to_classical_quotient / rank2_inf_mixed_equiv_classical / rank2_quotient_of_infinite_order / orderOf_rank2_classical / orderOf_rank2_mixed / rank2MulEquivDihedral"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L379"
+    python_ref: "MixedSignCoxeterGraph.I_2"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"

@@ -1530,3 +1530,58 @@ theorem Challenge.MixedSignCoxeter__example_3_13_A2_inf_powers :
       have s1 := !![(1 : ℤ), (0 : ℤ); (2 : ℤ), (-1 : ℤ)];
       (s0 * s1) ^ k = !![(2 : ℤ) * ↑k + (1 : ℤ), -((2 : ℤ) * ↑k); (2 : ℤ) * ↑k, (1 : ℤ) - (2 : ℤ) * ↑k] :=
   @MixedSignCoxeter.example_3_13_A2_inf_powers
+
+theorem Challenge.MixedSignCoxeter__rank2_mixed_to_classical_quotient :
+    ∀ (m : ℕ),
+      3 ≤ m →
+        ∀ (hm : ∀ (k : ℕ), Option.some m = Option.some k → 2 ≤ k),
+          have S :=
+            (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg (Option.some m)
+                hm).toReflectionSystem;
+          have T :=
+            (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.pos (Option.some m)
+                hm).toReflectionSystem;
+          ∃ (φ : ↥S.W_group →* ↥T.W_group),
+            Function.Surjective ⇑φ ∧
+              (∀ (i : Fin 2), φ (S.generator i) = T.generator i) ∧
+                ∀ (x : ↥S.W_group),
+                  φ x = 1 ↔
+                    ∃ (k : ℕ), x = (S.generator 0 * S.generator 1) ^ (m * k) ∨ x = (S.generator 1 * S.generator 0) ^ (m * k) :=
+  @MixedSignCoxeter.rank2_mixed_to_classical_quotient
+
+theorem Challenge.MixedSignCoxeter__rank2_inf_mixed_equiv_classical :
+    ∀ (hm : ∀ (k : ℕ), Option.none = Option.some k → 2 ≤ k),
+      have S :=
+        (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg Option.none hm).toReflectionSystem;
+      have T :=
+        (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.pos Option.none hm).toReflectionSystem;
+      ∃ (φ : ↥S.W_group ≃* ↥T.W_group), ∀ (i : Fin 2), φ (S.generator i) = T.generator i :=
+  @MixedSignCoxeter.rank2_inf_mixed_equiv_classical
+
+theorem Challenge.ReflectionSystem__rank2_quotient_of_infinite_order :
+    ∀ (S T : ReflectionSystem 2),
+      S.rotationOrder = 0 →
+        ∃ (φ : ↥S.W_group →* ↥T.W_group),
+          Function.Surjective ⇑φ ∧
+            (∀ (i : Fin 2), φ (S.generator i) = T.generator i) ∧
+              ∀ (x : ↥S.W_group),
+                φ x = 1 ↔
+                  ∃ (k : ℕ),
+                    x = (S.generator 0 * S.generator 1) ^ (T.rotationOrder * k) ∨
+                      x = (S.generator 1 * S.generator 0) ^ (T.rotationOrder * k) :=
+  @ReflectionSystem.rank2_quotient_of_infinite_order
+
+theorem Challenge.MixedSignCoxeter__orderOf_rank2_classical :
+    ∀ (m : Option ℕ) (hm : ∀ (k : ℕ), m = Option.some k → 2 ≤ k),
+      (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.pos m
+              hm).toReflectionSystem.rotationOrder =
+        m.getD 0 :=
+  @MixedSignCoxeter.orderOf_rank2_classical
+
+theorem Challenge.MixedSignCoxeter__orderOf_rank2_mixed :
+    ∀ (m : Option ℕ) (hm : ∀ (k : ℕ), m = Option.some k → 2 ≤ k),
+      m ≠ Option.some 2 →
+        (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg m
+                hm).toReflectionSystem.rotationOrder =
+          0 :=
+  @MixedSignCoxeter.orderOf_rank2_mixed
