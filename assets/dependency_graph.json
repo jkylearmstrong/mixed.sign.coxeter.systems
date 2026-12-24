@@ -3423,6 +3423,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph",
    "target": "lean:MixedSignCoxeter.rank2_pm_generators"
   },
   {
@@ -3719,6 +3724,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
    "kind": "lean-uses",
@@ -5813,6 +5823,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.rank2_pm_generators"
   },
   {
@@ -6264,6 +6279,16 @@
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.a2_pm_3_fibonacci_powers",
    "target": "stmt:3.16"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.a2_pm_inf_pell_powers",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.a2_pm_inf_pell_powers",
+   "target": "reg:rank2_infinity_pell_powers"
   },
   {
    "kind": "formalizes",
@@ -7228,6 +7253,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.edgeEntry",
+   "target": "lean:MixedSignCoxeter.edgeEntry_none"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry",
    "target": "lean:MixedSignCoxeter.edgeEntry_none_ne_zero"
   },
   {
@@ -7239,6 +7269,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.edgeEntry",
    "target": "lean:MixedSignCoxeter.proposition_3_5_classical_form"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
    "kind": "lean-uses",
@@ -7279,6 +7314,11 @@
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.edgeEntry_ne_zero_of_three_le",
    "target": "stmt:3.14"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeEntry_none",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
    "kind": "formalizes",
@@ -7459,6 +7499,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.example_3_13_A2_inf_powers",
    "target": "lean:MixedSignCoxeter.example_3_13_A2_inf_infinite_order"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.example_3_13_A2_inf_powers",
+   "target": "reg:rank2_infinity_pell_powers"
   },
   {
    "kind": "lean-uses",
@@ -8162,6 +8207,16 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.pellNumber",
+   "target": "lean:MixedSignCoxeter.a2_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.pellNumber",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.perm4Mat",
    "target": "lean:MixedSignCoxeter.perm4Mat_injective"
   },
@@ -8453,7 +8508,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.rank2Graph",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2Graph",
    "target": "lean:MixedSignCoxeter.rank2_pm_generators"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers",
+   "target": "reg:rank2_infinity_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.rank2_pm_generators",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
    "kind": "lean-uses",
@@ -8613,7 +8683,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.s0PM",
+   "target": "lean:MixedSignCoxeter.a2_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.s0PM",
    "target": "lean:MixedSignCoxeter.adjacent_pm_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.s0PM",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
    "kind": "lean-uses",
@@ -8723,7 +8803,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.s1PM",
+   "target": "lean:MixedSignCoxeter.a2_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.s1PM",
    "target": "lean:MixedSignCoxeter.adjacent_pm_infinite_order"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.s1PM",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
   },
   {
    "kind": "lean-uses",
@@ -17168,6 +17258,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.reflectionMatrix",
+   "target": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.reflectionMatrix",
    "target": "lean:MixedSignCoxeter.rank2_pm_generators"
   },
   {
@@ -20364,6 +20459,11 @@
    "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.mixed_sign.MixedSignCoxeterGraph.I_2",
    "target": "py:mixed_sign_coxeter.catalog.table_a1"
+  },
+  {
+   "kind": "python-checks",
+   "source": "py:mixed_sign_coxeter.mixed_sign.MixedSignCoxeterGraph.I_2",
+   "target": "reg:rank2_infinity_pell_powers"
   },
   {
    "kind": "python-calls",
@@ -24373,10 +24473,27 @@
    "kind": "theorem",
    "label": "a2_pm_3_fibonacci_powers",
    "layer": "lean",
-   "line": 189,
+   "line": 191,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L189"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L191"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwo.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.a2_pm_inf_pell_powers",
+   "kind": "theorem",
+   "label": "a2_pm_inf_pell_powers",
+   "layer": "lean",
+   "line": 466,
+   "module": "RankTwo",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L466"
   },
   {
    "axioms": [
@@ -24390,10 +24507,10 @@
    "kind": "theorem",
    "label": "adjacent_pm_infinite_order",
    "layer": "lean",
-   "line": 230,
+   "line": 232,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L230"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L232"
   },
   {
    "axioms": [
@@ -25486,10 +25603,10 @@
    "kind": "theorem",
    "label": "det_rank2_pm",
    "layer": "lean",
-   "line": 81,
+   "line": 83,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L81"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L83"
   },
   {
    "axioms": [
@@ -25503,10 +25620,10 @@
    "kind": "theorem",
    "label": "det_rank2_pm_neg",
    "layer": "lean",
-   "line": 88,
+   "line": 90,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L88"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L90"
   },
   {
    "axioms": [
@@ -25639,10 +25756,27 @@
    "kind": "theorem",
    "label": "edgeEntry_ne_zero_of_three_le",
    "layer": "lean",
-   "line": 162,
+   "line": 164,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L162"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L164"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwo.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.edgeEntry_none",
+   "kind": "theorem",
+   "label": "edgeEntry_none",
+   "layer": "lean",
+   "line": 457,
+   "module": "RankTwo",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L457"
   },
   {
    "axioms": [
@@ -25656,10 +25790,10 @@
    "kind": "theorem",
    "label": "edgeEntry_none_ne_zero",
    "layer": "lean",
-   "line": 175,
+   "line": 177,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L175"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L177"
   },
   {
    "axioms": [
@@ -25673,10 +25807,10 @@
    "kind": "theorem",
    "label": "edgeEntry_three",
    "layer": "lean",
-   "line": 186,
+   "line": 188,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L186"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L188"
   },
   {
    "axioms": [
@@ -25960,10 +26094,10 @@
    "kind": "theorem",
    "label": "example_3_13_A2_3_order_three",
    "layer": "lean",
-   "line": 414,
+   "line": 416,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L414"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L416"
   },
   {
    "axioms": [
@@ -25977,10 +26111,10 @@
    "kind": "theorem",
    "label": "example_3_13_A2_inf_infinite_order",
    "layer": "lean",
-   "line": 443,
+   "line": 445,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L443"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L445"
   },
   {
    "axioms": [
@@ -25994,10 +26128,10 @@
    "kind": "theorem",
    "label": "example_3_13_A2_inf_powers",
    "layer": "lean",
-   "line": 423,
+   "line": 425,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L423"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L425"
   },
   {
    "axioms": [
@@ -27100,6 +27234,19 @@
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean#L456"
   },
   {
+   "axioms": [],
+   "file": "lean/MixedSignCoxeter/RankTwo.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.pellNumber",
+   "kind": "def",
+   "label": "pellNumber",
+   "layer": "lean",
+   "line": 460,
+   "module": "RankTwo",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L460"
+  },
+  {
    "axioms": [
     "Quot.sound",
     "propext"
@@ -27325,10 +27472,10 @@
    "kind": "theorem",
    "label": "prop_3_12_root_oscillation",
    "layer": "lean",
-   "line": 380,
+   "line": 382,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L380"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L382"
   },
   {
    "axioms": [
@@ -27478,10 +27625,27 @@
    "kind": "def",
    "label": "rank2Graph",
    "layer": "lean",
-   "line": 38,
+   "line": 40,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L38"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L40"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/RankTwo.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.rank2Graph_pm_inf_pell_powers",
+   "kind": "theorem",
+   "label": "rank2Graph_pm_inf_pell_powers",
+   "layer": "lean",
+   "line": 494,
+   "module": "RankTwo",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L494"
   },
   {
    "axioms": [
@@ -27495,10 +27659,10 @@
    "kind": "theorem",
    "label": "rank2_pm_generators",
    "layer": "lean",
-   "line": 62,
+   "line": 64,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L62"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L64"
   },
   {
    "axioms": [
@@ -27512,10 +27676,10 @@
    "kind": "theorem",
    "label": "rank2_pm_infinite_order",
    "layer": "lean",
-   "line": 145,
+   "line": 147,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L145"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L147"
   },
   {
    "axioms": [
@@ -27529,10 +27693,10 @@
    "kind": "theorem",
    "label": "rank2_pm_order_two_of_zero",
    "layer": "lean",
-   "line": 93,
+   "line": 95,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L93"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L95"
   },
   {
    "axioms": [
@@ -27816,10 +27980,10 @@
    "kind": "def",
    "label": "s0A2PM",
    "layer": "lean",
-   "line": 180,
+   "line": 182,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L180"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L182"
   },
   {
    "axioms": [
@@ -27833,10 +27997,10 @@
    "kind": "def",
    "label": "s0PM",
    "layer": "lean",
-   "line": 52,
+   "line": 54,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L52"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L54"
   },
   {
    "axioms": [
@@ -27933,10 +28097,10 @@
    "kind": "def",
    "label": "s1A2PM",
    "layer": "lean",
-   "line": 183,
+   "line": 185,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L183"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L185"
   },
   {
    "axioms": [
@@ -27950,10 +28114,10 @@
    "kind": "def",
    "label": "s1PM",
    "layer": "lean",
-   "line": 57,
+   "line": 59,
    "module": "RankTwo",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L57"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L59"
   },
   {
    "axioms": [
@@ -36394,6 +36558,15 @@
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L684"
   },
   {
+   "id": "reg:rank2_infinity_pell_powers",
+   "kind": "registry",
+   "label": "Beyond the dissertation (compare Examples 3.13 and 3.16)",
+   "layer": "registry",
+   "status": "Verified (Lean 4 + Python)",
+   "title": "Rank 2 at m = infinity: Linear Powers Against Pell Powers",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L495"
+  },
+  {
    "id": "reg:sign_block_rigidity",
    "kind": "registry",
    "label": "Beyond the dissertation (real edge cosines)",
@@ -37187,7 +37360,7 @@
    "section": "3.1 Root systems of rank 2 mixed-sign Coxeter systems",
    "status": "Verified",
    "title": "Let e_1 be the positive root in the root system for A_2(-, +) in Example 3.16. There is a sequence of principal elements \\{w_p\\} such that w_{p+1} = s_i w_p (where i = 1 or 2, depending on k) and l(w_{p+1}) > l(w_p) and there are infinitely many p such that w_p(e_i) \\notin \\Phi^+",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L382"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L384"
   },
   {
    "id": "stmt:3.13",
@@ -37197,7 +37370,7 @@
    "section": "3.1.1 Positive node case",
    "status": "Formalized (example)",
    "title": "When m = 3 we have six roots in total. The roots e_1, e_2, and e_1 + e_2 are positive roots whereas, -e_1, -(e_1 + e_2), and -e_2 are negative roots. Figure 3.1.1 shows these six roots along with the set B(v, v) = 2. Figure 3.1.1 gives a geometric interpretation about the angle between e_1 and e_2 i",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L417"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L419"
   },
   {
    "id": "stmt:3.14",
@@ -37207,7 +37380,7 @@
    "section": "3.1.3 Mixed-sign case",
    "status": "Verified",
    "title": "The mixed-sign Coxeter group associated to the graph A_2(+, -)[m] has presentation \\langle s_1, s_2 \\mid s_1^2 = s_2^2 = 1 \\rangle for m \\in \\{3, 4, \\ldots, \\infty\\}.",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L147"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L149"
   },
   {
    "id": "stmt:3.15",
@@ -37217,7 +37390,7 @@
    "section": "3.1.3 Mixed-sign case",
    "status": "Formalized (remark)",
    "title": "This appears to also be the first example of a rank 2 hyperbolic reflection system, a reflection system (W, S, B) where sigB = (1, 1, 0).",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L88"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L90"
   },
   {
    "id": "stmt:3.16",
@@ -37227,7 +37400,7 @@
    "section": "3.1.3 Mixed-sign case",
    "status": "Formalized (example)",
    "title": "This is an explicit example of a hyperbolic rank 2 mixed-sign Coxeter system. This example shows Proposition 3.12. A comparison of the root structure here gives some intuition as to why the Deletion Property does not extend to the mixed-sign case. Consider the mixed-sign Coxeter graph A_2(+, -) in F",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L191"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L193"
   },
   {
    "id": "stmt:3.17",
@@ -37237,7 +37410,7 @@
    "section": "3.2 Presentation of mixed-sign Coxeter groups",
    "status": "Verified",
    "title": "The element s_i s_j has order m(i, j) when m(i, j) is finite and \\delta_i \\delta_j = 1. If m(i, j) = \\infty or \\delta_i \\delta_j = -1 then the element s_i s_j has infinite order.",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L234"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L236"
   },
   {
    "id": "stmt:3.18",

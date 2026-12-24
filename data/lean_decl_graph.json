@@ -5097,10 +5097,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 228,
+   "end_line": 230,
    "has_doc": true,
    "kind": "theorem",
-   "line": 189,
+   "line": 191,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.a2_pm_3_fibonacci_powers",
    "uses": [
@@ -5118,10 +5118,30 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 376,
+   "end_line": 492,
    "has_doc": true,
    "kind": "theorem",
-   "line": 230,
+   "line": 466,
+   "module": "MixedSignCoxeter.RankTwo",
+   "name": "MixedSignCoxeter.a2_pm_inf_pell_powers",
+   "uses": [
+    "MixedSignCoxeter.pellNumber",
+    "MixedSignCoxeter.s0PM",
+    "MixedSignCoxeter.s1PM"
+   ],
+   "uses_external": [],
+   "uses_external_count": 318
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 378,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 232,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.adjacent_pm_infinite_order",
    "uses": [
@@ -6569,10 +6589,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 86,
+   "end_line": 88,
    "has_doc": true,
    "kind": "theorem",
-   "line": 81,
+   "line": 83,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.det_rank2_pm",
    "uses": [],
@@ -6585,10 +6605,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 91,
+   "end_line": 93,
    "has_doc": false,
    "kind": "theorem",
-   "line": 88,
+   "line": 90,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.det_rank2_pm_neg",
    "uses": [
@@ -6729,10 +6749,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 173,
+   "end_line": 175,
    "has_doc": true,
    "kind": "theorem",
-   "line": 162,
+   "line": 164,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.edgeEntry_ne_zero_of_three_le",
    "uses": [
@@ -6747,10 +6767,28 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 176,
+   "end_line": 458,
    "has_doc": false,
    "kind": "theorem",
-   "line": 175,
+   "line": 457,
+   "module": "MixedSignCoxeter.RankTwo",
+   "name": "MixedSignCoxeter.edgeEntry_none",
+   "uses": [
+    "MixedSignCoxeter.edgeEntry"
+   ],
+   "uses_external": [],
+   "uses_external_count": 18
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 178,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 177,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.edgeEntry_none_ne_zero",
    "uses": [
@@ -6765,10 +6803,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 187,
+   "end_line": 189,
    "has_doc": false,
    "kind": "theorem",
-   "line": 186,
+   "line": 188,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.edgeEntry_three",
    "uses": [
@@ -7142,10 +7180,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 421,
+   "end_line": 423,
    "has_doc": true,
    "kind": "theorem",
-   "line": 414,
+   "line": 416,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.example_3_13_A2_3_order_three",
    "uses": [],
@@ -7158,10 +7196,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 451,
+   "end_line": 453,
    "has_doc": false,
    "kind": "theorem",
-   "line": 443,
+   "line": 445,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.example_3_13_A2_inf_infinite_order",
    "uses": [
@@ -7176,10 +7214,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 441,
+   "end_line": 443,
    "has_doc": true,
    "kind": "theorem",
-   "line": 423,
+   "line": 425,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.example_3_13_A2_inf_powers",
    "uses": [],
@@ -8527,6 +8565,18 @@
    "uses_external_count": 21
   },
   {
+   "axioms": [],
+   "end_line": 464,
+   "has_doc": true,
+   "kind": "def",
+   "line": 460,
+   "module": "MixedSignCoxeter.RankTwo",
+   "name": "MixedSignCoxeter.pellNumber",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 15
+  },
+  {
    "axioms": [
     "Quot.sound",
     "propext"
@@ -8768,10 +8818,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 412,
+   "end_line": 414,
    "has_doc": true,
    "kind": "theorem",
-   "line": 380,
+   "line": 382,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.prop_3_12_root_oscillation",
    "uses": [
@@ -8951,10 +9001,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 50,
+   "end_line": 52,
    "has_doc": true,
    "kind": "def",
-   "line": 38,
+   "line": 40,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.rank2Graph",
    "uses": [
@@ -8970,10 +9020,39 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 79,
+   "end_line": 506,
    "has_doc": true,
    "kind": "theorem",
-   "line": 62,
+   "line": 494,
+   "module": "MixedSignCoxeter.RankTwo",
+   "name": "MixedSignCoxeter.rank2Graph_pm_inf_pell_powers",
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.a2_pm_inf_pell_powers",
+    "MixedSignCoxeter.edgeEntry",
+    "MixedSignCoxeter.edgeEntry_none",
+    "MixedSignCoxeter.pellNumber",
+    "MixedSignCoxeter.rank2Graph",
+    "MixedSignCoxeter.rank2_pm_generators",
+    "MixedSignCoxeter.s0PM",
+    "MixedSignCoxeter.s1PM",
+    "ReflectionSystem.reflectionMatrix"
+   ],
+   "uses_external": [],
+   "uses_external_count": 58
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 81,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 64,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.rank2_pm_generators",
    "uses": [
@@ -8998,10 +9077,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 160,
+   "end_line": 162,
    "has_doc": true,
    "kind": "theorem",
-   "line": 145,
+   "line": 147,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.rank2_pm_infinite_order",
    "uses": [
@@ -9017,10 +9096,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 98,
+   "end_line": 100,
    "has_doc": true,
    "kind": "theorem",
-   "line": 93,
+   "line": 95,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.rank2_pm_order_two_of_zero",
    "uses": [
@@ -9364,10 +9443,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 181,
+   "end_line": 183,
    "has_doc": true,
    "kind": "def",
-   "line": 180,
+   "line": 182,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.s0A2PM",
    "uses": [
@@ -9382,10 +9461,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 55,
+   "end_line": 57,
    "has_doc": true,
    "kind": "def",
-   "line": 52,
+   "line": 54,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.s0PM",
    "uses": [],
@@ -9481,10 +9560,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 184,
+   "end_line": 186,
    "has_doc": true,
    "kind": "def",
-   "line": 183,
+   "line": 185,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.s1A2PM",
    "uses": [
@@ -9499,10 +9578,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 60,
+   "end_line": 62,
    "has_doc": true,
    "kind": "def",
-   "line": 57,
+   "line": 59,
    "module": "MixedSignCoxeter.RankTwo",
    "name": "MixedSignCoxeter.s1PM",
    "uses": [],

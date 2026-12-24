@@ -153,7 +153,10 @@
     "Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle4_pppp_signature_two",
     "Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle5_mmppp_not_rigid",
     "Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle5_mpmpp_signature",
-    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__nodeAddition_det"
+    "Challenge.MixedSignCoxeter__CosineCoxeterGraph__nodeAddition_det",
+    "Challenge.MixedSignCoxeter__rank2Graph_pm_inf_pell_powers",
+    "Challenge.MixedSignCoxeter__a2_pm_inf_pell_powers",
+    "Challenge.MixedSignCoxeter__example_3_13_A2_inf_powers"
   ],
   "definition_names": [],
   "permitted_axioms": [

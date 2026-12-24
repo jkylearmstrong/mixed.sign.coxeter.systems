@@ -301,3 +301,16 @@ def test_prop_3_10_classical_and_mixed_sign():
         result = verify_prop_3_10(g, 4)
         assert result["failures"] > 0
         assert result["not_sign_coherent"] > 0
+
+
+def test_rank2_infinity_linear_and_pell_powers():
+    """m = oo: linear powers for (+,+), Pell-number powers for (+,-) (Lean: RankTwo)."""
+    pell = [0, 1]
+    while len(pell) < 20:
+        pell.append(2 * pell[-1] + pell[-2])
+    a0, a1 = MixedSignCoxeterGraph.I_2(sp.oo).generators()
+    b0, b1 = MixedSignCoxeterGraph.I_2(sp.oo, signs=("+", "-")).generators()
+    for k in range(1, 9):
+        assert (a0 * a1) ** k == sp.Matrix([[2 * k + 1, -2 * k], [2 * k, 1 - 2 * k]])
+        assert (b0 * b1) ** k == (-1) ** k * sp.Matrix(
+            [[pell[2 * k + 1], pell[2 * k]], [pell[2 * k], pell[2 * k - 1]]])

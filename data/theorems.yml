@@ -223,3 +223,14 @@ theorems:
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L78"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
+
+  - id: rank2_infinity_pell_powers
+    dissertation_ref: "Beyond the dissertation (compare Examples 3.13 and 3.16)"
+    title: "Rank 2 at m = infinity: Linear Powers Against Pell Powers"
+    statement: "For the mixed pair A_2(+, -)[infinity] and every k >= 1, (s_0 s_1)^k = (-1)^k [[P_(2k+1), P_(2k)], [P_(2k), P_(2k-1)]] with P_n the Pell numbers (P_0 = 0, P_1 = 1, P_(n+2) = 2 P_(n+1) + P_n). For the classical affine pair A_2(+, +)[infinity] the powers are linear in k: (s_0 s_1)^k = [[2k+1, -2k], [2k, 1-2k]]."
+    lean_symbol: "rank2Graph_pm_inf_pell_powers / a2_pm_inf_pell_powers / example_3_13_A2_inf_powers"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L495"
+    python_ref: "MixedSignCoxeterGraph.I_2"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"

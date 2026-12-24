@@ -49,7 +49,7 @@ The 10 scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headlin
 
 ### 4. `RankTwoHyperbolicScene`
 
-> In rank 2, **Example 3.16** illustrates what happens when one node is positive and one is negative, $A_2(+,-)$ with edge weight $3$. Even though the reflections individually have order 2, the product $s_1 s_2$ has powers governed by the Fibonacci numbers: $(s_1 s_2)^k = (-1)^k \begin{pmatrix} F_{2k+1} & F_{2k} \\ F_{2k} & F_{2k-1} \end{pmatrix}$. As $k$ grows, $(s_1 s_2)^k e_1$ repeatedly leaves the positive root cone $\Phi^+$ (Proposition 3.12), proving $s_1 s_2$ has infinite order (Lemma 3.14). More generally, by Corollary 3.18, any mixed-sign edge with opposite signs forces an infinite group.
+> In rank 2, **Example 3.16** illustrates what happens when one node is positive and one is negative, $A_2(+,-)$ with edge weight $3$. Even though the reflections individually have order 2, the product $s_1 s_2$ has powers governed by the Fibonacci numbers: $(s_1 s_2)^k = (-1)^k \begin{pmatrix} F_{2k+1} & F_{2k} \\ F_{2k} & F_{2k-1} \end{pmatrix}$. As $k$ grows, $(s_1 s_2)^k e_1$ repeatedly leaves the positive root cone $\Phi^+$ (Proposition 3.12), proving $s_1 s_2$ has infinite order (Lemma 3.14). More generally, by Corollary 3.18, any mixed-sign edge with opposite signs forces an infinite group. At edge weight $\infty$ the same formula holds with Pell numbers in place of Fibonacci numbers, while the classical all-positive pair grows only linearly.
 
 ### 5. `DeletionFailureScene`
 
