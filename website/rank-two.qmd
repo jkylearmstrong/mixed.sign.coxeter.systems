@@ -356,9 +356,13 @@ $$
 +\overset{\infty}{\rule[0.5ex]{3em}{0.6pt}}-
 $$
 
-As abstract groups there is **no difference**: both are the infinite dihedral group
-$\langle s_0, s_1 \mid s_0^2 = s_1^2 = 1 \rangle$. What the minus sign changes is how
-that group acts.
+These are **different reflection groups**: no change of basis turns one into the other.
+In the classical group every element has trace $2$ (the powers of $s_0 s_1$) or $0$ (the
+reflections), while the mixed group contains $s_0 s_1$ with trace $-6$, and conjugate
+matrix groups have the same traces. They are isomorphic only as abstract groups: forget the
+matrices and the form, and each is two involutions with no other relation,
+$\langle s_0, s_1 \mid s_0^2 = s_1^2 = 1 \rangle$ (the infinite dihedral group). So the
+presentation cannot see the minus sign, but the geometry can.
 
 **Classical $(+,+)$.** The form is $Q(x, y) = 2(x - y)^2$. It is degenerate: $e_0 + e_1$
 is orthogonal to everything and fixed by both reflections. The powers grow **linearly**
@@ -386,7 +390,7 @@ The entries grow **exponentially**, like $(3 + 2\sqrt2)^k = (1+\sqrt2)^{2k}$.
 
 | at $m = \infty$ | classical $(+,+)$ | mixed $(+,-)$ |
 |:---|:---:|:---:|
-| abstract group | infinite dihedral | infinite dihedral |
+| presentation (abstract group only) | infinite dihedral | infinite dihedral |
 | $\det B$ | $0$ | $-8$ |
 | signature | $(1, 0, 1)$, affine | $(1, 1, 0)$, hyperbolic |
 | $\operatorname{tr}(s_0 s_1)$ | $2$ | $-6$ |
@@ -395,9 +399,6 @@ The entries grow **exponentially**, like $(3 + 2\sqrt2)^k = (1+\sqrt2)^{2k}$.
 | entries of $(s_0 s_1)^k$ | linear in $k$ | Pell numbers, exponential in $k$ |
 | level sets of $Q$ | parallel lines | hyperbolas |
 | every root positive or negative? | yes | no: $s_1(e_0) = e_0 - 2e_1$ |
-
-The traces $2$ and $-6$ differ, so no change of basis
-carries one pair of reflections to the other.
 
 **What is new here.** In classical rank 2, $m = \infty$ is the only whole-number or
 infinite label with an infinite group, and even there $\rho(s_0 s_1) = 1$. With one minus

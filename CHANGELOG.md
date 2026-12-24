@@ -31,7 +31,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   dihedral group of order 2p, irrational m a dense infinite group; signature and spectral
   radius cannot tell them apart), with a table and a unit-circle figure computed at build time.
 - "Rank 2 by Hand": new section comparing the classical affine pair (+,+) at m = ∞ with the
-  mixed pair (+,−): the same infinite dihedral group, but linear against exponential (Pell
+  mixed pair (+,−): isomorphic abstractly but not conjugate as reflection groups, with linear against exponential (Pell
   number) growth, with a table and a root figure computed at build time.
   Also fixed: the m = 3 mixed root list and figure were drawing a classical m = 4 system.
 - Lean: `OddCycleSingleDefect.lean` no longer relies on `ring` falling back to `ring_nf`.
