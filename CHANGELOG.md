@@ -30,6 +30,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - "Rank 2 by Hand": new section "What if m is not a whole number?" (rational m = p/q gives the
   dihedral group of order 2p, irrational m a dense infinite group; signature and spectral
   radius cannot tell them apart), with a table and a unit-circle figure computed at build time.
+- "Rank 2 by Hand": new section comparing the classical affine pair (+,+) at m = ∞ with the
+  mixed pair (+,−): the same infinite dihedral group, but linear against exponential (Pell
+  number) growth, with a table and a root figure computed at build time.
+  Also fixed: the m = 3 mixed root list and figure were drawing a classical m = 4 system.
 - Lean: `OddCycleSingleDefect.lean` no longer relies on `ring` falling back to `ring_nf`.
 - New registry entry `sign_block_rigidity` (20 entries). The comparator challenge grows
   from 132 to 152 theorems (none removed).
