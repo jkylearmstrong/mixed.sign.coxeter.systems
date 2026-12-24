@@ -26,6 +26,8 @@ patterns compares the classical group `W(+, +)[m]` with the mixed one `W(+, -)[m
   surjective homomorphism `W(+, -)[m] →* W(+, +)[m]` whose kernel consists of the integer powers
   of `(s₀ s₁)^m`.
 * `rank2_inf_mixed_equiv_classical`: for `m = ∞` it is an isomorphism.
+* `rank2_inf_mixed_not_conjugate_classical`: for `m = ∞` no change of basis carries one matrix
+  group to the other (by traces).
 -/
 
 open Matrix
@@ -412,6 +414,69 @@ theorem rank2_inf_mixed_equiv_classical (hm : ∀ k, (none : Option ℕ) = some 
   have h2 : (⟨v, hv⟩ : S.W_group) * y = 1 := Subtype.ext hvy
   calc x = x * (⟨v, hv⟩ * y) := by rw [h2, mul_one]
     _ = y := by rw [← mul_assoc, hone _ h1, one_mul]
+
+/-- In the classical affine group `W(+, +)[∞]` every element has trace `2` (the powers of
+`s₀ s₁`) or `0` (the reflections). -/
+theorem rank2_inf_classical_trace (hm : ∀ k, (none : Option ℕ) = some k → 2 ≤ k)
+    {w : Matrix (Fin 2) (Fin 2) ℝ}
+    (hw : w ∈ (rank2Graph Sign.pos Sign.pos none hm).toReflectionSystem.W_group) :
+    w.trace = 2 ∨ w.trace = 0 := by
+  suffices h : (∃ t : ℝ, w = !![1 + t, -t; t, 1 - t]) ∨ ∃ t : ℝ, w = !![t - 1, 2 - t; t, 1 - t] by
+    rcases h with ⟨t, rfl⟩ | ⟨t, rfl⟩
+    · left; rw [Matrix.trace_fin_two_of]; ring
+    · right; rw [Matrix.trace_fin_two_of]; ring
+  induction hw using Submonoid.closure_induction with
+  | mem x hx =>
+    obtain ⟨i, rfl⟩ := hx
+    right
+    fin_cases i
+    · refine ⟨0, ?_⟩
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        norm_num [reflectionMatrix_apply, MixedSignCoxeterGraph.toReflectionSystem,
+          MixedSignCoxeterGraph.toBilinearForm, rank2Graph, Sign.toReal, edgeEntry]
+    · refine ⟨2, ?_⟩
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        norm_num [reflectionMatrix_apply, MixedSignCoxeterGraph.toReflectionSystem,
+          MixedSignCoxeterGraph.toBilinearForm, rank2Graph, Sign.toReal, edgeEntry]
+  | one => exact Or.inl ⟨0, by simp [Matrix.one_fin_two]⟩
+  | mul x y _ _ hx hy =>
+    rcases hx with ⟨a, rfl⟩ | ⟨a, rfl⟩ <;> rcases hy with ⟨b, rfl⟩ | ⟨b, rfl⟩
+    · refine Or.inl ⟨a + b, ?_⟩
+      rw [Matrix.mul_fin_two]; congr! 3 <;> ring_nf
+    · refine Or.inr ⟨b - a, ?_⟩
+      rw [Matrix.mul_fin_two]; congr! 3 <;> ring_nf
+    · refine Or.inr ⟨a + b, ?_⟩
+      rw [Matrix.mul_fin_two]; congr! 3 <;> ring_nf
+    · refine Or.inl ⟨b - a, ?_⟩
+      rw [Matrix.mul_fin_two]; congr! 3 <;> ring_nf
+
+/-- **At `m = ∞` the two groups are not conjugate**: no invertible matrix `P` (orthogonal or
+not) satisfies `P W(+, -)[∞] P⁻¹ = W(+, +)[∞]`. Already `P (s₀ s₁) P⁻¹` is outside
+`W(+, +)[∞]`: it has trace `-6`, and `rank2_inf_classical_trace` allows only `2` and `0`. So
+the isomorphism of `rank2_inf_mixed_equiv_classical` does not come from a change of basis. -/
+theorem rank2_inf_mixed_not_conjugate_classical
+    (hm : ∀ k, (none : Option ℕ) = some k → 2 ≤ k) (P : (Matrix (Fin 2) (Fin 2) ℝ)ˣ) :
+    let S := (rank2Graph Sign.pos Sign.neg none hm).toReflectionSystem
+    let T := (rank2Graph Sign.pos Sign.pos none hm).toReflectionSystem
+    P.val * (reflectionMatrix S.B 0 * reflectionMatrix S.B 1) * P⁻¹.val ∉ T.W_group ∧
+      ¬ ∀ w, w ∈ S.W_group ↔ P.val * w * P⁻¹.val ∈ T.W_group := by
+  intro S T
+  have hout : P.val * (reflectionMatrix S.B 0 * reflectionMatrix S.B 1) * P⁻¹.val ∉
+      T.W_group := by
+    intro hmem
+    have htr : (reflectionMatrix S.B 0 * reflectionMatrix S.B 1).trace = -6 := by
+      obtain ⟨h0, h1⟩ := rank2_pm_generators none hm
+      change (reflectionMatrix (rank2Graph Sign.pos Sign.neg none hm).toBilinearForm 0 *
+        reflectionMatrix (rank2Graph Sign.pos Sign.neg none hm).toBilinearForm 1).trace = -6
+      rw [h0, h1, edgeEntry_none, s0PM, s1PM, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+      norm_num
+    have h := rank2_inf_classical_trace hm hmem
+    rw [Matrix.trace_units_conj, htr] at h
+    norm_num at h
+  exact ⟨hout, fun h => hout ((h _).mp
+    (mul_mem (Submonoid.subset_closure ⟨0, rfl⟩) (Submonoid.subset_closure ⟨1, rfl⟩)))⟩
 
 end RankTwoGroups
 

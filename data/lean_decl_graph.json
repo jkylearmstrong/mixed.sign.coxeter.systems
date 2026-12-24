@@ -8317,10 +8317,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 354,
+   "end_line": 356,
    "has_doc": true,
    "kind": "theorem",
-   "line": 301,
+   "line": 303,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "MixedSignCoxeter.orderOf_rank2_classical",
    "uses": [
@@ -8368,10 +8368,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 373,
+   "end_line": 375,
    "has_doc": true,
    "kind": "theorem",
-   "line": 356,
+   "line": 358,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "MixedSignCoxeter.orderOf_rank2_mixed",
    "uses": [
@@ -9133,10 +9133,45 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 414,
+   "end_line": 453,
    "has_doc": true,
    "kind": "theorem",
-   "line": 393,
+   "line": 418,
+   "module": "MixedSignCoxeter.RankTwoGroups",
+   "name": "MixedSignCoxeter.rank2_inf_classical_trace",
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.mk.congr_simp",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_diag_ne_zero",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_symm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.edgeEntry",
+    "MixedSignCoxeter.rank2Graph",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.W_group",
+    "ReflectionSystem.generatingReflections",
+    "ReflectionSystem.mk.congr_simp",
+    "ReflectionSystem.reflectionMatrix"
+   ],
+   "uses_external": [],
+   "uses_external_count": 293
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 416,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 395,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "MixedSignCoxeter.rank2_inf_mixed_equiv_classical",
    "uses": [
@@ -9161,10 +9196,43 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 391,
+   "end_line": 479,
    "has_doc": true,
    "kind": "theorem",
-   "line": 375,
+   "line": 455,
+   "module": "MixedSignCoxeter.RankTwoGroups",
+   "name": "MixedSignCoxeter.rank2_inf_mixed_not_conjugate_classical",
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.edgeEntry",
+    "MixedSignCoxeter.edgeEntry_none",
+    "MixedSignCoxeter.rank2Graph",
+    "MixedSignCoxeter.rank2_inf_classical_trace",
+    "MixedSignCoxeter.rank2_pm_generators",
+    "MixedSignCoxeter.s0PM",
+    "MixedSignCoxeter.s1PM",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.W_group",
+    "ReflectionSystem.generatingReflections",
+    "ReflectionSystem.reflectionMatrix"
+   ],
+   "uses_external": [],
+   "uses_external_count": 118
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 393,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 377,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "MixedSignCoxeter.rank2_mixed_to_classical_quotient",
    "uses": [
@@ -14499,10 +14567,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 109,
+   "end_line": 111,
    "has_doc": true,
    "kind": "def",
-   "line": 78,
+   "line": 80,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom",
    "uses": [
@@ -14524,10 +14592,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 144,
+   "end_line": 146,
    "has_doc": false,
    "kind": "theorem",
-   "line": 129,
+   "line": 131,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom_injective",
    "uses": [
@@ -14550,10 +14618,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 113,
+   "end_line": 115,
    "has_doc": false,
    "kind": "theorem",
-   "line": 111,
+   "line": 113,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom_r_intCast",
    "uses": [
@@ -14572,10 +14640,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 118,
+   "end_line": 120,
    "has_doc": false,
    "kind": "theorem",
-   "line": 115,
+   "line": 117,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom_sr_intCast",
    "uses": [
@@ -14596,10 +14664,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 127,
+   "end_line": 129,
    "has_doc": false,
    "kind": "theorem",
-   "line": 123,
+   "line": 125,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom_sr_one",
    "uses": [
@@ -14620,10 +14688,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 121,
+   "end_line": 123,
    "has_doc": false,
    "kind": "theorem",
-   "line": 120,
+   "line": 122,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom_sr_zero",
    "uses": [
@@ -14643,10 +14711,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 163,
+   "end_line": 165,
    "has_doc": false,
    "kind": "theorem",
-   "line": 146,
+   "line": 148,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralHom_val_mem",
    "uses": [
@@ -14671,10 +14739,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 221,
+   "end_line": 223,
    "has_doc": true,
    "kind": "def",
-   "line": 208,
+   "line": 210,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.dihedralReduce",
    "uses": [],
@@ -15075,10 +15143,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 195,
+   "end_line": 197,
    "has_doc": true,
    "kind": "def",
-   "line": 193,
+   "line": 195,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.generator",
    "uses": [
@@ -16119,10 +16187,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 54,
+   "end_line": 56,
    "has_doc": false,
    "kind": "theorem",
-   "line": 53,
+   "line": 55,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.orderOf_rotationUnit",
    "uses": [
@@ -16562,10 +16630,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 188,
+   "end_line": 190,
    "has_doc": true,
    "kind": "def",
-   "line": 165,
+   "line": 167,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rank2MulEquivDihedral",
    "uses": [
@@ -16591,10 +16659,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 206,
+   "end_line": 208,
    "has_doc": false,
    "kind": "theorem",
-   "line": 203,
+   "line": 205,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rank2MulEquivDihedral_r_one",
    "uses": [
@@ -16615,10 +16683,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 201,
+   "end_line": 203,
    "has_doc": false,
    "kind": "theorem",
-   "line": 200,
+   "line": 202,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rank2MulEquivDihedral_sr_one",
    "uses": [
@@ -16640,10 +16708,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 198,
+   "end_line": 200,
    "has_doc": false,
    "kind": "theorem",
-   "line": 197,
+   "line": 199,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rank2MulEquivDihedral_sr_zero",
    "uses": [
@@ -16665,10 +16733,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 191,
+   "end_line": 193,
    "has_doc": false,
    "kind": "theorem",
-   "line": 190,
+   "line": 192,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rank2MulEquivDihedral_val",
    "uses": [
@@ -16687,10 +16755,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 291,
+   "end_line": 293,
    "has_doc": true,
    "kind": "theorem",
-   "line": 223,
+   "line": 225,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rank2_quotient_of_infinite_order",
    "uses": [
@@ -17017,10 +17085,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 40,
+   "end_line": 42,
    "has_doc": true,
    "kind": "def",
-   "line": 37,
+   "line": 39,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.reflectionUnit",
    "uses": [
@@ -17038,10 +17106,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 67,
+   "end_line": 69,
    "has_doc": false,
    "kind": "theorem",
-   "line": 56,
+   "line": 58,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.reflectionUnit_conj_zpow",
    "uses": [
@@ -17059,10 +17127,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 43,
+   "end_line": 45,
    "has_doc": false,
    "kind": "theorem",
-   "line": 42,
+   "line": 44,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.reflectionUnit_mul_self",
    "uses": [
@@ -17250,10 +17318,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 51,
+   "end_line": 53,
    "has_doc": true,
    "kind": "def",
-   "line": 49,
+   "line": 51,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rotationOrder",
    "uses": [
@@ -17270,10 +17338,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 71,
+   "end_line": 73,
    "has_doc": true,
    "kind": "def",
-   "line": 69,
+   "line": 71,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rotationPow",
    "uses": [
@@ -17290,10 +17358,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 76,
+   "end_line": 78,
    "has_doc": false,
    "kind": "theorem",
-   "line": 73,
+   "line": 75,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rotationPow_intCast",
    "uses": [
@@ -17312,10 +17380,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 47,
+   "end_line": 49,
    "has_doc": true,
    "kind": "def",
-   "line": 45,
+   "line": 47,
    "module": "MixedSignCoxeter.RankTwoGroups",
    "name": "ReflectionSystem.rotationUnit",
    "uses": [

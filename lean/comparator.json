@@ -159,6 +159,8 @@
     "Challenge.MixedSignCoxeter__example_3_13_A2_inf_powers",
     "Challenge.MixedSignCoxeter__rank2_mixed_to_classical_quotient",
     "Challenge.MixedSignCoxeter__rank2_inf_mixed_equiv_classical",
+    "Challenge.MixedSignCoxeter__rank2_inf_mixed_not_conjugate_classical",
+    "Challenge.MixedSignCoxeter__rank2_inf_classical_trace",
     "Challenge.ReflectionSystem__rank2_quotient_of_infinite_order",
     "Challenge.MixedSignCoxeter__orderOf_rank2_classical",
     "Challenge.MixedSignCoxeter__orderOf_rank2_mixed"

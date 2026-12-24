@@ -40,10 +40,11 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - Lean (new module `RankTwoGroups`, 30 modules): every rank-2 reflection group is dihedral
   (`rank2MulEquivDihedral`). For 3 ≤ m < ∞ the classical group W(+,+)[m] is the quotient of the
   mixed group W(+,−)[m] by the powers of `(s₀ s₁)^m` (`rank2_mixed_to_classical_quotient`); at
-  m = ∞ the two are isomorphic as abstract groups (`rank2_inf_mixed_equiv_classical`).
+  m = ∞ the two are isomorphic as abstract groups (`rank2_inf_mixed_equiv_classical`) but not
+  conjugate as matrix groups (`rank2_inf_mixed_not_conjugate_classical`).
 - New registry entries `sign_block_rigidity`, `rank2_infinity_pell_powers` and
   `rank2_mixed_classical_quotient` (22 entries). The comparator challenge grows from 132 to
-  160 theorems (none removed).
+  162 theorems (none removed).
 
 ## v0.0.5 (2026-11-30)
 
