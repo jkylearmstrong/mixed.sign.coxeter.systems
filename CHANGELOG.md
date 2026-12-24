@@ -4,7 +4,28 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
-## v0.0.6 (unreleased)
+## v0.0.7 (unreleased)
+
+- The functions that were defined inside the Quarto pages are now part of the package, and
+  the pages import them:
+  - `rank_two`: `alternating_word`, `generalized_fibonacci`, `pell` and
+    `mixed_rank_two_power` (the closed form of `(s₀ s₁)^k` for `(+,−)` and any label).
+  - `root_sign` (positive, negative or neither), `format_signs`, `random_cosine`,
+    `random_cosine_graph` and the property `CosineCoxeterGraph.cosines`.
+  - `plotting` (new optional extra `[plot]`): `draw_signed_graph`, `draw_roots`,
+    `root_legend`.
+  - `numeric`: NumPy versions of the forms, signature and principal element, for sampling.
+    The browser Explorer now runs this same file instead of its own copy of the formulas.
+- The code behind the tables and figures on "Rank 3 with Real Cosines", "Rank 4 by
+  Induction", "Cycles by Insertion" and "Adding One Node" can be unfolded on the page. The
+  Examples page shows the drawing and sampling functions, and the API reference covers
+  `sign_blocks` and the new modules.
+- Fixed: `node_addition`, `edge_addition` and `path_pivots` could return a wrong determinant,
+  Schur complement or pivot for some rational cosines (an approximation by roots in place of
+  the exact fraction, for example for 3473/125).
+- Fixed: the browser Explorer did not start with current Shinylive releases.
+
+## v0.0.6 (2026-12-24)
 
 - Lean (new module `SignBlocks`, 29 modules, no `sorry`): **sign-block rigidity**. For any
   cosine graph whose nodes have same-sign cosine sums `∑ |c| ≤ 1` (for example, every node

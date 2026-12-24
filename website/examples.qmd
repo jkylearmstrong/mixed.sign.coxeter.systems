@@ -60,7 +60,40 @@ for k in (3, 4, 5, 6, 7, 8):
     print(f"C_{k}(+,-,...,-) [{'odd' if k % 2 else 'even'}]: rho = {rho:.6f}, min real eig = {min_real:.6f}")
 ```
 
-## 5. Manim Slide Deck (`slides/`)
+## 5. Drawing Graphs and Roots
+
+The drawing functions are in `mixed_sign_coxeter.plotting` (install with
+`pip install -e ".[plot]"`). They take an optional matplotlib `ax`, so several pictures fit
+in one figure.
+
+```{python}
+#| fig-cap: "Example 3.33, a graph given by edge cosines, and the roots of the mixed pair (+, −) with m = 4."
+import matplotlib.pyplot as plt
+from mixed_sign_coxeter import cycle_graph
+from mixed_sign_coxeter.plotting import draw_roots, draw_signed_graph
+
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.8))
+draw_signed_graph(MixedSignCoxeterGraph.example_3_33(), title="Example 3.33", ax=axes[0])
+draw_signed_graph(cycle_graph("++-", [0.5, 0.7, 0.3]), title="Triangle by cosines", ax=axes[1])
+draw_roots(MixedSignCoxeterGraph.I_2(4, signs="+-"), title="Roots of A₂[4](+,−)", ax=axes[2])
+fig.tight_layout()
+plt.show()
+```
+
+## 6. Sampling Many Graphs
+
+`mixed_sign_coxeter.numeric` builds the same forms as NumPy arrays, for experiments where the
+exact classes are too slow. Which signatures can the path $(+, +, +, -)$ have?
+
+```{python}
+from collections import Counter
+from mixed_sign_coxeter.numeric import form_signature, path_form
+
+rng = np.random.default_rng(0)
+print(Counter(form_signature(path_form([1, 1, 1, -1], rng.uniform(-1, 1, 3))) for _ in range(5000)))
+```
+
+## 7. Manim Slide Deck (`slides/`)
 
 Eleven Manim scenes in [`slides/dissertation_deck.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/slides/dissertation_deck.py) render these live computations visually, accompanied by a speaker script in [`slides/SCRIPT.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/slides/SCRIPT.md).
 

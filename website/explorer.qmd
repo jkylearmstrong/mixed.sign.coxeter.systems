@@ -5,18 +5,19 @@ filters:
   - shinylive
 ---
 
-This interactive explorer runs **Shinylive for Python** in your browser via Pyodide/WebAssembly. For the full local app backed by `mixed_sign_coxeter` and `data/theorems.yml`, run `shiny run explorer/app.py`.
+This interactive explorer runs **Shinylive for Python** in your browser via Pyodide/WebAssembly. The mathematics is the package's own [`mixed_sign_coxeter.numeric`](reference.qmd#numeric) module, copied into the page when the site is built. For the full local app backed by `mixed_sign_coxeter` and `data/theorems.yml`, run `shiny run explorer/app.py`.
 
 ```{shinylive-python}
 #| standalone: true
 #| viewerHeight: 880
 
+## file: app.py
 import math
-from collections import deque
 from fractions import Fraction
 from urllib.parse import parse_qs, urlencode
 import matplotlib.pyplot as plt
 import numpy as np
+from numeric import bipartition, circle_positions, form_signature, label_form, principal_matrix
 from shiny import App, reactive, render, ui
 
 GARNET = "#782F40"
@@ -64,55 +65,6 @@ PRESETS = {
 }
 
 
-def circle_positions(n: int) -> dict[int, tuple[float, float]]:
-    angles = np.linspace(0, 2 * np.pi, max(n, 1), endpoint=False)
-    return {i: (float(math.cos(angles[i])), float(math.sin(angles[i]))) for i in range(n)}
-
-
-def build_B(signs: list[int], edges: list[tuple[int, int, float]]) -> np.ndarray:
-    n = len(signs)
-    B = np.diag([float(s) for s in signs])
-    for u, v, w in edges:
-        val = -1.0 if math.isinf(w) else -math.cos(math.pi / w)
-        B[u, v] = val
-        B[v, u] = val
-    return B
-
-
-def bipartition(n: int, edges: list[tuple[int, int, float]]):
-    adj = [[] for _ in range(n)]
-    for u, v, _ in edges:
-        adj[u].append(v)
-        adj[v].append(u)
-    color = [-1] * n
-    n1, n2 = [], []
-    for start in range(n):
-        if color[start] != -1:
-            continue
-        color[start] = 0
-        q = deque([start])
-        while q:
-            u = q.popleft()
-            (n1 if color[u] == 0 else n2).append(u)
-            for v in adj[u]:
-                if color[v] == -1:
-                    color[v] = 1 - color[u]
-                    q.append(v)
-                elif color[v] == color[u]:
-                    return None
-    return n1, n2
-
-
-def principal_element(B: np.ndarray, order: list[int]) -> tuple[np.ndarray, np.ndarray]:
-    # Howlett (Theorem 1.1): U has the off-diagonal entries of B above the diagonal and
-    # B(e_i, e_i) / 2 on it. B here is scaled so that B(e_i, e_i) = ±1, so the diagonal is ±1/2.
-    P = B[np.ix_(order, order)]
-    U_ord = np.triu(P, 1) + np.diag(np.diag(P) / 2.0)
-    w_ord = -np.linalg.inv(U_ord) @ U_ord.T
-    inv_perm = np.argsort(order)
-    return U_ord, w_ord[np.ix_(inv_perm, inv_perm)]
-
-
 app_ui = ui.page_fluid(
     ui.layout_sidebar(
         ui.sidebar(
@@ -155,7 +107,8 @@ app_ui = ui.page_fluid(
 def server(input, output, session):
     _, init_s, init_e = PRESETS["example_3_33"]
     init_signs, init_edges = list(init_s), list(init_e)
-    qs = parse_qs(session.clientdata.url_search().lstrip("?")) if hasattr(session, "clientdata") else {}
+    with reactive.isolate():  # newer Shiny only allows reading clientdata in a reactive context
+        qs = parse_qs(session.clientdata.url_search().lstrip("?")) if hasattr(session, "clientdata") else {}
     if "signs" in qs and qs["signs"]:
         s_parsed = [1 if ch == "+" else -1 for ch in qs["signs"][0] if ch in ("+", "-")]
         if s_parsed:
@@ -328,10 +281,10 @@ def server(input, output, session):
     @render.plot
     def plot_spectrum():
         s, e = signs_rv(), edges_rv()
-        B = build_B(s, e)
+        B = label_form(s, e)
         bp = bipartition(len(s), e)
         order = (bp[0] + bp[1]) if (input.order_mode() == "bipartite" and bp is not None) else list(range(len(s)))
-        _, w = principal_element(B, order)
+        w = principal_matrix(B, order)
         eigs = np.linalg.eigvals(w)
         fig, ax = plt.subplots(figsize=(5.0, 3.4))
         theta = np.linspace(0, 2 * np.pi, 256)
@@ -350,12 +303,12 @@ def server(input, output, session):
     def summary_ui():
         s, e = signs_rv(), edges_rv()
         n = len(s)
-        B = build_B(s, e)
+        B = label_form(s, e)
         bp = bipartition(n, e)
-        _, w_lin = principal_element(B, list(range(n)))
+        w_lin = principal_matrix(B, list(range(n)))
         rho_lin = float(np.max(np.abs(np.linalg.eigvals(w_lin))))
         if bp is not None:
-            _, w_bip = principal_element(B, bp[0] + bp[1])
+            w_bip = principal_matrix(B, bp[0] + bp[1])
             rho_bip = float(np.max(np.abs(np.linalg.eigvals(w_bip))))
             pct = ((rho_bip / rho_lin) - 1.0) * 100.0 if rho_lin > 0 else 0.0
             bip_html = f"<div class='mb-2'><strong>✓ Bipartite</strong> | <code>ρ_lin={rho_lin:.4f}</code> | <code>ρ_bip={rho_bip:.4f}</code> ({pct:+.1f}%)</div>"
@@ -363,11 +316,10 @@ def server(input, output, session):
         else:
             bip_html = f"<div class='mb-2'><strong>✗ Not bipartite</strong> | <code>ρ_lin={rho_lin:.4f}</code></div>"
             thm_html = ""
-        evals_B = np.linalg.eigvalsh(B)
-        p, q = int(np.sum(evals_B > 1e-9)), int(np.sum(evals_B < -1e-9))
+        p, q, z = form_signature(B)
         return ui.HTML(
             bip_html
-            + f"<div class='small text-muted mb-2'>Vertices: <strong>{n}</strong> · Edges: <strong>{len(e)}</strong> · Signature: <strong>({p}, {q}, {n-p-q})</strong></div>"
+            + f"<div class='small text-muted mb-2'>Vertices: <strong>{n}</strong> · Edges: <strong>{len(e)}</strong> · Signature: <strong>({p}, {q}, {z})</strong></div>"
             + f"<ul class='small mb-0 ps-3'><li>✅ <strong>Theorem 1.1 (Howlett's Formula)</strong> holds (<a href='https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/lean-verification.html' target='_blank'>Learn More →</a>)</li>{thm_html}</ul>"
         )
 
@@ -385,10 +337,10 @@ def server(input, output, session):
     @render.text
     def eigs_out():
         s, e = signs_rv(), edges_rv()
-        B = build_B(s, e)
+        B = label_form(s, e)
         bp = bipartition(len(s), e)
         order = (bp[0] + bp[1]) if (input.order_mode() == "bipartite" and bp is not None) else list(range(len(s)))
-        _, w = principal_element(B, order)
+        w = principal_matrix(B, order)
         eigs = sorted(np.linalg.eigvals(w), key=lambda z: -abs(z))
         lines = [f"Active order: {order}", "Eigenvalues of w = -U^(-1) U^T:"]
         lines.extend(f"  {z.real:+.6f} {z.imag:+.6f}j  (|λ| = {abs(z):.6f})" for z in eigs)
@@ -396,6 +348,9 @@ def server(input, output, session):
 
 
 app = App(app_ui, server)
+
+## file: numeric.py
+{{< include ../src/mixed_sign_coxeter/numeric.py >}}
 ```
 
 ```{=html}

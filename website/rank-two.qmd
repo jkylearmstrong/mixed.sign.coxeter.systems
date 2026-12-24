@@ -135,27 +135,16 @@ from fractions import Fraction
 from IPython.display import Markdown
 import numpy as np
 import sympy as sp
+from mixed_sign_coxeter.numeric import matrix_order
 
 samples = [Fraction(3), Fraction(13, 4), Fraction(10, 3), Fraction(7, 2),
            Fraction(11, 3), Fraction(15, 4), Fraction(4)]
 
-
-def rotation_order(m, limit=60):
-    """Order of s0 s1 for I_2(m), found numerically from the package's matrices."""
-    g = MixedSignCoxeterGraph.I_2(sp.Rational(m.numerator, m.denominator))
-    s0, s1 = g.generators_numpy()
-    r = s0 @ s1
-    p = np.eye(2)
-    for k in range(1, limit + 1):
-        p = p @ r
-        if np.allclose(p, np.eye(2), atol=1e-9):
-            return k, g
-    return None, g
-
-
 cells = {"m": [], "p": [], "angle": [], "sig": [], "rho": []}
 for m in samples:
-    k, graph = rotation_order(m)
+    graph = MixedSignCoxeterGraph.I_2(m)
+    s0, s1 = graph.generators_numpy()
+    k = matrix_order(s0 @ s1, max_order=60)
     assert k == m.numerator  # order p = numerator of m in lowest terms
     cells["m"].append(f"${m.numerator}$" if m.denominator == 1 else f"${m.numerator}/{m.denominator}$")
     cells["p"].append(f"${k}$")
@@ -253,31 +242,17 @@ last, the root $w(e_0)$ is classically always positive, but here it is not posit
 infinitely often:
 
 ```{python}
-def kind(v):
-    """p = positive root, n = negative root, x = neither."""
-    if all(x >= 0 for x in v): return "p"
-    if all(x <= 0 for x in v): return "n"
-    return "x"
+from mixed_sign_coxeter import alternating_word, evaluate_word, root_sign
 
-def alternating(k, a, b):
-    """The reduced word of length k ending in b: ... a b a b."""
-    return [b if (k - 1 - i) % 2 == 0 else a for i in range(k)]
-
-e0 = sp.Matrix([1, 0])
 for label, graph in [("classical A_2[inf](+,+)", MixedSignCoxeterGraph.I_2(sp.oo)),
                      ("mixed     A_2[3](+,-)  ", mixed_3)]:
-    t0, t1 = graph.generators()
     out = []
     for k in range(1, 7):
-        w = sp.eye(2)
-        for s in alternating(k, t0, t1):
-            w = w * s
-        v = list(w * e0)
-        out.append(f"{v}:{kind(v)}")
+        w = evaluate_word(graph, alternating_word(k))  # ..., s1 s0 s1 (k letters)
+        root = w[:, 0]                                 # w(e0) is the first column
+        out.append(f"{list(root)}:{root_sign(root)}")
     print(label, " ".join(out))
 ```
-
-(`p` positive, `n` negative, `x` neither.)
 
 ## Can I draw it?
 
@@ -290,58 +265,18 @@ roots in the basis $e_0, e_1$ for $m = 3$.
 
 ```{python}
 #| fig-cap: "Roots of A₂[3]. Left: classical (+,+), six roots on the ellipse Q = 2. Right: mixed (+,−), roots w(e₀) on Q = 2 (solid) and w(e₁) on Q = −2 (dashed)."
-import numpy as np
 import matplotlib.pyplot as plt
-
-def orbit(graph, depth):
-    t = graph.generators()
-    seen, frontier = set(), [sp.Matrix([1, 0]), sp.Matrix([0, 1])]
-    for _ in range(depth):
-        nxt = []
-        for v in frontier:
-            key = tuple(v)
-            if key in seen:
-                continue
-            seen.add(key)
-            nxt += [s * v for s in t]
-        frontier = nxt
-    return [tuple(float(x) for x in key) for key in seen]
-
-def draw_roots(ax, graph, title, levels, size=7):
-    """Roots with both coordinates at most `size`, on the level sets Q = level."""
-    X, Y = np.meshgrid(np.linspace(-size, size, 600), np.linspace(-size, size, 600))
-    Bf = np.array(graph.B.tolist(), dtype=float)
-    Q = Bf[0, 0] * X**2 + 2 * Bf[0, 1] * X * Y + Bf[1, 1] * Y**2
-    for level in levels:
-        ax.contour(X, Y, Q, levels=[level], colors="C0" if level > 0 else "C1",
-                   linewidths=1.2, linestyles="-" if level > 0 else "--")
-    for x, y in orbit(graph, 8):
-        if max(abs(x), abs(y)) <= size:
-            colour = "C2" if x >= 0 and y >= 0 else "C3" if x <= 0 and y <= 0 else "C4"
-            ax.plot(x, y, "o", color=colour, ms=6)
-    ax.axhline(0, color="grey", lw=0.5)
-    ax.axvline(0, color="grey", lw=0.5)
-    ax.set_title(title)
-    ax.set_xlabel("coefficient of e₀")
-    ax.set_ylabel("coefficient of e₁")
-    ax.set_aspect("equal")
-    ax.set_xlim(-size, size)
-    ax.set_ylim(-size, size)
-
-def root_legend(fig):
-    fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=c, label=l)
-                        for c, l in [("C2", "positive"), ("C3", "negative"), ("C4", "neither")]],
-               loc="lower center", ncol=3, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+from mixed_sign_coxeter.plotting import draw_roots, root_legend
 
 fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
-draw_roots(axes[0], MixedSignCoxeterGraph.I_2(3), "classical A₂[3](+,+)", levels=[2])
-draw_roots(axes[1], mixed_3, "mixed A₂[3](+,−)", levels=[2, -2])
+draw_roots(MixedSignCoxeterGraph.I_2(3), title="classical A₂[3](+,+)", ax=axes[0])
+draw_roots(mixed_3, title="mixed A₂[3](+,−)", ax=axes[1])
 root_legend(fig)
 plt.show()
 ```
 
-To experiment, enter a two-node graph in the [Explorer](explorer.qmd) and change the
+`draw_roots` works for any rank-2 system, and `generate_roots` gives the roots themselves
+in any rank. To experiment without installing anything, enter a two-node graph in the [Explorer](explorer.qmd) and change the
 signs.
 
 ## Two infinite groups: $m = \infty$ with and without a minus sign {#sec-affine}
@@ -426,11 +361,9 @@ sign the group is infinite and $\rho(s_0 s_1) > 1$ for every $m \ge 3$. Rank-2
 exponential growth is something the classical theory, with these labels, does not have.
 
 ```{python}
-def pell(n):
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, 2 * b + a
-    return a
+from mixed_sign_coxeter import mixed_rank_two_power, pell
+
+print("Pell numbers:", [pell(n) for n in range(8)])
 
 affine = MixedSignCoxeterGraph.I_2(sp.oo)
 mixed = MixedSignCoxeterGraph.I_2(sp.oo, signs=("+", "-"))
@@ -444,7 +377,7 @@ print("\n k   classical (s0 s1)^k     mixed (s0 s1)^k")
 for k in range(1, 7):
     A, M = (a0 * a1) ** k, (b0 * b1) ** k
     assert A == sp.Matrix([[2*k + 1, -2*k], [2*k, 1 - 2*k]])
-    assert M == (-1) ** k * sp.Matrix([[pell(2*k + 1), pell(2*k)], [pell(2*k), pell(2*k - 1)]])
+    assert M == mixed_rank_two_power(sp.oo, k)  # the Pell-number formula
     print(f"{k:>2}   {str(A.tolist()):<22}  {M.tolist()}")
 ```
 
@@ -457,8 +390,8 @@ about $5.8$ times further out with each application of $s_0 s_1$.
 #| fig-cap: "Roots at m = ∞. Left: classical affine (+,+), equally spaced on the parallel lines Q = 2, with the fixed direction e₀ + e₁ dotted. Right: mixed (+,−), roots w(e₀) on Q = 2 (solid) and w(e₁) on Q = −2 (dashed), with the null lines Q = 0 dotted."
 #| fig-alt: "Two root plots. On the left, roots lie at equal steps on two parallel diagonal lines and are all positive or negative. On the right, a few widely spaced roots lie on two hyperbolas, and some are neither positive nor negative."
 fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
-draw_roots(axes[0], affine, "classical affine (+,+), m = ∞", levels=[2])
-draw_roots(axes[1], mixed, "mixed (+,−), m = ∞", levels=[2, -2])
+draw_roots(affine, title="classical affine (+,+), m = ∞", ax=axes[0])
+draw_roots(mixed, title="mixed (+,−), m = ∞", ax=axes[1])
 t = np.array([-7, 7])
 axes[0].plot(t, t, ":", color="grey", lw=1)
 for slope in (np.sqrt(2) - 1, -np.sqrt(2) - 1):  # x^2 - 2xy - y^2 = 0

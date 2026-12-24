@@ -16,14 +16,13 @@ Every signature, docstring, and `[source]` link below is introspected directly f
 #| echo: false
 #| output: asis
 import importlib
-import inspect
 import sys
 from pathlib import Path
 
 repo_root = next(p for p in (Path(".."), Path(".")) if (p / "src" / "mixed_sign_coxeter").exists())
 sys.path.insert(0, str(repo_root / "src"))
 
-REPO_BLOB = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main"
+from _site_helpers import first_line, kind, render_symbol, slug
 
 SECTIONS = [
     (
@@ -31,10 +30,12 @@ SECTIONS = [
         "core-systems",
         [
             ("mixed_sign_coxeter.reflection_system", ["ReflectionSystem", "Signature"]),
-            ("mixed_sign_coxeter.mixed_sign", ["MixedSignCoxeterGraph"]),
+            ("mixed_sign_coxeter.mixed_sign", ["MixedSignCoxeterGraph", "format_signs"]),
             (
                 "mixed_sign_coxeter.cosine_graph",
-                ["CosineCoxeterGraph", "rank3_det", "rank3_is_degenerate", "rank3_mixed_signature"],
+                ["CosineCoxeterGraph", "rank3_det", "rank3_is_degenerate", "rank3_mixed_signature",
+                 "path3_cosine_signature", "path3_label_map",
+                 "random_cosine", "random_cosine_graph"],
             ),
         ],
     ),
@@ -51,8 +52,66 @@ SECTIONS = [
                     "length_table",
                     "generate_roots",
                     "is_positive_vector",
+                    "root_sign",
                     "find_two_deletions",
                     "verify_prop_3_10",
+                ],
+            ),
+        ],
+    ),
+    (
+        "Rank 2: Words & Fibonacci-Type Powers",
+        "rank-two",
+        [
+            (
+                "mixed_sign_coxeter.rank_two",
+                ["alternating_word", "generalized_fibonacci", "pell", "mixed_rank_two_power"],
+            ),
+        ],
+    ),
+    (
+        "Paths, Cycles & Signature Rigidity",
+        "sign-blocks",
+        [
+            (
+                "mixed_sign_coxeter.sign_blocks",
+                [
+                    "path_graph",
+                    "cycle_graph",
+                    "sign_runs",
+                    "is_same_sign_dominant",
+                    "sign_block_signature",
+                    "path_is_rigid",
+                    "cycle_is_rigid",
+                    "path_negative_range",
+                    "path_pivots",
+                    "node_addition",
+                    "edge_addition",
+                ],
+            ),
+        ],
+    ),
+    (
+        "Drawing Graphs & Roots",
+        "plotting",
+        [("mixed_sign_coxeter.plotting", ["draw_signed_graph", "draw_roots", "root_legend"])],
+    ),
+    (
+        "Fast Numeric Versions",
+        "numeric",
+        [
+            (
+                "mixed_sign_coxeter.numeric",
+                [
+                    "cosine_form",
+                    "label_form",
+                    "path_form",
+                    "cycle_form",
+                    "form_signature",
+                    "principal_matrix",
+                    "bipartition",
+                    "matrix_order",
+                    "circle_positions",
                 ],
             ),
         ],
@@ -137,23 +196,6 @@ SECTIONS = [
     ),
 ]
 
-def source_link(obj) -> str:
-    try:
-        src_file = Path(inspect.getsourcefile(obj)).resolve()
-        _, start_line = inspect.getsourcelines(obj)
-        rel = src_file.relative_to(repo_root.resolve()).as_posix()
-        return f"[source]({REPO_BLOB}/{rel}#L{start_line})"
-    except Exception:
-        return ""
-
-def first_line(obj) -> str:
-    doc = inspect.getdoc(obj) or ""
-    line = doc.splitlines()[0].strip() if doc else "—"
-    return line.replace("|", r"\|")
-
-def slug(name: str) -> str:
-    return f"api-{name.lower().replace('_', '-')}"
-
 print("## Quick Index\n")
 for sec_title, sec_id, mod_specs in SECTIONS:
     print(f"### [{sec_title}](#{sec_id})\n")
@@ -163,8 +205,7 @@ for sec_title, sec_id, mod_specs in SECTIONS:
         mod = importlib.import_module(mod_name)
         for name in names:
             obj = getattr(mod, name)
-            kind = "class" if inspect.isclass(obj) else "function"
-            print(f"| [`{name}`](#{slug(name)}) | {kind} | {first_line(obj)} |")
+            print(f"| [`{name}`](#{slug(name)}) | {kind(obj)} | {first_line(obj)} |")
     print()
 ```
 
@@ -255,55 +296,6 @@ print(f"C_4(+,-,+,-): distinct principal spectral radii = {sorted({round(r, 4) f
 ```{python}
 #| echo: false
 #| output: asis
-def render_symbol(mod_name: str, name: str, obj) -> None:
-    kind = "class" if inspect.isclass(obj) else "function"
-    src = source_link(obj)
-    src_badge = f" · {src}" if src else ""
-    print(f"### `{name}` {{#{slug(name)}}}\n")
-    print(f"*{kind} in `{mod_name}`*{src_badge}\n")
-    try:
-        sig = str(inspect.signature(obj))
-    except (TypeError, ValueError):
-        sig = "()"
-    print("```python")
-    print(f"{name}{sig}")
-    print("```\n")
-    doc = inspect.getdoc(obj)
-    if doc:
-        print(f"{doc}\n")
-
-    if inspect.isclass(obj):
-        methods = []
-        for mname, mobj in inspect.getmembers(obj):
-            if mname.startswith("_"):
-                continue
-            if not (inspect.isfunction(mobj) or inspect.ismethod(mobj) or isinstance(mobj, property)):
-                continue
-            # Only list methods defined on this class or its mixed_sign_coxeter base
-            owner_mod = getattr(mobj, "__module__", "")
-            if isinstance(mobj, property):
-                owner_mod = getattr(mobj.fget, "__module__", "") if mobj.fget else ""
-            if not owner_mod.startswith("mixed_sign_coxeter"):
-                continue
-            methods.append((mname, mobj))
-        if methods:
-            print("**Methods & Properties**\n")
-            print("| Member | Signature / Type | Summary |")
-            print("| :--- | :--- | :--- |")
-            for mname, mobj in methods:
-                if isinstance(mobj, property):
-                    msig = "@property"
-                    mdoc = (inspect.getdoc(mobj) or inspect.getdoc(mobj.fget) or "—").splitlines()[0]
-                else:
-                    try:
-                        msig = f"`{mname}{inspect.signature(mobj)}`"
-                    except (TypeError, ValueError):
-                        msig = f"`{mname}(...)`"
-                    mdoc = (inspect.getdoc(mobj) or "—").splitlines()[0]
-                mdoc = mdoc.replace("|", r"\|")
-                print(f"| `{mname}` | {msig} | {mdoc} |")
-            print()
-
 for sec_title, sec_id, mod_specs in SECTIONS:
     print(f"## {sec_title} {{#{sec_id}}}\n")
     for mod_name, names in mod_specs:

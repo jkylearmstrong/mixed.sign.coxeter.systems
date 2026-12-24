@@ -105,10 +105,24 @@ def is_positive_vector(v: sp.Matrix) -> bool:
     return all(bool(x >= 0) for x in entries)
 
 
+def root_sign(v: sp.Matrix) -> str:
+    """'positive', 'negative' or 'neither', by the signs of the coordinates of v.
+
+    Every root of a classical Coxeter system is positive or negative (Proposition 3.10,
+    Lean ``root_pos_or_neg``). With mixed signs a root can be neither: in A_2(+, -)[3],
+    s_1(e_0) = e_0 - e_1.
+    """
+    if is_positive_vector(v):
+        return "positive"
+    return "negative" if is_positive_vector(-v) else "neither"
+
+
 def generate_roots(
     system: ReflectionSystem, max_word_length: int = 6
 ) -> tuple[list[sp.Matrix], list[sp.Matrix]]:
-    """Generate roots Phi = W Pi^+ up to `max_word_length`.
+    """The orbit of the basis vectors under W: the roots w(e_i) with w of length at most
+    `max_word_length` (Phi = W Pi^+, all of it when the group is finite and the length
+    is large enough).
 
     Returns (all_roots, positive_roots). B must be numeric: positivity of a root
     is not decidable for a symbolic B.

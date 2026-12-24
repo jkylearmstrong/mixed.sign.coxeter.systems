@@ -1,4 +1,9 @@
-"""mixed_sign_coxeter: Python library for reflection systems and mixed-sign Coxeter systems."""
+"""mixed_sign_coxeter: Python library for reflection systems and mixed-sign Coxeter systems.
+
+Everything imported here is exact (SymPy). Two modules are separate: ``numeric`` has
+fast NumPy versions for sampling many graphs, and ``plotting`` draws graphs and roots
+(it needs matplotlib).
+"""
 
 from .catalog import (
     AnTableEntry,
@@ -14,6 +19,8 @@ from .catalog import (
 from .cosine_graph import (
     CosineCoxeterGraph,
     path3_cosine_signature,
+    random_cosine,
+    random_cosine_graph,
     rank3_det,
     rank3_is_degenerate,
     rank3_mixed_signature,
@@ -26,9 +33,11 @@ from .group import (
     generate_roots,
     is_positive_vector,
     length_table,
+    root_sign,
     verify_prop_3_10,
 )
-from .mixed_sign import MixedSignCoxeterGraph
+from .mixed_sign import MixedSignCoxeterGraph, format_signs
+from .rank_two import alternating_word, generalized_fibonacci, mixed_rank_two_power, pell
 from .sign_blocks import (
     cycle_graph,
     cycle_is_rigid,
@@ -51,6 +60,7 @@ __all__ = [
     "MixedSignCoxeterGraph",
     "ReflectionSystem",
     "Signature",
+    "alternating_word",
     "classify_signature",
     "cycle_graph",
     "cycle_is_rigid",
@@ -63,19 +73,26 @@ __all__ = [
     "is_same_sign_dominant",
     "find_two_deletions",
     "finite_even_odd_cycle_determinants",
+    "format_signs",
+    "generalized_fibonacci",
     "generate_roots",
     "is_positive_vector",
     "length_table",
     "mahler_measure",
+    "mixed_rank_two_power",
     "node_addition",
     "path3_cosine_signature",
     "path_graph",
     "path_is_rigid",
     "path_negative_range",
     "path_pivots",
+    "pell",
+    "random_cosine",
+    "random_cosine_graph",
     "rank3_det",
     "rank3_is_degenerate",
     "rank3_mixed_signature",
+    "root_sign",
     "sign_block_signature",
     "sign_runs",
     "table_a1",
