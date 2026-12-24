@@ -71,6 +71,7 @@ FALLBACK_LABELS: dict[str, str] = {
     "TwoDefectCycle": "Cₙ(+,+,−,…,−): ρ(w) &gt; 1",
     "CosineGraph": "cosine edges c ∈ [−1, 1]; rank-3 signature",
     "SignBlocks": "sign-block rigidity; rank-4 paths, cycles",
+    "RankTwoGroups": "rank-2 groups are dihedral; W(+,−) → W(+,+)",
 }
 
 # Overview-graph options, persisted in the generated block so that ``--check``
@@ -94,7 +95,7 @@ VIEWS: list[tuple[str, list[str]]] = [
      ["SpectralRadius", "SpectralClassification", "AlternatingSquare", "PrincipalSpectra"]),
     ("5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)",
      ["CyclesAndDeletion", "ParabolicTransfer", "ClassicalDeletion", "CoxeterPresentation",
-      "ClassicalCoxeterDeletion", "RootPositivity", "RemarksAndClassical",
+      "ClassicalCoxeterDeletion", "RootPositivity", "RankTwoGroups", "RemarksAndClassical",
       "TildeAminusEvenIso"]),
 ]
 

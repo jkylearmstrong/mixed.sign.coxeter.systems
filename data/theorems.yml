@@ -223,3 +223,25 @@ theorems:
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L78"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
+
+  - id: rank2_infinity_pell_powers
+    dissertation_ref: "Beyond the dissertation (compare Examples 3.13 and 3.16)"
+    title: "Rank 2 at m = infinity: Linear Powers Against Pell Powers"
+    statement: "For the mixed pair A_2(+, -)[infinity] and every k >= 1, (s_0 s_1)^k = (-1)^k [[P_(2k+1), P_(2k)], [P_(2k), P_(2k-1)]] with P_n the Pell numbers (P_0 = 0, P_1 = 1, P_(n+2) = 2 P_(n+1) + P_n). For the classical affine pair A_2(+, +)[infinity] the powers are linear in k: (s_0 s_1)^k = [[2k+1, -2k], [2k, 1-2k]]."
+    lean_symbol: "rank2Graph_pm_inf_pell_powers / a2_pm_inf_pell_powers / example_3_13_A2_inf_powers"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L495"
+    python_ref: "MixedSignCoxeterGraph.I_2"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"
+
+  - id: rank2_mixed_classical_quotient
+    dissertation_ref: "Lemma 3.14 / Beyond the dissertation"
+    title: "Rank 2: the Classical Group Is a Quotient of the Mixed One"
+    statement: "Every rank-2 reflection group is dihedral: W(S) is isomorphic to DihedralGroup N, N the order of s_0 s_1 (0 if infinite). That order is m for W(+, +)[m] and infinite for W(+, -)[m] whenever m is not 2. For 3 <= m < infinity, sending generators to generators is a surjective homomorphism W(+, -)[m] -> W(+, +)[m] whose kernel is exactly the integer powers of (s_0 s_1)^m; for m = infinity it is an isomorphism of abstract groups, but no change of basis carries one matrix group to the other."
+    lean_symbol: "rank2_mixed_to_classical_quotient / rank2_inf_mixed_equiv_classical / rank2_inf_mixed_not_conjugate_classical / rank2_inf_classical_trace / rank2_quotient_of_infinite_order / orderOf_rank2_classical / orderOf_rank2_mixed / rank2MulEquivDihedral"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L381"
+    python_ref: "MixedSignCoxeterGraph.I_2"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"

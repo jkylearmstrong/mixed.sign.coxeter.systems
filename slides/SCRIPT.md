@@ -49,7 +49,7 @@ The 10 scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headlin
 
 ### 4. `RankTwoHyperbolicScene`
 
-> In rank 2, **Example 3.16** illustrates what happens when one node is positive and one is negative, $A_2(+,-)$ with edge weight $3$. Even though the reflections individually have order 2, the product $s_1 s_2$ has powers governed by the Fibonacci numbers: $(s_1 s_2)^k = (-1)^k \begin{pmatrix} F_{2k+1} & F_{2k} \\ F_{2k} & F_{2k-1} \end{pmatrix}$. As $k$ grows, $(s_1 s_2)^k e_1$ repeatedly leaves the positive root cone $\Phi^+$ (Proposition 3.12), proving $s_1 s_2$ has infinite order (Lemma 3.14). More generally, by Corollary 3.18, any mixed-sign edge with opposite signs forces an infinite group.
+> In rank 2, **Example 3.16** illustrates what happens when one node is positive and one is negative, $A_2(+,-)$ with edge weight $3$. Even though the reflections individually have order 2, the product $s_1 s_2$ has powers governed by the Fibonacci numbers: $(s_1 s_2)^k = (-1)^k \begin{pmatrix} F_{2k+1} & F_{2k} \\ F_{2k} & F_{2k-1} \end{pmatrix}$. As $k$ grows, $(s_1 s_2)^k e_1$ repeatedly leaves the positive root cone $\Phi^+$ (Proposition 3.12), proving $s_1 s_2$ has infinite order (Lemma 3.14). More generally, by Corollary 3.18, any mixed-sign edge with opposite signs forces an infinite group. At edge weight $\infty$ the same formula holds with Pell numbers in place of Fibonacci numbers, while the classical all-positive pair grows only linearly.
 
 ### 5. `DeletionFailureScene`
 
@@ -77,4 +77,4 @@ The 10 scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headlin
 
 ### 11. `FormalizationScene`
 
-> Finally, every number shown in this deck is computed live by the `mixed_sign_coxeter` Python package, and all numbered results from Chapters 1–3 of the dissertation are formally verified—`sorry`-free—in Lean 4 (`v4.35.0`) across 29 modules, alongside Python verifications for Appendices A, B, and D, the general even-$n$ isomorphism $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$, and exhaustive searches for Remark A.3 and Question 3.35.
+> Finally, every number shown in this deck is computed live by the `mixed_sign_coxeter` Python package, and all numbered results from Chapters 1–3 of the dissertation are formally verified—`sorry`-free—in Lean 4 (`v4.35.0`) across 30 modules, alongside Python verifications for Appendices A, B, and D, the general even-$n$ isomorphism $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$, and exhaustive searches for Remark A.3 and Question 3.35.

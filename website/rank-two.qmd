@@ -66,7 +66,8 @@ for m, s, t, sig, rho in rows:
 **Same signs.** $\operatorname{tr}(s_0 s_1) = c^2 - 2 = 2\cos(2\pi/m)$, so $s_0 s_1$ is a
 rotation by $2\pi/m$. Its order is exactly $m$, the group is dihedral of order $2m$,
 and $m$ is the order of $s_0 s_1$, as in every textbook (for $m = \infty$ the trace is
-2 and the group is the infinite dihedral group).
+2 and the group is the infinite dihedral group; that affine case is compared with its
+mixed counterpart [below](#sec-affine)).
 
 **Opposite signs.** $\operatorname{tr}(s_0 s_1) = -c^2 - 2 = -\bigl(4 + 2\cos(2\pi/m)\bigr)$,
 which is at most $-2$. So $s_0 s_1$ is not a rotation but a hyperbolic "boost": its
@@ -95,12 +96,12 @@ $$
 \qquad\text{for example}\quad (s_0 s_1)^3 = \begin{pmatrix} -13 & -8 \\ -8 & -5 \end{pmatrix},
 $$
 while classically $(s_0 s_1)^3 = I$
-([`a2_pm_3_fibonacci_powers`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L191)).
+([`a2_pm_3_fibonacci_powers`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L193)).
 
 ```{python}
-g = MixedSignCoxeterGraph.I_2(3, signs=("+", "-"))
-s0, s1 = g.generators()
-print("B =", g.B.tolist())
+mixed_3 = MixedSignCoxeterGraph.I_2(3, signs=("+", "-"))
+s0, s1 = mixed_3.generators()
+print("B =", mixed_3.B.tolist())
 print("s0 =", s0.tolist(), "  s1 =", s1.tolist())
 for k in range(1, 5):
     print(f"(s0 s1)^{k} =", ((s0 * s1) ** k).tolist())
@@ -154,13 +155,13 @@ def rotation_order(m, limit=60):
 
 cells = {"m": [], "p": [], "angle": [], "sig": [], "rho": []}
 for m in samples:
-    k, g = rotation_order(m)
+    k, graph = rotation_order(m)
     assert k == m.numerator  # order p = numerator of m in lowest terms
     cells["m"].append(f"${m.numerator}$" if m.denominator == 1 else f"${m.numerator}/{m.denominator}$")
     cells["p"].append(f"${k}$")
     cells["angle"].append(f"${360 / float(m):.1f}°$".replace(".0°", "°"))
-    cells["sig"].append(str(g.signature().as_tuple()))
-    cells["rho"].append(f"{g.spectral_radius():.0f}")
+    cells["sig"].append(str(graph.signature().as_tuple()))
+    cells["rho"].append(f"{graph.spectral_radius():.0f}")
 head = "| $m$ | " + " | ".join(cells["m"]) + " |"
 rows = [head, "|" + ":---:|" * (len(samples) + 1)]
 for label, key in [("order $p$ of $s_0 s_1$", "p"), ("rotation $2\\pi/m$", "angle"),
@@ -212,16 +213,16 @@ counts and still says "spherical"). The same warning appears on
 
 Only at $m = 2$. There $c = 0$, the two reflections commute, $s_0 s_1 = -I$, and
 $(s_0 s_1)^2 = 1$ whatever the signs
-([`rank2_pm_order_two_of_zero`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L94)).
+([`rank2_pm_order_two_of_zero`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L96)).
 For every $m \ge 3$, including $\infty$, $c \neq 0$ and $s_0 s_1$ has infinite order
-([`rank2_pm_infinite_order`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L147);
+([`rank2_pm_infinite_order`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L149);
 Lemmas 3.14 and 3.17). So:
 
 - **The only finite rank-2 group with opposite signs is the commuting one**,
   $\{1, s_0, s_1, s_0 s_1\}$ at $m = 2$. For $m \ge 3$ the group is the infinite
   dihedral group, $\langle s_0, s_1 \mid s_0^2 = s_1^2 = 1\rangle$ (Lemma 3.14).
 - **The form is always indefinite.** $\det B = -(4 + c^2) < 0$
-  ([`det_rank2_pm_neg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L88)),
+  ([`det_rank2_pm_neg`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L90)),
   so the signature is $(1, 1, 0)$ for every $m$, including $m = 2$. The dissertation
   notes this as the first example of a rank-2 hyperbolic reflection system
   (Remark 3.15).
@@ -246,7 +247,7 @@ $$
 And the powers of $s_0 s_1$ make the whole vector flip sign at every step: both
 coordinates of $(s_0 s_1)^k e_0 = (-1)^k (F_{2k+1}, F_{2k})$ share a sign, and that
 sign alternates with $k$. This is the "root oscillation" of Proposition 3.12
-([`prop_3_12_root_oscillation`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L382)).
+([`prop_3_12_root_oscillation`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L384)).
 Along the reduced words $s_1,\ s_0 s_1,\ s_1 s_0 s_1, \dots$, each longer than the
 last, the root $w(e_0)$ is classically always positive, but here it is not positive
 infinitely often:
@@ -264,7 +265,7 @@ def alternating(k, a, b):
 
 e0 = sp.Matrix([1, 0])
 for label, graph in [("classical A_2[inf](+,+)", MixedSignCoxeterGraph.I_2(sp.oo)),
-                     ("mixed     A_2[3](+,-)  ", g)]:
+                     ("mixed     A_2[3](+,-)  ", mixed_3)]:
     t0, t1 = graph.generators()
     out = []
     for k in range(1, 7):
@@ -282,8 +283,8 @@ for label, graph in [("classical A_2[inf](+,+)", MixedSignCoxeterGraph.I_2(sp.oo
 
 Yes. Every element of $W$ preserves $B$, so each root stays on the level set of
 $Q(v) = B(v, v)$ it started on: $Q = 2$ for the orbit of a positive node and $Q = -2$
-for a negative one. Classically $B$ is positive definite and these level sets are
-ellipses; with opposite signs they are hyperbolas, and the roots run off to infinity
+for a negative one. Classically, for finite $m$, $B$ is positive definite and these level sets are
+ellipses (at $m = \infty$ they flatten into [parallel lines](#sec-affine)); with opposite signs they are hyperbolas, and the roots run off to infinity
 along them, jumping between branches. The picture below plots the coordinates of the
 roots in the basis $e_0, e_1$ for $m = 3$.
 
@@ -306,37 +307,165 @@ def orbit(graph, depth):
         frontier = nxt
     return [tuple(float(x) for x in key) for key in seen]
 
-classical = MixedSignCoxeterGraph.I_2(3)
-X, Y = np.meshgrid(np.linspace(-7, 7, 600), np.linspace(-7, 7, 600))
-fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
-for ax, graph, title in [(axes[0], classical, "classical A₂[3](+,+)"),
-                         (axes[1], g, "mixed A₂[3](+,−)")]:
+def draw_roots(ax, graph, title, levels, size=7):
+    """Roots with both coordinates at most `size`, on the level sets Q = level."""
+    X, Y = np.meshgrid(np.linspace(-size, size, 600), np.linspace(-size, size, 600))
     Bf = np.array(graph.B.tolist(), dtype=float)
     Q = Bf[0, 0] * X**2 + 2 * Bf[0, 1] * X * Y + Bf[1, 1] * Y**2
-    ax.contour(X, Y, Q, levels=[2], colors="C0", linewidths=1.2)
-    if graph is g:
-        ax.contour(X, Y, Q, levels=[-2], colors="C1", linewidths=1.2, linestyles="--")
-    pts = [p for p in orbit(graph, 8) if max(abs(p[0]), abs(p[1])) <= 7]
-    for x, y in pts:
-        colour = "C2" if x >= 0 and y >= 0 else "C3" if x <= 0 and y <= 0 else "C4"
-        ax.plot(x, y, "o", color=colour, ms=6)
+    for level in levels:
+        ax.contour(X, Y, Q, levels=[level], colors="C0" if level > 0 else "C1",
+                   linewidths=1.2, linestyles="-" if level > 0 else "--")
+    for x, y in orbit(graph, 8):
+        if max(abs(x), abs(y)) <= size:
+            colour = "C2" if x >= 0 and y >= 0 else "C3" if x <= 0 and y <= 0 else "C4"
+            ax.plot(x, y, "o", color=colour, ms=6)
     ax.axhline(0, color="grey", lw=0.5)
     ax.axvline(0, color="grey", lw=0.5)
     ax.set_title(title)
     ax.set_xlabel("coefficient of e₀")
     ax.set_ylabel("coefficient of e₁")
     ax.set_aspect("equal")
-    ax.set_xlim(-7, 7)
-    ax.set_ylim(-7, 7)
-fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=c, label=l)
-                    for c, l in [("C2", "positive"), ("C3", "negative"), ("C4", "neither")]],
-           loc="lower center", ncol=3, frameon=False)
-fig.tight_layout(rect=(0, 0.06, 1, 1))
+    ax.set_xlim(-size, size)
+    ax.set_ylim(-size, size)
+
+def root_legend(fig):
+    fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=c, label=l)
+                        for c, l in [("C2", "positive"), ("C3", "negative"), ("C4", "neither")]],
+               loc="lower center", ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
+draw_roots(axes[0], MixedSignCoxeterGraph.I_2(3), "classical A₂[3](+,+)", levels=[2])
+draw_roots(axes[1], mixed_3, "mixed A₂[3](+,−)", levels=[2, -2])
+root_legend(fig)
 plt.show()
 ```
 
 To experiment, enter a two-node graph in the [Explorer](explorer.qmd) and change the
 signs.
+
+## Two infinite groups: $m = \infty$ with and without a minus sign {#sec-affine}
+
+At $m = \infty$ the classical group is infinite too, so this is the fairest comparison:
+same label, same off-diagonal entry $c = -2$, and only one sign changed.
+$$
+\text{classical affine } \widetilde{A}_1:\quad
++\overset{\infty}{\rule[0.5ex]{3em}{0.6pt}}+
+\qquad\qquad
+\text{mixed}:\quad
++\overset{\infty}{\rule[0.5ex]{3em}{0.6pt}}-
+$$
+
+These are **different reflection groups**: no change of basis turns one into the other.
+In the classical group every element has trace $2$ (the powers of $s_0 s_1$) or $0$ (the
+reflections), while the mixed group contains $s_0 s_1$ with trace $-6$, and conjugate
+matrix groups have the same traces
+([`rank2_inf_mixed_not_conjugate_classical`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L459)). They are isomorphic only as abstract groups: forget the
+matrices and the form, and each is two involutions with no other relation,
+$\langle s_0, s_1 \mid s_0^2 = s_1^2 = 1 \rangle$ (the infinite dihedral group). So the
+presentation cannot see the minus sign, but the geometry can.
+
+**Classical $(+,+)$.** The form is $Q(x, y) = 2(x - y)^2$. It is degenerate: $e_0 + e_1$
+is orthogonal to everything and fixed by both reflections. The powers grow **linearly**
+(Example 3.13,
+[`example_3_13_A2_inf_powers`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L429)):
+$$
+(s_0 s_1)^k = \begin{pmatrix} 2k+1 & -2k \\ 2k & 1-2k \end{pmatrix}
+= I + 2k \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}.
+$$
+The only eigenvalue is $1$, yet the matrix is not the identity (it is a Jordan block).
+This is the picture behind the word *affine*: two parallel mirrors on a line, whose
+product is a translation.
+
+**Mixed $(+,-)$.** The form is $Q(x, y) = 2(x^2 - 2xy - y^2)$. It is nondegenerate and
+indefinite, so no nonzero vector is orthogonal to everything and there is no translation. Now
+$$
+s_0 s_1 = -\begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix}
+= -\begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}^{2},
+\qquad\text{so}\qquad
+(s_0 s_1)^k = (-1)^k \begin{pmatrix} P_{2k+1} & P_{2k} \\ P_{2k} & P_{2k-1} \end{pmatrix},
+$$
+where $P_n = 0, 1, 2, 5, 12, 29, \dots$ are the **Pell numbers**
+($P_{n+1} = 2P_n + P_{n-1}$), and the formula holds for every $k \ge 1$
+([`rank2Graph_pm_inf_pell_powers`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L495)).
+They play the role the Fibonacci numbers play at $m = 3$.
+The entries grow **exponentially**, like $(3 + 2\sqrt2)^k = (1+\sqrt2)^{2k}$.
+
+| at $m = \infty$ | classical $(+,+)$ | mixed $(+,-)$ |
+|:---|:---:|:---:|
+| presentation (abstract group only) | infinite dihedral | infinite dihedral |
+| $\det B$ | $0$ | $-8$ |
+| signature | $(1, 0, 1)$, affine | $(1, 1, 0)$, hyperbolic |
+| $\operatorname{tr}(s_0 s_1)$ | $2$ | $-6$ |
+| eigenvalues of $s_0 s_1$ | $1, 1$ (Jordan block) | $-(3 + 2\sqrt2),\ -(3 - 2\sqrt2)$ |
+| $\rho(s_0 s_1)$ | $1$ | $3 + 2\sqrt2 \approx 5.828$ |
+| entries of $(s_0 s_1)^k$ | linear in $k$ | Pell numbers, exponential in $k$ |
+| level sets of $Q$ | parallel lines | hyperbolas |
+| every root positive or negative? | yes | no: $s_1(e_0) = e_0 - 2e_1$ |
+
+**Where $m = \infty$ sits among the others.** Any group generated by two involutions is a
+quotient of the infinite dihedral group $D_\infty = \langle s_0, s_1 \mid s_0^2 = s_1^2 = 1\rangle$.
+The classical group with a finite label $m$ is the quotient that adds the relation
+$(s_0 s_1)^m = 1$; two unconnected nodes ($m = 2$, commuting reflections) give the smallest
+of these, of order $4$. With opposite signs and $m \ge 3$ no relation is added, so the
+group is all of $D_\infty$, and for finite $m$ the classical group is a proper quotient of
+the mixed one with the same label:
+$$
+W(+,-)[m] \;\longrightarrow\; W(+,+)[m],
+\qquad \text{kernel generated by } (s_0 s_1)^m .
+$$
+This is proved in Lean, together with the isomorphism at $m = \infty$
+([`rank2_mixed_to_classical_quotient`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L381),
+[`rank2_inf_mixed_equiv_classical`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L398)).
+The minus sign removes the relation. At $m = \infty$ there is no relation to remove, and
+only the geometry above tells the two groups apart.
+
+**What is new here.** In classical rank 2, $m = \infty$ is the only whole-number or
+infinite label with an infinite group, and even there $\rho(s_0 s_1) = 1$. With one minus
+sign the group is infinite and $\rho(s_0 s_1) > 1$ for every $m \ge 3$. Rank-2
+exponential growth is something the classical theory, with these labels, does not have.
+
+```{python}
+def pell(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, 2 * b + a
+    return a
+
+affine = MixedSignCoxeterGraph.I_2(sp.oo)
+mixed = MixedSignCoxeterGraph.I_2(sp.oo, signs=("+", "-"))
+for name, graph in [("classical", affine), ("mixed", mixed)]:
+    print(f"{name:>9}: B = {graph.B.tolist()}, det B = {graph.B.det()}, "
+          f"signature {graph.signature().as_tuple()}, {graph.classify()}")
+
+a0, a1 = affine.generators()
+b0, b1 = mixed.generators()
+print("\n k   classical (s0 s1)^k     mixed (s0 s1)^k")
+for k in range(1, 7):
+    A, M = (a0 * a1) ** k, (b0 * b1) ** k
+    assert A == sp.Matrix([[2*k + 1, -2*k], [2*k, 1 - 2*k]])
+    assert M == (-1) ** k * sp.Matrix([[pell(2*k + 1), pell(2*k)], [pell(2*k), pell(2*k - 1)]])
+    print(f"{k:>2}   {str(A.tolist()):<22}  {M.tolist()}")
+```
+
+The same contrast in the roots. Classically they march out along the two lines
+$x - y = \pm 1$ in equal steps; with one minus sign they jump along the two hyperbolas,
+about $5.8$ times further out with each application of $s_0 s_1$.
+
+```{python}
+#| label: fig-affine-roots
+#| fig-cap: "Roots at m = ∞. Left: classical affine (+,+), equally spaced on the parallel lines Q = 2, with the fixed direction e₀ + e₁ dotted. Right: mixed (+,−), roots w(e₀) on Q = 2 (solid) and w(e₁) on Q = −2 (dashed), with the null lines Q = 0 dotted."
+#| fig-alt: "Two root plots. On the left, roots lie at equal steps on two parallel diagonal lines and are all positive or negative. On the right, a few widely spaced roots lie on two hyperbolas, and some are neither positive nor negative."
+fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
+draw_roots(axes[0], affine, "classical affine (+,+), m = ∞", levels=[2])
+draw_roots(axes[1], mixed, "mixed (+,−), m = ∞", levels=[2, -2])
+t = np.array([-7, 7])
+axes[0].plot(t, t, ":", color="grey", lw=1)
+for slope in (np.sqrt(2) - 1, -np.sqrt(2) - 1):  # x^2 - 2xy - y^2 = 0
+    axes[1].plot(t, slope * t, ":", color="grey", lw=1)
+root_legend(fig)
+plt.show()
+```
 
 ## Does Question 3.35 get off the ground in rank 2?
 

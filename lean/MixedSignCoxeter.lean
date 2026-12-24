@@ -30,5 +30,6 @@ public import MixedSignCoxeter.FiniteReduction
 public import MixedSignCoxeter.CosineGraph
 public import MixedSignCoxeter.PrincipalSpectra
 public import MixedSignCoxeter.SignBlocks
+public import MixedSignCoxeter.RankTwoGroups
 
 @[expose] public section

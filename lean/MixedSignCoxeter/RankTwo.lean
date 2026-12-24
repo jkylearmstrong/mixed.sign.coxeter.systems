@@ -27,6 +27,8 @@ Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FS
 * `rank2_pm_infinite_order` (Lemma 3.14, `m ≥ 3` or `∞`): When `c ≠ 0`, `(s₀ s₁)^k ≠ 1` for all `k ≥ 1`.
 * `a2_pm_3_fibonacci_powers` (Example 3.16): For `k ≥ 1`,
   `(s₀ s₁)^k = (-1)^k • !![F_{2k+1}, F_{2k}; F_{2k}, F_{2k-1}]`.
+* `a2_pm_inf_pell_powers`, `rank2Graph_pm_inf_pell_powers` (`m = ∞`): the same formula with Pell
+  numbers `P_n` in place of the Fibonacci numbers.
 -/
 
 open Matrix
@@ -449,6 +451,59 @@ theorem example_3_13_A2_inf_infinite_order (k : ℕ) (hk : 1 ≤ k) :
   rw [example_3_13_A2_inf_powers k] at h
   simp at h
   omega
+
+/-! ### `A_2(+, -)[∞]` and Pell Matrix Powers -/
+
+lemma edgeEntry_none : edgeEntry none = -2 := by
+  simp [edgeEntry]
+
+/-- The Pell numbers `0, 1, 2, 5, 12, 29, …`, with `P_{n+2} = 2 P_{n+1} + P_n`. -/
+def pellNumber : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => 2 * pellNumber (n + 1) + pellNumber n
+
+/-- **Pell powers**: for the mixed pair `(+, -)` with `c = -2` (`m = ∞`) and every `k ≥ 1`,
+`(s₀ s₁)^k = (-1)^k • !![P_{2k+1}, P_{2k}; P_{2k}, P_{2k-1}]`. This is the `m = ∞` counterpart
+of `a2_pm_3_fibonacci_powers`; the classical pair `(+, +)` has the linear powers of
+`example_3_13_A2_inf_powers` instead. -/
+theorem a2_pm_inf_pell_powers (k : ℕ) (hk : 1 ≤ k) :
+    (s0PM (-2) * s1PM (-2)) ^ k =
+      ((-1 : ℝ) ^ k) •
+        !![(pellNumber (2 * k + 1) : ℝ), (pellNumber (2 * k) : ℝ);
+           (pellNumber (2 * k) : ℝ),     (pellNumber (2 * k - 1) : ℝ)] := by
+  rw [s0PM_mul_s1PM, smul_pow]
+  congr 1
+  induction k, hk using Nat.le_induction with
+  | base =>
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [negProdPM, pellNumber]
+  | succ k hk ih =>
+    obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, by omega⟩
+    rw [pow_succ, ih]
+    have e1 : 2 * (n + 1) - 1 = 2 * n + 1 := by omega
+    have e2 : 2 * (n + 1 + 1) - 1 = 2 * n + 3 := by omega
+    have e3 : 2 * (n + 1) = 2 * n + 2 := by ring
+    have e4 : 2 * (n + 1 + 1) = 2 * n + 4 := by ring
+    rw [e1, e2, e3, e4]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [negProdPM, Matrix.mul_apply, Fin.sum_univ_two, pellNumber] <;>
+      ring
+
+/-- `a2_pm_inf_pell_powers` for the generating reflections of the graph `A_2(+, -)[∞]` itself. -/
+theorem rank2Graph_pm_inf_pell_powers (hm : ∀ k, (none : Option ℕ) = some k → 2 ≤ k)
+    (k : ℕ) (hk : 1 ≤ k) :
+    let Γ := rank2Graph Sign.pos Sign.neg none hm
+    (ReflectionSystem.reflectionMatrix Γ.toBilinearForm 0 *
+        ReflectionSystem.reflectionMatrix Γ.toBilinearForm 1) ^ k =
+      ((-1 : ℝ) ^ k) •
+        !![(pellNumber (2 * k + 1) : ℝ), (pellNumber (2 * k) : ℝ);
+           (pellNumber (2 * k) : ℝ),     (pellNumber (2 * k - 1) : ℝ)] := by
+  intro Γ
+  obtain ⟨h0, h1⟩ := rank2_pm_generators none hm
+  rw [h0, h1, edgeEntry_none]
+  exact a2_pm_inf_pell_powers k hk
 
 end RankTwo
 

@@ -30,9 +30,21 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - "Rank 2 by Hand": new section "What if m is not a whole number?" (rational m = p/q gives the
   dihedral group of order 2p, irrational m a dense infinite group; signature and spectral
   radius cannot tell them apart), with a table and a unit-circle figure computed at build time.
+- "Rank 2 by Hand": new section comparing the classical affine pair (+,+) at m = ∞ with the
+  mixed pair (+,−): isomorphic abstractly but not conjugate as reflection groups, with linear against
+  exponential (Pell number) growth, the quotient map from mixed to classical, a table and a root figure computed at build time.
+  Also fixed on that page: the m = 3 mixed root list and figure were drawing a classical m = 4 system.
 - Lean: `OddCycleSingleDefect.lean` no longer relies on `ring` falling back to `ring_nf`.
-- New registry entry `sign_block_rigidity` (20 entries). The comparator challenge grows
-  from 132 to 152 theorems (none removed).
+- Lean (`RankTwo`): for the mixed pair (+,−) at m = ∞, `(s₀ s₁)^k` is `(-1)^k` times a matrix
+  of Pell numbers for every k ≥ 1 (`rank2Graph_pm_inf_pell_powers`).
+- Lean (new module `RankTwoGroups`, 30 modules): every rank-2 reflection group is dihedral
+  (`rank2MulEquivDihedral`). For 3 ≤ m < ∞ the classical group W(+,+)[m] is the quotient of the
+  mixed group W(+,−)[m] by the powers of `(s₀ s₁)^m` (`rank2_mixed_to_classical_quotient`); at
+  m = ∞ the two are isomorphic as abstract groups (`rank2_inf_mixed_equiv_classical`) but not
+  conjugate as matrix groups (`rank2_inf_mixed_not_conjugate_classical`).
+- New registry entries `sign_block_rigidity`, `rank2_infinity_pell_powers` and
+  `rank2_mixed_classical_quotient` (22 entries). The comparator challenge grows from 132 to
+  162 theorems (none removed).
 
 ## v0.0.5 (2026-11-30)
 
