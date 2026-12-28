@@ -212,8 +212,8 @@ def appendix_d_subgroup_index() -> int:
 
     Computed by SymPy's Todd-Coxeter coset enumeration (answer: 16).
     """
-    from sympy.combinatorics.free_groups import free_group
     from sympy.combinatorics.fp_groups import FpGroup
+    from sympy.combinatorics.free_groups import free_group
 
     F, *f = free_group("f1 f2 f3 f4 f5")
     rels = []

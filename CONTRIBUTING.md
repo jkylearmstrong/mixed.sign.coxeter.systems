@@ -44,9 +44,10 @@ The upstreaming plan is one small Mathlib PR at a time
 ([`docs/review-v0.0.1.md` §5](docs/review-v0.0.1.md#5-integration-tips)). Good first
 Lean tasks:
 
-- **Bipartite iff no odd cycle.** `lean/MathlibDraft/BipartiteOddCycles.lean` closes a
-  TODO in Mathlib's `Combinatorics/SimpleGraph/Bipartite.lean`. Getting it into Mathlib
-  shape (names, imports, under about 300 lines) is the planned first upstream PR.
+- **Bipartite iff no odd cycle.** This closes a TODO in Mathlib's
+  `Combinatorics/SimpleGraph/Bipartite.lean` and is the planned first upstream PR. The patch
+  against Mathlib master, and what to do before posting it, are in
+  [`lean/mathlib_pr/`](lean/mathlib_pr/README.md).
 - **Readable challenge statements.** A few statements in `lean/Challenge.lean` print
   in the fully explicit `@`-form. Adding a short `notation` or `abbrev` for the objects they
   mention, so that they read like the dissertation, is self-contained
@@ -108,6 +109,12 @@ it on every pull request, so you do not need to commit rendered HTML.
 - **Functions live in the package, not in the pages.** A `.qmd` page should import what it
   uses from `mixed_sign_coxeter`, so that readers can reuse it (`tests/test_pages.py`
   checks this). Page formatting helpers go in `website/_site_helpers.py`.
+- **Python lint and types.** `pip install -e ".[lint]"`, then `ruff check .` and `mypy`
+  (strict, `src/` only). CI runs both. The settings are in `pyproject.toml`.
+- **Newer Lean versions.** The Lean pin only moves on purpose. A weekly job
+  (`.github/workflows/lean-latest.yml`) builds the library on the newest Mathlib release and
+  opens an issue if that fails. To try it yourself, run
+  `python scripts/latest_mathlib.py --write`, then `lake update` in `lean/`.
 - **Tests.** Python changes come with a test in `tests/`. CI runs `pytest` on Python
   3.10, 3.12 and 3.13, `lake build --wfail`, and a full site render.
 - **AI-assisted contributions** are fine here; say so in the pull request. Mathlib has
@@ -117,6 +124,19 @@ it on every pull request, so you do not need to commit rendered HTML.
 
 Branch from `main`, keep each pull request to one topic, and describe what it changes
 and how you checked it. Link the issue it closes (`Closes #N`).
+
+## Releasing (maintainer)
+
+1. In a pull request, set the same version in `pyproject.toml` and `CITATION.cff` and date
+   the changelog heading.
+2. After the merge, tag that commit `vX.Y.Z` and publish a GitHub release (or pre-release)
+   for the tag.
+3. The release starts [`release.yml`](.github/workflows/release.yml), which checks that the
+   three versions agree and uploads the package to PyPI, and Zenodo archives the source zip
+   under a new DOI. Neither can be replaced afterwards: a mistake needs a new version.
+
+Zenodo reads its metadata from `CITATION.cff`. Files listed in `.gitattributes` are left out
+of the source zip because they carry the dissertation's text (see [NOTICE](NOTICE)).
 
 ## License
 

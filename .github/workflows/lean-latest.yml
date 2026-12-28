@@ -1,0 +1,121 @@
+name: Lean on the newest Mathlib
+
+# The Lean library is pinned (lean/lean-toolchain, lean/lakefile.toml) and lean.yml builds
+# that pin. This weekly job builds the same sources on the newest stable Mathlib release
+# instead, so that we learn early when an upgrade needs work. It never changes the
+# repository: it opens (or updates) one issue on failure and closes it on the next success.
+#
+# Not a pull request check. GitHub pauses scheduled workflows after 60 days without a
+# commit; the Actions tab then has a button to turn this one back on.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newest-mathlib:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'jkylearmstrong/mixed.sign.coxeter.systems'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      pinned: ${{ steps.pin.outputs.pinned }}
+      newest: ${{ steps.pin.outputs.newest }}
+      errors: ${{ steps.build.outputs.errors }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Move the pin to the newest stable Mathlib (this checkout only)
+        id: pin
+        run: |
+          versions=$(python3 scripts/latest_mathlib.py --write)
+          read -r pinned newest <<< "$versions"
+          echo "pinned $pinned, newest $newest"
+          echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
+          echo "newest=$newest" >> "$GITHUB_OUTPUT"
+      - name: Fetch Mathlib and its cache
+        working-directory: lean
+        run: |
+          lake update
+          lake exe cache get
+      # Warnings (mostly deprecations) are allowed here; the pinned build still rejects them.
+      - name: Build everything
+        id: build
+        working-directory: lean
+        run: |
+          set -o pipefail
+          status=0
+          lake build MixedSignCoxeter MathlibDraft Solution Challenge 2>&1 \
+            | tee "$RUNNER_TEMP/build.log" || status=$?
+          {
+            echo 'errors<<END_OF_LEAN_ERRORS'
+            grep '^error: ' "$RUNNER_TEMP/build.log" | cut -c1-300 | head -n 40 || true
+            echo 'END_OF_LEAN_ERRORS'
+          } >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+  report:
+    needs: newest-mathlib
+    if: always() && (needs.newest-mathlib.result == 'failure' || needs.newest-mathlib.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.newest-mathlib.result }}
+      PINNED: ${{ needs.newest-mathlib.outputs.pinned }}
+      NEWEST: ${{ needs.newest-mathlib.outputs.newest }}
+      ERRORS: ${{ needs.newest-mathlib.outputs.errors }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open, update or close the issue
+        run: |
+          prefix="Weekly Lean check failed on Mathlib"
+          title="$prefix ${NEWEST:-(version unknown)}"
+          found=$(gh issue list --state open --author app/github-actions --limit 200 \
+            --json number,title \
+            --jq "[.[] | select(.title | startswith(\"$prefix\"))][0] | select(.) | \"\(.number) \(.title)\"")
+          number=${found%% *}
+
+          if [ "$RESULT" = success ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "The library builds on Mathlib $NEWEST: $RUN_URL"
+            fi
+            exit 0
+          fi
+
+          {
+            echo "The library is pinned to Mathlib ${PINNED:-(unknown)}, which this does not affect."
+            echo "The weekly check on ${NEWEST:-the newest release} failed: $RUN_URL"
+            echo
+            if [ -n "$ERRORS" ]; then
+              echo "First errors:"
+              echo
+              echo '```text'
+              printf '%s\n' "$ERRORS"
+              echo '```'
+              echo
+              echo "To reproduce: \`python scripts/latest_mathlib.py --write\`, then in \`lean/\` run"
+              echo "\`lake update\`, \`lake exe cache get\` and \`lake build MixedSignCoxeter MathlibDraft Solution Challenge\`."
+            else
+              echo "Lean reported no errors, so the failure is probably in the setup or the download."
+            fi
+          } > body.md
+
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --body-file body.md
+          elif [ "${found#* }" != "$title" ]; then
+            # A newer release is failing: keep one issue, brought up to date.
+            gh issue edit "$number" --title "$title"
+            gh issue comment "$number" --body-file body.md
+          fi

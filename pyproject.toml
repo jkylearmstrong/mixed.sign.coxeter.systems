@@ -1,13 +1,22 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mixed-sign-coxeter"
 version = "0.0.7"
 description = "Python library for reflection systems and mixed-sign Coxeter systems (supporting Armstrong 2012)"
-readme = "README.md"
-license = { text = "Apache-2.0" }
+readme = "README.pypi.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Johnathon Kyle Armstrong" }]
+keywords = ["Coxeter groups", "reflection groups", "signed graphs", "spectral radius", "bilinear forms"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.22",
@@ -25,6 +34,12 @@ dev = [
     "pytest>=7.0",
     "matplotlib>=3.7",
     "pyyaml>=6.0",
+]
+# Pinned, so that a new linter release cannot fail CI by itself; bump on purpose.
+lint = [
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "matplotlib>=3.7",
 ]
 plot = [
     "matplotlib>=3.7",
@@ -46,3 +61,28 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 
+[tool.ruff]
+line-length = 110
+
+# No line-length rule and no `ruff format`: tables and matrices are laid out by hand.
+[tool.ruff.lint]
+select = [
+    "E4", "E7", "E9", "W",  # pycodestyle
+    "F",                    # unused and undefined names
+    "I",                    # import order
+    "UP",                   # syntax for the oldest supported Python (requires-python)
+    "B",                    # likely bugs
+]
+ignore = [
+    "E741",  # `I` for the identity matrix and `l` as an index are standard notation here
+    "B905",  # zip() without strict=
+]
+
+# Only the package is type-checked. SymPy ships no type information.
+[tool.mypy]
+files = ["src"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["sympy.*", "mpmath.*"]
+ignore_missing_imports = true

@@ -81,7 +81,7 @@ lake build
 
 ## Independent Kernel Checking
 
-Every release is re-checked by every kernel bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) and by `lake comparator`, which certifies that the human-readable statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean) are exactly what the library proves. Whether those statements match the dissertation is a separate question, answered item by item on [What Exactly Was Proved](fidelity.qmd):
+Every release tag is re-checked with the kernels bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`), and by `lake comparator`, which certifies that the library proves exactly the statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean). Those statements are generated from the library itself, so this is a self-consistency check. Whether they, and the definitions they use, match the dissertation is for a reader to judge; the page [What Exactly Was Proved](fidelity.qmd) compares them item by item.
 
 ```bash
 cd lean
@@ -99,8 +99,12 @@ For **v0.0.2** ([run 46223312842](https://github.com/jkylearmstrong/mixed.sign.c
 
 For **v0.0.3** ([run 46236446831](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46236446831)):
 
-- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release (the challenge now has 221).
+- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release.
 - On the whole closure, `lake check` (Lean's kernel), `leanchecker-paranoid` and `lean4lean` passed. nanoda again has no verdict for lack of memory.
+
+For **v0.0.7** ([run 52218272788](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/52218272788)):
+
+- `lake comparator --paranoid` passed with all six kernels for the 183 challenge theorems (56,422 declarations).
 
 ## Whole-Repository Dependency Graph
 

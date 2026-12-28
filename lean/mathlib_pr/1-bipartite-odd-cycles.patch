@@ -1,0 +1,82 @@
+diff --git a/Mathlib/Combinatorics/SimpleGraph/Bipartite.lean b/Mathlib/Combinatorics/SimpleGraph/Bipartite.lean
+index b07b842f5..82365dde8 100644
+--- a/Mathlib/Combinatorics/SimpleGraph/Bipartite.lean
++++ b/Mathlib/Combinatorics/SimpleGraph/Bipartite.lean
+@@ -57,11 +57,6 @@ This file proves results about bipartite simple graphs, including several double
+ 
+ For the formulation of double-counting arguments where a bipartite graph is considered as a
+ relation `r : α → β → Prop`, see `Mathlib/Combinatorics/Enumerative/DoubleCounting.lean`.
+-
+-## TODO
+-
+-* Prove that `G.IsBipartite` iff `G` does not contain an odd cycle.
+-  I.e., `G.IsBipartite ↔ ∀ n, (cycleGraph (2*n+1)).Free G`.
+ -/
+ 
+ @[expose] public section
+diff --git a/Mathlib/Combinatorics/SimpleGraph/Coloring/Constructions.lean b/Mathlib/Combinatorics/SimpleGraph/Coloring/Constructions.lean
+index 3f38afc0e..dc74eaf49 100644
+--- a/Mathlib/Combinatorics/SimpleGraph/Coloring/Constructions.lean
++++ b/Mathlib/Combinatorics/SimpleGraph/Coloring/Constructions.lean
+@@ -17,6 +17,10 @@ This file defines colorings for some common graphs.
+ ## Main declarations
+ 
+ * `SimpleGraph.pathGraph.bicoloring`: Bicoloring of a path graph.
++* `SimpleGraph.isBipartite_iff_forall_isCycle_even_length`: A graph is bipartite if and only if all
++  of its cycles have even length.
++* `SimpleGraph.isBipartite_iff_forall_free_cycleGraph`: A graph is bipartite if and only if it does
++  not contain an odd cycle graph.
+ -/
+ 
+ @[expose] public section
+@@ -173,4 +177,50 @@ lemma isBipartite_iff_forall_walk_even_length {V : Type*} {G : SimpleGraph V} :
+ @[deprecated (since := "2026-08-12")]
+ alias two_colorable_iff_forall_loop_even := isBipartite_iff_forall_walk_even_length
+ 
++section OddCycle
++
++variable {V : Type*} {G : SimpleGraph V}
++
++/-- If every cycle of `G` has even length, then `Walk.bypass` preserves the parity of the length of
++a walk. -/
++lemma Walk.even_length_bypass_iff [DecidableEq V]
++    (hG : ∀ (v : V) (c : G.Walk v v), c.IsCycle → Even c.length) {u v : V} (p : G.Walk u v) :
++    Even p.bypass.length ↔ Even p.length := by
++  induction p with
++  | nil => simp [bypass]
++  | @cons u _ _ h p ih =>
++    simp only [bypass]
++    split_ifs with hu
++    · -- The part that is cut out is an edge walked back and forth, or a cycle.
++      have hodd : Odd (p.bypass.takeUntil u hu).length := by
++        by_cases hc : (cons h (p.bypass.takeUntil u hu)).IsCycle
++        · grind [hG _ _ hc, length_cons]
++        · have hpos : (p.bypass.takeUntil u hu).length ≠ 0 :=
++            fun h0 ↦ h.ne' (eq_of_length_eq_zero h0)
++          simp [isCycle_iff_isPath_tail_and_le_length, p.bypass_isPath.takeUntil hu] at hc
++          exact ⟨0, by lia⟩
++      grind [length_cons, length_append, p.bypass.take_spec hu]
++    · grind [length_cons]
++
++/-- A graph is bipartite if and only if all of its cycles have even length. -/
++theorem isBipartite_iff_forall_isCycle_even_length :
++    G.IsBipartite ↔ ∀ (v : V) (c : G.Walk v v), c.IsCycle → Even c.length := by
++  classical
++  rw [isBipartite_iff_forall_walk_even_length]
++  refine ⟨fun h v c _ ↦ h v c, fun h v p ↦ (p.even_length_bypass_iff h).mp ?_⟩
++  simp [Walk.length_eq_zero_iff.mpr p.nil_bypass]
++
++/-- A graph is bipartite if and only if it does not contain an odd cycle graph. -/
++theorem isBipartite_iff_forall_free_cycleGraph :
++    G.IsBipartite ↔ ∀ n, (cycleGraph (2 * n + 3)).Free G := by
++  simp_rw [isBipartite_iff_forall_isCycle_even_length, Free,
++    cycleGraph_isContained_iff (Nat.lt_add_left _ (Nat.lt_succ_self 2))]
++  refine ⟨fun h n ⟨v, c, hc, hn⟩ ↦ by grind [h v c hc], fun h v c hc ↦ ?_⟩
++  by_contra! ho
++  obtain ⟨k, hk⟩ := ho
++  have := hc.three_le_length
++  exact h (k - 1) ⟨v, c, hc, by lia⟩
++
++end OddCycle
++
+ end SimpleGraph
