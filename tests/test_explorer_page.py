@@ -30,7 +30,7 @@ def test_module_needs_only_numpy():
     imports = [n for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))]
     names = {a.name for n in imports if isinstance(n, ast.Import) for a in n.names}
     names |= {n.module for n in imports if isinstance(n, ast.ImportFrom)}
-    assert names <= {"__future__", "math", "collections", "typing", "numpy"}
+    assert names <= {"__future__", "math", "collections", "collections.abc", "numpy"}
 
 
 @pytest.mark.parametrize(

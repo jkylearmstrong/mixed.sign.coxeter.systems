@@ -23,8 +23,9 @@ from __future__ import annotations
 
 import itertools
 from collections import Counter
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
-from functools import lru_cache
+from functools import cache
 
 import numpy as np
 import sympy as sp
@@ -69,7 +70,7 @@ def integer_charpoly(M: np.ndarray) -> tuple[int, ...]:
     return tuple(coeffs)
 
 
-@lru_cache(maxsize=None)
+@cache
 def radius_of_polynomial(coeffs: tuple[int, ...]) -> float:
     """Largest modulus of a root, computed factor by factor over Q."""
     best = 0.0
@@ -84,7 +85,7 @@ _connected = connected
 _two_colouring = two_colouring
 
 
-def cyclic_graphs(n: int):
+def cyclic_graphs(n: int) -> Iterator[list[tuple[int, int]]]:
     """Connected simple graphs on n nodes with at least one cycle, up to isomorphism."""
     pairs = list(itertools.combinations(range(n), 2))
     seen = set()
@@ -101,7 +102,9 @@ def cyclic_graphs(n: int):
             yield list(canon)
 
 
-def orientation_radii(signs, edges) -> dict[tuple[bool, ...], tuple[float, tuple[int, ...]]]:
+def orientation_radii(
+    signs: Sequence[int], edges: list[tuple[int, int]]
+) -> dict[tuple[bool, ...], tuple[float, tuple[int, ...]]]:
     """Map each acyclic orientation (realised by some order) to (radius, an order)."""
     n = len(signs)
     gens = integer_generators(tuple(signs), edges)
@@ -116,6 +119,14 @@ def orientation_radii(signs, edges) -> dict[tuple[bool, ...], tuple[float, tuple
             w = w @ gens[i]
         out[o] = (radius_of_polynomial(integer_charpoly(w)), p)
     return out
+
+
+def _is_sign_sorted(
+    signs: Sequence[int], edges: list[tuple[int, int]], orientation: tuple[bool, ...]
+) -> bool:
+    """True if every edge joining opposite signs starts at the same sign."""
+    firsts = {signs[a] if f else signs[b] for (a, b), f in zip(edges, orientation) if signs[a] != signs[b]}
+    return len(firsts) <= 1
 
 
 @dataclass(frozen=True)
@@ -144,8 +155,8 @@ class SearchSummary:
     constant: int = 0
     records: list[GraphRecord] = field(default_factory=list)
 
-    def counts(self) -> Counter:
-        c: Counter = Counter()
+    def counts(self) -> Counter[str]:
+        c: Counter[str] = Counter()
         for r in self.records:
             c["nonconstant"] += 1
             if r.bipartite_radius is not None:
@@ -192,11 +203,7 @@ def search_question_3_35(n: int) -> SearchSummary:
             if col is not None:
                 rb = radii[tuple(col[a] == 0 for a, b in edges)][0]
 
-            def sorted_ok(o):
-                firsts = {signs[a] if f else signs[b] for (a, b), f in zip(edges, o) if signs[a] != signs[b]}
-                return len(firsts) <= 1
-
-            ss = [r for o, (r, _) in radii.items() if sorted_ok(o)]
+            ss = [r for o, (r, _) in radii.items() if _is_sign_sorted(signs, edges, o)]
             summary.records.append(
                 GraphRecord(
                     signs=tuple(signs),
@@ -234,7 +241,7 @@ def cycle_radius_by_circulation(signs: tuple[int, ...]) -> dict[int, float]:
     k = len(signs)
     edges = [(i, (i + 1) % k) for i in range(k)]
     out: dict[int, float] = {}
-    for o, (r, p) in orientation_radii(signs, edges).items():
+    for o, (r, _) in orientation_radii(signs, edges).items():
         c = abs(sum(1 if f else -1 for f in o))
         out[c] = max(out.get(c, 0.0), r)
     return dict(sorted(out.items()))

@@ -4,6 +4,7 @@ brackets, and plain standalone O (a candidate for \\mathcal{O})."""
 import json
 import re
 from collections import Counter
+
 from paths import WORK
 
 FILES = ['clean_ch2a.json', 'clean_ch2b.json', 'clean_ch3a.json', 'clean_ch3b.json']

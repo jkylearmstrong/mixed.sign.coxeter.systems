@@ -6,7 +6,7 @@ module, so everything else works without matplotlib.
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import sympy as sp
@@ -19,6 +19,9 @@ from .reflection_system import ReflectionSystem
 
 try:
     import matplotlib.pyplot as plt
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+    from matplotlib.lines import Line2D
 except ImportError as exc:  # pragma: no cover - depends on the environment
     raise ImportError(
         'mixed_sign_coxeter.plotting needs matplotlib: pip install -e ".[plot]"'
@@ -44,8 +47,8 @@ def draw_signed_graph(
     coords: Sequence[tuple[float, float]] | None = None,
     labels: Sequence[str] | None = None,
     title: str = "",
-    ax=None,
-):
+    ax: Axes | None = None,
+) -> Axes:
     """Draw a signed graph with '+' nodes blue and '-' nodes red, and return the axes.
 
     Edges carry their label m, except that m = 3 is left off as usual; for a
@@ -89,8 +92,9 @@ def draw_signed_graph(
 
 
 def draw_roots(
-    system: ReflectionSystem, max_word_length: int = 7, size: float = 7, title: str = "", ax=None
-):
+    system: ReflectionSystem, max_word_length: int = 7, size: float = 7, title: str = "",
+    ax: Axes | None = None,
+) -> Axes:
     """Draw the roots of a rank-2 system on their level curves, and return the axes.
 
     The axes are the coefficients of e_0 and e_1. Every reflection preserves
@@ -124,10 +128,10 @@ def draw_roots(
     return ax
 
 
-def root_legend(fig) -> None:
+def root_legend(fig: Figure) -> None:
     """Add the positive / negative / neither key for ``draw_roots`` below a figure."""
     fig.legend(
-        handles=[plt.Line2D([], [], marker="o", ls="", color=color, label=name)
+        handles=[Line2D([], [], marker="o", ls="", color=color, label=name)
                  for name, color in ROOT_COLORS.items()],
         loc="lower center", ncol=3, frameon=False)
     fig.tight_layout(rect=(0, 0.06, 1, 1))

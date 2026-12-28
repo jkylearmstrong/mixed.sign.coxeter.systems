@@ -36,7 +36,9 @@ from __future__ import annotations
 
 import itertools
 import math
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
+from typing import TypeAlias
 
 import numpy as np
 
@@ -70,7 +72,6 @@ SIMPLY_LACED_ROOT_COUNTS: dict[tuple[int, int], str] = {
 
 def gram_matrix(signs: tuple[int, ...], weights: dict[tuple[int, int], int]) -> np.ndarray:
     """B(Gamma) as floats: diagonal 2*sign, off-diagonal -2 cos(pi / m)."""
-    n = len(signs)
     B = np.diag([2.0 * s for s in signs])
     for (i, j), m in weights.items():
         B[i, j] = B[j, i] = -2.0 * math.cos(math.pi / m)
@@ -130,15 +131,20 @@ def bounded_group_order(B: np.ndarray, cap: int) -> tuple[int, int] | None:
 
 _connected = connected
 
+#: Signs and sorted ((i, j), m) edges.
+CanonicalForm: TypeAlias = tuple[tuple[int, ...], tuple[tuple[tuple[int, int], int], ...]]
 
-def _is_bipartite(n: int, edges) -> bool:
+
+def _is_bipartite(n: int, edges: Iterable[tuple[int, int]]) -> bool:
     return two_colouring(n, edges) is not None
 
 
-def canonical_form(signs, weights) -> tuple:
+def canonical_form(
+    signs: tuple[int, ...], weights: dict[tuple[int, int], int]
+) -> CanonicalForm:
     """Lexicographically least relabelling of a signed, weighted graph."""
     n = len(signs)
-    best = None
+    best: CanonicalForm | None = None
     for p in itertools.permutations(range(n)):
         s = [0] * n
         for i in range(n):
@@ -147,6 +153,7 @@ def canonical_form(signs, weights) -> tuple:
         c = (tuple(s), ew)
         if best is None or c < best:
             best = c
+    assert best is not None  # there is always at least the identity relabelling
     return best
 
 
@@ -193,7 +200,9 @@ class FiniteSearchResult:
     indefinite_but_finite: int = 0  # must stay 0 (the reduction above)
 
 
-def search_finite_graphs(rank: int, weights=(3, 4, 5, 6), check_indefinite: bool = False) -> FiniteSearchResult:
+def search_finite_graphs(
+    rank: int, weights: Sequence[int] = (3, 4, 5, 6), check_indefinite: bool = False
+) -> FiniteSearchResult:
     """All connected mixed-sign graphs of the given rank (3 or 4) with W finite.
 
     Graphs are taken up to relabelling. Edge weights range over `weights` (2 means
@@ -244,18 +253,17 @@ def search_finite_graphs(rank: int, weights=(3, 4, 5, 6), check_indefinite: bool
     return res
 
 
-def _simple_graphs(n: int):
+def _simple_graphs(n: int) -> Iterator[list[tuple[int, int]]]:
     pairs = list(itertools.combinations(range(n), 2))
     seen = set()
     for mask in range(1 << len(pairs)):
         e = [pairs[k] for k in range(len(pairs)) if mask >> k & 1]
         if len(e) < n - 1 or not _connected(n, e):
             continue
-        best = None
-        for p in itertools.permutations(range(n)):
-            c = tuple(sorted((min(p[a], p[b]), max(p[a], p[b])) for a, b in e))
-            if best is None or c < best:
-                best = c
+        best = min(
+            tuple(sorted((min(p[a], p[b]), max(p[a], p[b])) for a, b in e))
+            for p in itertools.permutations(range(n))
+        )
         if best not in seen:
             seen.add(best)
             yield list(best)
@@ -265,21 +273,21 @@ def root_count(Q: np.ndarray) -> int:
     """|W . {e_i}| for an integral positive definite Gram matrix Q with Q_ii = 2."""
     n = len(Q)
     Qi = Q.astype(np.int64)
-    frontier = [tuple(int(i == j) for j in range(n)) for i in range(n)]
+    frontier: list[tuple[int, ...]] = [tuple(int(i == j) for j in range(n)) for i in range(n)]
     orbit = set(frontier)
     while frontier:
         nxt = []
         for v in frontier:
             vv = np.array(v, dtype=np.int64)
             for i in range(n):
-                c = int((Qi[i] @ vv))
+                c = int(Qi[i] @ vv)
                 if c:
                     w = list(v)
                     w[i] -= c
-                    w = tuple(w)
-                    if w not in orbit:
-                        orbit.add(w)
-                        nxt.append(w)
+                    image = tuple(w)
+                    if image not in orbit:
+                        orbit.add(image)
+                        nxt.append(image)
         frontier = nxt
     return len(orbit)
 

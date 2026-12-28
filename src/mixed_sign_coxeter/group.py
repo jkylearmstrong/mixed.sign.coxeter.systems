@@ -7,7 +7,7 @@ Deletion Property verification (Proposition 3.7 / Lemma 3.21), and root orbits.
 from __future__ import annotations
 
 from collections import deque
-from typing import Sequence
+from collections.abc import Sequence
 
 import sympy as sp
 

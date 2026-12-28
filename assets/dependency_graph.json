@@ -24516,6 +24516,11 @@
    "target": "py:mixed_sign_coxeter.principal_search.search_question_3_35"
   },
   {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.principal_search._is_sign_sorted",
+   "target": "py:mixed_sign_coxeter.principal_search.search_question_3_35"
+  },
+  {
    "kind": "python-checks",
    "source": "py:mixed_sign_coxeter.principal_search.alternating_square",
    "target": "reg:open_questions_alternating_square"
@@ -41019,9 +41024,9 @@
    "kind": "class",
    "label": "cosine_graph.CosineCoxeterGraph",
    "layer": "python",
-   "line": 30,
+   "line": 32,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L30"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L32"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41030,9 +41035,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.__init__",
    "layer": "python",
-   "line": 36,
+   "line": 38,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L36"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L38"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41041,9 +41046,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.cosine",
    "layer": "python",
-   "line": 96,
+   "line": 98,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L96"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L98"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41052,9 +41057,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.cosines",
    "layer": "python",
-   "line": 92,
+   "line": 94,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L92"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L94"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41063,9 +41068,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.from_angles",
    "layer": "python",
-   "line": 64,
+   "line": 66,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L64"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L66"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41074,9 +41079,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.from_graph",
    "layer": "python",
-   "line": 77,
+   "line": 79,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L77"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L79"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41085,9 +41090,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.is_mixed",
    "layer": "python",
-   "line": 99,
+   "line": 101,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L99"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L101"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41096,9 +41101,9 @@
    "kind": "method",
    "label": "cosine_graph.CosineCoxeterGraph.signs",
    "layer": "python",
-   "line": 88,
+   "line": 90,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L88"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L90"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41107,9 +41112,9 @@
    "kind": "function",
    "label": "cosine_graph._as_expr",
    "layer": "python",
-   "line": 26,
+   "line": 28,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L26"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L28"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41118,9 +41123,9 @@
    "kind": "function",
    "label": "cosine_graph.path3_cosine_signature",
    "layer": "python",
-   "line": 162,
+   "line": 164,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L162"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L164"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41129,9 +41134,9 @@
    "kind": "function",
    "label": "cosine_graph.path3_label_map",
    "layer": "python",
-   "line": 176,
+   "line": 178,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L176"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L178"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41140,9 +41145,9 @@
    "kind": "function",
    "label": "cosine_graph.random_cosine",
    "layer": "python",
-   "line": 103,
+   "line": 105,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L103"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L105"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41151,9 +41156,9 @@
    "kind": "function",
    "label": "cosine_graph.random_cosine_graph",
    "layer": "python",
-   "line": 112,
+   "line": 114,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L112"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L114"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41162,9 +41167,9 @@
    "kind": "function",
    "label": "cosine_graph.rank3_det",
    "layer": "python",
-   "line": 127,
+   "line": 129,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L127"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L129"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41173,9 +41178,9 @@
    "kind": "function",
    "label": "cosine_graph.rank3_is_degenerate",
    "layer": "python",
-   "line": 134,
+   "line": 136,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L134"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L136"
   },
   {
    "file": "src/mixed_sign_coxeter/cosine_graph.py",
@@ -41184,9 +41189,9 @@
    "kind": "function",
    "label": "cosine_graph.rank3_mixed_signature",
    "layer": "python",
-   "line": 152,
+   "line": 154,
    "module": "mixed_sign_coxeter.cosine_graph",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L152"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L154"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41195,9 +41200,9 @@
    "kind": "class",
    "label": "finite_search.FiniteGraph",
    "layer": "python",
-   "line": 154,
+   "line": 161,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L154"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L161"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41206,9 +41211,9 @@
    "kind": "method",
    "label": "finite_search.FiniteGraph.catalog_source",
    "layer": "python",
-   "line": 175,
+   "line": 182,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L175"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L182"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41217,9 +41222,9 @@
    "kind": "method",
    "label": "finite_search.FiniteGraph.rank",
    "layer": "python",
-   "line": 163,
+   "line": 170,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L163"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L170"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41228,9 +41233,9 @@
    "kind": "method",
    "label": "finite_search.FiniteGraph.sign_class",
    "layer": "python",
-   "line": 167,
+   "line": 174,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L167"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L174"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41239,9 +41244,9 @@
    "kind": "class",
    "label": "finite_search.FiniteSearchResult",
    "layer": "python",
-   "line": 187,
+   "line": 194,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L187"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L194"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41250,9 +41255,9 @@
    "kind": "function",
    "label": "finite_search._is_bipartite",
    "layer": "python",
-   "line": 134,
+   "line": 138,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L134"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L138"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41261,9 +41266,9 @@
    "kind": "function",
    "label": "finite_search._key",
    "layer": "python",
-   "line": 96,
+   "line": 97,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L96"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L97"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41272,9 +41277,9 @@
    "kind": "function",
    "label": "finite_search._simple_graphs",
    "layer": "python",
-   "line": 247,
+   "line": 256,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L247"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L256"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41283,9 +41288,9 @@
    "kind": "function",
    "label": "finite_search.bounded_group_order",
    "layer": "python",
-   "line": 101,
+   "line": 102,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L101"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L102"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41294,9 +41299,9 @@
    "kind": "function",
    "label": "finite_search.canonical_form",
    "layer": "python",
-   "line": 138,
+   "line": 142,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L138"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L142"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41305,9 +41310,9 @@
    "kind": "function",
    "label": "finite_search.gram_matrix",
    "layer": "python",
-   "line": 71,
+   "line": 73,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L71"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L73"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41316,9 +41321,9 @@
    "kind": "function",
    "label": "finite_search.is_definite",
    "layer": "python",
-   "line": 91,
+   "line": 92,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L91"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L92"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41327,9 +41332,9 @@
    "kind": "function",
    "label": "finite_search.reflections",
    "layer": "python",
-   "line": 80,
+   "line": 81,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L80"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L81"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41338,9 +41343,9 @@
    "kind": "function",
    "label": "finite_search.root_count",
    "layer": "python",
-   "line": 264,
+   "line": 272,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L264"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L272"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41349,9 +41354,9 @@
    "kind": "function",
    "label": "finite_search.search_finite_graphs",
    "layer": "python",
-   "line": 196,
+   "line": 203,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L196"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L203"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -41360,9 +41365,9 @@
    "kind": "function",
    "label": "finite_search.simply_laced_negative_finite",
    "layer": "python",
-   "line": 287,
+   "line": 295,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L287"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L295"
   },
   {
    "file": "src/mixed_sign_coxeter/group.py",
@@ -41613,9 +41618,9 @@
    "kind": "class",
    "label": "mixed_sign.MixedSignCoxeterGraph",
    "layer": "python",
-   "line": 114,
+   "line": 115,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L114"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L115"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41624,9 +41629,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.A_n",
    "layer": "python",
-   "line": 246,
+   "line": 247,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L246"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L247"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41635,9 +41640,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.A_tilde",
    "layer": "python",
-   "line": 257,
+   "line": 258,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L257"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L258"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41646,9 +41651,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.B_n",
    "layer": "python",
-   "line": 275,
+   "line": 276,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L275"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L276"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41657,9 +41662,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.D_n",
    "layer": "python",
-   "line": 284,
+   "line": 285,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L284"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L285"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41668,9 +41673,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.E_n",
    "layer": "python",
-   "line": 308,
+   "line": 309,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L308"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L309"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41679,9 +41684,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.F_4",
    "layer": "python",
-   "line": 293,
+   "line": 294,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L293"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L294"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41690,9 +41695,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.H_3",
    "layer": "python",
-   "line": 298,
+   "line": 299,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L298"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L299"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41701,9 +41706,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.H_4",
    "layer": "python",
-   "line": 303,
+   "line": 304,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L303"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L304"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41712,9 +41717,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.I_2",
    "layer": "python",
-   "line": 268,
+   "line": 269,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L268"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L269"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41723,9 +41728,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.__init__",
    "layer": "python",
-   "line": 122,
+   "line": 123,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L122"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L123"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41734,9 +41739,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.bipartite_principal_element",
    "layer": "python",
-   "line": 230,
+   "line": 231,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L230"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L231"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41745,9 +41750,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.bipartite_principal_order",
    "layer": "python",
-   "line": 222,
+   "line": 223,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L222"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L223"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41756,9 +41761,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.classify",
    "layer": "python",
-   "line": 176,
+   "line": 177,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L176"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L177"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41767,9 +41772,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.delete_node",
    "layer": "python",
-   "line": 202,
+   "line": 203,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L202"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L203"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41778,9 +41783,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.edges",
    "layer": "python",
-   "line": 165,
+   "line": 166,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L165"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L166"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41789,9 +41794,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.example_3_33",
    "layer": "python",
-   "line": 318,
+   "line": 319,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L318"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L319"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41800,9 +41805,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.factor_principal_polynomial",
    "layer": "python",
-   "line": 234,
+   "line": 235,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L234"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L235"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41811,9 +41816,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.has_integer_weights",
    "layer": "python",
-   "line": 172,
+   "line": 173,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L172"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L173"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41822,9 +41827,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.is_classical",
    "layer": "python",
-   "line": 168,
+   "line": 169,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L168"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L169"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41833,9 +41838,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.join_node",
    "layer": "python",
-   "line": 193,
+   "line": 194,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L193"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L194"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41844,9 +41849,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.negate_signs",
    "layer": "python",
-   "line": 189,
+   "line": 190,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L189"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L190"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41855,9 +41860,9 @@
    "kind": "method",
    "label": "mixed_sign.MixedSignCoxeterGraph.signs",
    "layer": "python",
-   "line": 161,
+   "line": 162,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L161"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L162"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41866,9 +41871,9 @@
    "kind": "function",
    "label": "mixed_sign._edge_entry",
    "layer": "python",
-   "line": 90,
+   "line": 91,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L90"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L91"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41877,9 +41882,9 @@
    "kind": "function",
    "label": "mixed_sign._family_signs",
    "layer": "python",
-   "line": 105,
+   "line": 106,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L105"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L106"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41888,9 +41893,9 @@
    "kind": "function",
    "label": "mixed_sign._parse_sign",
    "layer": "python",
-   "line": 30,
+   "line": 31,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L30"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L31"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41899,9 +41904,9 @@
    "kind": "function",
    "label": "mixed_sign._parse_weight",
    "layer": "python",
-   "line": 52,
+   "line": 53,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L52"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L53"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
@@ -41910,9 +41915,9 @@
    "kind": "function",
    "label": "mixed_sign.format_signs",
    "layer": "python",
-   "line": 43,
+   "line": 44,
    "module": "mixed_sign_coxeter.mixed_sign",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L43"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L44"
   },
   {
    "file": "src/mixed_sign_coxeter/numeric.py",
@@ -42020,9 +42025,9 @@
    "kind": "function",
    "label": "plotting._edge_labels",
    "layer": "python",
-   "line": 32,
+   "line": 35,
    "module": "mixed_sign_coxeter.plotting",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L32"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L35"
   },
   {
    "file": "src/mixed_sign_coxeter/plotting.py",
@@ -42031,9 +42036,9 @@
    "kind": "function",
    "label": "plotting.draw_roots",
    "layer": "python",
-   "line": 91,
+   "line": 94,
    "module": "mixed_sign_coxeter.plotting",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L91"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L94"
   },
   {
    "file": "src/mixed_sign_coxeter/plotting.py",
@@ -42042,9 +42047,9 @@
    "kind": "function",
    "label": "plotting.draw_signed_graph",
    "layer": "python",
-   "line": 42,
+   "line": 45,
    "module": "mixed_sign_coxeter.plotting",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L42"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L45"
   },
   {
    "file": "src/mixed_sign_coxeter/plotting.py",
@@ -42053,9 +42058,9 @@
    "kind": "function",
    "label": "plotting.root_legend",
    "layer": "python",
-   "line": 127,
+   "line": 131,
    "module": "mixed_sign_coxeter.plotting",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L127"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/plotting.py#L131"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42064,9 +42069,9 @@
    "kind": "class",
    "label": "principal_search.GraphRecord",
    "layer": "python",
-   "line": 122,
+   "line": 133,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L122"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L133"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42075,9 +42080,9 @@
    "kind": "method",
    "label": "principal_search.GraphRecord.bipartite_fails",
    "layer": "python",
-   "line": 136,
+   "line": 147,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L136"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L147"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42086,9 +42091,9 @@
    "kind": "method",
    "label": "principal_search.GraphRecord.mixed",
    "layer": "python",
-   "line": 132,
+   "line": 143,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L132"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L143"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42097,9 +42102,9 @@
    "kind": "class",
    "label": "principal_search.SearchSummary",
    "layer": "python",
-   "line": 141,
+   "line": 152,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L141"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L152"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42108,9 +42113,20 @@
    "kind": "method",
    "label": "principal_search.SearchSummary.counts",
    "layer": "python",
-   "line": 147,
+   "line": 158,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L147"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L158"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/principal_search.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.principal_search._is_sign_sorted",
+   "kind": "function",
+   "label": "principal_search._is_sign_sorted",
+   "layer": "python",
+   "line": 124,
+   "module": "mixed_sign_coxeter.principal_search",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L124"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42119,9 +42135,9 @@
    "kind": "function",
    "label": "principal_search.alternating_square",
    "layer": "python",
-   "line": 214,
+   "line": 221,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L214"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L221"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42130,9 +42146,9 @@
    "kind": "function",
    "label": "principal_search.cycle_radius_by_circulation",
    "layer": "python",
-   "line": 225,
+   "line": 232,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L225"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L232"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42141,9 +42157,9 @@
    "kind": "function",
    "label": "principal_search.cyclic_graphs",
    "layer": "python",
-   "line": 87,
+   "line": 88,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L87"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L88"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42152,9 +42168,9 @@
    "kind": "function",
    "label": "principal_search.integer_charpoly",
    "layer": "python",
-   "line": 56,
+   "line": 57,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L56"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L57"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42163,9 +42179,9 @@
    "kind": "function",
    "label": "principal_search.integer_generators",
    "layer": "python",
-   "line": 38,
+   "line": 39,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L38"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L39"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42174,9 +42190,9 @@
    "kind": "function",
    "label": "principal_search.orientation_radii",
    "layer": "python",
-   "line": 104,
+   "line": 105,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L104"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L105"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42185,9 +42201,9 @@
    "kind": "function",
    "label": "principal_search.radius_of_polynomial",
    "layer": "python",
-   "line": 73,
+   "line": 74,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L73"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L74"
   },
   {
    "file": "src/mixed_sign_coxeter/principal_search.py",
@@ -42196,9 +42212,9 @@
    "kind": "function",
    "label": "principal_search.search_question_3_35",
    "layer": "python",
-   "line": 166,
+   "line": 177,
    "module": "mixed_sign_coxeter.principal_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L166"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py#L177"
   },
   {
    "file": "src/mixed_sign_coxeter/rank_two.py",
@@ -42669,9 +42685,9 @@
    "kind": "function",
    "label": "sign_blocks.edge_addition",
    "layer": "python",
-   "line": 172,
+   "line": 174,
    "module": "mixed_sign_coxeter.sign_blocks",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L172"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L174"
   },
   {
    "file": "src/mixed_sign_coxeter/sign_blocks.py",
