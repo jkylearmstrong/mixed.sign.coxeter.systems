@@ -119,6 +119,12 @@ runs:
   commit: d609396a8341daafb9f043adbb93cc3469c13da9
   date: '2026-12-28'
   challenge_theorems: 183
+  closure:
+    accepted:
+    - Lean
+    - leanchecker-paranoid
+    - lean4lean
+    declarations: 431901
   comparator:
     accepted:
     - Lean
