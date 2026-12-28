@@ -1,0 +1,228 @@
+diff --git a/Mathlib.lean b/Mathlib.lean
+index 7085d6e91..95de3e091 100644
+--- a/Mathlib.lean
++++ b/Mathlib.lean
+@@ -5013,6 +5013,7 @@ public import Mathlib.GroupTheory.Coset.Card
+ public import Mathlib.GroupTheory.Coset.Defs
+ public import Mathlib.GroupTheory.CosetCover
+ public import Mathlib.GroupTheory.Coxeter.Basic
++public import Mathlib.GroupTheory.Coxeter.Exchange
+ public import Mathlib.GroupTheory.Coxeter.Inversion
+ public import Mathlib.GroupTheory.Coxeter.Length
+ public import Mathlib.GroupTheory.Coxeter.Matrix
+diff --git a/Mathlib/GroupTheory/Coxeter/Exchange.lean b/Mathlib/GroupTheory/Coxeter/Exchange.lean
+new file mode 100644
+index 000000000..21004382d
+--- /dev/null
++++ b/Mathlib/GroupTheory/Coxeter/Exchange.lean
+@@ -0,0 +1,210 @@
++/-
++Copyright (c) 2026 Johnathon Kyle Armstrong. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Johnathon Kyle Armstrong
++-/
++module
++
++public import Mathlib.GroupTheory.Coxeter.Inversion
++
++import Mathlib.Tactic.Group
++
++/-!
++# The exchange and deletion properties of Coxeter systems
++
++Let `cs : CoxeterSystem M W`. We prove the strong exchange property: if `t` is a right inversion of
++`cs.wordProd ω`, where `ω` is any word (not necessarily reduced), then `t` occurs in the right
++inversion sequence of `ω`. Hence `cs.wordProd ω * t` is obtained by deleting one letter from `ω`.
++The deletion property follows.
++
++The proof uses the action of `W` on `W × Bool` in which `cs.simple i` sends `(t, b)` to
++`(cs.simple i * t * cs.simple i, b)` if `t ≠ cs.simple i`, and to `(cs.simple i, !b)` otherwise.
++
++## Main results
++
++* `CoxeterSystem.IsRightInversion.mem_rightInvSeq`, `CoxeterSystem.IsLeftInversion.mem_leftInvSeq`:
++  the strong exchange property, in terms of inversion sequences.
++* `CoxeterSystem.IsRightInversion.exists_eraseIdx`, `CoxeterSystem.IsLeftInversion.exists_eraseIdx`:
++  the strong exchange property, in terms of deleting a letter.
++* `CoxeterSystem.exists_eraseIdx_eraseIdx_of_not_isReduced`: the deletion property.
++
++## References
++
++* {cite "bjorner2005"}[A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_] Section 1.4
++-/
++
++public section
++
++namespace CoxeterSystem
++
++variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
++
++local prefix:100 "s" => cs.simple
++local prefix:100 "π" => cs.wordProd
++local prefix:100 "ris" => cs.rightInvSeq
++local prefix:100 "lis" => cs.leftInvSeq
++
++section ParityAction
++
++variable [DecidableEq W]
++
++/-- The action of a simple reflection on `W × Bool`. -/
++private def parityStep (i : B) : Equiv.Perm (W × Bool) :=
++  Function.Involutive.toPerm (fun p ↦ (s i * p.1 * s i, p.2 ^^ decide (p.1 = s i))) fun p ↦ by
++    have : s i * p.1 * s i = s i ↔ p.1 = s i := by
++      rw [mul_eq_right, mul_eq_one_iff_eq_inv', cs.inv_simple]
++    ext
++    · simp [mul_assoc]
++    · simp only [this, Bool.xor_assoc, Bool.xor_self, Bool.xor_false]
++
++private lemma parityStep_apply (i : B) (t : W) (b : Bool) :
++    cs.parityStep i (t, b) = (s i * t * s i, b ^^ decide (t = s i)) := rfl
++
++private lemma prod_map_parityStep (ω : List B) (t : W) (b : Bool) :
++    (ω.map cs.parityStep).prod (t, b) =
++      (π ω * t * (π ω)⁻¹, b ^^ decide (Odd ((ris ω).count t))) := by
++  induction ω with
++  | nil => simp
++  | cons i ω ih =>
++    have h : π ω * t * (π ω)⁻¹ = s i ↔ (π ω)⁻¹ * s i * π ω = t := by
++      constructor <;> (rintro h; simp [← h, mul_assoc])
++    simp only [List.map_cons, List.prod_cons, Equiv.Perm.mul_apply, ih, parityStep_apply,
++      rightInvSeq, List.count_cons, h, beq_iff_eq]
++    ext
++    · simp [wordProd_cons, mul_assoc]
++    · by_cases ht : (π ω)⁻¹ * s i * π ω = t <;>
++        simp [ht, Nat.odd_add_one, -Nat.not_odd_iff_even]
++
++private lemma reverse_alternatingWord_two_mul (i j : B) (m : ℕ) :
++    (alternatingWord i j (2 * m)).reverse = alternatingWord j i (2 * m) := by
++  apply List.ext_getElem (by simp)
++  intro k h₁ h₂
++  simp only [List.length_reverse, length_alternatingWord] at h₁
++  simp only [List.getElem_reverse, length_alternatingWord]
++  rw [getElem_alternatingWord _ _ _ _ (by lia), getElem_alternatingWord _ _ _ _ h₁]
++  grind
++
++private lemma even_count_rightInvSeq_alternatingWord (i j : B) (t : W) :
++    Even ((ris (alternatingWord i j (2 * M i j))).count t) := by
++  rw [← reverse_alternatingWord_two_mul, rightInvSeq_reverse, List.count_reverse]
++  set L := lis (alternatingWord j i (2 * M i j)) with hL
++  have hlen : L.length = 2 * M i j := by simp [hL]
++  have h : L.take (M i j) = L.drop (M i j) := by
++    apply List.ext_getElem (by simp [hlen]; lia)
++    intro k h₁ h₂
++    have hk : k < M i j := by simp at h₁; lia
++    rw [List.getElem_take, List.getElem_drop,
++      cs.getElem_leftInvSeq_alternatingWord _ _ _ _ (by lia),
++      cs.getElem_leftInvSeq_alternatingWord _ _ _ _ (by lia),
++      prod_alternatingWord_eq_mul_pow, prod_alternatingWord_eq_mul_pow,
++      show (2 * k + 1) / 2 = k by lia,
++      show (2 * (M i j + k) + 1) / 2 = M i j + k by lia, pow_add, cs.simple_mul_simple_pow]
++    simp
++  rw [← List.take_append_drop (M i j) L, List.count_append, ← h]
++  exact Even.add_self _
++
++private lemma isLiftable_parityStep : M.IsLiftable cs.parityStep := fun i j ↦ by
++  have h := cs.prod_map_parityStep (alternatingWord i j (2 * M i j))
++  have hp : ∀ m, ((alternatingWord i j (2 * m)).map cs.parityStep).prod =
++      (cs.parityStep i * cs.parityStep j) ^ m := fun m ↦ by
++    induction m with
++    | zero => simp [alternatingWord]
++    | succ m ih =>
++      rw [show 2 * (m + 1) = 2 * m + 1 + 1 by lia, alternatingWord_succ, alternatingWord_succ,
++        pow_succ, ← ih]
++      simp
++  ext1 ⟨t, b⟩
++  rw [← hp, h, prod_alternatingWord_eq_mul_pow]
++  simp [cs.even_count_rightInvSeq_alternatingWord i j t, ← Nat.not_even_iff_odd]
++
++/-- The action of `W` on `W × Bool` that records the parity of the number of times that a
++reflection occurs in a right inversion sequence. -/
++private def parityHom : W →* Equiv.Perm (W × Bool) :=
++  cs.lift ⟨cs.parityStep, cs.isLiftable_parityStep⟩
++
++private lemma parityHom_wordProd (ω : List B) (t : W) (b : Bool) :
++    cs.parityHom (π ω) (t, b) = (π ω * t * (π ω)⁻¹, b ^^ decide (Odd ((ris ω).count t))) := by
++  rw [← prod_map_parityStep, wordProd, map_list_prod, List.map_map]
++  congr! 3
++  exact funext fun i ↦ cs.lift_apply_simple cs.isLiftable_parityStep i
++
++private lemma IsReflection.parityHom_apply {t : W} (ht : cs.IsReflection t) (b : Bool) :
++    cs.parityHom t (t, b) = (t, !b) := by
++  obtain ⟨w, i, rfl⟩ := ht
++  obtain ⟨ω, rfl⟩ := cs.wordProd_surjective w
++  have hs : cs.parityHom (s i) = cs.parityStep i := cs.lift_apply_simple cs.isLiftable_parityStep i
++  obtain ⟨b, rfl⟩ : ∃ b', b = (b' ^^ decide (Odd ((ris ω).count (s i)))) :=
++    ⟨b ^^ decide (Odd ((ris ω).count (s i))), by simp⟩
++  rw [← cs.parityHom_wordProd ω (s i) b, ← Equiv.Perm.mul_apply, ← map_mul, inv_mul_cancel_right,
++    map_mul, Equiv.Perm.mul_apply, hs, parityStep_apply]
++  simp [parityHom_wordProd]
++
++end ParityAction
++
++/-- The **strong exchange property**: a right inversion of `cs.wordProd ω` occurs in the right
++inversion sequence of `ω`, even if `ω` is not reduced. -/
++theorem IsRightInversion.mem_rightInvSeq {cs : CoxeterSystem M W} {ω : List B} {t : W}
++    (h : cs.IsRightInversion (cs.wordProd ω) t) : t ∈ cs.rightInvSeq ω := by
++  classical
++  by_contra hω
++  obtain ⟨ω', hred, hω'⟩ := cs.exists_isReduced (cs.wordProd ω * t)
++  have h₁ := cs.parityHom_wordProd ω' t false
++  rw [← hω', map_mul, Equiv.Perm.mul_apply, h.1.parityHom_apply, parityHom_wordProd,
++    List.count_eq_zero_of_not_mem hω] at h₁
++  have hmem : t ∈ cs.rightInvSeq ω' := by
++    by_contra h₂
++    simp [List.count_eq_zero_of_not_mem h₂] at h₁
++  have h₃ := (cs.isRightInversion_of_mem_rightInvSeq hred hmem).2
++  rw [← hω', mul_assoc, h.1.mul_self, mul_one] at h₃
++  exact h.2.not_gt h₃
++
++/-- The **strong exchange property**: a left inversion of `cs.wordProd ω` occurs in the left
++inversion sequence of `ω`, even if `ω` is not reduced. -/
++theorem IsLeftInversion.mem_leftInvSeq {cs : CoxeterSystem M W} {ω : List B} {t : W}
++    (h : cs.IsLeftInversion (cs.wordProd ω) t) : t ∈ cs.leftInvSeq ω := by
++  rw [← cs.isRightInversion_inv_iff, ← wordProd_reverse] at h
++  simpa [rightInvSeq_reverse] using h.mem_rightInvSeq
++
++/-- The **strong exchange property**: if `t` is a right inversion of `cs.wordProd ω`, then
++`cs.wordProd ω * t` is obtained by deleting one letter from `ω`. -/
++theorem IsRightInversion.exists_eraseIdx {cs : CoxeterSystem M W} {ω : List B} {t : W}
++    (h : cs.IsRightInversion (cs.wordProd ω) t) :
++    ∃ j < ω.length, cs.wordProd ω * t = cs.wordProd (ω.eraseIdx j) := by
++  obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp h.mem_rightInvSeq
++  refine ⟨j, by simpa using hj, ?_⟩
++  rw [← cs.wordProd_mul_getD_rightInvSeq, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj,
++    Option.getD_some]
++
++/-- The **strong exchange property**: if `t` is a left inversion of `cs.wordProd ω`, then
++`t * cs.wordProd ω` is obtained by deleting one letter from `ω`. -/
++theorem IsLeftInversion.exists_eraseIdx {cs : CoxeterSystem M W} {ω : List B} {t : W}
++    (h : cs.IsLeftInversion (cs.wordProd ω) t) :
++    ∃ j < ω.length, t * cs.wordProd ω = cs.wordProd (ω.eraseIdx j) := by
++  obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp h.mem_leftInvSeq
++  refine ⟨j, by simpa using hj, ?_⟩
++  rw [← cs.getD_leftInvSeq_mul_wordProd, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj,
++    Option.getD_some]
++
++/-- The **deletion property**: if `ω` is not reduced, then deleting some two letters of `ω` does
++not change `cs.wordProd ω`. -/
++theorem exists_eraseIdx_eraseIdx_of_not_isReduced {ω : List B} (hω : ¬cs.IsReduced ω) :
++    ∃ i j, i < j ∧ j < ω.length ∧ cs.wordProd ((ω.eraseIdx j).eraseIdx i) = cs.wordProd ω := by
++  induction ω using List.reverseRecOn with
++  | nil => simp [IsReduced] at hω
++  | append_singleton ω a ih =>
++    by_cases hred : cs.IsReduced ω
++    · have hd : cs.IsRightDescent (π ω) a := by
++        by_contra hd
++        rw [not_isRightDescent_iff, hred.eq] at hd
++        simp [IsReduced, wordProd_append, hd] at hω
++      obtain ⟨i, hi, h⟩ :=
++        ((cs.isRightInversion_simple_iff_isRightDescent _ _).mpr hd).exists_eraseIdx
++      exact ⟨i, ω.length, hi, by simp, by simp [List.eraseIdx_append_of_length_le,
++        wordProd_append, h]⟩
++    · obtain ⟨i, j, hij, hj, h⟩ := ih hred
++      refine ⟨i, j, hij, by simp; lia, ?_⟩
++      rw [List.eraseIdx_append_of_lt_length hj,
++        List.eraseIdx_append_of_lt_length (by rw [List.length_eraseIdx_of_lt hj]; lia),
++        wordProd_append, h, ← wordProd_append]
++
++end CoxeterSystem
