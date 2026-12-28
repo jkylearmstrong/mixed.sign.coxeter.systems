@@ -4,6 +4,15 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
+## Unreleased
+
+- Packaging: publishing a GitHub release now uploads the package to PyPI as
+  `mixed-sign-coxeter` (trusted publishing, `.github/workflows/release.yml`). The PyPI page
+  has its own text, `README.pypi.md`.
+- `CITATION.cff` has the abstract, keywords and ORCID that Zenodo reads. GitHub's source
+  archives, which Zenodo stores, leave out the dissertation's quoted text and the rendered
+  site (`.gitattributes`); git clones still have everything.
+
 ## v0.0.7 (2026-12-28)
 
 - Lean (new modules `Inertia` and `GraphGrowth`, 32 modules, no `sorry`): **growing a graph by

@@ -1,6 +1,6 @@
 """Pictures of signed graphs and of rank-2 roots (needs matplotlib).
 
-Install with ``pip install -e ".[plot]"``. The package itself does not import this
+Install with ``pip install "mixed-sign-coxeter[plot]"``. The package itself does not import this
 module, so everything else works without matplotlib.
 """
 
@@ -21,7 +21,7 @@ try:
     import matplotlib.pyplot as plt
 except ImportError as exc:  # pragma: no cover - depends on the environment
     raise ImportError(
-        'mixed_sign_coxeter.plotting needs matplotlib: pip install -e ".[plot]"'
+        'mixed_sign_coxeter.plotting needs matplotlib: pip install "mixed-sign-coxeter[plot]"'
     ) from exc
 
 PLUS_COLOR = "#1f77b4"
