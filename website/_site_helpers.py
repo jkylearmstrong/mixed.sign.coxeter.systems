@@ -7,15 +7,27 @@ this folder.
 
 from __future__ import annotations
 
+import csv
+import html
 import inspect
 import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from sync_theorem_registry import _LEAN_DECL, REPO_BLOB, find_decl, lean_files  # noqa: E402
+from sync_theorem_registry import (  # noqa: E402
+    _LEAN_DECL,
+    _PY_DECL,
+    REPO_BLOB,
+    _find_lean,
+    find_decl,
+    lean_files,
+    python_files,
+)
 
 _BR = r"\{(?:[^{}]|\{[^{}]*\})*\}"
 _BARE_TEX = re.compile(
@@ -114,3 +126,86 @@ def render_symbol(module_name: str, name: str, obj) -> None:
                 f"`{mname}{_signature(member, '(...)')}`"
             print(f"| `{mname}` | {sig} | {first_line(member)} |")
         print()
+
+
+# ---------------------------------------------------------------- fidelity.qmd
+
+FIDELITY_VERDICTS = {
+    "same": ("Same", "bg-success"),
+    "stronger": ("Stronger", "bg-primary"),
+    "corrected": ("Corrected", "bg-warning text-dark"),
+    "weaker": ("Weaker", "bg-danger"),
+    "python": ("Python only", "bg-info text-dark"),
+    "question": ("Question", "bg-light text-dark border"),
+    "prose": ("Prose", "bg-secondary"),
+}
+
+
+def load_fidelity() -> dict:
+    """``data/fidelity.yml``, the comparison of each printed statement with its Lean text."""
+    return yaml.safe_load((ROOT / "data" / "fidelity.yml").read_text(encoding="utf-8"))
+
+
+def load_statements() -> list[dict[str, str]]:
+    """The rows of the 107-statement index, in the order of the dissertation."""
+    path = ROOT / "original" / "mixed_sign_coxeter_statements_lean.csv"
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def verdict_badge(verdict: str) -> str:
+    text, css = FIDELITY_VERDICTS[verdict]
+    return f'<span class="badge {css}">{text}</span>'
+
+
+def _locate_lean(name: str, files: str = ""):
+    """Find a declaration, looking first in the modules listed in ``files``."""
+    prefer = [f"lean/MixedSignCoxeter/{part.strip().rsplit('/', 1)[-1]}"
+              for part in files.split(";") if part.strip()]
+    location = _find_lean(name, lean_files(), prefer)
+    if location is None:
+        raise LookupError(f"Lean declaration {name!r} not found.")
+    return location
+
+
+def lean_anchor(name: str, files: str = "") -> str:
+    """HTML link to a Lean declaration, which may be given with its namespace."""
+    return f'<a href="{_locate_lean(name, files).url()}"><code>{html.escape(name)}</code></a>'
+
+
+def lean_source(name: str, files: str = "") -> str:
+    """Source text of a Lean definition, without its docstring."""
+    location = _locate_lean(name, files)
+    lines = location.path.read_text(encoding="utf-8").splitlines()[location.line - 1:]
+    end = next((i for i, line in enumerate(lines) if not line.strip()), len(lines))
+    return "\n".join(lines[:end])
+
+
+def python_anchor(name: str) -> str:
+    """HTML link to a function or method of the package."""
+    location = find_decl(name.split(".")[-1], python_files(), _PY_DECL)
+    if location is None:
+        raise LookupError(f"Python definition {name!r} not found.")
+    return f'<a href="{location.url()}"><code>{html.escape(name)}</code></a>'
+
+
+def fidelity_lean_cell(row: dict[str, str], shown: int = 3) -> str:
+    """Links to the Lean declarations of a statement; the ones after ``shown`` are folded."""
+    links = [lean_anchor(s.strip(), row["lean_file"]) for s in row["lean_symbol"].split(";") if s.strip()]
+    if not links:
+        return "—"
+    cell = "<br>".join(links[:shown])
+    if len(links) > shown:
+        rest = "<br>".join(links[shown:])
+        cell += f"<details><summary>{len(links) - shown} more</summary>{rest}</details>"
+    return cell
+
+
+def fidelity_note_cell(entry: dict) -> str:
+    """The notes of one entry of ``data/fidelity.yml`` as HTML."""
+    parts = [html.escape(entry["note"])] if entry.get("note") else []
+    if entry.get("missing"):
+        parts.append(f"<em>Not in Lean:</em> {html.escape(entry['missing'])}")
+    if entry.get("python"):
+        parts.append(f"<em>Python:</em> {python_anchor(entry['python'])}")
+    return "<br>".join(parts)

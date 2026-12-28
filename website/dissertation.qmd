@@ -10,7 +10,19 @@ jupyter: python3
 
 ## Headline Audit Summary
 
-Of the 107 numbered statements in **Chapters 1–3** (where the dissertation ends; there is no Chapter 4+, and **Appendix C** contains no mathematical theorems or proofs), 101 have a `sorry`-free Lean 4 counterpart (`lake build` in Lean `v4.35.0`). Every theorem, lemma and corollary is verified, three of them in a corrected form (see the errata in the [statement index](#complete-statement-index)); every proposition is verified or, for the two that define something, formalized; the definitions, the examples other than 2.36 (the two presentations of $D_8$, not yet formalized) and 18 of the remarks are formalized or verified; and the two open questions (2.59, 3.35) are answered by counterexamples. The other 5 (Remarks 2.19, 2.26, 2.42, 2.57 and 3.3) are prose or notation and are marked so in the table. Appendices A (connected finite reduction) and D (16-relator check), plus both the even-$n$ and odd-$n$ cases of Theorem 1.6, are also verified in Lean 4 and Python (`pytest`); the Appendix A catalog completeness, the Appendix B $A_n$ sign tables and the order $|W(\widetilde{A_{-4}})| = 1920$ are checked in Python only.
+```{python}
+#| echo: false
+import _site_helpers as site
+
+items = site.load_statements()
+verdicts = [entry["verdict"] for entry in site.load_fidelity()["statements"].values()]
+n_items = len(items)
+n_lean = sum(bool(r["lean_symbol"].strip()) for r in items)
+prose = ", ".join(r["number"] for r in items if not r["lean_symbol"].strip())
+n_corrected = verdicts.count("corrected")
+```
+
+Of the `{python} n_items` numbered statements in **Chapters 1–3** (where the dissertation ends; there is no Chapter 4+, and **Appendix C** contains no mathematical theorems or proofs), `{python} n_lean` have a `sorry`-free Lean 4 counterpart (`lake build` in Lean `v4.35.0`). The others (Remarks `{python} prose`) are prose or notation. In `{python} n_corrected` items the print has a false or misprinted claim, and Lean proves a corrected form. The two open questions (2.59, 3.35) are answered by counterexamples. The page [What Exactly Was Proved](fidelity.qmd) compares every item with its Lean text, and says where Lean proves more, less or something else than the print. Appendices A (connected finite reduction) and D (16-relator check), plus both the even-$n$ and odd-$n$ cases of Theorem 1.6, are also verified in Lean 4 and Python (`pytest`); the Appendix A catalog completeness, the Appendix B $A_n$ sign tables and the order $|W(\widetilde{A_{-4}})| = 1920$ are checked in Python only.
 
 ## Dissertation ↔ Lean 4 ↔ Python Audit Table
 
@@ -32,7 +44,7 @@ Of the 107 numbered statements in **Chapters 1–3** (where the dissertation end
 | **Propositions 3.11–3.12, Lemmas 3.14, 3.17, Cor. 3.18 (arbitrary rank), Ex. 3.13, 3.16** | [`prop_3_11_general`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean#L182), `RankTwo.lean`, [`corollary_3_18_mixed_sign_infinite`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean#L255) | ✅ Lean 4 |
 | **Lemma 3.21, Lemma 3.25** ($\widetilde{A_{-2}}$ fails Deletion; $W(\widetilde{A_2})$ infinite) | [`tildeAminus2_fails_deletion`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CyclesAndDeletion.lean#L124), [`tildeA2_infinite_order`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CyclesAndDeletion.lean#L601) | ✅ Lean 4 |
 | **Remarks 3.23, 3.26, 3.30** ($W(\widetilde{A_{-2}}) \cong S_4$, $\det(-B)=4$, $\Lambda$ oscillation) | [`remark_3_23_card`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean#L208), [`remark_3_26_det_neg_odd_cycle`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean#L457), [`remark_3_30_A5_roots_lt`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean#L543) | ✅ Lean 4 |
-| **Theorems 3.27 & 3.28** (Classical spectral classification & interlacing) | [`theorem_3_27_classification`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L586), [`theorem_3_28_interlacing`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L795) | ✅ Lean 4 |
+| **Theorems 3.27 & 3.28** (Classical spectral classification & interlacing) | [`theorem_3_27_general`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterElementSpectrum.lean#L554), [`theorem_3_28_general`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterElementSpectrum.lean#L605), [`theorem_3_27_classification`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L586), [`theorem_3_28_interlacing`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L795) | ✅ Lean 4 |
 | **Example 3.29** (Hyperbolic $A_3(+,+,-)$ with $\lambda(w) = 1$) | [`w_A3_ppm_add_one_cube`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean#L77) | ✅ Lean 4 |
 | **Theorem 1.6 Remark** ($W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for all even $n$) | [`theorem_1_6_tildeAminus_iso_D`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L374), [`isomorphisms.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py), [verifications.md](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/verifications.md) | ✅ Lean 4 + Python |
 | **Appendices A, B, D** (Rem. A.3 reduction, 16 GAP relators, exhaustive catalogs) | [`finite_connected_isDefinite`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean#L197), [`appendixD_relators_hold`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L539), `catalog.py`, `finite_search.py`, `isomorphisms.py` | ✅ Lean 4 + Python (A, D); 🐍 Python only (B sign tables, A catalog completeness, D order 1920) |
@@ -73,7 +85,6 @@ badge_cls = {
     "Formalized (example)": "bg-info text-dark",
     "Addressed (counterexample)": "bg-warning text-dark",
     "Prose / notation": "bg-secondary",
-    "Not formalized": "bg-light text-dark",
 }
 
 summary_pills = " ".join(
