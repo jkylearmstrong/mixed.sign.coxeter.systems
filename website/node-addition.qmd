@@ -311,7 +311,7 @@ Markdown("Checked at build time: the node-addition determinant and "
 
 - **Classical vs. Mixed:** Both node addition (rank-1 Schur complement $s = 2\delta - u^T B^{-1} u$) and edge addition (rank-2 update via $K$ and $L$) apply uniformly to classical and mixed-sign bilinear forms whenever the intermediate block is nondegenerate.
 - **Python:** `node_addition` and `edge_addition` in `mixed_sign_coxeter.sign_blocks` compute exact determinants and signatures step by step.
-- **Lean 4:** `nodeAddition_det` in [`SignBlocks.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L969) formalizes the determinant update.
+- **Lean 4:** [`nodeAddition_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L970) in `SignBlocks.lean` formalizes the determinant update.
 
 ## Exercises
 

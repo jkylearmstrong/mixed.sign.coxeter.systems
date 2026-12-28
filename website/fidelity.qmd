@@ -49,6 +49,7 @@ print(f"| **Total** | | **{len(rows)}** | **{sum(definitions.values())}** |")
 
 A verdict is about the claim that the item itself makes. Side remarks that Lean does not cover are listed after "Not in Lean", also for items marked "Same". No numbered statement rests on Python alone. The claims of the [appendices](#appendices) that do are listed at the end.
 
+::: {.content-visible when-format="html"}
 ## Read These Definitions First {#definitions}
 
 Every theorem is only as good as the definitions it is written in, and the comparator trusts them. These are the ones to compare with the dissertation. Where a theorem ties the Lean form to the printed one, it is linked below the definition.
@@ -143,3 +144,8 @@ for a in fidelity["appendices"]:
     note = f" {a['note']}" if a.get("note") else ""
     print(f"| {a['claim']}{note} | {site.verdict_badge(a['verdict'])} | {where} |")
 ```
+:::
+
+::: {.content-visible when-format="pdf"}
+*(The full statement-by-statement Lean 4 fidelity audit of all `{python} facts.statements()` numbered items and appendices is available in the online HTML edition at `fidelity.html` and in `data/fidelity.yml`.)*
+:::

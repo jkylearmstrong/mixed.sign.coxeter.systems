@@ -42,7 +42,7 @@ is finite!
 ## Deletion Failure on $\widetilde{A_{-2}}$ (Lemma 3.21 & Theorem 1.2)
 In a classical Coxeter group, any non-reduced word admits a 2-letter deletion representing the same element. On the all-negative 3-cycle $\widetilde{A_{-2}}$, the 5-letter word $s_0 s_1 s_0 s_2 s_0$ equals the 3-letter word $s_2 s_0 s_1$, yet **no** 2-letter deletion produces the same element.
 
-**Lean 4 & Python connection:** Formalized as `tildeAminus2_fails_deletion` in [`CyclesAndDeletion.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CyclesAndDeletion.lean#L124) and transferred to all supergraphs via `not_deletion_of_contains_tildeAminus2` in [`ParabolicTransfer.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ParabolicTransfer.lean#L199).
+**Lean 4 & Python connection:** Formalized as [`tildeAminus2_fails_deletion`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CyclesAndDeletion.lean#L124) in `CyclesAndDeletion.lean` and transferred to all supergraphs via [`not_deletion_of_contains_tildeAminus2`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ParabolicTransfer.lean#L199) in `ParabolicTransfer.lean`.
 :::
 
 ```{python}
@@ -68,7 +68,7 @@ transfers the failure to every graph containing $\widetilde{A_{-2}}$ as an induc
 ## Even Negative Cycle Isomorphism (Theorem 1.6)
 For every **even** $n \ge 2$, the all-negative $(n+1)$-cycle $\widetilde{A_{-n}}$ admits an explicit integer root-embedding matrix $T$ satisfying $T^T T = -B(\widetilde{A_{-n}})$ that conjugates $W(\widetilde{A_{-n}})$ isomorphically onto $W(D_{n+1})$ of order $2^n (n+1)!$. For odd $n$, $\widetilde{A_{-n}}$ is bipartite and $W(\widetilde{A_{-n}})$ is infinite.
 
-**Lean 4 & Python connection:** Proved as `theorem_1_6_tildeAminus_iso_D` in [`TildeAminusEvenIso.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L374) and verified symbolically by `verify_a_tilde_minus_isomorphism` in `mixed_sign_coxeter.isomorphisms`.
+**Lean 4 & Python connection:** Proved as [`theorem_1_6_tildeAminus_iso_D`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L374) in `TildeAminusEvenIso.lean` and verified symbolically by `verify_a_tilde_minus_isomorphism` in `mixed_sign_coxeter.isomorphisms`.
 :::
 
 ```{python}
