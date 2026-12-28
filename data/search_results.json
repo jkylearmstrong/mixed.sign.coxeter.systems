@@ -1,0 +1,42 @@
+{
+  "question_3_35": {
+    "4": {
+      "graphs": 32,
+      "bipartite": 4,
+      "bipartite_is_max": 1,
+      "bipartite_mixed": 4,
+      "bipartite_not_min": 1,
+      "mixed": 11,
+      "nonconstant": 12,
+      "sign_sorted_attains_min": 9
+    },
+    "5": {
+      "graphs": 300,
+      "bipartite": 36,
+      "bipartite_is_max": 8,
+      "bipartite_mixed": 32,
+      "bipartite_not_min": 8,
+      "mixed": 180,
+      "nonconstant": 194,
+      "sign_sorted_attains_min": 153
+    },
+    "6": {
+      "graphs": 3694,
+      "bipartite": 297,
+      "bipartite_is_max": 63,
+      "bipartite_mixed": 277,
+      "bipartite_not_min": 87,
+      "mixed": 2992,
+      "nonconstant": 3123,
+      "sign_sorted_attains_min": 2457
+    }
+  },
+  "finite_beyond_tables": {
+    "3": 4,
+    "4": 24
+  },
+  "simply_laced_beyond_tables": {
+    "5": 12,
+    "6": 45
+  }
+}

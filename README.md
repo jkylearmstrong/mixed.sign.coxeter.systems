@@ -55,43 +55,41 @@ The [research
 portal](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/)
 links all of these, theorem by theorem. The full writeup is in
 [`docs/mixed_sign_coxeter.qmd`](docs/mixed_sign_coxeter.qmd)
-([HTML](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/mixed_sign_coxeter.html) ·
-[PDF](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/mixed_sign_coxeter.pdf)), and the computational checks beyond
-the dissertation are in
+([HTML](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/mixed_sign_coxeter.html)
+·
+[PDF](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/mixed_sign_coxeter.pdf)),
+and the computational checks beyond the dissertation are in
 [`docs/verifications.md`](docs/verifications.md). To help, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What Is Not Proved
 
 The dissertation ends at Chapter 3 and has 107 numbered statements. The
-[statement
-index](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/dissertation.html#complete-statement-index)
-links them to their Lean counterparts. Every theorem, lemma, corollary
-and proposition has one, but a counterpart is not always the full
-printed statement. The main limits are:
+page [What Exactly Was
+Proved](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/fidelity.html)
+compares each one with its Lean version. These are the gaps:
 
-- **Corrected statements.** Corollary 2.38, Theorem 3.9 and Theorem 3.28
-  need a correction to be true as printed, and Lean proves corrected
-  versions. The
+- **Corrected statements.** In nine items the print has a false or
+  misprinted claim, and Lean proves a repaired one: Remark 2.30, Example
+  2.36, Corollary 2.38, Theorem 3.9, Proposition 3.12, Example 3.16,
+  Lemma 3.17, Definition 3.24 and Theorem 3.28. The
   [errata](original/code/README.md#known-printed-errata-kept-as-printed-in-the-csv)
-  give the counterexamples and the corrections.
-- **Narrower than printed.** Theorems 3.27 and 3.28 are about every
-  Coxeter element of a classical Coxeter system. Lean proves them for
-  the bipartite Coxeter element of a bipartite classical graph. The
-  strict inequality in Theorem 3.28 is proved only when the larger graph
-  has an indefinite form and the subgraph does not. Some smaller results
-  are also stated more narrowly in Lean than in print, so compare the
-  Lean theorem named in the index before citing one.
+  say what was wrong.
+- **Partly proved.** Remark 2.39, Example 2.52 and Example 3.33 say more
+  than Lean proves. So does the corrected Theorem 3.28: for a classical
+  graph that is not bipartite, Lean compares only the real eigenvalues
+  greater than 1, with the nodes in the same order, and not the full
+  spectral radius.
 - **Checked in Python, not in Lean.** These are the complete lists of
   finite groups of ranks 3 and 4 that extend Appendix A, the sign tables
-  of Appendix B, the order 1920 of the group in Appendix D, and the
-  graph searches for Question 3.35. The order 14400 of the type H4
-  groups in the rank 4 list comes from a floating-point search and has
-  no exact cross-check ([details](docs/verifications.md)).
-- **Not formalized.** Example 2.36 (two presentations of the symmetry
-  group of the square) is not in Lean. Remarks 2.19, 2.26, 2.42, 2.57
-  and 3.3 are prose or notation and have no Lean counterpart. Appendix C
-  contains no theorems.
+  of Appendix B, the faithfulness of the presentation in Appendix D
+  (which gives the group order 1920), and the graph searches for
+  Question 3.35. The order 14400 of the type H4 groups in the rank 4
+  list comes from a floating-point search and has no exact cross-check
+  ([details](docs/verifications.md)).
+- **No claim to prove.** Remark 2.19, Remark 2.42, Remark 2.57 and
+  Remark 3.3 are notation or commentary and have no Lean counterpart.
+  Appendix C contains no theorems.
 
 The dissertation’s two open questions have partial answers, and neither
 is settled ([notes](docs/open-questions-notes.md)):
@@ -187,18 +185,19 @@ re-checks every release tag on GitHub’s runners. It makes two checks:
   proves exactly those statements. On
   [`v0.0.7`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases/tag/v0.0.7)
   ([run](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/52218272788)),
-  all six kernels bundled with the toolchain accept the proofs of its
-  183 theorems: Lean’s kernel, `leanchecker-paranoid`, `lean4lean`,
-  `nanoda`, `con-leche` and `con-ron`. The only axioms allowed are
-  `propext`, `Classical.choice` and `Quot.sound`.
+  six kernels accept the proofs of its 183 theorems: Lean’s kernel,
+  `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche` and
+  `con-ron`. The only axioms allowed are `propext`, `Classical.choice`
+  and `Quot.sound`.
 - **The whole proof closure**, Mathlib included. The latest finished
-  check is on `v0.0.6`
+  check is on
+  [`v0.0.6`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases/tag/v0.0.6)
   ([run](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/51521035441),
-  about 431,400 declarations), where Lean’s kernel,
-  `leanchecker-paranoid` and `lean4lean` accept it. `nanoda` needs about
-  48 GB of memory for the full closure, more than a GitHub runner has,
-  so it has no verdict. `con-leche` and `con-ron` run after `nanoda` and
-  last accepted the full closure on `v0.0.1`.
+  431,446 declarations), where Lean’s kernel, `leanchecker-paranoid` and
+  `lean4lean` accept it. `nanoda` needs about 48 GB of memory for the
+  full closure, more than a GitHub runner has, so it has no verdict.
+  `con-leche` and `con-ron` last accepted the full closure on
+  [`v0.0.1`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases/tag/v0.0.1).
 
 ### What the comparator does and does not show
 
@@ -217,9 +216,9 @@ with the dissertation:
     `MixedSignCoxeterGraph` and `toBilinearForm` (Definitions 3.1 and
     3.2), and `principalElement` (Definition 2.53).
 2.  **The theorem statements** in `Challenge.lean`, against the printed
-    ones. The [statement
-    index](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/dissertation.html#complete-statement-index)
-    pairs them up, with notes where the Lean version differs.
+    ones. [What Exactly Was
+    Proved](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/fidelity.html)
+    pairs them up and says where they differ.
 
 You do not need to read the proofs.
 [`docs/review-v0.0.1.md`](docs/review-v0.0.1.md) explains each check in
@@ -230,16 +229,16 @@ detail and how to reproduce it.
 | Directory / File | Contents |
 |:---|:---|
 | `src/mixed_sign_coxeter/` | Python package: `ReflectionSystem`, `MixedSignCoxeterGraph`, group/root utilities, rank-2 words and Fibonacci-type powers (`rank_two.py`), paths and cycles (`sign_blocks.py`), drawing (`plotting.py`), fast NumPy versions for sampling (`numeric.py`), Appendix A–D catalogs, and exhaustive searches (`isomorphisms.py`, `finite_search.py`, `principal_search.py`) |
-| `lean/MixedSignCoxeter/` | `sorry`-free Lean 4 (`v4.35.0` + Mathlib) formalization across 32 modules covering Chapters 1–3 plus a cosine-weighted (real-angle) generalization of the graph layer (Howlett’s formula, bipartite & tree conjugacy, Deletion/Exchange & Coxeter presentation, positive roots and length (Prop. 3.10) with faithfulness of the geometric representation, parabolic transfer, spectral classification & interlacing, and counterexamples) |
+| `lean/MixedSignCoxeter/` | `sorry`-free Lean 4 (4.35.0 + Mathlib) formalization across 35 modules covering Chapters 1–3 plus a cosine-weighted (real-angle) generalization of the graph layer (Howlett’s formula, bipartite & tree conjugacy, Deletion/Exchange & Coxeter presentation, positive roots and length (Prop. 3.10) with faithfulness of the geometric representation, parabolic transfer, spectral classification & interlacing, and counterexamples) |
 | `lean/Challenge.lean`, `lean/Solution.lean` | The comparator challenge and its solution, generated by `scripts/make_challenge.py` |
 | `lean/MathlibDraft/` | Mathlib-style drafts of the general results, staged for upstreaming |
 | `explorer/` & `website/explorer.qmd` | Interactive **Shiny for Python** explorer (`explorer/app.py`) + in-browser **Shinylive** page (`website/explorer.qmd`) for building signed graphs, comparing linear vs. bipartite principal orderings, and checking theorems |
-| `data/theorems.yml` | Traceability registry for the headline results (22 entries): Dissertation → Lean 4 → Python → Interactive Explorer |
+| `data/theorems.yml` | Traceability registry for the headline results (23 entries): Dissertation → Lean 4 → Python → Interactive Explorer |
 | `original/` | The 107 numbered statements of Chapters 1–3 (definitions, theorems, examples, …) extracted from the dissertation PDF, with page, section and proof: `mixed_sign_coxeter_statements.csv`, and `mixed_sign_coxeter_statements_lean.csv` with a Lean link per statement. `original/code/` is the pipeline that extracted them; `scripts/audit_statement_extraction.py` checks the CSV against the raw text in CI. |
-| `slides/` | 11-scene Manim presentation (`dissertation_deck.py`) backed by exact package computations (`deck_content.py`) and speaker script (`SCRIPT.md`) |
+| `slides/` | Manim presentation with 11 scenes (`dissertation_deck.py`) backed by exact package computations (`deck_content.py`) and speaker script (`SCRIPT.md`) |
 | `website/` | Quarto research portal source (`_quarto.yml`, `index.qmd`, `introduction.qmd`, `rank-two.qmd`, `dissertation.qmd`, `lean-verification.qmd`, `spectral-results.qmd`, `examples.qmd`, `explorer.qmd`) rendering to `_site/` (not in git) |
 | `docs/` | Source of the full writeup (`mixed_sign_coxeter.qmd` with `bib.bib`), `verifications.md`, `open-questions-notes.md` and the v0.0.1 review. Rendered HTML/PDF/DOCX are not in git; CI builds them for the website |
-| `scripts/` | Maintenance & analysis scripts: `sync_theorem_registry.py` (refreshes `data/theorems.yml` source links), `lean_module_graph.py` (regenerates the Lean dependency diagrams), `statement_clusters.py` (TF-IDF clustering of the 107 extracted dissertation statements in `original/` against sections and Lean views), `make_challenge.py`, `generate_hex_sticker.py` |
+| `scripts/` | Maintenance & analysis scripts: `sync_theorem_registry.py` (refreshes `data/theorems.yml` source links), `lean_module_graph.py` (regenerates the Lean dependency diagrams), `statement_clusters.py` (TF-IDF clustering of the extracted dissertation statements in `original/` against sections and Lean views), `make_challenge.py`, `project_facts.py` (the counts and versions quoted here and on the website), `record_verification_run.py` (adds a kernel check to `data/verification_runs.yml`), `search_results.py` (re-runs the exhaustive searches), `generate_hex_sticker.py` |
 
 ## Interactive Explorer
 

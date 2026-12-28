@@ -28,6 +28,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   3.16, Lemma 3.17, Definition 3.24, Remark 3.26, and a second one for Theorem 3.28 (the two
   Coxeter elements must use the same order).
 - The comparator challenge now has 221 theorems (none removed).
+- The counts and versions in the README, the website, the writeup and the slides are computed by
+  `scripts/project_facts.py` instead of typed. Kernel verdicts for each release are in
+  `data/verification_runs.yml` (read from the workflow logs) and search counts are in
+  `data/search_results.json`. `tests/test_project_facts.py` fails on a typed or stale number.
 - Packaging: publishing a GitHub release now uploads the package to PyPI as
   `mixed-sign-coxeter` (trusted publishing, `.github/workflows/release.yml`). The PyPI page
   has its own text, `README.pypi.md`.

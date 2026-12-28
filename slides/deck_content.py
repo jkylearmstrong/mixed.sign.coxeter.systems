@@ -8,6 +8,7 @@ the dissertation (Armstrong 2012) even where Manim is not installed.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import sympy as sp
 
@@ -21,6 +22,12 @@ from mixed_sign_coxeter import (
 )
 
 X = sp.Symbol("x")
+
+
+def lean_module_count() -> int:
+    """Modules of the Lean library, for the closing slide."""
+    lean = Path(__file__).resolve().parent.parent / "lean" / "MixedSignCoxeter"
+    return len(list(lean.glob("*.lean")))
 
 
 def sign_string(signs: tuple[int, ...] | str) -> str:
