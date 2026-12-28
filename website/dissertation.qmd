@@ -6,13 +6,14 @@ jupyter: python3
 
 - **Original Dissertation**: [FSU Digital Library PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view) ([Download](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/download))
 - **Combined Writeup**: [HTML](mixed_sign_coxeter.html) · [PDF](mixed_sign_coxeter.pdf) · [DOCX](mixed_sign_coxeter.docx)
-- **Statement-by-Statement Linked CSV (all 107 items)**: [Download CSV](assets/mixed_sign_coxeter_statements_lean.csv) · [View on GitHub](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/original/mixed_sign_coxeter_statements_lean.csv)
+- **Statement-by-Statement Linked CSV (all items)**: [Download CSV](assets/mixed_sign_coxeter_statements_lean.csv) · [View on GitHub](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/original/mixed_sign_coxeter_statements_lean.csv)
 
 ## Headline Audit Summary
 
 ```{python}
 #| echo: false
 import _site_helpers as site
+import project_facts as facts
 
 items = site.load_statements()
 verdicts = [entry["verdict"] for entry in site.load_fidelity()["statements"].values()]
@@ -22,7 +23,7 @@ prose = ", ".join(r["number"] for r in items if not r["lean_symbol"].strip())
 n_corrected = verdicts.count("corrected")
 ```
 
-Of the `{python} n_items` numbered statements in **Chapters 1–3** (where the dissertation ends; there is no Chapter 4+, and **Appendix C** contains no mathematical theorems or proofs), `{python} n_lean` have a `sorry`-free Lean 4 counterpart (`lake build` in Lean `v4.35.0`). The others (Remarks `{python} prose`) are prose or notation. In `{python} n_corrected` items the print has a false or misprinted claim, and Lean proves a corrected form. The two open questions (2.59, 3.35) are answered by counterexamples. The page [What Exactly Was Proved](fidelity.qmd) compares every item with its Lean text, and says where Lean proves more, less or something else than the print. Appendices A (connected finite reduction) and D (16-relator check), plus both the even-$n$ and odd-$n$ cases of Theorem 1.6, are also verified in Lean 4 and Python (`pytest`); the Appendix A catalog completeness, the Appendix B $A_n$ sign tables and the order $|W(\widetilde{A_{-4}})| = 1920$ are checked in Python only.
+Of the `{python} n_items` numbered statements in **Chapters 1–3** (where the dissertation ends; there is no Chapter 4+, and **Appendix C** contains no mathematical theorems or proofs), `{python} n_lean` have a `sorry`-free Lean 4 counterpart (`lake build` in Lean `{python} facts.lean_version()`). The others (Remarks `{python} prose`) are prose or notation. In `{python} n_corrected` items the print has a false or misprinted claim, and Lean proves a corrected form. The two open questions (2.59, 3.35) are answered by counterexamples. The page [What Exactly Was Proved](fidelity.qmd) compares every item with its Lean text, and says where Lean proves more, less or something else than the print. Appendices A (connected finite reduction) and D (16-relator check), plus both the even-$n$ and odd-$n$ cases of Theorem 1.6, are also verified in Lean 4 and Python (`pytest`); the Appendix A catalog completeness, the Appendix B $A_n$ sign tables and the order $|W(\widetilde{A_{-4}})| = 1920$ are checked in Python only.
 
 ## Dissertation ↔ Lean 4 ↔ Python Audit Table
 
@@ -50,7 +51,7 @@ Of the `{python} n_items` numbered statements in **Chapters 1–3** (where the d
 | **Appendices A, B, D** (Rem. A.3 reduction, 16 GAP relators, exhaustive catalogs) | [`finite_connected_isDefinite`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean#L197), [`appendixD_relators_hold`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L539), `catalog.py`, `finite_search.py`, `isomorphisms.py` | ✅ Lean 4 + Python (A, D); 🐍 Python only (B sign tables, A catalog completeness, D order 1920) |
 | **Questions 2.59 & 3.35** (Open research questions & cycle families) | `AlternatingSquare.lean`, `OddCycleSingleDefect.lean`, `EvenCycleSingleDefect.lean`, `BipartiteDuality.lean`, `TwoDefectCycle.lean`, [`principal_search.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py) | ✅ Lean 4 (counterexamples) + 🐍 Python (search) |
 
-## Complete 107-Statement Index {#complete-statement-index}
+## Complete Statement Index {#complete-statement-index}
 
 The table below is generated directly from [`original/mixed_sign_coxeter_statements_lean.csv`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/original/mixed_sign_coxeter_statements_lean.csv) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)), linking every numbered item from Chapters 1–3 of the 2012 dissertation to its exact Lean 4 declaration in `lean/MixedSignCoxeter/` (and its upstream `lean/MathlibDraft/` counterpart where applicable).
 

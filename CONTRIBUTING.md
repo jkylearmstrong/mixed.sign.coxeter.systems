@@ -106,6 +106,11 @@ it on every pull request, so you do not need to commit rendered HTML.
   (`tests/test_traceability.py` fails otherwise). If you add a theorem that the
   dissertation states, consider adding it to the comparator challenge with
   `python scripts/make_challenge.py`.
+- **Counts and versions are computed, never typed.** In a `.qmd` page write, for example,
+  `` `{python} facts.modules()` ``; the values come from `scripts/project_facts.py`
+  (`tests/test_project_facts.py` fails on a typed count). When a value quoted in the README
+  changes, run `quarto render README.qmd`. After a release has been checked, run
+  `python scripts/record_verification_run.py <run id>`.
 - **Functions live in the package, not in the pages.** A `.qmd` page should import what it
   uses from `mixed_sign_coxeter`, so that readers can reuse it (`tests/test_pages.py`
   checks this). Page formatting helpers go in `website/_site_helpers.py`.
