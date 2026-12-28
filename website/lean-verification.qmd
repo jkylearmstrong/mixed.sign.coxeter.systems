@@ -1,10 +1,17 @@
 ---
 title: "Lean 4 Formalization"
-subtitle: "Sorry-free formalization in Lean v4.35.0 + Mathlib"
+subtitle: "Sorry-free formalization in Lean 4 + Mathlib"
 jupyter: python3
 ---
 
-The Lean 4 formalization lives in [`lean/MixedSignCoxeter/`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean/MixedSignCoxeter) and builds cleanly (zero `sorry`, zero `axiom` declarations) against **Lean `v4.35.0`** and Mathlib.
+```{python}
+#| echo: false
+import sys
+sys.path.insert(0, "../scripts")
+import project_facts as facts
+```
+
+The Lean 4 formalization lives in [`lean/MixedSignCoxeter/`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean/MixedSignCoxeter) and builds cleanly (zero `sorry`, zero `axiom` declarations) against **Lean `{python} facts.lean_version()`** and Mathlib.
 
 ## Formalization Progress
 
@@ -49,7 +56,7 @@ flowchart TD
     A --> B --> C --> D
 ```
 
-The table below is generated directly from the registry [`data/theorems.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/theorems.yml), which also drives the whole-repository dependency graph. For the full statement-by-statement mapping of all 107 numbered items in Chapters 1–3 of the dissertation, see the [Complete 107-Statement Index](dissertation.qmd#complete-statement-index) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)).
+The table below is generated directly from the registry [`data/theorems.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/theorems.yml), which also drives the whole-repository dependency graph. For the full statement-by-statement mapping of all `{python} facts.statements()` numbered items in Chapters 1–3 of the dissertation, see the [Complete Statement Index](dissertation.qmd#complete-statement-index) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)).
 
 ```{python}
 #| echo: false
@@ -81,30 +88,23 @@ lake build
 
 ## Independent Kernel Checking
 
-Every release tag is re-checked with the kernels bundled with Lean 4.35.0 (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`), and by `lake comparator`, which certifies that the library proves exactly the statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean). Those statements are generated from the library itself, so this is a self-consistency check. Whether they, and the definitions they use, match the dissertation is for a reader to judge; the page [What Exactly Was Proved](fidelity.qmd) compares them item by item.
+Every release tag is re-checked with the kernels bundled with Lean `{python} facts.lean_version()` (Lean's own, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`), and by `lake comparator`, which certifies that the library proves exactly the statements in [`lean/Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean). Those statements are generated from the library itself, so this is a self-consistency check. Whether they, and the definitions they use, match the dissertation is for a reader to judge; the page [What Exactly Was Proved](fidelity.qmd) compares them item by item.
 
 ```bash
 cd lean
-lake check --paranoid          # whole closure, all six kernels (nanoda needs 48+ GB RAM)
+lake check --paranoid          # whole closure, every bundled kernel (nanoda needs 48+ GB RAM)
 lake comparator --paranoid     # Challenge.lean vs Solution.lean
 ```
 
-The workflow `.github/workflows/lean-verify.yml` runs both on every release tag. Results for v0.0.1 are in [`docs/review-v0.0.1.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/review-v0.0.1.md).
+The workflow `.github/workflows/lean-verify.yml` runs both on every release tag. The table is generated from [`data/verification_runs.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/verification_runs.yml), which `scripts/record_verification_run.py` reads from the logs of each run.
 
-For **v0.0.2** ([run 46223312842](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46223312842)):
+```{python}
+#| echo: false
+#| output: asis
+print(facts.verification_table())
+```
 
-- `lake comparator --paranoid` passed with **all six kernels, nanoda included**, for the 113 challenge theorems (54,212 declarations).
-- `lake check`, with Lean's kernel on the whole closure of 430,659 declarations, passed. `leanchecker-paranoid` and `lean4lean` also accepted that closure.
-- nanoda gives no verdict on the whole closure, because it needs more memory than a standard runner has.
-
-For **v0.0.3** ([run 46236446831](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/46236446831)):
-
-- `lake comparator --paranoid` passed with all six kernels for the 113 challenge theorems of that release.
-- On the whole closure, `lake check` (Lean's kernel), `leanchecker-paranoid` and `lean4lean` passed. nanoda again has no verdict for lack of memory.
-
-For **v0.0.7** ([run 52218272788](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/52218272788)):
-
-- `lake comparator --paranoid` passed with all six kernels for the 183 challenge theorems (56,422 declarations).
+A kernel that is not listed gave no verdict; none has rejected a proof. On the whole closure, `nanoda` needs more memory than a standard runner has and is stopped.
 
 ## Whole-Repository Dependency Graph
 
