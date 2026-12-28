@@ -1,6 +1,6 @@
 """Counts and versions on the pages are computed, never typed.
 
-``scripts/project_facts.py`` computes them. If a check here fails, use a fact in the page
+``scripts/maintenance/project_facts.py`` computes them. If a check here fails, use a fact in the page
 instead of the number, or refresh the file that the message names.
 """
 
@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "maintenance"))
 
 import project_facts as facts  # noqa: E402
 import record_verification_run as record  # noqa: E402
@@ -50,7 +50,7 @@ def _typed_numbers(text):
 @pytest.mark.parametrize("page", PAGES + PLAIN, ids=lambda p: p.name)
 def test_page_types_no_counts_or_versions(page):
     typed = _typed_numbers(_prose(page))
-    assert not typed, f"{page.name}: compute {typed} with scripts/project_facts.py"
+    assert not typed, f"{page.name}: compute {typed} with scripts/maintenance/project_facts.py"
 
 
 @pytest.mark.parametrize("text", [
@@ -158,7 +158,7 @@ def test_recorded_simply_laced_counts(rank):
 ])
 def test_tables_in_the_notes_match_the_searches(name, columns):
     """These notes are plain Markdown, so their tables are checked instead of computed."""
-    text = (ROOT / "docs" / name).read_text(encoding="utf-8")
+    text = (ROOT / "notes" / name).read_text(encoding="utf-8")
     for n, counts in RESULTS["question_3_35"].items():
         row = [str(counts[c]) for c in columns]
         rows = [[c.strip().replace(",", "") for c in line.strip("| ").split("|")]

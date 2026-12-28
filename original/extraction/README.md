@@ -8,7 +8,7 @@ statements (with proofs, pages and sections) from the dissertation PDF into:
 ## Contents
 
 ```
-code/
+extraction/
 ├── slice_items.py      # Step 1: PDF -> items_raw.json  (font-based state machine)
 ├── prep_chunks.py      # Step 2: split items into transcription chunks
 ├── write_ch1.py        # Step 3a: Chapter 1 transcription (7 items, hand-transcribed)
@@ -33,7 +33,7 @@ onward without re-running the transcription step.
 - Python 3.8+
 - PyMuPDF (`pip install pymupdf`)
 - The dissertation PDF, only for Step 1 (`slice_items.py`). Put it at
-  `original/code/FSU_migr_etd-4697.pdf` or point `DISSERTATION_PDF` at it.
+  `original/extraction/FSU_migr_etd-4697.pdf` or point `DISSERTATION_PDF` at it.
 
 All paths live in `paths.py` and default to this folder: the JSON files are read
 from and written to `data/` (override with `EXTRACT_WORK`), and the CSV is written
@@ -60,7 +60,7 @@ PDF ──slice_items.py──> items_raw.json ──prep_chunks.py──> chunk
 To regenerate the CSV from the included data only:
 
 ```bash
-cd original/code
+cd original/extraction
 python assemble_csv.py      # rewrites ../mixed_sign_coxeter_statements.csv byte-for-byte
 ```
 
@@ -185,7 +185,7 @@ The statements of Corollary 1.3 and Theorems 1.4 and 1.6 are printed correctly; 
 
 ## Re-checking the transcription
 
-`python scripts/audit_statement_extraction.py` (run in CI through
+`python scripts/maintenance/audit_statement_extraction.py` (run in CI through
 `tests/test_statement_extraction.py`) compares every CSV row with
 `data/items_raw.json`, the raw PDF text. It checks that the prose words and every
 negation ("not", "only", "cannot", ...) survive transcription, and that the plain

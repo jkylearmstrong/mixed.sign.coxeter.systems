@@ -7,13 +7,13 @@ resulting latent semantic clusters against both:
 
 1. The dissertation's linear section structure (Chapters 1--3), and
 2. The Lean 4 module dependency-graph views defined in
-   ``scripts/lean_module_graph.py``.
+   ``scripts/analysis/lean_module_graph.py``.
 
 Usage::
 
-    python scripts/statement_clusters.py
-    python scripts/statement_clusters.py --k 6 --top-terms 10
-    python scripts/statement_clusters.py --k 6 --plot assets/statement_clusters.png
+    python scripts/analysis/statement_clusters.py
+    python scripts/analysis/statement_clusters.py --k 6 --top-terms 10
+    python scripts/analysis/statement_clusters.py --k 6 --plot assets/statement_clusters.png
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 STATEMENTS_CSV = ROOT / "original" / "mixed_sign_coxeter_statements_lean.csv"
 
 # English + mathematical boilerplate stop words (matching the R analysis).
@@ -241,7 +241,7 @@ def lean_view_crosstab(
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
-        "lean_module_graph", ROOT / "scripts" / "lean_module_graph.py"
+        "lean_module_graph", ROOT / "scripts" / "analysis" / "lean_module_graph.py"
     )
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)

@@ -6,7 +6,7 @@ The pages quote these counts from the file, because the searches take several mi
 
 Usage::
 
-    python scripts/search_results.py     # re-run every search and rewrite the file
+    python scripts/maintenance/search_results.py     # re-run every search and rewrite the file
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "data" / "search_results.json"
 
 QUESTION_3_35_NODES = (4, 5, 6)

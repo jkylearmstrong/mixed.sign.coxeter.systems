@@ -1,4 +1,4 @@
-"""Tests for scripts/audit_statement_extraction.py (CSV vs raw dissertation text)."""
+"""Tests for scripts/maintenance/audit_statement_extraction.py (CSV vs raw dissertation text)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _load():
     name = "audit_statement_extraction"
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "maintenance" / f"{name}.py")
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
@@ -30,7 +30,7 @@ def test_csv_matches_dissertation_text():
 
 def test_corollary_1_3_proof_is_kept_as_printed():
     # The printed proof of Corollary 1.3 says "does not satisfy" and cites "1.6"; both are
-    # dissertation typos (see docs/review-v0.0.1.md) and the CSV keeps them as printed.
+    # dissertation typos (see notes/review-v0.0.1.md) and the CSV keeps them as printed.
     with audit.PLAIN.open(newline="", encoding="utf-8") as f:
         row = next(r for r in csv.DictReader(f) if r["number"] == "1.3")
     assert row["statement"] == ("There exists an infinite family of mixed-sign Coxeter systems "
@@ -78,6 +78,6 @@ def test_assemble_csv_reproduces_committed_csv(tmp_path):
 
     out = tmp_path / "statements.csv"
     env = dict(os.environ, EXTRACT_CSV=str(out))
-    subprocess.run([sys.executable, "assemble_csv.py"], cwd=ROOT / "original" / "code",
+    subprocess.run([sys.executable, "assemble_csv.py"], cwd=ROOT / "original" / "extraction",
                    env=env, check=True, capture_output=True)
     assert out.read_bytes() == audit.PLAIN.read_bytes()

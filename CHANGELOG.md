@@ -6,6 +6,11 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Folders are now named and split by role, and the README's layout table has a Role column.
+  `original/code/` is `original/extraction/`; the hand-written notes moved from `docs/` to
+  `notes/`; `scripts/` is split into `scripts/analysis/` (figures and
+  analysis, including the published graphs) and `scripts/maintenance/` (keeps files in sync and
+  checks them).
 - The rendered website and writeup are no longer in git. `quarto render website` now writes to
   the ignored `_site/`, and CI also renders the writeup's HTML, PDF and DOCX, so the published
   copies always match the source. `docs/` keeps sources and notes only.
@@ -24,12 +29,12 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
     Propositions 3.12, 3.19 and 3.32, Lemmas 3.14, 3.17 and 3.25, Remarks 2.26, 3.15, 3.23 and
     3.30, Examples 3.13, 3.16 and 3.29, Theorem 3.34, and the remark in Definition 2.65 that
     principal polynomials are reciprocal.
-- New errata in `original/code/README.md`: Remark 2.30, Example 2.36, Proposition 3.12, Example
+- New errata in `original/extraction/README.md`: Remark 2.30, Example 2.36, Proposition 3.12, Example
   3.16, Lemma 3.17, Definition 3.24, Remark 3.26, and a second one for Theorem 3.28 (the two
   Coxeter elements must use the same order).
 - The comparator challenge now has 221 theorems (none removed).
 - The counts and versions in the README, the website, the writeup and the slides are computed by
-  `scripts/project_facts.py` instead of typed. Kernel verdicts for each release are in
+  `scripts/maintenance/project_facts.py` instead of typed. Kernel verdicts for each release are in
   `data/verification_runs.yml` (read from the workflow logs) and search counts are in
   `data/search_results.json`. `tests/test_project_facts.py` fails on a typed or stale number.
 - Packaging: publishing a GitHub release now uploads the package to PyPI as
@@ -41,7 +46,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - CI now checks the Python code with `ruff` (all of it) and `mypy --strict` (the package). The
   package is fully annotated; no function changed its behaviour.
 - A weekly workflow builds the Lean library on the newest stable Mathlib release and opens an
-  issue if that fails (`scripts/latest_mathlib.py` moves the pin). The pin stays at v4.35.0.
+  issue if that fails (`scripts/maintenance/latest_mathlib.py` moves the pin). The pin stays at v4.35.0.
 
 ## v0.0.7 (2026-12-28)
 

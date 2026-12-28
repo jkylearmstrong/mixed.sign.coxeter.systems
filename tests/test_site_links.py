@@ -1,4 +1,4 @@
-"""Unit tests for scripts/check_site_links.py (run on the rendered site in CI)."""
+"""Unit tests for scripts/maintenance/check_site_links.py (run on the rendered site in CI)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location("check_site_links", ROOT / "scripts" / "check_site_links.py")
+spec = importlib.util.spec_from_file_location("check_site_links", ROOT / "scripts" / "maintenance" / "check_site_links.py")
 links = importlib.util.module_from_spec(spec)
 sys.modules["check_site_links"] = links
 spec.loader.exec_module(links)

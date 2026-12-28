@@ -1,7 +1,7 @@
 """Check the 107-statement CSV against the raw dissertation text it was transcribed from.
 
-The extraction pipeline (``original/code/``) slices the dissertation PDF into
-``original/code/data/items_raw.json`` (raw text, one item per numbered statement)
+The extraction pipeline (``original/extraction/``) slices the dissertation PDF into
+``original/extraction/data/items_raw.json`` (raw text, one item per numbered statement)
 and then transcribes each item into LaTeX-style text in
 ``original/mixed_sign_coxeter_statements.csv``.  The Lean-linked copy
 ``original/mixed_sign_coxeter_statements_lean.csv`` adds traceability columns.
@@ -23,7 +23,7 @@ skipped by the LaTeX-command filter, so they do not trigger false alarms.
 
 Usage::
 
-    python scripts/audit_statement_extraction.py     # exit 1 and list rows on drift
+    python scripts/maintenance/audit_statement_extraction.py     # exit 1 and list rows on drift
 """
 
 from __future__ import annotations
@@ -34,8 +34,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "original" / "code" / "data" / "items_raw.json"
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "original" / "extraction" / "data" / "items_raw.json"
 PLAIN = ROOT / "original" / "mixed_sign_coxeter_statements.csv"
 LINKED = ROOT / "original" / "mixed_sign_coxeter_statements_lean.csv"
 SHARED = ("number", "type", "statement", "page", "section", "proof")
@@ -86,7 +86,7 @@ def _negations(tokens: list[str]) -> dict[str, int]:
 
 
 # Items whose text after the tombstone is proof content and is kept in the CSV proof
-# (see REVIEWED_TAILS in original/code/assemble_csv.py).
+# (see REVIEWED_TAILS in original/extraction/assemble_csv.py).
 KEPT_TAILS = {"3.21"}
 
 

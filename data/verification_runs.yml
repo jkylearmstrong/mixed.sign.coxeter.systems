@@ -1,8 +1,8 @@
-# Kernel verdicts for each release tag. Written by scripts/record_verification_run.py from
+# Kernel verdicts for each release tag. Written by scripts/maintenance/record_verification_run.py from
 # the logs of .github/workflows/lean-verify.yml; do not edit the numbers by hand.
 # "comparator" covers the challenge theorems, "closure" every declaration they and the library
 # use, Mathlib included. A kernel that is not listed under "accepted" gave no verdict.
-# v0.0.1 was checked by hand, see docs/review-v0.0.1.md.
+# v0.0.1 was checked by hand, see notes/review-v0.0.1.md.
 runs:
 - tag: v0.0.1
   date: '2026-11-28'

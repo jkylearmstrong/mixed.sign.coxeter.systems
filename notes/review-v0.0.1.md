@@ -98,7 +98,7 @@ v0.0.1 states as data (`theorem_1_6_tildeAminus_nonempty_iso_D`,
 `k_component_nonempty_mulEquiv`), so that Theorem 1.6 (remark) and Corollary 2.46 are
 challenged too.
 
-**How the challenge is built (`scripts/make_challenge.py`).** v0.0.1 interleaves
+**How the challenge is built (`scripts/maintenance/make_challenge.py`).** v0.0.1 interleaves
 definitions and proofs in the same modules, so a challenge cannot import
 "definitions only", which is why PR #9 concluded the comparator was blocked until a
 refactor. It is not: both `Challenge.lean` and `Solution.lean` import
@@ -120,7 +120,7 @@ irrelevance. So
 each statement in it is exactly what the library proves.
 
 ```bash
-python scripts/make_challenge.py     # regenerates lean/Challenge.lean, Solution.lean, comparator.json
+python scripts/maintenance/make_challenge.py     # regenerates lean/Challenge.lean, Solution.lean, comparator.json
 cd lean && lake build Challenge Solution
 lake comparator --paranoid
 ```
@@ -149,7 +149,7 @@ the ones that already accepted the full closure.
 The 25 commits since 2026-11-15 add the Chapter 2 definitions to Lean (100% of
 definitions formalized), move `Basic.lean` to `ReflectionSystem.lean`, add the 11-file
 `lean/MathlibDraft/` staging library, the 107-statement CSV with its extraction code
-under `original/code/`, the TF-IDF statement clustering, the summarized module graph
+under `original/extraction/`, the TF-IDF statement clustering, the summarized module graph
 views and the writeup additions. The Lean is sound (§1); the findings are about
 traceability, hygiene and claims.
 
@@ -162,7 +162,7 @@ traceability, hygiene and claims.
 | 5 | README said the general results "are being upstreamed" in 11 mathlib4 PRs; all 11 were closed unmerged on 2026-11-27 (verified through the GitHub search API). The README also linked to `lean-verification.html#mathlib4-upstreaming`, a section that is commented out on the site. | Medium (public claim) | Yes: README and README.qmd now say the PRs were closed pending the Zulip design discussion. |
 | 6 | Release notes text is corrupted by shell escaping: `Lean 4 Formalization (\v4.35.0 + Mathlib)` renders a vertical-tab character instead of `v`, `$A_2(-,+)[3]$` lost its opening `$A_2`, and `general-$m$` lost `m$`. | Low | No (release text is edited on GitHub). Suggested text in §7.1. |
 | 7 | No step of CI kernel-checks anything: `lake build` trusts the elaborator's own kernel run and the oleans. | Medium | Yes: `.github/workflows/lean-verify.yml` runs `lake check --paranoid` and `lake comparator --paranoid` on every `v*` tag and on demand. |
-| 8 | The *statement* of Corollary 1.3 is correct and the CSV has it word for word ("There exists an infinite family of mixed-sign Coxeter systems which are not conjugate to a classical Coxeter system"). The typo is in its printed *proof* (dissertation p. 43), which the CSV also keeps as printed: "a reflection system (W, S, B) is a classical Coxeter system *if and only if it does not satisfy* the Deletion Property" and "by 1.6". It should read "if and only if it satisfies" and cite Theorem 1.2. `scripts/audit_statement_extraction.py` confirms the extraction is faithful here and for all 107 items. In Lean, `corollary_1_3_not_conjugate_to_classical` proves the statement as printed (not conjugate to any classical Coxeter system), on top of `corollary_1_3_not_conjugate_to_deletion`. | Erratum (printed proof) | Footnote in the writeup; listed in `original/code/README.md`. |
+| 8 | The *statement* of Corollary 1.3 is correct and the CSV has it word for word ("There exists an infinite family of mixed-sign Coxeter systems which are not conjugate to a classical Coxeter system"). The typo is in its printed *proof* (dissertation p. 43), which the CSV also keeps as printed: "a reflection system (W, S, B) is a classical Coxeter system *if and only if it does not satisfy* the Deletion Property" and "by 1.6". It should read "if and only if it satisfies" and cite Theorem 1.2. `scripts/maintenance/audit_statement_extraction.py` confirms the extraction is faithful here and for all 107 items. In Lean, `corollary_1_3_not_conjugate_to_classical` proves the statement as printed (not conjugate to any classical Coxeter system), on top of `corollary_1_3_not_conjugate_to_deletion`. | Erratum (printed proof) | Footnote in the writeup; listed in `original/extraction/README.md`. |
 | 9 | Theorem 1.6 (remark) and Corollary 2.46 are stated as `noncomputable def`s (`≃*` data), which no comparator can challenge. | Low | Yes: `Nonempty (… ≃* …)` theorem forms added and wired into the CSV, registry and challenge. |
 | 10 | `src/mixed_sign_coxeter/to_do.txt` ships inside the Python package. | Nit | No. |
 
@@ -302,7 +302,7 @@ in three files:
   instead, which avoids the dependency and lets the page support dark mode, layer
   filters, search and source links.
 
-**What was built.** `python scripts/dependency_graph.py` merges five layers into one
+**What was built.** `python scripts/analysis/dependency_graph.py` merges five layers into one
 graph (`assets/dependency_graph.json`, viewer `assets/dependency_graph.html`, linked
 from the site's Lean Proofs page):
 
@@ -310,7 +310,7 @@ from the site's Lean Proofs page):
 |---|---|---|
 | Dissertation statements | the 107-statement CSV | 107 |
 | Registry results (Lean ↔ Python bridges) | `data/theorems.yml` | 18 |
-| Lean declarations | `scripts/lean/DeclGraph.lean`, reading the compiled environment | 563 |
+| Lean declarations | `scripts/analysis/DeclGraph.lean`, reading the compiled environment | 563 |
 | Mathlib Coxeter API used | same export, `CoxeterSystem.*` / `CoxeterMatrix.*` | 42 |
 | Python functions, classes, methods | stdlib `ast` pass over `src/mixed_sign_coxeter/` | 118 |
 
@@ -319,7 +319,7 @@ lemmas are looked through, so edges join the declarations a reader sees). Each L
 node carries its transitive axioms, so the graph does what result-graph was
 supposed to: the script fails if any declaration depends on `sorryAx` or a
 non-standard axiom, or if a CSV/registry symbol is missing. Refresh after Lean
-changes with `python scripts/dependency_graph.py --refresh-lean`; CI checks that the
+changes with `python scripts/analysis/dependency_graph.py --refresh-lean`; CI checks that the
 committed outputs match the sources.
 
 ## 7. Other thoughts

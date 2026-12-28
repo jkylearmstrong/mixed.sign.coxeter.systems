@@ -37,7 +37,7 @@ jobs:
       - name: Move the pin to the newest stable Mathlib (this checkout only)
         id: pin
         run: |
-          versions=$(python3 scripts/latest_mathlib.py --write)
+          versions=$(python3 scripts/maintenance/latest_mathlib.py --write)
           read -r pinned newest <<< "$versions"
           echo "pinned $pinned, newest $newest"
           echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
@@ -105,7 +105,7 @@ jobs:
               printf '%s\n' "$ERRORS"
               echo '```'
               echo
-              echo "To reproduce: \`python scripts/latest_mathlib.py --write\`, then in \`lean/\` run"
+              echo "To reproduce: \`python scripts/maintenance/latest_mathlib.py --write\`, then in \`lean/\` run"
               echo "\`lake update\`, \`lake exe cache get\` and \`lake build MixedSignCoxeter MathlibDraft Solution Challenge\`."
             else
               echo "Lean reported no errors, so the failure is probably in the setup or the download."

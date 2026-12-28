@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _load(name: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "analysis" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     spec.loader.exec_module(module)
@@ -29,7 +29,7 @@ def test_every_module_has_a_caption():
 
 
 def test_lean_verification_page_diagrams_are_current():
-    """Run ``python scripts/lean_module_graph.py`` if this fails."""
+    """Run ``python scripts/analysis/lean_module_graph.py`` if this fails."""
     assert graph.main(["--check"]) == 0
 
 

@@ -5,7 +5,7 @@ nobody types them.  This script reads them from the run's logs with ``gh api``.
 
 Usage::
 
-    python scripts/record_verification_run.py 52218272788     # one or more run ids
+    python scripts/maintenance/record_verification_run.py 52218272788     # one or more run ids
 
 A step that has not finished, or a kernel that was killed, gets no verdict.  Run the script
 again when the workflow has finished: the entry of the tag is replaced.
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "data" / "verification_runs.yml"
 REPO = "repos/jkylearmstrong/mixed.sign.coxeter.systems"
 

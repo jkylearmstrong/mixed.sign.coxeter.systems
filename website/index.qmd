@@ -7,7 +7,7 @@ jupyter: python3
 ```{python}
 #| echo: false
 import sys
-sys.path.insert(0, "../scripts")
+sys.path.insert(0, "../scripts/maintenance")
 import project_facts as facts
 ```
 

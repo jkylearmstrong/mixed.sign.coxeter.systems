@@ -1,4 +1,4 @@
-"""Computational verifications beyond the thesis text (see docs/verifications.md)."""
+"""Computational verifications beyond the thesis text (see notes/verifications.md)."""
 
 from collections import Counter
 

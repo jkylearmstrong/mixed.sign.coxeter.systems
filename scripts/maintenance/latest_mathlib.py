@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Move the Lean pin in lean/ to the newest stable Mathlib release.
 
-    python scripts/latest_mathlib.py           # print "pinned newest", change nothing
-    python scripts/latest_mathlib.py --write   # also edit lean-toolchain and lakefile.toml
+    python scripts/maintenance/latest_mathlib.py           # print "pinned newest", change nothing
+    python scripts/maintenance/latest_mathlib.py --write   # also edit lean-toolchain and lakefile.toml
 
 Mathlib tags each release with the name of the Lean version it is built on, so tag v4.36.0
 goes with toolchain leanprover/lean4:v4.36.0. Release candidates are skipped. After --write,
@@ -18,7 +18,7 @@ import subprocess
 from collections.abc import Iterable
 from pathlib import Path
 
-LEAN = Path(__file__).resolve().parents[1] / "lean"
+LEAN = Path(__file__).resolve().parents[2] / "lean"
 MATHLIB = "https://github.com/leanprover-community/mathlib4"
 STABLE = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 MATHLIB_REV = re.compile(r'(name = "mathlib"\n(?:(?!\[).*\n)*?rev = ")([^"]+)(")')

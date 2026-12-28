@@ -1,4 +1,4 @@
-"""Tests for scripts/dependency_graph.py (merged dissertation / Lean / Python graph)."""
+"""Tests for scripts/analysis/dependency_graph.py (merged dissertation / Lean / Python graph)."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _load(name: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+def _load(name: str, folder: str = "analysis"):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / folder / f"{name}.py")
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
@@ -59,7 +59,7 @@ def test_lean_export_matches_sources():
         window = "\n".join(lines[d["line"] - 1: d["end_line"]])
         if short not in window and "instance" not in window:
             stale.append(f"{d['name']} @ {path.name}:{d['line']}")
-    assert not stale, "Stale data/lean_decl_graph.json; run python scripts/dependency_graph.py --refresh-lean:\n" + "\n".join(stale[:20])
+    assert not stale, "Stale data/lean_decl_graph.json; run python scripts/analysis/dependency_graph.py --refresh-lean:\n" + "\n".join(stale[:20])
 
 
 def test_every_statement_and_registry_symbol_resolves():
@@ -76,15 +76,15 @@ def test_every_statement_and_registry_symbol_resolves():
 
 def test_committed_outputs_are_current():
     js, html, _, _ = dg.generate()
-    assert dg.OUT_JSON.read_text(encoding="utf-8") == js, "run python scripts/dependency_graph.py"
-    assert dg.OUT_HTML.read_text(encoding="utf-8") == html, "run python scripts/dependency_graph.py"
+    assert dg.OUT_JSON.read_text(encoding="utf-8") == js, "run python scripts/analysis/dependency_graph.py"
+    assert dg.OUT_HTML.read_text(encoding="utf-8") == html, "run python scripts/analysis/dependency_graph.py"
     data = json.loads(js)
     assert {"nodes", "links"} <= data.keys()
 
 
 def test_comparator_challenge_set_is_current():
-    mc = _load("make_challenge")
-    assert mc.main(["--check"]) == 0, "run python scripts/make_challenge.py (needs lake build)"
+    mc = _load("make_challenge", "maintenance")
+    assert mc.main(["--check"]) == 0, "run python scripts/maintenance/make_challenge.py (needs lake build)"
     cfg = json.loads(mc.CONFIG.read_text(encoding="utf-8"))
     assert cfg["permitted_axioms"] == ["propext", "Quot.sound", "Classical.choice"]
     challenge = (ROOT / "lean" / "Challenge.lean").read_text(encoding="utf-8")

@@ -19,7 +19,7 @@ open one) so that work is not duplicated.
 Question 3.35 asks whether some "type" of principal element always minimizes the
 spectral radius. [`principal_search.py`](src/mixed_sign_coxeter/principal_search.py)
 answers it exhaustively for every connected simply-laced graph with a cycle on up to 6
-nodes (results in [`docs/open-questions-notes.md`](docs/open-questions-notes.md)).
+nodes (results in [`notes/open-questions-notes.md`](notes/open-questions-notes.md)).
 Pushing it to 7 nodes is an approachable first project that could find new
 counterexamples or patterns. The bottleneck is brute force, not arithmetic:
 
@@ -41,7 +41,7 @@ import search_question_3_35 as s; print(s(6).counts())"`). The existing `n <= 5`
 ### Lean: small, hand-written lemmas
 
 The upstreaming plan is one small Mathlib PR at a time
-([`docs/review-v0.0.1.md` §5](docs/review-v0.0.1.md#5-integration-tips)). Good first
+([`notes/review-v0.0.1.md` §5](notes/review-v0.0.1.md#5-integration-tips)). Good first
 Lean tasks:
 
 - **Bipartite iff no odd cycle.** This closes a TODO in Mathlib's
@@ -51,7 +51,7 @@ Lean tasks:
 - **Readable challenge statements.** A few statements in `lean/Challenge.lean` print
   in the fully explicit `@`-form. Adding a short `notation` or `abbrev` for the objects they
   mention, so that they read like the dissertation, is self-contained
-  ([review §7.3](docs/review-v0.0.1.md#73-next-steps-in-order-of-value)).
+  ([review §7.3](notes/review-v0.0.1.md#73-next-steps-in-order-of-value)).
 - **Kernel-check the drafts.** Add `MathlibDraft` to a `lake check` run.
 
 ### Mathematics: the open questions
@@ -86,7 +86,7 @@ lake build --wfail
 **Website** (needs [Quarto](https://quarto.org) and `pip install jupyter matplotlib
 shinylive`): `quarto render website`. The rendered site goes to `_site/`, which git
 ignores. CI rebuilds it on every pull request and deploys it from `main`, so rendered files
-are never committed; `docs/` holds sources and notes only.
+are never committed. `docs/` holds the writeup's source, and hand-written notes go in `notes/`.
 
 **Writeup** (also needs `pip install pandas tabulate`, and LaTeX for the PDF, e.g.
 `quarto install tinytex`): `quarto render docs/mixed_sign_coxeter.qmd` writes the HTML, PDF
@@ -107,15 +107,15 @@ and DOCX next to the source. Git ignores them too, and CI copies them into the s
   ```
 
 - **Keep the traceability links current.** If you move or add a Lean declaration that
-  the docs or `data/theorems.yml` link to, run `python scripts/sync_theorem_registry.py`
+  the docs or `data/theorems.yml` link to, run `python scripts/maintenance/sync_theorem_registry.py`
   (`tests/test_traceability.py` fails otherwise). If you add a theorem that the
   dissertation states, consider adding it to the comparator challenge with
-  `python scripts/make_challenge.py`.
+  `python scripts/maintenance/make_challenge.py`.
 - **Counts and versions are computed, never typed.** In a `.qmd` page write, for example,
-  `` `{python} facts.modules()` ``; the values come from `scripts/project_facts.py`
+  `` `{python} facts.modules()` ``; the values come from `scripts/maintenance/project_facts.py`
   (`tests/test_project_facts.py` fails on a typed count). When a value quoted in the README
   changes, run `quarto render README.qmd`. After a release has been checked, run
-  `python scripts/record_verification_run.py <run id>`.
+  `python scripts/maintenance/record_verification_run.py <run id>`.
 - **Functions live in the package, not in the pages.** A `.qmd` page should import what it
   uses from `mixed_sign_coxeter`, so that readers can reuse it (`tests/test_pages.py`
   checks this). Page formatting helpers go in `website/_site_helpers.py`.
@@ -124,7 +124,7 @@ and DOCX next to the source. Git ignores them too, and CI copies them into the s
 - **Newer Lean versions.** The Lean pin only moves on purpose. A weekly job
   (`.github/workflows/lean-latest.yml`) builds the library on the newest Mathlib release and
   opens an issue if that fails. To try it yourself, run
-  `python scripts/latest_mathlib.py --write`, then `lake update` in `lean/`.
+  `python scripts/maintenance/latest_mathlib.py --write`, then `lake update` in `lean/`.
 - **Tests.** Python changes come with a test in `tests/`. CI runs `pytest` on Python
   3.10, 3.12 and 3.13, `lake build --wfail`, and a full site render.
 - **AI-assisted contributions** are fine here; say so in the pull request. Mathlib has

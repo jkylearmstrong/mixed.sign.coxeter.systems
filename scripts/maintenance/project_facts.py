@@ -5,7 +5,7 @@ go out of date.  ``tests/test_project_facts.py`` rejects typed ones.
 
 Usage::
 
-    python scripts/project_facts.py     # print the current values
+    python scripts/maintenance/project_facts.py     # print the current values
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 GITHUB = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"
 WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
          "eleven", "twelve")
@@ -151,7 +151,7 @@ def verification_table() -> str:
              "| :--- | ---: | :--- | ---: | :--- |"]
     for run in reversed(verification_runs()):
         source = run_link(run) if "run" in run else \
-            f"[review]({GITHUB}/blob/main/docs/review-v0.0.1.md)"
+            f"[review]({GITHUB}/blob/main/notes/review-v0.0.1.md)"
         cells = [f"{tag_link(run)} ({source})"]
         if "comparator" in run:
             cells += [f"{run['challenge_theorems']}", kernels("comparator", run)]

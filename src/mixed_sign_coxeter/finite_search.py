@@ -4,7 +4,7 @@ Remark A.3 asks whether there are finite W(Gamma) beyond Table A.2 and Figure A.
 This module answers it exhaustively for connected graphs of rank <= 4 (any edge
 weights) and for simply-laced graphs of rank <= 6.
 
-The search rests on the following reduction (proved in docs/verifications.md and
+The search rests on the following reduction (proved in notes/verifications.md and
 exercised in the tests):
 
     If Gamma is connected and W(Gamma) is finite, then B(Gamma) is definite.

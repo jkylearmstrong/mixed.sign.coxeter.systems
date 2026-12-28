@@ -13,7 +13,7 @@ public import MixedSignCoxeter.ReflectionSystem
 /-!
 # Finite Mixed-Sign Reduction & General Corollary 3.18
 
-Formalization of the finiteness reduction from `docs/verifications.md` (§3, Remark A.3)
+Formalization of the finiteness reduction from `notes/verifications.md` (§3, Remark A.3)
 and the general rank-arbitrary form of **Corollary 3.18** from:
 Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (FSU, 2012).
 
@@ -191,7 +191,7 @@ private lemma avgForm_entry_ratio (S : ReflectionSystem n) [Fintype (W_group S)]
   rw [h3]
   field_simp
 
-/-- **Finite Mixed-Sign Reduction (Remark A.3 / `docs/verifications.md` §3)**:
+/-- **Finite Mixed-Sign Reduction (Remark A.3 / `notes/verifications.md` §3)**:
 If a connected `ReflectionSystem S` on `n > 0` vertices generates a finite group `W_group S`,
 then its bilinear form `S.B` is definite (`S.IsPosDef ∨ S.IsNegDef`). -/
 theorem finite_connected_isDefinite (S : ReflectionSystem n) (hn : 0 < n)

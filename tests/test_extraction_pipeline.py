@@ -1,4 +1,4 @@
-"""Tests for the statement-extraction pipeline in original/code (#75-#79, #81-#83)."""
+"""Tests for the statement-extraction pipeline in original/extraction (#75-#79, #81-#83)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-CODE = ROOT / "original" / "code"
+CODE = ROOT / "original" / "extraction"
 DATA = CODE / "data"
 CSV_PATH = ROOT / "original" / "mixed_sign_coxeter_statements.csv"
 
