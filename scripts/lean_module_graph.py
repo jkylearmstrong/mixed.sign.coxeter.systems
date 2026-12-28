@@ -95,11 +95,13 @@ VIEWS: list[tuple[str, list[str]]] = [
       "OddCycleSingleDefect", "EvenCycleSingleDefect", "BipartiteDuality", "TwoDefectCycle"]),
     ("4. Spectral Radius & Classification (Ch. 3.5)",
      ["SpectralRadius", "SpectralClassification", "AlternatingSquare", "PrincipalSpectra",
-      "Inertia", "GraphGrowth"]),
+      "Inertia", "GraphGrowth", "CoxeterElementSpectrum"]),
     ("5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)",
      ["CyclesAndDeletion", "ParabolicTransfer", "ClassicalDeletion", "CoxeterPresentation",
       "ClassicalCoxeterDeletion", "RootPositivity", "RankTwoGroups", "RemarksAndClassical",
       "TildeAminusEvenIso"]),
+    ("6. Fidelity to the Printed Statements",
+     ["Fidelity", "FidelityResults"]),
 ]
 
 _IMPORT = re.compile(r"(?m)^(?:public\s+)?import\s+MixedSignCoxeter\.(\w+)\s*$")

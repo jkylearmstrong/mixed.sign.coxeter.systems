@@ -4,6 +4,28 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
+## Unreleased
+
+- New page **What Exactly Was Proved** (`website/fidelity.qmd`, from `data/fidelity.yml`): each of
+  the 107 numbered statements against its Lean text, marked same, stronger, weaker, corrected,
+  question or prose, with the encoding choices behind the definitions. `tests/test_fidelity.py`
+  keeps it in step with the statement index.
+- Lean (new modules `Fidelity`, `FidelityResults` and `CoxeterElementSpectrum`, 35 modules, no
+  `sorry`):
+  - The Lean definitions are proved to agree with the printed ones (Definitions 2.4, 2.8, 2.10,
+    2.16, 2.23–2.25, 2.29, 2.44, 2.53, 3.1, 3.4 and 3.24).
+  - Theorem 3.27 for every classical Coxeter graph and every Coxeter element, not only bipartite
+    ones (`theorem_3_27_general`), and a version of Theorem 3.28 for all classical graphs
+    (`theorem_3_28_general`).
+  - Results that were covered through a key step are now stated in full: Corollary 2.46,
+    Propositions 3.12, 3.19 and 3.32, Lemmas 3.14, 3.17 and 3.25, Remarks 2.26, 3.15, 3.23 and
+    3.30, Examples 3.13, 3.16 and 3.29, Theorem 3.34, and the remark in Definition 2.65 that
+    principal polynomials are reciprocal.
+- New errata in `original/code/README.md`: Remark 2.30, Example 2.36, Proposition 3.12, Example
+  3.16, Lemma 3.17, Definition 3.24, Remark 3.26, and a second one for Theorem 3.28 (the two
+  Coxeter elements must use the same order).
+- The comparator challenge now has 221 theorems (none removed).
+
 ## v0.0.7 (2026-12-28)
 
 - Lean (new modules `Inertia` and `GraphGrowth`, 32 modules, no `sorry`): **growing a graph by

@@ -1,0 +1,138 @@
+---
+title: "What Exactly Was Proved"
+subtitle: "Each numbered statement of the dissertation against its Lean encoding"
+jupyter: python3
+page-layout: full
+---
+
+Lean guarantees that the proofs are correct. [`lake comparator`](lean-verification.qmd#independent-kernel-checking) guarantees that the library proves the statements in [`Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean). Neither can tell whether those statements are the ones in the dissertation, because `Challenge.lean` is generated from the library itself. That step needs a reader.
+
+This page is a guide for that reader. It compares each of the 107 numbered statements with its Lean text and says where the two differ. The comparison is a reading by hand, not a machine check. Its source is [`data/fidelity.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/fidelity.yml), and corrections are welcome.
+
+```{python}
+#| echo: false
+#| output: asis
+from collections import Counter
+
+import _site_helpers as site
+
+fidelity = site.load_fidelity()
+rows = site.load_statements()
+entries = fidelity["statements"]
+counts = Counter(entries[r["number"]]["verdict"] for r in rows)
+definitions = Counter(
+    entries[r["number"]]["verdict"] for r in rows if r["type"] == "Definition")
+
+meaning = {
+    "same": "Lean states the printed definition or claim.",
+    "stronger": "Lean assumes less or concludes more.",
+    "corrected": "The printed text has a false or misprinted claim. Lean proves the repaired one.",
+    "weaker": "Part of the printed claim is not in Lean.",
+    "python": "Checked by computation only.",
+    "question": "An open question, answered by an example.",
+    "prose": "Notation or commentary, with nothing to prove.",
+}
+print("| Verdict | Meaning | Items | Definitions |")
+print("| :----- | :-------------------- | ---: | ---: |")
+for verdict, text in meaning.items():
+    print(f"| {site.verdict_badge(verdict)} | {text} | {counts[verdict]} "
+          f"| {definitions[verdict]} |")
+print(f"| **Total** | | **{len(rows)}** | **{sum(definitions.values())}** |")
+```
+
+A verdict is about the claim that the item itself makes. Side remarks that Lean does not cover are listed after "Not in Lean", also for items marked "Same". No numbered statement rests on Python alone. The claims of the [appendices](#appendices) that do are listed at the end.
+
+## Read These Definitions First {#definitions}
+
+Every theorem is only as good as the definitions it is written in, and the comparator trusts them. These are the ones to compare with the dissertation. Where a theorem ties the Lean form to the printed one, it is linked below the definition.
+
+```{python}
+#| echo: false
+#| output: asis
+fence = "`" * 3
+types = {r["number"]: r["type"] for r in rows}
+for d in fidelity["definitions"]:
+    where = d.get("file", "")
+    print(f"**{types[d['number']]} {d['number']}**, {site.lean_anchor(d['lean'], where)}\n")
+    print(f"{fence}lean\n{site.lean_source(d['lean'], where)}\n{fence}\n")
+    if d.get("agrees"):
+        print(f"Agreement with the print: {site.lean_anchor(d['agrees'])}\n")
+```
+
+Five choices matter most:
+
+- **A reflection system is its form.** `ReflectionSystem` stores only the symmetric matrix $B$, with $B(e_i, e_i) \neq 0$. The reflections $S$ and the group $W$ are computed from $B$, as in Remark 2.19.
+- **$\mathcal{O}$ is the group of signed permutation matrices.** They are orthogonal for the standard inner product. If "orthogonal" meant "preserves $B$", the conjugacy of Definition 2.29 would be trivial.
+- **Conjugacy allows a sign.** Definition 2.29 has $B_2 = \pm P^T B_1 P$. This sign is what makes Corollary 2.38 need a correction.
+- **Labels are whole numbers $m \geq 2$ or $\infty$,** as printed. [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) and the pages built on it are more general than the dissertation: any real cosine in $[-1, 1]$ is allowed on an edge.
+- **"Classical" has two readings.** Definition 3.4 is a condition on the form, and Theorem 3.9 needs the condition that the generators give a faithful Coxeter presentation. Lean keeps them apart. `classical_graph_isClassicalCoxeter` proves that the first implies the second.
+
+## All 107 Statements {#statements}
+
+The printed text is transcribed as it stands, misprints included.
+
+```{python}
+#| echo: false
+#| output: asis
+import html
+
+options = "".join(
+    f'<option value="{v}">{site.FIDELITY_VERDICTS[v][0]} ({counts[v]})</option>'
+    for v in meaning if counts[v])
+print(f"""{fence}{{=html}}
+<div class="row g-2 mb-3">
+  <div class="col-md-8"><input id="fid-search" type="search" class="form-control form-control-sm"
+    aria-label="Filter statements" placeholder="Filter by number, text or Lean name"></div>
+  <div class="col-md-4"><select id="fid-verdict" class="form-select form-select-sm"
+    aria-label="Verdict"><option value="">All verdicts</option>{options}</select></div>
+</div>
+<div class="table-responsive">
+<table class="table table-sm align-top" id="fid-table">
+<thead><tr><th style="min-width:130px">Item</th><th style="min-width:260px">What differs, or how it is encoded</th>
+<th>Lean</th></tr></thead><tbody>""")
+for r in rows:
+    entry = entries[r["number"]]
+    statement = html.escape(r["statement"])
+    print(
+        f'<tr id="s-{r["number"]}" data-verdict="{entry["verdict"]}">'
+        f'<td><strong>{r["type"]} {r["number"]}</strong><br>'
+        f'{site.verdict_badge(entry["verdict"])} <small class="text-muted">p. '
+        f'{html.escape(r["page"])}</small><details><summary>Printed text</summary>'
+        f'<small>{statement}</small></details></td>'
+        f'<td>{site.fidelity_note_cell(entry)}</td>'
+        f'<td><small>{site.fidelity_lean_cell(r)}</small></td></tr>')
+print("""</tbody></table></div>
+<script>
+(function () {
+  const q = document.getElementById("fid-search");
+  const v = document.getElementById("fid-verdict");
+  const rows = Array.from(document.querySelectorAll("#fid-table tbody tr"));
+  function apply() {
+    const text = q.value.trim().toLowerCase();
+    for (const tr of rows) {
+      const ok = (!v.value || tr.dataset.verdict === v.value) &&
+        (!text || tr.textContent.toLowerCase().includes(text));
+      tr.style.display = ok ? "" : "none";
+    }
+  }
+  q.addEventListener("input", apply);
+  v.addEventListener("change", apply);
+})();
+</script>""")
+print(fence)
+```
+
+## Appendices {#appendices}
+
+The appendices have no numbered statements among the 107. These are their mathematical claims.
+
+```{python}
+#| echo: false
+#| output: asis
+print("| Claim | Verdict | Where |")
+print("| :--- | :--- | :--- |")
+for a in fidelity["appendices"]:
+    where = site.lean_anchor(a["lean"]) if a.get("lean") else site.python_anchor(a["python"])
+    note = f" {a['note']}" if a.get("note") else ""
+    print(f"| {a['claim']}{note} | {site.verdict_badge(a['verdict'])} | {where} |")
+```
