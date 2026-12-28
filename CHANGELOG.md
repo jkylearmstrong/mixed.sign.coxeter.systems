@@ -9,6 +9,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - The rendered website and writeup are no longer in git. `quarto render website` now writes to
   the ignored `_site/`, and CI also renders the writeup's HTML, PDF and DOCX, so the published
   copies always match the source. `docs/` keeps sources and notes only.
+- CI now checks the Python code with `ruff` (all of it) and `mypy --strict` (the package). The
+  package is fully annotated; no function changed its behaviour.
+- A weekly workflow builds the Lean library on the newest stable Mathlib release and opens an
+  issue if that fails (`scripts/latest_mathlib.py` moves the pin). The pin stays at v4.35.0.
 
 ## v0.0.7 (2026-12-28)
 

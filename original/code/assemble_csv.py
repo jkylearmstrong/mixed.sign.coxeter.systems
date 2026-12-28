@@ -101,7 +101,7 @@ with open(TMP, 'w', newline='', encoding='utf-8') as fh:
     w.writerows(rows)
 
 # ---------------- QA ----------------
-with open(TMP, 'r', encoding='utf-8-sig', newline='') as fh:
+with open(TMP, encoding='utf-8-sig', newline='') as fh:
     rd = list(csv.DictReader(fh))
 print('reopen: rows =', len(rd), '| cols =', list(rd[0].keys()))
 
