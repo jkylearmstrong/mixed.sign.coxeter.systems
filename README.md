@@ -191,9 +191,9 @@ re-checks every release tag on GitHub’s runners. It makes two checks:
   and `Quot.sound`.
 - **The whole proof closure**, Mathlib included. The latest finished
   check is on
-  [`v0.0.6`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases/tag/v0.0.6)
-  ([run](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/51521035441),
-  431,446 declarations), where Lean’s kernel, `leanchecker-paranoid` and
+  [`v0.0.7`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases/tag/v0.0.7)
+  ([run](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/actions/runs/52218272788),
+  431,901 declarations), where Lean’s kernel, `leanchecker-paranoid` and
   `lean4lean` accept it. `nanoda` needs about 48 GB of memory for the
   full closure, more than a GitHub runner has, so it has no verdict.
   `con-leche` and `con-ron` last accepted the full closure on
