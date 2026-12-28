@@ -23,7 +23,11 @@ Changelog = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/m
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
+    "matplotlib>=3.7",
     "pyyaml>=6.0",
+]
+plot = [
+    "matplotlib>=3.7",
 ]
 explorer = [
     "shiny>=1.0",

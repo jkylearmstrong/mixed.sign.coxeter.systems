@@ -32,12 +32,21 @@ def _parse_sign(s: SignLike) -> int:
         s_clean = s.strip()
         if s_clean in ("+", "+1", "1"):
             return 1
-        if s_clean in ("-", "-1"):
+        if s_clean in ("-", "-1", "−"):
             return -1
         raise ValueError(f"Invalid sign string: {s!r}")
     if s in (1, -1):
         return int(s)
     raise ValueError(f"Sign must be +1/-1 or '+'/'-', got {s!r}")
+
+
+def format_signs(signs: Sequence[SignLike], minus: str = "−") -> str:
+    """A sign pattern as text, such as ``(+, −, +)``.
+
+    The default minus is the typographic one (U+2212), which ``MixedSignCoxeterGraph``
+    also accepts as a sign; pass ``minus="-"`` for plain ASCII or LaTeX.
+    """
+    return "(" + ", ".join("+" if _parse_sign(s) == 1 else minus for s in signs) + ")"
 
 
 def _parse_weight(m: WeightLike) -> int | sp.Expr:
