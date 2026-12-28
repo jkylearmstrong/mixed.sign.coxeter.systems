@@ -105,6 +105,9 @@ it on every pull request, so you do not need to commit rendered HTML.
   (`tests/test_traceability.py` fails otherwise). If you add a theorem that the
   dissertation states, consider adding it to the comparator challenge with
   `python scripts/make_challenge.py`.
+- **Functions live in the package, not in the pages.** A `.qmd` page should import what it
+  uses from `mixed_sign_coxeter`, so that readers can reuse it (`tests/test_pages.py`
+  checks this). Page formatting helpers go in `website/_site_helpers.py`.
 - **Tests.** Python changes come with a test in `tests/`. CI runs `pytest` on Python
   3.10, 3.12 and 3.13, `lake build --wfail`, and a full site render.
 - **AI-assisted contributions** are fine here; say so in the pull request. Mathlib has

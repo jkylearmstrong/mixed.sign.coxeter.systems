@@ -44,7 +44,7 @@ theorems:
     lean_symbol: "bipartite_principalElements_conjugate"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Bipartite.lean#L212"
     python_ref: "MixedSignCoxeterGraph.bipartite_principal_order"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L213"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L222"
     status: "Verified (Lean 4 + Python)"
     preset: "example_3_33"
 
@@ -66,7 +66,7 @@ theorems:
     lean_symbol: "w_A3_ppm_add_one_cube"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean#L77"
     python_ref: "MixedSignCoxeterGraph.A_n([1, 1, -1])"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L237"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L246"
     status: "Verified (Lean 4)"
     preset: "a3_ppm"
 
@@ -88,7 +88,7 @@ theorems:
     lean_symbol: "prop_3_10 / classical_graph_isClassicalCoxeter"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L684"
     python_ref: "verify_prop_3_10"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L177"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/group.py#L191"
     status: "Verified (Lean 4 + Python)"
     preset: "e_6_plus"
   - id: example_3_33_benchmark
@@ -98,7 +98,7 @@ theorems:
     lean_symbol: "theorem_3_34_spectralRadius / theorem_3_34_bipartite_exceeds_linear"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean#L298"
     python_ref: "MixedSignCoxeterGraph.example_3_33"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L309"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L318"
     status: "Verified (Lean 4 + Python)"
     preset: "example_3_33"
 
@@ -209,7 +209,7 @@ theorems:
     lean_symbol: "rank3_mixed_signature / rank3_mixed_signature_degenerate / rank3_det_eq_zero_iff / allPlusPath_isPosDef_iff / allPlusPath_isPosSemidefDegenerate_iff / allPlusPath_isIndefinite_iff / allPlusPath_signature_of_lt / allPlusPath_signature_of_eq / allPlusPath_signature_of_gt / rank4Small_signature / rank4Large_signature / rank4_mixed_signature_not_rigid"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L544"
     python_ref: "rank3_mixed_signature / path3_cosine_signature"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L123"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/cosine_graph.py#L152"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
 
@@ -220,7 +220,7 @@ theorems:
     lean_symbol: "signature_of_sameSignDominant / sameSignDominant_of_matching / path_signature_of_runs_le_two / path_allPlus_negEigenCount_le / path4_det / path4_pppp_signature_of_det_pos / path4_pppp_signature_of_det_neg / path4_pppm_signature_of_det_neg / path4_pppm_signature_of_det_pos / path4_ppmp_signature / path4_ppmm_signature / path4_pmpm_signature / path4_pmmp_signature / cycle4_det / cycle4_ppmm_signature / cycle4_pmpm_signature / cycle4_pppp_signature_two / cycle5_mmppp_not_rigid / cycle5_mpmpp_signature / nodeAddition_det"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L334"
     python_ref: "sign_block_signature / path_negative_range / cycle_is_rigid / node_addition / edge_addition"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L78"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L88"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
 
@@ -231,7 +231,7 @@ theorems:
     lean_symbol: "rank2Graph_pm_inf_pell_powers / a2_pm_inf_pell_powers / example_3_13_A2_inf_powers"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L495"
     python_ref: "MixedSignCoxeterGraph.I_2"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L268"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
 
@@ -242,6 +242,6 @@ theorems:
     lean_symbol: "rank2_mixed_to_classical_quotient / rank2_inf_mixed_equiv_classical / rank2_inf_mixed_not_conjugate_classical / rank2_inf_classical_trace / rank2_quotient_of_infinite_order / orderOf_rank2_classical / orderOf_rank2_mixed / rank2MulEquivDihedral"
     lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoGroups.lean#L381"
     python_ref: "MixedSignCoxeterGraph.I_2"
-    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L259"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L268"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"

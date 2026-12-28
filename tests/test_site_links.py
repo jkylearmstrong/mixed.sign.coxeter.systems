@@ -39,6 +39,7 @@ def test_site_sources_do_not_link_outside_the_project():
         text = path.read_text(encoding="utf-8")
         text = re.sub(r"(?s)```\{python\}.*?```", "", text)  # code may read ../src etc.
         text = text.replace("output-dir: ../docs", "")
+        text = re.sub(r"(?m)^\{\{< include \.\./\S+ >\}\}$", "", text)  # copied in at build time
         assert "../" not in text, f"{path.name} links outside website/"
 
 

@@ -23,9 +23,19 @@ from typing import Sequence
 import numpy as np
 import sympy as sp
 
-from .cosine_graph import CosineCoxeterGraph
+from .cosine_graph import CosineCoxeterGraph, _as_expr
 from .mixed_sign import SignLike, _parse_sign
 from .reflection_system import Signature
+
+
+def _tidy(value: object) -> sp.Expr:
+    """Simplify without leaving the exact value.
+
+    Not ``sp.nsimplify``: that searches for a nearby closed form even when given an exact
+    rational, and turns 3473/125 into a product of 23rd roots.
+    """
+    expr = sp.sympify(value)
+    return expr if expr.is_Rational else sp.simplify(expr)
 
 
 def path_graph(signs: Sequence[SignLike], cosines: Sequence[object]) -> CosineCoxeterGraph:
@@ -70,7 +80,7 @@ def is_same_sign_dominant(g: CosineCoxeterGraph) -> bool:
     """Lean ``SameSignDominant``: every node's same-sign cosines have sum |c| <= 1."""
     for i in range(g.n):
         total = sum(abs(g.cosine(i, j)) for j in range(g.n) if j != i and g.signs[j] == g.signs[i])
-        if bool(sp.nsimplify(total) > 1):
+        if bool(_tidy(total - 1) > 0):
             return False
     return True
 
@@ -123,11 +133,11 @@ def path_pivots(signs: Sequence[SignLike], cosines: Sequence[object]) -> list[sp
     of negative pivots is the number of negative eigenvalues (Sylvester).
     """
     s = [_parse_sign(x) for x in signs]
-    c = [sp.nsimplify(x) if isinstance(x, float) else sp.sympify(x) for x in cosines]
+    c = [_as_expr(x) for x in cosines]
     d = [sp.Integer(1), sp.Integer(s[0])]
     for k in range(2, len(s) + 1):
         d.append(sp.expand(s[k - 1] * d[k - 1] - c[k - 2] ** 2 * d[k - 2]))
-    return [sp.zoo if d[k - 1] == 0 else sp.nsimplify(d[k] / d[k - 1]) for k in range(1, len(s) + 1)]
+    return [sp.zoo if d[k - 1] == 0 else _tidy(d[k] / d[k - 1]) for k in range(1, len(s) + 1)]
 
 
 def node_addition(B: sp.Matrix, sign: SignLike, cosines: Sequence[object]):
@@ -141,12 +151,12 @@ def node_addition(B: sp.Matrix, sign: SignLike, cosines: Sequence[object]):
     B = sp.Matrix(B)
     n = B.shape[0]
     delta = _parse_sign(sign)
-    u = sp.Matrix([-2 * sp.nsimplify(c) for c in cosines])
+    u = sp.Matrix([-2 * _as_expr(c) for c in cosines])
     if u.shape[0] != n:
         raise ValueError(f"Need {n} cosines, got {u.shape[0]}.")
     if B.det() == 0:
         raise ValueError("node_addition needs det B != 0.")
-    schur = sp.nsimplify(2 * delta - (u.T * B.inv() * u)[0, 0])
+    schur = _tidy(2 * delta - (u.T * B.inv() * u)[0, 0])
     B_new = B.row_join(u).col_join(u.T.row_join(sp.Matrix([[2 * delta]])))
     e = np.linalg.eigvalsh(np.array(B.evalf(30), dtype=float))
     p, q, z = int((e > 1e-9).sum()), int((e < -1e-9).sum()), 0
@@ -156,7 +166,7 @@ def node_addition(B: sp.Matrix, sign: SignLike, cosines: Sequence[object]):
         q += 1
     else:
         z += 1
-    return B_new, schur, sp.nsimplify(B.det() * schur), Signature(p, q, z)
+    return B_new, schur, _tidy(B.det() * schur), Signature(p, q, z)
 
 
 def edge_addition(B: sp.Matrix, i: int, j: int, c: object):
@@ -170,7 +180,7 @@ def edge_addition(B: sp.Matrix, i: int, j: int, c: object):
     Returns ``(B_new, det_new, signature_new)``.
     """
     B = sp.Matrix(B)
-    c = sp.nsimplify(c)
+    c = _as_expr(c)
     if c == 0 or B.det() == 0:
         raise ValueError("edge_addition needs c != 0 and det B != 0.")
     Bi = B.inv()
@@ -183,4 +193,4 @@ def edge_addition(B: sp.Matrix, i: int, j: int, c: object):
     eL = np.linalg.eigvalsh(np.array(L.evalf(30), dtype=float))
     p = int((eB > 1e-9).sum()) + int((eL > 1e-9).sum()) - 1
     q = int((eB < -1e-9).sum()) + int((eL < -1e-9).sum()) - 1
-    return B_new, sp.nsimplify(B.det() * K.det()), Signature(p, q, B.shape[0] - p - q)
+    return B_new, _tidy(B.det() * K.det()), Signature(p, q, B.shape[0] - p - q)
