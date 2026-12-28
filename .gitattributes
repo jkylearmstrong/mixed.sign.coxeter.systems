@@ -1,0 +1,9 @@
+# Files left out of GitHub's source archives, and so out of the Zenodo archive that is made
+# from them. Git clones are not affected.
+#
+# The dissertation's text is all rights reserved (see NOTICE), while the Zenodo record is
+# licensed Apache-2.0 and its files cannot be changed once published. So the statements and
+# proofs, and the dependency graph that repeats them, stay out.
+# tests/test_release_files.py checks this list.
+/original/** export-ignore
+/assets/dependency_graph.* export-ignore

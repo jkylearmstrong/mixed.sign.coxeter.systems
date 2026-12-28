@@ -130,6 +130,19 @@ and DOCX next to the source. Git ignores them too, and CI copies them into the s
 Branch from `main`, keep each pull request to one topic, and describe what it changes
 and how you checked it. Link the issue it closes (`Closes #N`).
 
+## Releasing (maintainer)
+
+1. In a pull request, set the same version in `pyproject.toml` and `CITATION.cff` and date
+   the changelog heading.
+2. After the merge, tag that commit `vX.Y.Z` and publish a GitHub release (or pre-release)
+   for the tag.
+3. The release starts [`release.yml`](.github/workflows/release.yml), which checks that the
+   three versions agree and uploads the package to PyPI, and Zenodo archives the source zip
+   under a new DOI. Neither can be replaced afterwards: a mistake needs a new version.
+
+Zenodo reads its metadata from `CITATION.cff`. Files listed in `.gitattributes` are left out
+of the source zip because they carry the dissertation's text (see [NOTICE](NOTICE)).
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the
