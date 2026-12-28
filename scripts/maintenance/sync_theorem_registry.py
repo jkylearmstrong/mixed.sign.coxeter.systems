@@ -13,8 +13,8 @@ edited, so this script recomputes them from the sources:
 
 Usage::
 
-    python scripts/sync_theorem_registry.py          # rewrite anchors in place
-    python scripts/sync_theorem_registry.py --check  # exit 1 if anything is stale
+    python scripts/maintenance/sync_theorem_registry.py          # rewrite anchors in place
+    python scripts/maintenance/sync_theorem_registry.py --check  # exit 1 if anything is stale
 
 The same line anchors are refreshed in the prose pages listed in ``DOC_FILES``:
 any Markdown link of the form ``[`lean_name`](.../SomeModule.lean#L123)`` is
@@ -42,7 +42,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "data" / "theorems.yml"
 LEAN_DIR = ROOT / "lean" / "MixedSignCoxeter"
 DRAFT_DIR = ROOT / "lean" / "MathlibDraft"
@@ -58,7 +58,7 @@ DOC_FILES = [
     ROOT / "README.qmd",
     ROOT / "README.md",
     ROOT / "docs" / "mixed_sign_coxeter.qmd",
-    ROOT / "docs" / "verifications.md",
+    ROOT / "notes" / "verifications.md",
     *sorted((ROOT / "website").glob("*.qmd")),
 ]
 _DOC_LINK = re.compile(

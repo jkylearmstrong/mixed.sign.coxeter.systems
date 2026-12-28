@@ -4,7 +4,7 @@ subtitle: "Live Python computations and findings beyond the dissertation"
 jupyter: python3
 ---
 
-This page summarizes the main spectral and combinatorial phenomena from the dissertation alongside the computational verifications in [`docs/verifications.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/verifications.md).
+This page summarizes the main spectral and combinatorial phenomena from the dissertation alongside the computational verifications in [`notes/verifications.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notes/verifications.md).
 
 ## Bipartite Spectral Non-Minimality (Theorem 1.7 / Example 3.33)
 
@@ -41,7 +41,7 @@ for label, signs in chain:
 
 ## Computational Verifications Beyond the Dissertation
 
-Full derivations and tests live in [`docs/verifications.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/verifications.md) and `tests/test_verifications.py`:
+Full derivations and tests live in [`notes/verifications.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notes/verifications.md) and `tests/test_verifications.py`:
 
 1. **$W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for every even $n$** ([`isomorphisms.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py)): An explicit integer matrix $T$ of $D_{n+1}$ roots satisfies $T^T T = -B(\widetilde{A_{-n}})$ and conjugates $W(\widetilde{A_{-n}})$ onto $W(D_{n+1})$ of order $2^n (n+1)!$. For odd $n$, the cycle is bipartite and $W(\widetilde{A_{-n}})$ is infinite.
 2. **Appendix D in Python**: Reproduces the GAP session for $W(\widetilde{A_{-4}})$, verifies all 16 relators, and proves faithfulness of order $1920$ via Todd–Coxeter enumeration.

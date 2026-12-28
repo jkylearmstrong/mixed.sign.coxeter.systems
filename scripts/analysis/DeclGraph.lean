@@ -3,9 +3,9 @@ Export the declaration-level dependency graph of `MixedSignCoxeter` as JSON.
 
 Run from `lean/` after `lake build`:
 
-    DECLGRAPH_OUT=/tmp/lean_decl_graph.json lake env lean ../scripts/lean/DeclGraph.lean
+    DECLGRAPH_OUT=/tmp/lean_decl_graph.json lake env lean ../scripts/analysis/DeclGraph.lean
 
-(`python scripts/dependency_graph.py` does this for you.)
+(`python scripts/analysis/dependency_graph.py` does this for you.)
 
 For every user-facing declaration defined in a `MixedSignCoxeter.*` module it
 records the kind, module, source range, docstring presence, the axioms it

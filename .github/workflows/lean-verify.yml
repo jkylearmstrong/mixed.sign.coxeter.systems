@@ -2,7 +2,7 @@ name: Lean kernel verification
 
 # Independent re-checking of the whole proof closure by every kernel bundled with
 # the pinned Lean toolchain. Too slow for every push, so it runs on release tags
-# and on demand. See docs/review-v0.0.1.md for what each step establishes.
+# and on demand. See notes/review-v0.0.1.md for what each step establishes.
 #
 # Gating: `lake check` (Lean's kernel, whole closure) and `lake comparator --paranoid`
 # (all six bundled kernels, including nanoda, on the challenge theorems; that export

@@ -6,6 +6,11 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Folders are now named and split by role, and the README's layout table has a Role column.
+  `original/code/` is `original/extraction/`; the hand-written notes moved from `docs/` to
+  `notes/`; `scripts/` is split into `scripts/analysis/` (figures and
+  analysis, including the published graphs) and `scripts/maintenance/` (keeps files in sync and
+  checks them).
 - The rendered website and writeup are no longer in git. `quarto render website` now writes to
   the ignored `_site/`, and CI also renders the writeup's HTML, PDF and DOCX, so the published
   copies always match the source. `docs/` keeps sources and notes only.
@@ -18,7 +23,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - CI now checks the Python code with `ruff` (all of it) and `mypy --strict` (the package). The
   package is fully annotated; no function changed its behaviour.
 - A weekly workflow builds the Lean library on the newest stable Mathlib release and opens an
-  issue if that fails (`scripts/latest_mathlib.py` moves the pin). The pin stays at v4.35.0.
+  issue if that fails (`scripts/maintenance/latest_mathlib.py` moves the pin). The pin stays at v4.35.0.
 
 ## v0.0.7 (2026-12-28)
 

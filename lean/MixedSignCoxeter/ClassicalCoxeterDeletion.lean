@@ -412,7 +412,7 @@ Here "classical Coxeter system" means a faithful Coxeter presentation: an inject
 `φ : W(M) →* GL` sending the simple generators to the reflections of `S`. It does not mean
 that `B` is the Definition 3.4 form of a Coxeter graph; with that reading the equivalence
 fails (e.g. `I₂(5)` with `B₀₁ = -2 cos(2π/5)`; see the Theorem 3.9 erratum in
-`original/code/README.md`). -/
+`original/extraction/README.md`). -/
 theorem theorem_3_9_classical_iff_deletion {n : ℕ} (S : ReflectionSystem n) :
     (∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
       Function.Injective φ ∧
@@ -427,7 +427,7 @@ Here "classical Coxeter system" means a faithful Coxeter presentation: an inject
 `φ : W(M) →* GL` sending the simple generators to the reflections of `S`. It does not mean
 that `B` is the Definition 3.4 form of a Coxeter graph; with that reading the equivalence
 fails (e.g. `I₂(5)` with `B₀₁ = -2 cos(2π/5)`; see the Theorem 3.9 erratum in
-`original/code/README.md`). -/
+`original/extraction/README.md`). -/
 theorem theorem_3_9_classical_iff_exchange {n : ℕ} (S : ReflectionSystem n) :
     (∃ (M : CoxeterMatrix (Fin n)) (φ : M.Group →* Matrix (Fin n) (Fin n) ℝ),
       Function.Injective φ ∧

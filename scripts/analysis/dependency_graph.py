@@ -7,7 +7,7 @@ The repository has three layers that refer to each other only by name:
   declarations that formalize it (``lean_symbol``).
 * **Lean 4 declarations** -- ``lean/MixedSignCoxeter/``.  Their dependency
   edges come from the compiled ``.olean`` environment (exactly what the kernel
-  accepted), exported by ``scripts/lean/DeclGraph.lean`` into
+  accepted), exported by ``scripts/analysis/DeclGraph.lean`` into
   ``data/lean_decl_graph.json``.
 * **Python functions, classes and methods** -- ``src/mixed_sign_coxeter/``.
   Call edges come from a static ``ast`` pass that resolves ``self.f()``,
@@ -21,9 +21,9 @@ bridge nodes of the merged graph.
 
 Usage::
 
-    python scripts/dependency_graph.py                 # rebuild graph from the committed Lean export
-    python scripts/dependency_graph.py --refresh-lean  # re-export Lean first (needs `lake build`)
-    python scripts/dependency_graph.py --check         # exit 1 if committed outputs are stale
+    python scripts/analysis/dependency_graph.py                 # rebuild graph from the committed Lean export
+    python scripts/analysis/dependency_graph.py --refresh-lean  # re-export Lean first (needs `lake build`)
+    python scripts/analysis/dependency_graph.py --check         # exit 1 if committed outputs are stale
 
 Outputs (both committed, both published on the site under ``assets/``):
 
@@ -53,10 +53,10 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PY_PKG = ROOT / "src" / "mixed_sign_coxeter"
 LEAN_DIR = ROOT / "lean"
-LEAN_EXPORTER = ROOT / "scripts" / "lean" / "DeclGraph.lean"
+LEAN_EXPORTER = ROOT / "scripts" / "analysis" / "DeclGraph.lean"
 LEAN_JSON = ROOT / "data" / "lean_decl_graph.json"
 REGISTRY = ROOT / "data" / "theorems.yml"
 STATEMENTS_CSV = ROOT / "original" / "mixed_sign_coxeter_statements_lean.csv"
@@ -249,7 +249,7 @@ def python_graph(pkg: Path = PY_PKG) -> tuple[dict[str, dict], set[tuple[str, st
 
 
 def export_lean(out: Path = LEAN_JSON) -> None:
-    """Run ``scripts/lean/DeclGraph.lean`` against the built project."""
+    """Run ``scripts/analysis/DeclGraph.lean`` against the built project."""
     lake = shutil.which("lake")
     if lake is None:
         raise SystemExit("lake not found on PATH; install the toolchain or omit --refresh-lean")
@@ -545,7 +545,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         for path, text in ((OUT_JSON, js), (OUT_HTML, html)):
             if not path.exists() or path.read_text(encoding="utf-8") != text:
-                print(f"{path.relative_to(ROOT)} is stale; run python scripts/dependency_graph.py", file=sys.stderr)
+                print(f"{path.relative_to(ROOT)} is stale; run python scripts/analysis/dependency_graph.py", file=sys.stderr)
                 status = 1
     else:
         OUT_JSON.write_text(js, encoding="utf-8")

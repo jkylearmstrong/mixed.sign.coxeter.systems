@@ -80,7 +80,7 @@ def test_has_integer_generators_separates_the_two_none_cases():
 
 @pytest.mark.skipif(not SLOW, reason="about 35 s; set MSC_SLOW=1")
 def test_rank_6_simply_laced_negative_matches_docs():
-    """The rank-6 row of the table in docs/verifications.md (#33)."""
+    """The rank-6 row of the table in notes/verifications.md (#33)."""
     from collections import Counter
 
     from mixed_sign_coxeter.finite_search import simply_laced_negative_finite

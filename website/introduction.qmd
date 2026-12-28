@@ -141,7 +141,7 @@ always minimizes the spectral radius? The repository's exhaustive searches (all
 cyclic graphs up to 6 nodes) find that the smallest counterexample to "bipartite is
 minimal" is the 4-cycle with alternating signs, and that no simple rule tried so far
 works in general. The details are in the
-[open-questions notes](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/open-questions-notes.md),
+[open-questions notes](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notes/open-questions-notes.md),
 and extending that search is a good first project (see
 [CONTRIBUTING](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/CONTRIBUTING.md)).
 

@@ -5,8 +5,8 @@ GitHub Pages serves ``_site/`` under ``/mixed.sign.coxeter.systems/``, so any
 or to a missing file is a 404 for visitors.  Run after
 ``quarto render website`` and the writeup render (see CONTRIBUTING.md)::
 
-    python scripts/check_site_links.py            # checks _site/
-    python scripts/check_site_links.py path/to/site
+    python scripts/maintenance/check_site_links.py            # checks _site/
+    python scripts/maintenance/check_site_links.py path/to/site
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 ATTR = re.compile(r"""(?:href|src|poster|data-src)\s*=\s*["']([^"']+)["']""", re.I)
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.I)
 

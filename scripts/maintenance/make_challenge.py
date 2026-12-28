@@ -5,7 +5,7 @@ The challenge set is every Lean *theorem* named by the 107-statement index
 (``data/theorems.yml``).  Definitions are not challenged: they are the trusted
 vocabulary the statements are written in.
 
-``scripts/lean/MakeChallenge.lean`` pretty-prints each statement with fully
+``scripts/maintenance/MakeChallenge.lean`` pretty-prints each statement with fully
 qualified names, re-elaborates the text and keeps it only if the result is
 identical to the kernel's statement, so ``lean/Challenge.lean`` is
 human-readable *and* exact.  ``lean/Solution.lean`` proves each challenge
@@ -24,8 +24,8 @@ re-checked by every kernel because they are part of the solution's export.
 
 Usage::
 
-    python scripts/make_challenge.py          # regenerate (needs `lake build`)
-    python scripts/make_challenge.py --check  # fail if the committed challenge set is stale (no Lean needed)
+    python scripts/maintenance/make_challenge.py          # regenerate (needs `lake build`)
+    python scripts/maintenance/make_challenge.py --check  # fail if the committed challenge set is stale (no Lean needed)
 """
 
 from __future__ import annotations
@@ -39,12 +39,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 import dependency_graph as dg  # noqa: E402
 
 ROOT = dg.ROOT
 LEAN = ROOT / "lean"
-GENERATOR = ROOT / "scripts" / "lean" / "MakeChallenge.lean"
+GENERATOR = ROOT / "scripts" / "maintenance" / "MakeChallenge.lean"
 NAMES = LEAN / "comparator_theorems.txt"
 CONFIG = LEAN / "comparator.json"
 
@@ -92,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
         stale = [p for p, t in ((NAMES, names_text), (CONFIG, cfg_text))
                  if not p.exists() or p.read_text(encoding="utf-8") != t]
         for p in stale:
-            print(f"{p.relative_to(ROOT)} is stale; run python scripts/make_challenge.py", file=sys.stderr)
+            print(f"{p.relative_to(ROOT)} is stale; run python scripts/maintenance/make_challenge.py", file=sys.stderr)
         return 1 if stale else 0
 
     lake = shutil.which("lake")

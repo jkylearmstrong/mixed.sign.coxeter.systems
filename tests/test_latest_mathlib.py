@@ -1,4 +1,4 @@
-"""Tests for scripts/latest_mathlib.py (no network)."""
+"""Tests for scripts/maintenance/latest_mathlib.py (no network)."""
 
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "maintenance"))
 
 from latest_mathlib import newest, pinned, repin, version  # noqa: E402
 
