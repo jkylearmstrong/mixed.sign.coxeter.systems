@@ -35,7 +35,8 @@ def autoSuffixes : List String :=
 
 def isEqnName (n : Name) : Bool :=
   match n with
-  | .str _ s => s.startsWith "eq_" && (s.drop 3).all Char.isDigit && s.length > 3
+  | .str _ s => ["eq_", "congr_eq_"].any fun p =>
+      s.startsWith p && (s.drop p.length).all Char.isDigit && s.length > p.length
   | _ => false
 
 def isAuto (env : Environment) (n : Name) : Bool :=
@@ -113,9 +114,9 @@ open DeclGraph Elab Command in
 run_cmd liftCoreM do
   let env ← getEnv
   let mut out : Array Json := #[]
-  let decls := env.constants.map₁.toList.filter fun (n, _) =>
+  let decls := env.constants.map₁.toArray.filter fun (n, _) =>
     inProject env n && !isAuto env n
-  for (n, ci) in decls.toArray.qsort (fun a b => a.1.toString < b.1.toString) do
+  for (n, ci) in decls.qsort (fun a b => a.1.toString < b.1.toString) do
     let (proj, ext) := directDeps env n
     let axioms ← collectAxioms n
     let ranges ← findDeclarationRanges? n

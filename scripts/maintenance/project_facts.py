@@ -54,7 +54,7 @@ def version() -> str:
 
 
 def lean_version() -> str:
-    """The pinned Lean version, such as ``4.35.0``."""
+    """The pinned Lean version, such as ``4.37.1``."""
     return _read("lean/lean-toolchain").strip().rsplit(":v", 1)[1]
 
 

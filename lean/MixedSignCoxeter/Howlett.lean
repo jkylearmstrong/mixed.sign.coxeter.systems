@@ -80,7 +80,7 @@ private lemma howlettBlock_step (S : ReflectionSystem n) (k : ℕ) (hk : k < n) 
   have hB : S.B idx idx ≠ 0 := S.B_diag_ne_zero idx
   have hsymm : ∀ a b, S.B a b = S.B b a := fun a b => S.B_symm.apply b a
   ext r c
-  simp only [mul_apply, reflectionMatrix_apply]
+  simp only [Matrix.mul_apply, reflectionMatrix_apply]
   have hexpand : ∀ m : Fin n,
       howlettBlock S.B k r m *
         ((if m = c then (1 : ℝ) else 0) - (if m = idx then 2 * S.B idx c / S.B idx idx else 0)) =

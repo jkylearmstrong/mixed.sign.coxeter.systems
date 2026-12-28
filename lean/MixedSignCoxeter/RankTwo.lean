@@ -73,7 +73,7 @@ lemma rank2_pm_generators (m : Option ℕ) (hm : ∀ k, m = some k → 2 ≤ k) 
     fin_cases i <;> fin_cases j <;>
       simp [Γ, rank2Graph, MixedSignCoxeterGraph.toBilinearForm,
         ReflectionSystem.reflectionMatrix_apply, Sign.toReal, s0PM]
-    all_goals ring
+    ring
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Γ, rank2Graph, MixedSignCoxeterGraph.toBilinearForm,
@@ -109,7 +109,7 @@ private lemma s0PM_mul_s1PM (c : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [s0PM, s1PM, negProdPM, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals ring
+  ring
 
 private lemma negProdPM_pow_form (c : ℝ) (hc : c ≠ 0) :
     ∀ k : ℕ, 1 ≤ k →
@@ -205,7 +205,7 @@ theorem a2_pm_3_fibonacci_powers (k : ℕ) (hk : 1 ≤ k) :
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [negProdPM, Nat.fib_add_two, Nat.fib_one, Nat.fib_zero]
-      all_goals norm_num
+      norm_num
     · have hk1 : 1 ≤ k := Nat.pos_of_ne_zero hk0
       rw [pow_succ, ih hk1]
       have hsub1 : 2 * k - 1 + 1 = 2 * k := by omega
@@ -270,7 +270,7 @@ theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j
       by_cases hxi : x = i
       · rw [hxi]
         by_cases hri : r = i <;> simp [hri, hne, hBii]
-        all_goals ring
+        ring
       · by_cases hxj : x = j
         · rw [hxj]
           by_cases hrj : r = j <;> by_cases hri : r = i <;>
@@ -319,11 +319,11 @@ theorem adjacent_pm_infinite_order {n : ℕ} (Γ : MixedSignCoxeterGraph n) (i j
       · rw [hxi]
         by_cases hri : r = i <;> by_cases hrj : r = j <;>
           simp [hri, hrj, hne, Ne.symm hne, hBjj, hBji]
-        all_goals ring
+        ring
       · by_cases hxj : x = j
         · rw [hxj]
           by_cases hrj : r = j <;> simp [hrj, Ne.symm hne, hBjj]
-          all_goals ring
+          ring
         · by_cases hrx : r = x <;> by_cases hrj : r = j <;>
             simp [hrx, hrj, hxi, hxj]
     rw [Finset.sum_congr rfl fun x _ => hsplit x, Finset.sum_sub_distrib]

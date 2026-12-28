@@ -58,7 +58,7 @@ lemma bipartiteConjugator_transpose (part : Fin n → Bool) :
 lemma bipartiteConjugator_mul_self (part : Fin n → Bool) :
     bipartiteConjugator part * bipartiteConjugator part = 1 := by
   ext i j
-  simp only [bipartiteConjugator, diagonal_mul_diagonal, one_apply]
+  simp only [bipartiteConjugator, diagonal_mul_diagonal, Matrix.one_apply]
   by_cases hij : i = j
   · subst hij
     cases h : part i <;> simp [h]

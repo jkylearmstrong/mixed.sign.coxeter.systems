@@ -61,7 +61,7 @@ lemma toMatrix_apply (P : SignedPerm n) (r c : Fin n) :
 theorem toMatrix_transpose_mul_self (P : SignedPerm n) :
     P.toMatrixᵀ * P.toMatrix = 1 := by
   ext r c
-  simp only [mul_apply, transpose_apply, toMatrix_apply, one_apply]
+  simp only [Matrix.mul_apply, transpose_apply, toMatrix_apply, Matrix.one_apply]
   have hterm : ∀ k : Fin n,
       (if k = P.perm r then P.signReal r else 0) *
         (if k = P.perm c then P.signReal c else 0) =
@@ -83,14 +83,14 @@ lemma toMatrix_conj_apply (P : SignedPerm n) (M : Matrix (Fin n) (Fin n) ℝ) (r
   have hleft : ∀ k : Fin n,
       (P.toMatrixᵀ * M) r k = P.signReal r * M (P.perm r) k := by
     intro k
-    simp only [mul_apply, transpose_apply, toMatrix_apply]
+    simp only [Matrix.mul_apply, transpose_apply, toMatrix_apply]
     have ht : ∀ m : Fin n,
         (if m = P.perm r then P.signReal r else 0) * M m k =
         if m = P.perm r then P.signReal r * M m k else 0 := by
       intro m; split_ifs <;> ring
     rw [Finset.sum_congr rfl (fun m _ => ht m)]
     simp
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   simp_rw [hleft, toMatrix_apply]
   have ht2 : ∀ k : Fin n,
       P.signReal r * M (P.perm r) k * (if k = P.perm c then P.signReal c else 0) =

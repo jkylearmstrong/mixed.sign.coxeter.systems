@@ -331,7 +331,7 @@ private theorem deletion_of_coxeterSystem_aux (cs : CoxeterSystem M W) :
       ∃ i j : ℕ, i < j ∧ j < w.length ∧ cs.wordProd (deleteTwo w i j) = cs.wordProd w := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro w hlen ⟨u, hu_len, hu_prod⟩
     induction w using List.reverseRecOn with
     | nil => simp at hu_len

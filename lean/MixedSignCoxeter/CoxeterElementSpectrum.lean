@@ -661,7 +661,7 @@ private lemma wordProd_tail (w : List (Fin 5)) :
   refine wordProd_eq_map_intCast _ genTail (fun i => ?_) w
   ext r c
   rw [reflectionMatrix_apply, cycleTailGraph_form]
-  fin_cases i <;> fin_cases r <;> fin_cases c <;> simp [genTail, one_apply] <;> norm_num
+  fin_cases i <;> fin_cases r <;> fin_cases c <;> simp [genTail] <;> norm_num
 
 private lemma wordProd_cycle (w : List (Fin 4)) :
     (cycleTailGraph.toReflectionSystem.deleteNode 4).wordProd w =
@@ -677,9 +677,9 @@ private lemma wordProd_cycle (w : List (Fin 4)) :
       fin_cases i <;> fin_cases j <;> rfl
     ext r c
     rw [reflectionMatrix_apply, hB]
-    fin_cases i <;> fin_cases r <;> fin_cases c <;> simp [genCycle, one_apply] <;> norm_num
+    fin_cases i <;> fin_cases r <;> fin_cases c <;> simp [genCycle] <;> norm_num
   induction w with
-  | nil => ext r c; simp [wordProd, one_apply]
+  | nil => ext r c; simp [wordProd, Matrix.one_apply]
   | cons a t ih =>
     rw [wordProd_cons, ih, hgen, List.map_cons, List.prod_cons]
     exact (Matrix.map_mul (f := Int.castRingHom ℝ)).symm
@@ -733,7 +733,7 @@ private lemma cycle_real_eigenvalue : ∃ lam : ℝ, 27 ≤ lam ∧
       !![23, 6, 16, -10; 10, 3, 6, -4; 4, 2, 3, -2; 2, 0, 2, -1]).det =
         x ^ 4 - 28 * x ^ 3 + 6 * x ^ 2 - 28 * x + 1 := by
     intro x
-    simp [det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove, one_apply]
+    simp [det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove, Matrix.one_apply]
     ring
   obtain ⟨x, ⟨hx1, -⟩, hx⟩ : ∃ x ∈ Set.Icc (27 : ℝ) 28,
       x ^ 4 - 28 * x ^ 3 + 6 * x ^ 2 - 28 * x + 1 = 0 :=

@@ -295,7 +295,7 @@ private lemma deletion_aux (cs : CoxeterSystem M W) :
         cs.wordProd ((ω.eraseIdx j).eraseIdx i) = cs.wordProd ω := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro ω hlen ⟨u, hu_len, hu_prod⟩
     induction ω using List.reverseRecOn with
     | nil => simp at hu_len

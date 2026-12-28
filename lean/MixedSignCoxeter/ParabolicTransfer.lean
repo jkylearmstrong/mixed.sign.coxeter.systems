@@ -57,14 +57,14 @@ noncomputable def reflCoeff (B : Matrix (Fin n) (Fin n) ℝ) (f : Fin m → Fin 
 lemma rows_mul_embedMat (B : Matrix (Fin n) (Fin n) ℝ) (f : Fin m → Fin n) :
     B.submatrix f id * embedMat f = B.submatrix f f := by
   ext b a
-  simp only [mul_apply, submatrix_apply, id_eq, embedMat, of_apply, mul_ite, mul_one, mul_zero]
+  simp only [Matrix.mul_apply, submatrix_apply, id_eq, embedMat, of_apply, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq']
   simp
 
 lemma embedMat_transpose_mul (f : Fin m → Fin n) (hf : Function.Injective f) :
     (embedMat f)ᵀ * embedMat f = 1 := by
   ext a b
-  simp only [mul_apply, transpose_apply, embedMat, of_apply, one_apply, mul_ite, mul_one,
+  simp only [Matrix.mul_apply, transpose_apply, embedMat, of_apply, Matrix.one_apply, mul_ite, mul_one,
     mul_zero]
   rw [Finset.sum_ite_eq']
   simp only [Finset.mem_univ, ↓reduceIte]
@@ -76,7 +76,7 @@ lemma embedMat_transpose_mul (f : Fin m → Fin n) (hf : Function.Injective f) :
 lemma reflectionMatrix_comp_eq (B : Matrix (Fin n) (Fin n) ℝ) (f : Fin m → Fin n) (a : Fin m) :
     reflectionMatrix B (f a) = 1 - embedMat f * reflCoeff B f a * B.submatrix f id := by
   ext r c
-  simp only [reflectionMatrix_apply, Matrix.sub_apply, one_apply, mul_apply, embedMat, reflCoeff,
+  simp only [reflectionMatrix_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.mul_apply, embedMat, reflCoeff,
     of_apply, submatrix_apply, id_eq]
   congr 1
   have hinner : ∀ y : Fin m,
@@ -97,7 +97,7 @@ lemma reflectionMatrix_comp_eq (B : Matrix (Fin n) (Fin n) ℝ) (f : Fin m → F
 lemma reflectionMatrix_sub_eq (B : Matrix (Fin n) (Fin n) ℝ) (f : Fin m → Fin n) (a : Fin m) :
     reflectionMatrix (B.submatrix f f) a = 1 - reflCoeff B f a * B.submatrix f f := by
   ext x c
-  simp only [reflectionMatrix_apply, Matrix.sub_apply, one_apply, mul_apply, reflCoeff, of_apply,
+  simp only [reflectionMatrix_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.mul_apply, reflCoeff, of_apply,
     submatrix_apply]
   congr 1
   have hterm : ∀ y : Fin m,
