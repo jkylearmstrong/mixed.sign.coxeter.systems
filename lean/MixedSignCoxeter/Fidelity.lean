@@ -443,7 +443,7 @@ theorem proposition_3_19_quotient (S : ReflectionSystem n) :
     ∃ φ : (MixedSignCoxeter.freeCoxeterMatrix n).Group →* S.W_group, Function.Surjective φ := by
   have hr : MonoidHom.mrange (MixedSignCoxeter.freeCoxeterQuotient S) = S.W_group := by
     rw [MonoidHom.mrange_eq_map,
-      ← (MixedSignCoxeter.freeCoxeterMatrix n).toCoxeterSystem.submonoid_closure_range_simple,
+      ← (MixedSignCoxeter.freeCoxeterMatrix n).toCoxeterSystem.submonoidClosure_range_simple,
       MonoidHom.map_mclosure, W_group, generatingReflections]
     congr 1
     rw [← Set.range_comp]

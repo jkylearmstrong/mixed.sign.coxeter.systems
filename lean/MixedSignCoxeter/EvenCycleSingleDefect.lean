@@ -234,9 +234,11 @@ private lemma howlett_neg_one_eq (m : ℕ) (hm : 2 ≤ m) :
       simp only [hlt', hgt, hij, hji, ↓reduceIte, hno1]
       by_cases hadj : j.val + 1 = i.val ∨ (j.val = 0 ∧ i.val = 2 * m - 1)
       · simp only [hadj, ↓reduceIte]
-        split_ifs <;> (norm_num; try omega)
+        split_ifs <;> norm_num
+        omega
       · simp only [hadj, ↓reduceIte]
-        split_ifs <;> (norm_num; try omega)
+        split_ifs <;> norm_num
+        omega
 
 private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := by
   have : NeZero (2 * m) := ⟨by omega⟩
@@ -326,21 +328,21 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
             (if 2 * k + 1 = j.val ∨ (2 * k = 0 ∧ j.val = 2 * m - 1) then (1 : ℝ)
              else if j.val + 1 = 2 * k ∨ (j.val = 0 ∧ 2 * k = 2 * m - 1) then -1 else 0) = -1 := by
           rw [Finset.sum_eq_single 1]
-          · split_ifs <;> (try norm_num) <;> omega
+          · split_ifs <;> (norm_num) <;> omega
           · intro b hb hb1
             rw [Finset.mem_Ico] at hb
-            split_ifs <;> (try norm_num) <;> omega
+            split_ifs <;> (norm_num) <;> omega
           · intro h1; exfalso; apply h1; rw [Finset.mem_Ico]; omega
-        rw [hsum]; split_ifs <;> (try norm_num) <;> omega
+        rw [hsum]; split_ifs <;> (norm_num) <;> omega
       · by_cases hj_last : j.val = 2 * m - 1
         · have hsum : ∑ k ∈ Finset.Ico 1 m,
               (if 2 * k + 1 = j.val ∨ (2 * k = 0 ∧ j.val = 2 * m - 1) then (1 : ℝ)
                else if j.val + 1 = 2 * k ∨ (j.val = 0 ∧ 2 * k = 2 * m - 1) then -1 else 0) = 1 := by
             rw [Finset.sum_eq_single (m - 1)]
-            · split_ifs <;> (try norm_num) <;> omega
+            · split_ifs <;> (norm_num) <;> omega
             · intro b hb hbm
               rw [Finset.mem_Ico] at hb
-              split_ifs <;> (try norm_num) <;> omega
+              split_ifs <;> (norm_num) <;> omega
             · intro h1; exfalso; apply h1; rw [Finset.mem_Ico]; omega
           rw [hsum]; split_ifs <;> first | (norm_num; done) | omega
         · by_cases hj0 : j.val = 0
@@ -349,7 +351,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
                  else if j.val + 1 = 2 * k ∨ (j.val = 0 ∧ 2 * k = 2 * m - 1) then -1 else 0) = 0 := by
               refine Finset.sum_eq_zero fun b hb => ?_
               rw [Finset.mem_Ico] at hb
-              split_ifs <;> (try norm_num) <;> omega
+              split_ifs <;> (norm_num) <;> omega
             rw [hsum]; split_ifs <;> first | (norm_num; done) | omega
           · by_cases hj_even : j.val % 2 = 0
             · have hsum : ∑ k ∈ Finset.Ico 1 m,
@@ -357,7 +359,7 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
                    else if j.val + 1 = 2 * k ∨ (j.val = 0 ∧ 2 * k = 2 * m - 1) then -1 else 0) = 0 := by
                 refine Finset.sum_eq_zero fun b hb => ?_
                 rw [Finset.mem_Ico] at hb
-                split_ifs <;> (try norm_num) <;> omega
+                split_ifs <;> (norm_num) <;> omega
               rw [hsum]; split_ifs <;> first | (norm_num; done) | omega
             · have hq_lt : j.val / 2 < m := by omega
               have hq_ge : 1 ≤ j.val / 2 := by omega
@@ -378,9 +380,9 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
                   · intro x hx hnx
                     rw [Finset.mem_Ico] at hx
                     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnx
-                    split_ifs <;> (try norm_num) <;> omega
+                    split_ifs <;> (norm_num) <;> omega
                 rw [h2, Finset.sum_pair (by omega)]
-                split_ifs <;> (try norm_num) <;> omega
+                split_ifs <;> (norm_num) <;> omega
               rw [hsum]; split_ifs <;> first | (norm_num; done) | omega
     dsimp only [M1]
     rw [← hrow_eq]
@@ -502,10 +504,10 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
             (if r.val + 1 + 1 = 2 * k ∨ (r.val + 1 = 0 ∧ 2 * k = 2 * m - 1) then (1 : ℝ)
              else if 2 * k + 1 = r.val + 1 ∨ (2 * k = 0 ∧ r.val + 1 = 2 * m - 1) then -1 else 0) = 1 := by
           rw [Finset.sum_eq_single 1]
-          · split_ifs <;> (try norm_num) <;> omega
+          · split_ifs <;> (norm_num) <;> omega
           · intro b hb hb1
             rw [Finset.mem_Ico] at hb
-            split_ifs <;> (try norm_num) <;> omega
+            split_ifs <;> (norm_num) <;> omega
           · intro h1; exfalso; apply h1; rw [Finset.mem_Ico]; omega
         rw [hsum]; simp [hr0]
       · by_cases hr_even : r.val % 2 = 0
@@ -526,16 +528,16 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
               · intro x hx hnx
                 rw [Finset.mem_Ico] at hx
                 simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnx
-                split_ifs <;> (try norm_num) <;> omega
+                split_ifs <;> (norm_num) <;> omega
             rw [h2, Finset.sum_pair (by omega)]
-            split_ifs <;> (try norm_num) <;> omega
+            split_ifs <;> (norm_num) <;> omega
           rw [hsum]; simp [hr0]
         · have hsum : ∑ k ∈ Finset.Ico 1 m,
               (if r.val + 1 + 1 = 2 * k ∨ (r.val + 1 = 0 ∧ 2 * k = 2 * m - 1) then (1 : ℝ)
                else if 2 * k + 1 = r.val + 1 ∨ (2 * k = 0 ∧ r.val + 1 = 2 * m - 1) then -1 else 0) = 0 := by
             refine Finset.sum_eq_zero fun x hx => ?_
             rw [Finset.mem_Ico] at hx
-            split_ifs <;> (try norm_num) <;> omega
+            split_ifs <;> (norm_num) <;> omega
           rw [hsum]; simp [hr0]
     have hcol0_last : col0_target ⟨2 * m - 2, by omega⟩ 0 = -2 := by
       simp only [col0_target, of_apply, ↓reduceIte]
@@ -563,10 +565,10 @@ private lemma det_matNegOne (m : ℕ) (hm : 2 ≤ m) : (matNegOne m).det = 4 := 
             simp only [Fin.succAbove_last, Fin.val_castSucc]
           simp only [of_apply, Fin.val_cast, Fin.val_succ, hs]
         rw [hcongr, Finset.sum_eq_single (m - 1)]
-        · split_ifs <;> (try norm_num) <;> omega
+        · split_ifs <;> (norm_num) <;> omega
         · intro b hb hbm
           rw [Finset.mem_Ico] at hb
-          split_ifs <;> (try norm_num) <;> omega
+          split_ifs <;> (norm_num) <;> omega
         · intro h1; exfalso; apply h1; rw [Finset.mem_Ico]; omega
       rw [hNr0, hcol_congr]; norm_num
     have h2m2 : 2 * m - 1 = (2 * m - 2) + 1 := by omega
@@ -653,7 +655,7 @@ private lemma det_tridiagFive_ge_four :
         have hjv2 : j.val ≠ n + 1 := fun h => hj.2 (Fin.ext h)
         have hT0 : T (Fin.last (n + 1)) j = 0 := by
           simp only [T, tridiagFive, of_apply, Fin.val_last, Fin.ext_iff]
-          split_ifs <;> (try norm_num) <;> omega
+          split_ifs <;> norm_num <;> omega
         simp [hT0]
       rw [hsub, Finset.sum_pair (by simp [Fin.ext_iff])]
       have h1 : T (Fin.last (n + 1)) ⟨n, by omega⟩ = -1 := by
@@ -719,7 +721,7 @@ private lemma det_tridiagFive_ge_four :
   have hge1 : ∀ n : ℕ, 1 ≤ (tridiagFive n).det := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       rcases n with _ | _ | n
       · simp
       · have h1 : (tridiagFive 1).det = 4 := by
@@ -781,7 +783,8 @@ private lemma howlett_neg_five_eq (m : ℕ) (hm : 2 ≤ m) :
         split_ifs; norm_num
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i.val = 0 ∧ j.val = 2 * m - 1) ∨ (j.val = 0 ∧ i.val = 2 * m - 1)) := by omega
-        split_ifs <;> (norm_num; try omega)
+        split_ifs <;> norm_num
+        omega
     · exact absurd heq hij
     · have hlt' : ¬(i < j) := not_lt_of_gt hgt
       have hji : j ≠ i := Ne.symm hij
@@ -791,10 +794,12 @@ private lemma howlett_neg_five_eq (m : ℕ) (hm : 2 ≤ m) :
       by_cases hadj : j.val + 1 = i.val ∨ (j.val = 0 ∧ i.val = 2 * m - 1)
       · have hadj' : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i.val = 0 ∧ j.val = 2 * m - 1) ∨ (j.val = 0 ∧ i.val = 2 * m - 1) := by tauto
-        split_ifs <;> (norm_num; try omega)
+        split_ifs <;> norm_num
+        omega
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i.val = 0 ∧ j.val = 2 * m - 1) ∨ (j.val = 0 ∧ i.val = 2 * m - 1)) := by omega
-        split_ifs <;> (norm_num; try omega)
+        split_ifs <;> norm_num
+        omega
 
 private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).det < 0 := by
   have : NeZero (2 * m) := ⟨by omega⟩
@@ -880,7 +885,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
         rw [hsum]
         have h0j : (0 : Fin (2 * m)) = j := Fin.ext hj0.symm
         simp [hj0, h0j]
-        all_goals first | omega | norm_num
+        first | omega | norm_num
       · by_cases hj_last : j.val = 2 * m - 1
         · have hsum : ∑ i ∈ Finset.Ico 1 (2 * m), g i = 1 := by
             have hpair : ∑ i ∈ Finset.Ico 1 (2 * m), g i =
@@ -921,7 +926,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
                   simp [g, hj1]; split_ifs <;> first | omega | simp
               rw [hpair, Finset.sum_pair (by omega)]
               simp [g, hj1]
-              all_goals first | omega | norm_num
+              first | omega | norm_num
             · have hpair : ∑ i ∈ Finset.Ico 1 (2 * m), g i =
                   ∑ i ∈ ({j.val - 1, j.val, j.val + 1} : Finset ℕ), g i := by
                 refine (Finset.sum_subset ?_ ?_).symm
@@ -1077,7 +1082,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
           simp only [hcol_ne, ↓reduceIte, Matrix.updateRow_apply, hrow_ne0]
           rw [matNegFive_ne_zero m _ _ hrow_ne0' hcol_ne0', hrow_val, hcol_val]
           simp [show i.val + 2 ≠ j.val + 1 by omega]
-          split_ifs <;> (try norm_num) <;> omega
+          split_ifs <;> (norm_num) <;> omega
         rw [Matrix.det_of_isUpperTriangular htri]
         have hdiag : ∀ i : Fin (2 * m - 2), L i i = -1 := by
           intro i
@@ -1159,7 +1164,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
             simp [Fin.ext_iff]; omega
           simp only [hcol_ne, ↓reduceIte, Matrix.updateRow_apply, hrow_ne0, matNegFive]
           simp only [of_apply, Fin.ext_iff, Fin.val_cast, Fin.val_succ, Fin.val_last]
-          split_ifs <;> (try norm_num) <;> omega
+          split_ifs <;> (norm_num) <;> omega
         have hv2 : S_base (Fin.last (2 * m - 2)) (Fin.last (2 * m - 2)) = 1 := by
           simp [S_base, base_col]
         -- Note: fix j.succAbove for ⟨2*m-3⟩
@@ -1179,7 +1184,7 @@ private lemma det_matNegFive_lt_zero (m : ℕ) (hm : 2 ≤ m) : (matNegFive m).d
           simp [Fin.ext_iff]; omega
         simp only [hcol_ne, ↓reduceIte, Matrix.updateRow_apply, hrow_ne0, matNegFive]
         simp only [of_apply, Fin.ext_iff, Fin.val_cast, Fin.val_succ, Fin.val_castSucc]
-        split_ifs <;> (try norm_num) <;> omega
+        split_ifs <;> (norm_num) <;> omega
       have hmin2 : (S_base.submatrix (Fin.last (2 * m - 2)).succAbove
           ((⟨2 * m - 3, by omega⟩ : Fin ((2 * m - 2) + 1)).succAbove)).det =
           5 * (tridiagFive (2 * m - 3)).det := by
@@ -1308,7 +1313,7 @@ theorem evenCycleSinglePlus_has_eigenvalue_lt_neg_one (m : ℕ) (hm : 2 ≤ m) :
     refine continuous_finsetSum _ fun σ _ => ?_
     refine Continuous.const_smul ?_ _
     refine continuous_finsetProd _ fun i _ => ?_
-    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, one_apply]
+    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
     exact ((continuous_id.mul continuous_const).sub continuous_const)
   have hf5 : 0 < f (-5) := evenCycleSinglePlus_charpoly_at_neg_five m hm
   have hf1 : f (-1) < 0 := by

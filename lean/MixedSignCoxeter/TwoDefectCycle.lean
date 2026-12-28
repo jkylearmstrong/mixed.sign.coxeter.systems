@@ -90,7 +90,7 @@ private lemma continuous_det_sub (n : ℕ) (W : Matrix (Fin n) (Fin n) ℝ) :
   refine continuous_finsetSum _ fun σ _ => ?_
   refine Continuous.const_smul ?_ _
   refine continuous_finsetProd _ fun i _ => ?_
-  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, one_apply]
+  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
   exact ((continuous_id.mul continuous_const).sub continuous_const)
 
 private lemma exists_eigenvalue_lt_neg_one_of_ivt {n : ℕ} (W : Matrix (Fin n) (Fin n) ℝ)
@@ -504,7 +504,7 @@ private lemma det_tridiagDU_succ_succ (d u : ℝ) (n : ℕ) :
 private lemma det_tridiagDU_one_two (n : ℕ) :
     3 * (tridiagDU 1 2 n).det = 2 ^ (n + 1) - (-1 : ℝ) ^ (n + 1) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases n with _ | _ | k
     · rw [det_tridiagDU_zero]; norm_num
     · rw [det_tridiagDU_one]; norm_num
@@ -516,7 +516,7 @@ private lemma det_tridiagDU_one_two (n : ℕ) :
 private lemma det_tridiagDU_nine_ten (n : ℕ) :
     11 * (tridiagDU 9 10 n).det = 10 ^ (n + 1) - (-1 : ℝ) ^ (n + 1) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases n with _ | _ | k
     · rw [det_tridiagDU_zero]; norm_num
     · rw [det_tridiagDU_one]; norm_num
@@ -601,10 +601,10 @@ private lemma howlett_oddTwoDefect_eq (m : ℕ) (hm : 1 ≤ m) (x : ℝ) :
       by_cases hadj : j.val + 1 = i.val ∨ (j = 0 ∧ i.val = 2 * m)
       · have hadj' : i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m) := by tauto
-        simp [hadj, hno1]; try tauto
+        simp [hadj, hno1]; tauto
       · have hadj' : ¬(i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
             (i = 0 ∧ j.val = 2 * m) ∨ (j = 0 ∧ i.val = 2 * m)) := by tauto
-        simp [hadj, hno1]; try tauto
+        simp [hadj, hno1]; tauto
 
 /-- Tridiagonal matrix with `(-d, d, ..., d)` on the diagonal (`n + 1` × `n + 1`). -/
 private def tridiagFlipHead (d u : ℝ) (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
@@ -1408,7 +1408,7 @@ private lemma howlett_evenTwoDefect_eq (m : ℕ) (hm : 2 ≤ m) (x : ℝ) :
 private lemma det_tridiagDU_charpoly (x : ℝ) (k : ℕ) :
     (tridiagDU (-(x + 1)) (-x) k).det = (-1 : ℝ) ^ k * ∑ j ∈ Finset.range (k + 1), x ^ j := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     match k with
     | 0 =>
       rw [det_tridiagDU_zero]
@@ -2171,7 +2171,8 @@ theorem evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one (m : ℕ) (hm : 2 �
           (((((z + 3) * z + 8) * z + 8) * z + 8) * z + 3) * z + 1 := by
         simp [p, rest, Polynomial.eval_finsetSum, hIco3]; ring
       have hs1 : z + 3 = (2 : ℝ) + ((19 / 10 : ℝ) : ℂ) * Complex.I := by
-        apply Complex.ext <;> (simp [z]; try norm_num)
+        apply Complex.ext <;> simp [z]
+        norm_num
       have hs2 : (z + 3) * z + 8 = ((239 / 100 : ℝ) : ℂ) + ((19 / 10 : ℝ) : ℂ) * Complex.I := by
         rw [hs1]; apply Complex.ext <;> simp [z] <;> norm_num
       have hs3 : ((z + 3) * z + 8) * z + 8 = (2 : ℝ) + ((2641 / 1000 : ℝ) : ℂ) * Complex.I := by
@@ -2211,7 +2212,8 @@ theorem evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one (m : ℕ) (hm : 2 �
             (((((((z + 3) * z + 8) * z + 8) * z + 8) * z + 8) * z + 8) * z + 3) * z + 1 := by
           simp [p, rest, Polynomial.eval_finsetSum, hIco4]; ring
         have hs1 : z + 3 = ((403 / 200 : ℝ) : ℂ) + ((403 / 200 : ℝ) : ℂ) * Complex.I := by
-          apply Complex.ext <;> (simp [z]; try norm_num)
+          apply Complex.ext <;> simp [z]
+          norm_num
         have hs2 : (z + 3) * z + 8 = ((391 / 200 : ℝ) : ℂ) + ((41509 / 20000 : ℝ) : ℂ) * Complex.I := by
           rw [hs1]; apply Complex.ext <;> simp [z] <;> norm_num
         have hs3 : ((z + 3) * z + 8) * z + 8 =

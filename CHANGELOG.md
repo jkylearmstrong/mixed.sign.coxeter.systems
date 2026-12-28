@@ -6,6 +6,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- The Lean library now builds on Lean 4.37.1 and Mathlib v4.37.1 (it was pinned to v4.35.0).
+  Only proofs changed, and three definitions are now marked `noncomputable`; no statement
+  changed its meaning. In `lean/Challenge.lean` two of the 221 statements print differently,
+  because Mathlib defines polynomial arithmetic through different instances now.
 - Folders are now named and split by role, and the README's layout table has a Role column.
   `original/code/` is `original/extraction/`; the hand-written notes moved from `docs/` to
   `notes/`; `scripts/` is split into `scripts/analysis/` (figures and
@@ -46,7 +50,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - CI now checks the Python code with `ruff` (all of it) and `mypy --strict` (the package). The
   package is fully annotated; no function changed its behaviour.
 - A weekly workflow builds the Lean library on the newest stable Mathlib release and opens an
-  issue if that fails (`scripts/maintenance/latest_mathlib.py` moves the pin). The pin stays at v4.35.0.
+  issue if that fails (`scripts/maintenance/latest_mathlib.py` moves the pin).
 
 ## v0.0.7 (2026-12-28)
 

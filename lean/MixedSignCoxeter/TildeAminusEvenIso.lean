@@ -156,7 +156,7 @@ def dSimpleRoot (m : ℕ) (j : Fin m) : Fin m → ℝ :=
       (if i.val = m - 2 then 1 else 0) + (if i.val = m - 1 then 1 else 0)
 
 /-- The Coxeter group `W(~A_{-(m-1)})` as a matrix submonoid of `M_m(ℝ)`. -/
-def W_tildeAminus (m : ℕ) [NeZero m] : Submonoid (Matrix (Fin m) (Fin m) ℝ) :=
+noncomputable def W_tildeAminus (m : ℕ) [NeZero m] : Submonoid (Matrix (Fin m) (Fin m) ℝ) :=
   Submonoid.closure (Set.range (ReflectionSystem.reflectionMatrix (cycleNegForm m)))
 
 /-- The Weyl group `W(D_m)` as a matrix submonoid of `M_m(ℝ)`. -/
@@ -547,7 +547,8 @@ theorem appendixDGen_eq_reflectionMatrix (c : Fin 5) :
   fin_cases c <;>
     · ext i j
       fin_cases i <;> fin_cases j <;>
-        (simp [appendixDGen, ReflectionSystem.reflectionMatrix, cycleNegForm]; try norm_num)
+        simp [appendixDGen, ReflectionSystem.reflectionMatrix, cycleNegForm]
+      norm_num
 
 end AppendixD
 

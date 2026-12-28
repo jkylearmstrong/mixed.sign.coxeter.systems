@@ -96,7 +96,7 @@ theorem reflectionMatrix_neg (B : Matrix ι ι K) (i : ι) :
 theorem reflectionMatrix_eq_one_sub_vecMulVec (B : Matrix ι ι K) (i : ι) :
     reflectionMatrix B i = 1 - vecMulVec (Pi.single i 1) (fun c ↦ 2 * B i c / B i i) := by
   ext r c
-  simp [vecMulVec_apply, Pi.single_apply, one_apply]
+  simp [vecMulVec_apply, Pi.single_apply, Matrix.one_apply]
 
 variable [Fintype ι]
 
@@ -325,7 +325,7 @@ theorem toLin'_reflectionMatrix (B : Matrix ι ι K) {i : ι} (h : B i i ≠ 0) 
     Matrix.toLin' (reflectionMatrix B i) =
       (Module.reflection (reflectionFunctional_single B h)).toLinearMap := by
   refine LinearMap.ext fun v ↦ funext fun r ↦ ?_
-  rw [toLin'_apply, LinearEquiv.coe_coe, Module.reflection_apply, reflectionFunctional_apply]
+  rw [toLin'_apply', mulVecLin_apply, LinearEquiv.coe_toLinearMap, Module.reflection_apply, reflectionFunctional_apply]
   simp only [mulVec, dotProduct, reflectionMatrix_apply, sub_mul, ite_mul, one_mul, zero_mul,
     Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul, Pi.single_apply]
@@ -354,6 +354,7 @@ def glGroup (S : ReflectionSystem ι K) : Subgroup (GL ι K) :=
 /-- The subgroup of `GL ι K` and the matrix submonoid `S.group` have the same elements. -/
 theorem map_glGroup_eq_group (S : ReflectionSystem ι K) :
     S.glGroup.toSubmonoid.map (Units.coeHom (Matrix ι ι K)) = S.group := by
+  open scoped Pointwise in
   have hinv : (Set.range S.reflectionUnit)⁻¹ = Set.range S.reflectionUnit := by
     ext g
     simp only [Set.mem_inv, Set.mem_range]

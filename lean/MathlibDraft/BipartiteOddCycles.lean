@@ -77,7 +77,7 @@ end Walk
 /-- A simple graph is bipartite if and only if every cycle has even length. -/
 theorem isBipartite_iff_forall_isCycle_even_length {V : Type*} {G : SimpleGraph V} :
     G.IsBipartite ↔ ∀ (v : V) (c : G.Walk v v), c.IsCycle → Even c.length := by
-  rw [IsBipartite, two_colorable_iff_forall_loop_even]
+  rw [isBipartite_iff_forall_walk_even_length]
   refine ⟨fun h v c _ ↦ h v c, fun h v p ↦ ?_⟩
   by_contra hp
   obtain ⟨x, c, hc, hodd⟩ := p.exists_isCycle_odd_length (Nat.not_even_iff_odd.mp hp)

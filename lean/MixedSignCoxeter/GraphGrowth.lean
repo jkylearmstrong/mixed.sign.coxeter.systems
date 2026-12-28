@@ -148,10 +148,10 @@ lemma adjugate_diag_eq_det_eraseNode (A : Matrix n n R) (i : n) :
           @Matrix.det _ _ f R _ M = M ⟨i, rfl⟩ ⟨i, rfl⟩ :=
         fun f M => det_eq_elem_of_subsingleton M _
       refine (h1 _ _).trans ?_
-      simp [toSquareBlockProp, toBlock]
+      simp [toBlock]
     · congr 1
       ext a b
-      simp [toSquareBlockProp, toBlock, eraseNode, a.2]
+      simp [toBlock, eraseNode, a.2]
   · rintro a rfl b hb
     simp [hb]
 
@@ -163,7 +163,7 @@ private lemma det_swap_rows (A : Matrix n n R) {i j : n} (hij : i ≠ j) :
   have hMi : M i = Pi.single j 1 := by simp [M]
   have hMj : M j = Pi.single i 1 := by simp [M, hij.symm]
   rw [twoBlockTriangular_det' M (fun k => k = i ∨ k = j)]
-  · have h1 : (toSquareBlockProp M fun k => k = i ∨ k = j).det = -1 := by
+  · have h1 : (toBlock M (fun k => k = i ∨ k = j) fun k => k = i ∨ k = j).det = -1 := by
       let e : Fin 2 ≃ {k // k = i ∨ k = j} :=
         { toFun := ![⟨i, Or.inl rfl⟩, ⟨j, Or.inr rfl⟩]
           invFun := fun k => if k.1 = i then 0 else 1
@@ -173,12 +173,12 @@ private lemma det_swap_rows (A : Matrix n n R) {i j : n} (hij : i ≠ j) :
             · simp
             · simp [hij.symm] }
       rw [← det_submatrix_equiv_self e, det_fin_two]
-      simp [toSquareBlockProp, toBlock, e, hMi, hMj, hij, hij.symm]
+      simp [toBlock, e, hMi, hMj, hij, hij.symm]
     rw [h1, neg_one_mul]
     congr 1
     refine congrArg Matrix.det (Matrix.ext fun a b => ?_)
     have ha := not_or.mp a.2
-    simp [toSquareBlockProp, toBlock, erasePair, M, ha.1, ha.2]
+    simp [toBlock, erasePair, M, ha.1, ha.2]
   · rintro a (rfl | rfl) b hb
     · rw [hMi]; simp [(not_or.mp hb).2]
     · rw [hMj]; simp [(not_or.mp hb).1]
@@ -477,7 +477,7 @@ private def edgeCols (i j : n) : Matrix n (Fin 2) ℝ :=
 private lemma edgeCols_conj (M : Matrix n n ℝ) (i j : n) :
     (edgeCols i j)ᵀ * M * edgeCols i j = !![M i i, M i j; M j i, M j j] := by
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [edgeCols, Matrix.mul_apply]
+  fin_cases a <;> fin_cases b <;> simp [edgeCols, Matrix.mul_apply, Function.swap]
 
 omit [Fintype n] in
 private lemma edgeCols_mul_swap (i j : n) (y : ℝ) :

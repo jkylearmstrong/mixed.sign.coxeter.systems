@@ -6,6 +6,7 @@ module
 
 public import MixedSignCoxeter.CosineGraph
 public import Mathlib.Data.Int.CardIntervalMod
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 @[expose] public section
 

@@ -101,8 +101,8 @@ theorem definition_2_65_principal_reciprocal (S : ReflectionSystem n) :
     congr 1
     ext i j
     by_cases h : i = j
-    · simp [h, one_apply]; ring
-    · simp [h, one_apply]; ring
+    · simp [h]; ring
+    · simp [h]; ring
   rw [isPalindromic_iff_reverse_eq _ hdeg, reverse_charpoly, hrev]
 
 end ReflectionSystem

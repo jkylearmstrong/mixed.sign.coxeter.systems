@@ -27447,6 +27447,106 @@
   },
   {
    "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.RootPositivity.classical_graph_isClassicalCoxeter"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.RootPositivity.isClassicalCoxeter_of_isCoxeterForm"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_conjugate_to_classical"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.corollary_1_3_not_pm_conjugate_to_classical"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.coxeter_wordProd_eq_one_of_deletion"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.freeCoxeterQuotient"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.freeCoxeterQuotient_simple"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.gamma_altWord_of_pi"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.gamma_eq_of_reduced"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.gamma_eq_of_reduced_of_same_length"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.orderCoxeterLift"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.orderCoxeterLift_simple"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.orderCoxeterLift_wordProd"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.theorem_3_9_classical_iff_deletion"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.theorem_3_9_classical_iff_exchange"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.theorem_3_9_coxeter_presentation"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.theorem_3_9_coxeter_presentation_of_exchange"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.theorem_3_9_deletion_of_isClassicalCoxeter"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:MixedSignCoxeter.theorem_3_9_isClassicalCoxeter"
+  },
+  {
+   "kind": "mathlib-uses",
+   "source": "mathlib:CoxeterMatrix.relationsSet",
+   "target": "lean:ReflectionSystem.proposition_3_19_quotient"
+  },
+  {
+   "kind": "mathlib-uses",
    "source": "mathlib:CoxeterMatrix.simple",
    "target": "lean:MixedSignCoxeter.coxeter_wordProd_eq_one_of_deletion"
   },
@@ -27817,7 +27917,7 @@
   },
   {
    "kind": "mathlib-uses",
-   "source": "mathlib:CoxeterSystem.submonoid_closure_range_simple",
+   "source": "mathlib:CoxeterSystem.submonoidClosure_range_simple",
    "target": "lean:ReflectionSystem.proposition_3_19_quotient"
   },
   {
@@ -28825,6 +28925,7 @@
  "nodes": [
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -28892,6 +28993,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -28959,6 +29061,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -29130,10 +29233,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.SameSignDominant",
    "layer": "lean",
-   "line": 293,
+   "line": 294,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L293"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L294"
   },
   {
    "axioms": [
@@ -29640,10 +29743,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.cycle4",
    "layer": "lean",
-   "line": 486,
+   "line": 487,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L486"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L487"
   },
   {
    "axioms": [
@@ -29657,10 +29760,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle4_det",
    "layer": "lean",
-   "line": 499,
+   "line": 500,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L499"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L500"
   },
   {
    "axioms": [
@@ -29691,10 +29794,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle4_pmpm_signature",
    "layer": "lean",
-   "line": 743,
+   "line": 744,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L743"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L744"
   },
   {
    "axioms": [
@@ -29708,10 +29811,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle4_ppmm_det_nonneg",
    "layer": "lean",
-   "line": 735,
+   "line": 736,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L735"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L736"
   },
   {
    "axioms": [
@@ -29725,10 +29828,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle4_ppmm_signature",
    "layer": "lean",
-   "line": 725,
+   "line": 726,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L725"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L726"
   },
   {
    "axioms": [
@@ -29742,10 +29845,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle4_pppp_signature_two",
    "layer": "lean",
-   "line": 833,
+   "line": 834,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L833"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L834"
   },
   {
    "axioms": [
@@ -29759,10 +29862,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.cycle5",
    "layer": "lean",
-   "line": 848,
+   "line": 849,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L848"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L849"
   },
   {
    "axioms": [
@@ -29776,10 +29879,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle5_mmppp_not_rigid",
    "layer": "lean",
-   "line": 936,
+   "line": 937,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L936"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L937"
   },
   {
    "axioms": [
@@ -29793,10 +29896,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.cycle5_mpmpp_signature",
    "layer": "lean",
-   "line": 947,
+   "line": 948,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L947"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L948"
   },
   {
    "axioms": [
@@ -29958,10 +30061,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.mmppp",
    "layer": "lean",
-   "line": 859,
+   "line": 860,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L859"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L860"
   },
   {
    "axioms": [
@@ -29973,10 +30076,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.mpmpp",
    "layer": "lean",
-   "line": 861,
+   "line": 862,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L861"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L862"
   },
   {
    "axioms": [
@@ -30007,10 +30110,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.negEigenCount_le_of_dominant",
    "layer": "lean",
-   "line": 276,
+   "line": 277,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L276"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L277"
   },
   {
    "axioms": [
@@ -30041,10 +30144,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.negate",
    "layer": "lean",
-   "line": 242,
+   "line": 243,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L242"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L243"
   },
   {
    "axioms": [
@@ -30058,10 +30161,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.negate_toBilinearForm",
    "layer": "lean",
-   "line": 250,
+   "line": 251,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L250"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L251"
   },
   {
    "axioms": [
@@ -30092,10 +30195,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.nodeAddition_det",
    "layer": "lean",
-   "line": 966,
+   "line": 967,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L966"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L967"
   },
   {
    "axioms": [
@@ -30143,10 +30246,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.path",
    "layer": "lean",
-   "line": 364,
+   "line": 365,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L364"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L365"
   },
   {
    "axioms": [
@@ -30177,10 +30280,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_det",
    "layer": "lean",
-   "line": 470,
+   "line": 471,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L470"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L471"
   },
   {
    "axioms": [
@@ -30194,10 +30297,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pmmp_dominant",
    "layer": "lean",
-   "line": 634,
+   "line": 635,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L634"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L635"
   },
   {
    "axioms": [
@@ -30211,10 +30314,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pmmp_signature",
    "layer": "lean",
-   "line": 689,
+   "line": 690,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L689"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L690"
   },
   {
    "axioms": [
@@ -30228,10 +30331,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pmpm_dominant",
    "layer": "lean",
-   "line": 629,
+   "line": 630,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L629"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L630"
   },
   {
    "axioms": [
@@ -30245,10 +30348,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pmpm_signature",
    "layer": "lean",
-   "line": 678,
+   "line": 679,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L678"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L679"
   },
   {
    "axioms": [
@@ -30262,10 +30365,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_ppmm_dominant",
    "layer": "lean",
-   "line": 624,
+   "line": 625,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L624"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L625"
   },
   {
    "axioms": [
@@ -30279,10 +30382,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_ppmm_signature",
    "layer": "lean",
-   "line": 658,
+   "line": 659,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L658"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L659"
   },
   {
    "axioms": [
@@ -30296,10 +30399,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_ppmp_dominant",
    "layer": "lean",
-   "line": 618,
+   "line": 619,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L618"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L619"
   },
   {
    "axioms": [
@@ -30313,10 +30416,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_ppmp_signature",
    "layer": "lean",
-   "line": 645,
+   "line": 646,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L645"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L646"
   },
   {
    "axioms": [
@@ -30330,10 +30433,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppm_det",
    "layer": "lean",
-   "line": 587,
+   "line": 588,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L587"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L588"
   },
   {
    "axioms": [
@@ -30347,10 +30450,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppm_signature_of_det_neg",
    "layer": "lean",
-   "line": 592,
+   "line": 593,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L592"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L593"
   },
   {
    "axioms": [
@@ -30364,10 +30467,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppm_signature_of_det_pos",
    "layer": "lean",
-   "line": 604,
+   "line": 605,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L604"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L605"
   },
   {
    "axioms": [
@@ -30381,10 +30484,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppp_det",
    "layer": "lean",
-   "line": 544,
+   "line": 545,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L544"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L545"
   },
   {
    "axioms": [
@@ -30398,10 +30501,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppp_negEigenCount_le_one",
    "layer": "lean",
-   "line": 706,
+   "line": 707,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L706"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L707"
   },
   {
    "axioms": [
@@ -30415,10 +30518,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppp_signature_of_det_neg",
    "layer": "lean",
-   "line": 576,
+   "line": 577,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L576"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L577"
   },
   {
    "axioms": [
@@ -30432,10 +30535,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_pppp_signature_of_det_pos",
    "layer": "lean",
-   "line": 549,
+   "line": 550,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L549"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L550"
   },
   {
    "axioms": [
@@ -30449,10 +30552,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path4_two_le_pos",
    "layer": "lean",
-   "line": 525,
+   "line": 526,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L525"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L526"
   },
   {
    "axioms": [
@@ -30483,10 +30586,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path_allPlus_negEigenCount_le",
    "layer": "lean",
-   "line": 434,
+   "line": 435,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L434"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L435"
   },
   {
    "axioms": [
@@ -30500,10 +30603,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path_cosine_ne_zero",
    "layer": "lean",
-   "line": 376,
+   "line": 377,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L376"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L377"
   },
   {
    "axioms": [
@@ -30534,10 +30637,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path_sameSignDominant",
    "layer": "lean",
-   "line": 384,
+   "line": 385,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L384"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L385"
   },
   {
    "axioms": [
@@ -30551,10 +30654,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.path_signature_of_runs_le_two",
    "layer": "lean",
-   "line": 402,
+   "line": 403,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L402"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L403"
   },
   {
    "axioms": [
@@ -30602,10 +30705,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.pentagon₁",
    "layer": "lean",
-   "line": 864,
+   "line": 865,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L864"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L865"
   },
   {
    "axioms": [
@@ -30619,10 +30722,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.pentagon₁_det",
    "layer": "lean",
-   "line": 877,
+   "line": 878,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L877"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L878"
   },
   {
    "axioms": [
@@ -30636,10 +30739,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.pentagon₁_signature",
    "layer": "lean",
-   "line": 916,
+   "line": 917,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L916"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L917"
   },
   {
    "axioms": [
@@ -30653,10 +30756,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.pentagon₂",
    "layer": "lean",
-   "line": 870,
+   "line": 871,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L870"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L871"
   },
   {
    "axioms": [
@@ -30670,10 +30773,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.pentagon₂_det",
    "layer": "lean",
-   "line": 882,
+   "line": 883,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L882"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L883"
   },
   {
    "axioms": [
@@ -30687,10 +30790,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.pentagon₂_signature",
    "layer": "lean",
-   "line": 926,
+   "line": 927,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L926"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L927"
   },
   {
    "axioms": [
@@ -30717,10 +30820,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.pmmp",
    "layer": "lean",
-   "line": 521,
+   "line": 522,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L521"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L522"
   },
   {
    "axioms": [
@@ -30732,10 +30835,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.pmpm",
    "layer": "lean",
-   "line": 520,
+   "line": 521,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L520"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L521"
   },
   {
    "axioms": [
@@ -30766,10 +30869,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.posEigenCount_le_of_dominant",
    "layer": "lean",
-   "line": 286,
+   "line": 287,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L286"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L287"
   },
   {
    "axioms": [
@@ -30781,10 +30884,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.ppmm",
    "layer": "lean",
-   "line": 519,
+   "line": 520,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L519"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L520"
   },
   {
    "axioms": [
@@ -30796,10 +30899,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.ppmp",
    "layer": "lean",
-   "line": 518,
+   "line": 519,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L518"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L519"
   },
   {
    "axioms": [
@@ -30811,10 +30914,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.pppp",
    "layer": "lean",
-   "line": 516,
+   "line": 517,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L516"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L517"
   },
   {
    "axioms": [
@@ -30828,10 +30931,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.quadForm_neg",
    "layer": "lean",
-   "line": 255,
+   "line": 256,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L255"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L256"
   },
   {
    "axioms": [
@@ -30845,10 +30948,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.quadForm_nonneg_of_dominant",
    "layer": "lean",
-   "line": 172,
+   "line": 173,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L172"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L173"
   },
   {
    "axioms": [
@@ -30862,10 +30965,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.quadForm_nonpos_of_dominant",
    "layer": "lean",
-   "line": 259,
+   "line": 260,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L259"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L260"
   },
   {
    "axioms": [
@@ -31083,10 +31186,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.sameSignDominant_of_matching",
    "layer": "lean",
-   "line": 316,
+   "line": 317,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L316"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L317"
   },
   {
    "axioms": [
@@ -31215,10 +31318,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.signNodes",
    "layer": "lean",
-   "line": 272,
+   "line": 273,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L272"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L273"
   },
   {
    "axioms": [
@@ -31249,10 +31352,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.signature_of_sameSignDominant",
    "layer": "lean",
-   "line": 330,
+   "line": 331,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L330"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L331"
   },
   {
    "axioms": [
@@ -31300,10 +31403,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.square₁",
    "layer": "lean",
-   "line": 774,
+   "line": 775,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L774"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L775"
   },
   {
    "axioms": [
@@ -31317,10 +31420,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.square₁_signature",
    "layer": "lean",
-   "line": 789,
+   "line": 790,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L789"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L790"
   },
   {
    "axioms": [
@@ -31334,10 +31437,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.square₂",
    "layer": "lean",
-   "line": 779,
+   "line": 780,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L779"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L780"
   },
   {
    "axioms": [
@@ -31351,10 +31454,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.square₂_signature",
    "layer": "lean",
-   "line": 808,
+   "line": 809,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L808"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L809"
   },
   {
    "axioms": [
@@ -31368,10 +31471,10 @@
    "kind": "def",
    "label": "CosineCoxeterGraph.square₃",
    "layer": "lean",
-   "line": 784,
+   "line": 785,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L784"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L785"
   },
   {
    "axioms": [
@@ -31385,10 +31488,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.square₃_signature",
    "layer": "lean",
-   "line": 819,
+   "line": 820,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L819"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L820"
   },
   {
    "axioms": [
@@ -31402,10 +31505,10 @@
    "kind": "theorem",
    "label": "CosineCoxeterGraph.sum_abs_cosine_le_one_of_unique",
    "layer": "lean",
-   "line": 299,
+   "line": 300,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L299"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L300"
   },
   {
    "axioms": [
@@ -32040,6 +32143,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -32056,6 +32160,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -33401,6 +33506,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -34261,6 +34367,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -34379,6 +34486,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -35262,10 +35370,10 @@
    "kind": "theorem",
    "label": "evenCycleSinglePlus_charpoly_at_neg_five",
    "layer": "lean",
-   "line": 1289,
+   "line": 1294,
    "module": "EvenCycleSingleDefect",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1289"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1294"
   },
   {
    "axioms": [
@@ -35279,10 +35387,10 @@
    "kind": "theorem",
    "label": "evenCycleSinglePlus_charpoly_at_neg_one",
    "layer": "lean",
-   "line": 1282,
+   "line": 1287,
    "module": "EvenCycleSingleDefect",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1282"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1287"
   },
   {
    "axioms": [
@@ -35296,10 +35404,10 @@
    "kind": "theorem",
    "label": "evenCycleSinglePlus_has_eigenvalue_lt_neg_one",
    "layer": "lean",
-   "line": 1297,
+   "line": 1302,
    "module": "EvenCycleSingleDefect",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1297"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1302"
   },
   {
    "axioms": [
@@ -35319,6 +35427,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -35352,6 +35461,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -37399,6 +37509,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -38976,6 +39087,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -39138,10 +39250,10 @@
    "kind": "theorem",
    "label": "theorem_1_6_tildeAminus_odd_infinite",
    "layer": "lean",
-   "line": 641,
+   "line": 642,
    "module": "TildeAminusEvenIso",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L641"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L642"
   },
   {
    "axioms": [
@@ -39485,6 +39597,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -39518,6 +39631,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -39534,6 +39648,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -42154,10 +42269,10 @@
    "kind": "theorem",
    "label": "ReflectionSystem.card_add_negEigenCount_le",
    "layer": "lean",
-   "line": 87,
+   "line": 88,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L87"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L88"
   },
   {
    "axioms": [
@@ -42171,10 +42286,10 @@
    "kind": "theorem",
    "label": "ReflectionSystem.card_add_posEigenCount_le",
    "layer": "lean",
-   "line": 122,
+   "line": 123,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L122"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L123"
   },
   {
    "axioms": [
@@ -42188,10 +42303,10 @@
    "kind": "theorem",
    "label": "ReflectionSystem.card_le_of_coord_inj",
    "layer": "lean",
-   "line": 57,
+   "line": 58,
    "module": "SignBlocks",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L57"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L58"
   },
   {
    "axioms": [
@@ -42926,6 +43041,7 @@
   },
   {
    "axioms": [
+    "Classical.choice",
     "Quot.sound",
     "propext"
    ],
@@ -45982,6 +46098,13 @@
    "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CoxeterMatrix.diagonal#doc"
   },
   {
+   "id": "mathlib:CoxeterMatrix.relationsSet",
+   "kind": "mathlib",
+   "label": "CoxeterMatrix.relationsSet",
+   "layer": "mathlib",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CoxeterMatrix.relationsSet#doc"
+  },
+  {
    "id": "mathlib:CoxeterMatrix.simple",
    "kind": "mathlib",
    "label": "CoxeterMatrix.simple",
@@ -46199,11 +46322,11 @@
    "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CoxeterSystem.simple_mul_simple_self#doc"
   },
   {
-   "id": "mathlib:CoxeterSystem.submonoid_closure_range_simple",
+   "id": "mathlib:CoxeterSystem.submonoidClosure_range_simple",
    "kind": "mathlib",
-   "label": "CoxeterSystem.submonoid_closure_range_simple",
+   "label": "CoxeterSystem.submonoidClosure_range_simple",
    "layer": "mathlib",
-   "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CoxeterSystem.submonoid_closure_range_simple#doc"
+   "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CoxeterSystem.submonoidClosure_range_simple#doc"
   },
   {
    "id": "mathlib:CoxeterSystem.wordProd",
@@ -48227,7 +48350,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "Single-Defect Even Cycle Hyperbolic Eigenvalue",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1300"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean#L1305"
   },
   {
    "id": "reg:example_3_29_hyperbolic",
@@ -48317,7 +48440,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "Sign-Block Rigidity; Rank-4 Paths, Rank-4 and Rank-5 Cycles",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L334"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L335"
   },
   {
    "id": "reg:theorem_1_6_tildeAminus_odd",
@@ -48326,7 +48449,7 @@
    "layer": "registry",
    "status": "Verified (Lean 4 + Python)",
    "title": "Infinity of W(~A_{-n}) for Odd n >= 3",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L643"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L644"
   },
   {
    "id": "reg:theorem_3_9_coxeter_presentation",
