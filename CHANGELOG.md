@@ -4,7 +4,7 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
-## v0.0.7 (unreleased)
+## v0.0.7 (2026-12-28)
 
 - Lean (new modules `Inertia` and `GraphGrowth`, 32 modules, no `sorry`): **growing a graph by
   a node or an edge**. The framework of the page "Adding One Node" is now proved, for cosine
