@@ -53,7 +53,7 @@ $$
   - \delta_2 c_1^2 - 2 c_1 c_2 c_3\bigr).
 $$
 
-**Lean 4 & Python connection:** Proved as `theorem rank3_det` in [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L362) and computed by `rank3_det` in Python.
+**Lean 4 & Python connection:** Proved as [`rank3_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L362) in `CosineGraph.lean` and computed by `rank3_det` in Python.
 :::
 
 ```{python}

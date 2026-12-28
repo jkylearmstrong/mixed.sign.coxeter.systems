@@ -130,7 +130,7 @@ w_\sigma = s_{\sigma(1)} s_{\sigma(2)} \cdots s_{\sigma(n)} .
 $$
 Its **spectral radius** is $\rho(w_\sigma) = \max\{|\lambda| : \lambda \in \operatorname{spec}(w_\sigma)\}$.
 
-**Lean 4 & Python connection:** Formalized as `def spectralRadius` in [`SpectralClassification.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L1185) and `def principalElement` in [`Howlett.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean), and computed in Python by `MixedSignCoxeterGraph.principal_element()` and `.spectral_radius()`.
+**Lean 4 & Python connection:** Formalized as [`spectralRadius`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L1185) in `SpectralClassification.lean` and `def principalElement` in [`Howlett.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean), and computed in Python by `MixedSignCoxeterGraph.principal_element()` and `.spectral_radius()`.
 :::
 
 Different orders $\sigma$ can yield different elements, and choosing an ordering is

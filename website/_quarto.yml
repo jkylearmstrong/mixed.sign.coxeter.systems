@@ -39,11 +39,11 @@ book:
       chapters:
         - spectral-results.qmd
         - examples.qmd
-    # - part: "IV. Formal Verification & Computational Practice"
-    #   chapters:
-    #     - fidelity.qmd
-    #     - lean-verification.qmd
-    #     - dissertation.qmd
+    - part: "IV. Formal Verification & Computational Practice"
+      chapters:
+        - fidelity.qmd
+        - lean-verification.qmd
+        - dissertation.qmd
   appendices:
     - reference.qmd
     - explorer.qmd

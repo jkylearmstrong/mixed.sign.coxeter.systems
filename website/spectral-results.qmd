@@ -42,7 +42,7 @@ w_\sigma = -U^{-1} U^T .
 $$
 Moreover, reversing $\sigma$ replaces $U$ by $U^T$, leaving the characteristic polynomial $\det(\lambda I - w_\sigma)$ invariant.
 
-**Lean 4 & Python connection:** Formalized as `theorem howlett_principalElement_eq_neg_inv_mul_transpose` and `lemma principal_charpoly_eq` in [`Howlett.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean#L203), and computed in Python by `MixedSignCoxeterGraph.howlett_U()`.
+**Lean 4 & Python connection:** Formalized as [`howlett_principalElement_eq_neg_inv_mul_transpose`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean#L223) and [`principal_charpoly_eq`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean#L203) in `Howlett.lean`, and computed in Python by `MixedSignCoxeterGraph.howlett_U()`.
 :::
 
 ## 2. Classical Spectral Classification vs. Mixed-Sign Breakdown {#sec-acampo}
@@ -60,7 +60,7 @@ In any classical Coxeter system ($\delta_i = +1$ for all $i$):
 
 Moreover, deleting a vertex never increases $\rho(w)$.
 
-**Lean 4 connection:** Proved as `theorem_3_27_classification` and `theorem_3_28_interlacing` in [`SpectralClassification.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L586).
+**Lean 4 connection:** Proved as [`theorem_3_27_classification`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L586) and [`theorem_3_28_interlacing`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L795) in `SpectralClassification.lean`.
 :::
 
 Both parts of @thm-acampo fail as soon as negative signs are introduced. On the hyperbolic path
@@ -111,7 +111,7 @@ plt.show()
 ## Failure of Bipartite Spectral Minimality (Theorem 1.7 / Example 3.33)
 In classical bipartite Coxeter systems, a bipartite Coxeter element always minimizes $\rho(w)$ across all orderings. In mixed-sign bipartite systems, this fails: on the 6-node graph `example_3_33`, the bipartite principal element has strictly larger spectral radius than the linear principal element, and the smallest counterexample is the alternating 4-cycle $C_4(+, -, +, -)$.
 
-**Lean 4 connection:** Proved as `theorem_3_34_bipartite_exceeds_linear` in [`SpectralRadius.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean#L216) and `alternatingSquare_bipartite_not_min` in [`AlternatingSquare.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean).
+**Lean 4 connection:** Proved as [`theorem_3_34_bipartite_exceeds_linear`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralRadius.lean#L216) in `SpectralRadius.lean` and `alternatingSquare_bipartite_not_min` in [`AlternatingSquare.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean).
 :::
 
 ```{python}
@@ -126,7 +126,7 @@ print(f"Bipartite principal element [1,4,6,2,3,5]: rho = {rho_bp:.5f}")
 ```
 
 This counterexample prompted **Question 3.35**: what structural property of a principal
-element minimizes $\rho(w)$ in general? Exhaustive Python search across all 4,026
+element minimizes $\rho(w)$ in general? Exhaustive Python search across all `{python} facts.num(facts.question_3_35('graphs'))`
 simply-laced cyclic graphs on 4–6 nodes ([`principal_search.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py))
 reveals that the smallest counterexample is the **alternating 4-cycle** $C_4(+, -, +, -)$,
 formally verified in
