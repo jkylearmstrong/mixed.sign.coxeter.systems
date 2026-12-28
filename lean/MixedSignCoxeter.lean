@@ -31,5 +31,7 @@ public import MixedSignCoxeter.CosineGraph
 public import MixedSignCoxeter.PrincipalSpectra
 public import MixedSignCoxeter.SignBlocks
 public import MixedSignCoxeter.RankTwoGroups
+public import MixedSignCoxeter.Inertia
+public import MixedSignCoxeter.GraphGrowth
 
 @[expose] public section

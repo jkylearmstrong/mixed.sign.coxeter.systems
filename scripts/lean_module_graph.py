@@ -71,6 +71,8 @@ FALLBACK_LABELS: dict[str, str] = {
     "TwoDefectCycle": "Cₙ(+,+,−,…,−): ρ(w) &gt; 1",
     "CosineGraph": "cosine edges c ∈ [−1, 1]; rank-3 signature",
     "SignBlocks": "sign-block rigidity; rank-4 paths, cycles",
+    "Inertia": "inertia of symmetric matrices; Haynsworth",
+    "GraphGrowth": "adding a node or an edge; every graph from one node",
     "RankTwoGroups": "rank-2 groups are dihedral; W(+,−) → W(+,+)",
 }
 
@@ -92,7 +94,8 @@ VIEWS: list[tuple[str, list[str]]] = [
      ["Howlett",
       "OddCycleSingleDefect", "EvenCycleSingleDefect", "BipartiteDuality", "TwoDefectCycle"]),
     ("4. Spectral Radius & Classification (Ch. 3.5)",
-     ["SpectralRadius", "SpectralClassification", "AlternatingSquare", "PrincipalSpectra"]),
+     ["SpectralRadius", "SpectralClassification", "AlternatingSquare", "PrincipalSpectra",
+      "Inertia", "GraphGrowth"]),
     ("5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)",
      ["CyclesAndDeletion", "ParabolicTransfer", "ClassicalDeletion", "CoxeterPresentation",
       "ClassicalCoxeterDeletion", "RootPositivity", "RankTwoGroups", "RemarksAndClassical",

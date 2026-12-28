@@ -245,3 +245,14 @@ theorems:
     python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mixed_sign.py#L268"
     status: "Verified (Lean 4 + Python)"
     preset: "a3_ppm"
+
+  - id: graph_growth
+    dissertation_ref: "Beyond the dissertation (real edge cosines)"
+    title: "Growing a Graph by a Node or an Edge; Every Graph from One Node"
+    statement: "Adding a node of sign d with cosines c gives det B' = 2d det B - 4 c^T adj(B) c for every B, and, when det B != 0, sig B' = sig B plus the sign of the Schur complement s = 2d - 4 c^T B^-1 c. Adding an edge (i, j) of cosine c gives det B' = det B - 4c adj(B)_ij - 4c^2 det B(delete i, j) for every B, and, when det B != 0, sig B' + (1, 1, 0) = sig B + sig L for an explicit symmetric 2 x 2 matrix L. Without det B != 0, each eigenvalue count goes up by 0 or 1 for a node and moves by at most 1 for an edge. The characteristic polynomial and the secular equation of the grown form are proved too. The graphs built from one node by these steps with edge cosines in a set C are exactly the loop-free graphs with cosines in C; for C = (1/2) they are the simply-laced graphs. The path recursion and the determinant of every cycle are special cases."
+    lean_symbol: "setEdge_det / setEdge_det_eq_mul_det / setEdge_signature / setEdge_eigenCount_bounds / addNode_det / addNode_det_eq_mul_newPivot / addNode_signature / addNode_signature_of_det / addNode_eigenCount_bounds / addNode_charpoly / addNode_charpoly_single / addNode_eigenvalue_iff_secular / builtFrom_iff / simplyLaced_iff_builtFrom / path_det_succ_succ / path_signature_succ_succ / cycle_det / haynsworth / eigenvalues_border_interlace / eigenvalues_add_edgeUnit_interlace / charpoly_add_edgeUnit"
+    lean_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L848"
+    python_ref: "node_addition / edge_addition"
+    python_url: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L143"
+    status: "Verified (Lean 4 + Python)"
+    preset: "a3_ppm"

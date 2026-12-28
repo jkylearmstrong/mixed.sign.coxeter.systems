@@ -1906,3 +1906,376 @@ theorem Challenge.MixedSignCoxeter__orderOf_rank2_mixed :
                 hm).toReflectionSystem.rotationOrder =
           0 :=
   @MixedSignCoxeter.orderOf_rank2_mixed
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__setEdge_det :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) {i j : Fin n},
+      i ≠ j →
+        ∀ (c : ℝ) (hc : -1 ≤ c ∧ c ≤ 1),
+          (Γ.setEdge i j c hc).toBilinearForm.det =
+            Γ.toBilinearForm.det - 4 * (c - Γ.cosine i j) * Γ.toBilinearForm.adjugate i j -
+              4 * (c - Γ.cosine i j) ^ 2 * (MixedSignCoxeter.erasePair Γ.toBilinearForm i j).det :=
+  @MixedSignCoxeter.CosineCoxeterGraph.setEdge_det
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__setEdge_det_eq_mul_det :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) {i j : Fin n},
+      i ≠ j →
+        ∀ (c : ℝ) (hc : -1 ≤ c ∧ c ≤ 1),
+          Γ.toBilinearForm.det ≠ 0 →
+            (Γ.setEdge i j c hc).toBilinearForm.det =
+              Γ.toBilinearForm.det *
+                !![1 - 2 * (c - Γ.cosine i j) * Γ.toBilinearForm⁻¹ i j, -2 * (c - Γ.cosine i j) * Γ.toBilinearForm⁻¹ j j;
+                    -2 * (c - Γ.cosine i j) * Γ.toBilinearForm⁻¹ i i,
+                      1 - 2 * (c - Γ.cosine i j) * Γ.toBilinearForm⁻¹ i j].det :=
+  @MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__setEdge_signature :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) {i j : Fin n},
+      i ≠ j →
+        ∀ (c : ℝ) (hc : -1 ≤ c ∧ c ≤ 1),
+          Γ.toBilinearForm.det ≠ 0 →
+            c ≠ Γ.cosine i j →
+              (Γ.setEdge i j c hc).toReflectionSystem.signature + (1, 1, 0) =
+                Γ.toReflectionSystem.signature +
+                  MixedSignCoxeter.inertia
+                    !![-Γ.toBilinearForm⁻¹ i i, 1 / (2 * (c - Γ.cosine i j)) - Γ.toBilinearForm⁻¹ i j;
+                      1 / (2 * (c - Γ.cosine i j)) - Γ.toBilinearForm⁻¹ i j, -Γ.toBilinearForm⁻¹ j j] :=
+  @MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__setEdge_eigenCount_bounds :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) {i j : Fin n},
+      i ≠ j →
+        ∀ (c : ℝ) (hc : -1 ≤ c ∧ c ≤ 1),
+          have S := Γ.toReflectionSystem;
+          have S' := (Γ.setEdge i j c hc).toReflectionSystem;
+          (S'.posEigenCount ≤ S.posEigenCount + 1 ∧ S.posEigenCount ≤ S'.posEigenCount + 1) ∧
+            S'.negEigenCount ≤ S.negEigenCount + 1 ∧ S.negEigenCount ≤ S'.negEigenCount + 1 :=
+  @MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_det :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → ℝ)
+      (hc : ∀ (i : Fin n), -1 ≤ c i ∧ c i ≤ 1),
+      (Γ.addNode s c hc).toBilinearForm.det =
+        2 * s.toReal * Γ.toBilinearForm.det - 4 * c ⬝ᵥ Γ.toBilinearForm.adjugate.mulVec c :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_det
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_det_eq_mul_newPivot :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → ℝ)
+      (hc : ∀ (i : Fin n), -1 ≤ c i ∧ c i ≤ 1),
+      Γ.toBilinearForm.det ≠ 0 → (Γ.addNode s c hc).toBilinearForm.det = Γ.toBilinearForm.det * Γ.newPivot s c :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_signature :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → ℝ)
+      (hc : ∀ (i : Fin n), -1 ≤ c i ∧ c i ≤ 1),
+      Γ.toBilinearForm.det ≠ 0 →
+        (Γ.addNode s c hc).toReflectionSystem.signature =
+          Γ.toReflectionSystem.signature + MixedSignCoxeter.signInertia (Γ.newPivot s c) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_signature
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_signature_of_det :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → ℝ)
+      (hc : ∀ (i : Fin n), -1 ≤ c i ∧ c i ≤ 1),
+      Γ.toBilinearForm.det ≠ 0 →
+        (Γ.addNode s c hc).toReflectionSystem.signature =
+          Γ.toReflectionSystem.signature +
+            MixedSignCoxeter.signInertia (Γ.toBilinearForm.det * (Γ.addNode s c hc).toBilinearForm.det) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_eigenCount_bounds :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → ℝ)
+      (hc : ∀ (i : Fin n), -1 ≤ c i ∧ c i ≤ 1),
+      have S := Γ.toReflectionSystem;
+      have S' := (Γ.addNode s c hc).toReflectionSystem;
+      (S.posEigenCount ≤ S'.posEigenCount ∧ S'.posEigenCount ≤ S.posEigenCount + 1) ∧
+        S.negEigenCount ≤ S'.negEigenCount ∧ S'.negEigenCount ≤ S.negEigenCount + 1 :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_charpoly :
+    ∀ {n : Nat} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → Real)
+      (hc :
+        ∀ (i : Fin n),
+          And
+            (@LE.le Real Real.instLE
+              (@Neg.neg Real Real.instNeg (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) (c i))
+            (@LE.le Real Real.instLE (c i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))),
+      @Eq (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+        (@Matrix.charpoly Real Real.commRing
+          (Fin
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (instDecidableEqFin
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (Fin.fintype
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@MixedSignCoxeter.CosineCoxeterGraph.addNode n Γ s c hc)))
+        (@HSub.hSub (@Polynomial Real Real.semiring) (@Polynomial Real Real.semiring)
+          (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+          (@instHSub (@Polynomial Real Real.semiring) (@Polynomial.instSub Real Real.instRing))
+          (@HMul.hMul (@Polynomial Real Real.semiring)
+            (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+            (@Polynomial Real Real.semiring)
+            (@instHMul (@Polynomial Real Real.semiring) (@Polynomial.instMul Real Real.semiring))
+            (@HSub.hSub (@Polynomial Real Real.semiring) (@Polynomial Real Real.semiring) (@Polynomial Real Real.semiring)
+              (@instHSub (@Polynomial Real Real.semiring) (@Polynomial.instSub Real Real.instRing))
+              (@Polynomial.X Real Real.semiring)
+              (@DFunLike.coe
+                (@RingHom Real (@Polynomial Real Real.semiring) (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                Real (fun (x : Real) => @Polynomial Real Real.semiring)
+                (@RingHom.instFunLike Real (@Polynomial Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                (@Polynomial.C Real Real.semiring)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 2)
+                    (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast
+                      (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+                  s.toReal)))
+            (@Matrix.charpoly Real Real.commRing (Fin n) (instDecidableEqFin n) (Fin.fintype n)
+              (@MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm n Γ)))
+          (@dotProduct (Fin n) (@Polynomial Real Real.semiring) (Fin.fintype n) (@Polynomial.instMul Real Real.semiring)
+            (@Semiring.toAddCommMonoid (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring))
+            (fun (i : Fin n) =>
+              @DFunLike.coe
+                (@RingHom Real (@Polynomial Real Real.semiring) (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                Real (fun (x : Real) => @Polynomial Real Real.semiring)
+                (@RingHom.instFunLike Real (@Polynomial Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                (@Polynomial.C Real Real.semiring)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@Neg.neg Real Real.instNeg
+                    (@OfNat.ofNat Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast
+                        (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                          (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                  (c i)))
+            (@Matrix.mulVec (Fin n) (Fin n) (@Polynomial Real Real.semiring)
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring (@Polynomial Real Real.semiring)
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing (@Polynomial Real Real.semiring)
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing (@Polynomial Real Real.semiring)
+                    (@CommRing.toNonUnitalCommRing (@Polynomial Real Real.semiring)
+                      (@Polynomial.commRing Real Real.commRing)))))
+              (Fin.fintype n)
+              (@Matrix.adjugate (Fin n)
+                (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+                (instDecidableEqFin n) (Fin.fintype n) (@Polynomial.commRing Real Real.commRing)
+                (@Matrix.charmatrix Real Real.commRing (Fin n) (instDecidableEqFin n) (Fin.fintype n)
+                  (@MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm n Γ)))
+              fun (i : Fin n) =>
+              @DFunLike.coe
+                (@RingHom Real (@Polynomial Real Real.semiring) (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                Real (fun (x : Real) => @Polynomial Real Real.semiring)
+                (@RingHom.instFunLike Real (@Polynomial Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                (@Polynomial.C Real Real.semiring)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@Neg.neg Real Real.instNeg
+                    (@OfNat.ofNat Real (nat_lit 2)
+                      (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast
+                        (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                          (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                  (c i))))) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_charpoly_single :
+    ∀ {n : Nat} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (i : Fin n) (a : Real)
+      (ha :
+        ∀ (k : Fin n),
+          And
+            (@LE.le Real Real.instLE
+              (@Neg.neg Real Real.instNeg (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+              (@Pi.single (Fin n) (fun (a : Fin n) => Real) (fun (i : Fin n) => Real.instZero) (instDecidableEqFin n) i a
+                k))
+            (@LE.le Real Real.instLE
+              (@Pi.single (Fin n) (fun (a : Fin n) => Real) (fun (i : Fin n) => Real.instZero) (instDecidableEqFin n) i a k)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))),
+      @Eq (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+        (@Matrix.charpoly Real Real.commRing
+          (Fin
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (instDecidableEqFin
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (Fin.fintype
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (@MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@MixedSignCoxeter.CosineCoxeterGraph.addNode n Γ s
+              (@Pi.single (Fin n) (fun (a : Fin n) => Real) (fun (i : Fin n) => Real.instZero) (instDecidableEqFin n) i a)
+              ha)))
+        (@HSub.hSub (@Polynomial Real Real.semiring) (@Polynomial Real Real.semiring)
+          (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+          (@instHSub (@Polynomial Real Real.semiring) (@Polynomial.instSub Real Real.instRing))
+          (@HMul.hMul (@Polynomial Real Real.semiring)
+            (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+            (@Polynomial Real Real.semiring)
+            (@instHMul (@Polynomial Real Real.semiring) (@Polynomial.instMul Real Real.semiring))
+            (@HSub.hSub (@Polynomial Real Real.semiring) (@Polynomial Real Real.semiring) (@Polynomial Real Real.semiring)
+              (@instHSub (@Polynomial Real Real.semiring) (@Polynomial.instSub Real Real.instRing))
+              (@Polynomial.X Real Real.semiring)
+              (@DFunLike.coe
+                (@RingHom Real (@Polynomial Real Real.semiring) (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                Real (fun (x : Real) => @Polynomial Real Real.semiring)
+                (@RingHom.instFunLike Real (@Polynomial Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring Real Real.semiring)
+                  (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+                (@Polynomial.C Real Real.semiring)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 2)
+                    (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast
+                      (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+                  s.toReal)))
+            (@Matrix.charpoly Real Real.commRing (Fin n) (instDecidableEqFin n) (Fin.fintype n)
+              (@MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm n Γ)))
+          (@HMul.hMul (@Polynomial Real Real.semiring)
+            (@Polynomial Real (@CommSemiring.toSemiring Real (@CommRing.toCommSemiring Real Real.commRing)))
+            (@Polynomial Real Real.semiring)
+            (@instHMul (@Polynomial Real Real.semiring) (@Polynomial.instMul Real Real.semiring))
+            (@DFunLike.coe
+              (@RingHom Real (@Polynomial Real Real.semiring) (@Semiring.toNonAssocSemiring Real Real.semiring)
+                (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+              Real (fun (x : Real) => @Polynomial Real Real.semiring)
+              (@RingHom.instFunLike Real (@Polynomial Real Real.semiring) (@Semiring.toNonAssocSemiring Real Real.semiring)
+                (@Semiring.toNonAssocSemiring (@Polynomial Real Real.semiring) (@Polynomial.semiring Real Real.semiring)))
+              (@Polynomial.C Real Real.semiring)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 4)
+                  (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast
+                    (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) a
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+            (@Matrix.charpoly Real Real.commRing (@Subtype (Fin n) fun (k : Fin n) => @Ne (Fin n) k i)
+              (fun (a b : @Subtype (Fin n) fun (k : Fin n) => @Ne (Fin n) k i) =>
+                @Subtype.instDecidableEq (Fin n) (fun (x : Fin n) => @Ne (Fin n) x i) (instDecidableEqFin n) a b)
+              (@Subtype.fintype (Fin n) (fun (k : Fin n) => @Ne (Fin n) k i)
+                (fun (a : Fin n) => @instDecidableNot (@Eq (Fin n) a i) (instDecidableEqFin n a i)) (Fin.fintype n))
+              (@MixedSignCoxeter.eraseNode Real (Fin n) (@MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm n Γ) i)))) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__addNode_eigenvalue_iff_secular :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.CosineCoxeterGraph n) (s : MixedSignCoxeter.Sign) (c : Fin n → ℝ)
+      (hc : ∀ (i : Fin n), -1 ≤ c i ∧ c i ≤ 1) (t : ℝ),
+      (∀ (j : Fin n), (ReflectionSystem.B_isHermitian Γ.toReflectionSystem).eigenvalues j ≠ t) →
+        ((∃ (k : Fin (n + 1)), (ReflectionSystem.B_isHermitian (Γ.addNode s c hc).toReflectionSystem).eigenvalues k = t) ↔
+          MixedSignCoxeter.secular (ReflectionSystem.B_isHermitian Γ.toReflectionSystem) (fun (i : Fin n) => -2 * c i)
+              (2 * s.toReal) t =
+            0) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__builtFrom_iff :
+    ∀ {n : ℕ} (C : Set ℝ) (Γ : MixedSignCoxeter.CosineCoxeterGraph n),
+      MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom C Γ ↔
+        0 < n ∧ (∀ (i : Fin n), Γ.cosine i i = 0) ∧ ∀ (i j : Fin n), i ≠ j → Γ.cosine i j = 0 ∨ Γ.cosine i j ∈ C :=
+  @MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__simplyLaced_iff_builtFrom :
+    ∀ {n : ℕ} (S : ReflectionSystem n),
+      0 < n →
+        ((∃ (sign : Fin n → MixedSignCoxeter.Sign) (adj : Fin n → Fin n → Bool) (hadj : ∀ (i j : Fin n), adj i j = adj j i),
+            S = (MixedSignCoxeter.simplyLacedGraph sign adj hadj).toReflectionSystem) ↔
+          ∃ (Δ : MixedSignCoxeter.CosineCoxeterGraph n),
+            MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom {1 / 2} Δ ∧ S = Δ.toReflectionSystem) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path_det_succ_succ :
+    ∀ {n : ℕ} (sign : Fin (n + 2) → MixedSignCoxeter.Sign) (c : ℕ → ℝ) (hc : ∀ (k : ℕ), -1 ≤ c k ∧ c k ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).toBilinearForm.det =
+        2 * (sign (Fin.last (n + 1))).toReal *
+            (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin (n + 1)) => sign i.castSucc) c hc).toBilinearForm.det -
+          4 * c n ^ 2 *
+            (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin n) => sign i.castSucc.castSucc) c hc).toBilinearForm.det :=
+  @MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__path_signature_succ_succ :
+    ∀ {n : ℕ} (sign : Fin (n + 2) → MixedSignCoxeter.Sign) (c : ℕ → ℝ) (hc : ∀ (k : ℕ), -1 ≤ c k ∧ c k ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin (n + 1)) => sign i.castSucc) c hc).toBilinearForm.det ≠ 0 →
+        (MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).toReflectionSystem.signature =
+          (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin (n + 1)) => sign i.castSucc) c
+                  hc).toReflectionSystem.signature +
+            MixedSignCoxeter.signInertia
+              (2 * (sign (Fin.last (n + 1))).toReal -
+                4 * c n ^ 2 *
+                    (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin n) => sign i.castSucc.castSucc) c
+                          hc).toBilinearForm.det /
+                  (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin (n + 1)) => sign i.castSucc) c
+                        hc).toBilinearForm.det) :=
+  @MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ
+
+theorem Challenge.MixedSignCoxeter__CosineCoxeterGraph__cycle_det :
+    ∀ {m : ℕ} (sign : Fin (m + 3) → MixedSignCoxeter.Sign) (c : ℕ → ℝ) (hc : ∀ (k : ℕ), -1 ≤ c k ∧ c k ≤ 1) (d : ℝ)
+      (hd : -1 ≤ d ∧ d ≤ 1),
+      (MixedSignCoxeter.CosineCoxeterGraph.cycle sign c hc d hd).toBilinearForm.det =
+        (MixedSignCoxeter.CosineCoxeterGraph.path sign c hc).toBilinearForm.det - 4 * d * ∏ k : Fin (m + 2), 2 * c ↑k -
+          4 * d ^ 2 *
+            (MixedSignCoxeter.CosineCoxeterGraph.path (fun (i : Fin (m + 1)) => sign i.succ.castSucc)
+                  (fun (k : ℕ) => c (k + 1)) fun (k : ℕ) => hc (k + 1)).toBilinearForm.det :=
+  @MixedSignCoxeter.CosineCoxeterGraph.cycle_det
+
+theorem Challenge.MixedSignCoxeter__haynsworth.{u_1, u_2} :
+    ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n]
+      [inst_3 : DecidableEq n] {A : Matrix m m ℝ} {D : Matrix n n ℝ},
+      A.IsHermitian →
+        D.IsHermitian →
+          A.det ≠ 0 →
+            ∀ (B : Matrix m n ℝ),
+              MixedSignCoxeter.inertia (Matrix.fromBlocks A B B.transpose D) =
+                MixedSignCoxeter.inertia A + MixedSignCoxeter.inertia (D - B.transpose * A⁻¹ * B) :=
+  @MixedSignCoxeter.haynsworth.{u_1, u_2}
+
+theorem Challenge.MixedSignCoxeter__eigenvalues_border_interlace.{u_1} :
+    ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {A : Matrix n n Real} (hA : A.IsHermitian) (u : n → Real)
+      (d t : Real),
+      have hB := MixedSignCoxeter.isHermitian_border hA u d;
+      And
+        (And
+          (LE.le (Finset.filter (fun (i : n) => LT.lt t (hA.eigenvalues i)) Finset.univ).card
+            (Finset.filter (fun (i : Sum n Unit) => LT.lt t (hB.eigenvalues i)) Finset.univ).card)
+          (LE.le (Finset.filter (fun (i : Sum n Unit) => LT.lt t (hB.eigenvalues i)) Finset.univ).card
+            (HAdd.hAdd (Finset.filter (fun (i : n) => LT.lt t (hA.eigenvalues i)) Finset.univ).card
+              (OfNat.ofNat (nat_lit 1)))))
+        (And
+          (LE.le (Finset.filter (fun (i : n) => LT.lt (hA.eigenvalues i) t) Finset.univ).card
+            (Finset.filter (fun (i : Sum n Unit) => LT.lt (hB.eigenvalues i) t) Finset.univ).card)
+          (LE.le (Finset.filter (fun (i : Sum n Unit) => LT.lt (hB.eigenvalues i) t) Finset.univ).card
+            (HAdd.hAdd (Finset.filter (fun (i : n) => LT.lt (hA.eigenvalues i) t) Finset.univ).card
+              (OfNat.ofNat (nat_lit 1))))) :=
+  @MixedSignCoxeter.eigenvalues_border_interlace.{u_1}
+
+theorem Challenge.MixedSignCoxeter__eigenvalues_add_edgeUnit_interlace.{u_1} :
+    ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {A : Matrix n n Real} (hA : A.IsHermitian) (i j : n)
+      (x t : Real),
+      have hB := MixedSignCoxeter.isHermitian_add_edgeUnit hA i j x;
+      And
+        (And
+          (LE.le (Finset.filter (fun (k : n) => LT.lt t (hB.eigenvalues k)) Finset.univ).card
+            (HAdd.hAdd (Finset.filter (fun (k : n) => LT.lt t (hA.eigenvalues k)) Finset.univ).card
+              (OfNat.ofNat (nat_lit 1))))
+          (LE.le (Finset.filter (fun (k : n) => LT.lt t (hA.eigenvalues k)) Finset.univ).card
+            (HAdd.hAdd (Finset.filter (fun (k : n) => LT.lt t (hB.eigenvalues k)) Finset.univ).card
+              (OfNat.ofNat (nat_lit 1)))))
+        (And
+          (LE.le (Finset.filter (fun (k : n) => LT.lt (hB.eigenvalues k) t) Finset.univ).card
+            (HAdd.hAdd (Finset.filter (fun (k : n) => LT.lt (hA.eigenvalues k) t) Finset.univ).card
+              (OfNat.ofNat (nat_lit 1))))
+          (LE.le (Finset.filter (fun (k : n) => LT.lt (hA.eigenvalues k) t) Finset.univ).card
+            (HAdd.hAdd (Finset.filter (fun (k : n) => LT.lt (hB.eigenvalues k) t) Finset.univ).card
+              (OfNat.ofNat (nat_lit 1))))) :=
+  @MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace.{u_1}
+
+theorem Challenge.MixedSignCoxeter__charpoly_add_edgeUnit.{u_1, u_2} :
+    ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : Fintype n] [inst_2 : DecidableEq n] (A : Matrix n n R)
+      {i j : n},
+      i ≠ j →
+        ∀ (x : R),
+          (A + x • MixedSignCoxeter.edgeUnit i j).charpoly =
+            A.charpoly - Polynomial.C x * (A.charmatrix.adjugate i j + A.charmatrix.adjugate j i) -
+              Polynomial.C (x ^ 2) * (MixedSignCoxeter.erasePair A i j).charpoly :=
+  @MixedSignCoxeter.charpoly_add_edgeUnit.{u_1, u_2}
