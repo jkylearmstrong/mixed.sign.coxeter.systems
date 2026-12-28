@@ -8,7 +8,8 @@ import re
 import sys
 from collections import defaultdict
 
-from paths import PDF as PDF_PATH, WORK
+from paths import PDF as PDF_PATH
+from paths import WORK
 
 PDF = str(PDF_PATH)
 OUT = str(WORK / 'items_raw.json')

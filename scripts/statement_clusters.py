@@ -22,9 +22,9 @@ import argparse
 import csv
 import math
 import re
-from collections import Counter, defaultdict
+from collections import Counter
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 

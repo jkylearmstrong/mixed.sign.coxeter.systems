@@ -18,7 +18,7 @@ inertia additivity).
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import sympy as sp
@@ -140,7 +140,9 @@ def path_pivots(signs: Sequence[SignLike], cosines: Sequence[object]) -> list[sp
     return [sp.zoo if d[k - 1] == 0 else _tidy(d[k] / d[k - 1]) for k in range(1, len(s) + 1)]
 
 
-def node_addition(B: sp.Matrix, sign: SignLike, cosines: Sequence[object]):
+def node_addition(
+    B: sp.Matrix, sign: SignLike, cosines: Sequence[object]
+) -> tuple[sp.Matrix, sp.Expr, sp.Expr, Signature]:
     """Add one node with sign ``sign`` and cosines ``cosines[i]`` to the old nodes.
 
     Returns ``(B_new, schur, det_new, signature_new)`` where schur = 2 delta - u^T B^-1 u
@@ -169,7 +171,9 @@ def node_addition(B: sp.Matrix, sign: SignLike, cosines: Sequence[object]):
     return B_new, schur, _tidy(B.det() * schur), Signature(p, q, z)
 
 
-def edge_addition(B: sp.Matrix, i: int, j: int, c: object):
+def edge_addition(
+    B: sp.Matrix, i: int, j: int, c: object
+) -> tuple[sp.Matrix, sp.Expr, Signature]:
     """Add an edge (i, j) with cosine c != 0: B' = B - 2c (e_i e_j^T + e_j e_i^T).
 
     With a = (B^-1)_ij, b = (B^-1)_ii, d = (B^-1)_jj:
@@ -180,15 +184,15 @@ def edge_addition(B: sp.Matrix, i: int, j: int, c: object):
     Returns ``(B_new, det_new, signature_new)``.
     """
     B = sp.Matrix(B)
-    c = _as_expr(c)
-    if c == 0 or B.det() == 0:
+    x = _as_expr(c)
+    if x == 0 or B.det() == 0:
         raise ValueError("edge_addition needs c != 0 and det B != 0.")
     Bi = B.inv()
     a, b, d = Bi[i, j], Bi[i, i], Bi[j, j]
-    K = sp.Matrix([[1 - 2 * c * a, -2 * c * d], [-2 * c * b, 1 - 2 * c * a]])
-    L = sp.Matrix([[-b, 1 / (2 * c) - a], [1 / (2 * c) - a, -d]])
+    K = sp.Matrix([[1 - 2 * x * a, -2 * x * d], [-2 * x * b, 1 - 2 * x * a]])
+    L = sp.Matrix([[-b, 1 / (2 * x) - a], [1 / (2 * x) - a, -d]])
     B_new = B.copy()
-    B_new[i, j] = B_new[j, i] = B[i, j] - 2 * c
+    B_new[i, j] = B_new[j, i] = B[i, j] - 2 * x
     eB = np.linalg.eigvalsh(np.array(B.evalf(30), dtype=float))
     eL = np.linalg.eigvalsh(np.array(L.evalf(30), dtype=float))
     p = int((eB > 1e-9).sum()) + int((eL > 1e-9).sum()) - 1

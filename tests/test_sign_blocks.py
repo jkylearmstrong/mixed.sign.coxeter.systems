@@ -28,7 +28,6 @@ RNG = np.random.default_rng(20261130)
 
 
 def _float_B(signs, edges):
-    n = len(signs)
     B = np.diag(2.0 * np.array(signs, dtype=float))
     for (i, j), c in edges.items():
         B[i, j] = B[j, i] = -2.0 * c

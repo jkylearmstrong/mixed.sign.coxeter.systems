@@ -20,18 +20,19 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from explorer_helpers import (  # noqa: E402
+    parse_edges_param,
+    parse_weight_str,
+    principal_spectrum,
+    registry_entries_for_preset,
+)
+
 from mixed_sign_coxeter import (  # noqa: E402
     A_n_sign_table,
     MixedSignCoxeterGraph,
     mahler_measure,
     table_a1,
     table_a2,
-)
-from explorer_helpers import (  # noqa: E402
-    parse_edges_param,
-    parse_weight_str,
-    principal_spectrum,
-    registry_entries_for_preset,
 )
 from mixed_sign_coxeter.isomorphisms import (  # noqa: E402
     verify_a_tilde_minus_isomorphism,

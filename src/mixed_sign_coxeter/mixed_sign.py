@@ -16,15 +16,16 @@ classical case as theta = pi / m. For a graph with a non-integer weight,
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable, Mapping, Sequence
 from fractions import Fraction
-from typing import Iterable, Mapping, Sequence
+from typing import TypeAlias
 
 import sympy as sp
 
 from .reflection_system import ReflectionSystem
 
-SignLike = int | str
-WeightLike = int | float | Fraction | sp.Expr | str
+SignLike: TypeAlias = int | str
+WeightLike: TypeAlias = int | float | Fraction | sp.Expr | str
 
 
 def _parse_sign(s: SignLike) -> int:

@@ -7,9 +7,9 @@ Implements Definitions, Lemmas, and Theorems from Chapter 2 of Armstrong (2012),
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import permutations
-from typing import Iterable, Sequence
 
 import numpy as np
 import sympy as sp
@@ -123,7 +123,7 @@ class ReflectionSystem:
     def preserves_form(self, M: sp.Matrix) -> bool:
         """Check whether M^T B M == B (Definition 2.14 / Proposition 2.17)."""
         diff = sp.simplify(M.T * self._B * M - self._B)
-        return diff == sp.zeros(self._n, self._n)
+        return bool(diff == sp.zeros(self._n, self._n))
 
     def adjacency_list(self) -> list[list[int]]:
         """Adjacency list of the underlying reflection diagram Gamma (Def. 2.25)."""

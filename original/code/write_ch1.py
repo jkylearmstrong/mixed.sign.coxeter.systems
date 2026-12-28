@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write clean_ch1.json (transcribed by hand from PDF pages 4-6, 25-26, 43-45, 19-20)."""
 import json
+
 from paths import WORK
 
 items = [

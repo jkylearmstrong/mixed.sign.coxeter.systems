@@ -6,12 +6,12 @@ fast NumPy versions for sampling many graphs, and ``plotting`` draws graphs and 
 """
 
 from .catalog import (
-    AnTableEntry,
     A_n_sign_table,
+    AnTableEntry,
     classify_signature,
     fast_integer_group_order,
-    has_integer_generators,
     finite_even_odd_cycle_determinants,
+    has_integer_generators,
     mahler_measure,
     table_a1,
     table_a2,
@@ -38,6 +38,7 @@ from .group import (
 )
 from .mixed_sign import MixedSignCoxeterGraph, format_signs
 from .rank_two import alternating_word, generalized_fibonacci, mixed_rank_two_power, pell
+from .reflection_system import ReflectionSystem, Signature
 from .sign_blocks import (
     cycle_graph,
     cycle_is_rigid,
@@ -51,7 +52,6 @@ from .sign_blocks import (
     sign_block_signature,
     sign_runs,
 )
-from .reflection_system import ReflectionSystem, Signature
 
 __all__ = [
     "AnTableEntry",
