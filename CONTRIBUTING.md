@@ -84,8 +84,13 @@ lake build --wfail
 ```
 
 **Website** (needs [Quarto](https://quarto.org) and `pip install jupyter matplotlib
-shinylive`): `quarto render website`. The rendered site goes to `docs/`, and CI rebuilds
-it on every pull request, so you do not need to commit rendered HTML.
+shinylive`): `quarto render website`. The rendered site goes to `_site/`, which git
+ignores. CI rebuilds it on every pull request and deploys it from `main`, so rendered files
+are never committed; `docs/` holds sources and notes only.
+
+**Writeup** (also needs `pip install pandas tabulate`, and LaTeX for the PDF, e.g.
+`quarto install tinytex`): `quarto render docs/mixed_sign_coxeter.qmd` writes the HTML, PDF
+and DOCX next to the source. Git ignores them too, and CI copies them into the site.
 
 ## Conventions
 

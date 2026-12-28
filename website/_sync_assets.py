@@ -1,6 +1,6 @@
 """Quarto pre-render hook: copy the shared ``assets/`` folder into the site.
 
-The Quarto project lives in ``website/`` and renders to ``../docs``.  Quarto only
+The Quarto project lives in ``website/`` and renders to ``../_site``.  Quarto only
 publishes resources that sit *inside* the project directory, so links such as
 ``../assets/hex-sticker.png`` resolve outside the published site and 404 on
 GitHub Pages.  The repository keeps a single canonical ``assets/`` folder at the

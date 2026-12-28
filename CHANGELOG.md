@@ -6,6 +6,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- The rendered website and writeup are no longer in git. `quarto render website` now writes to
+  the ignored `_site/`, and CI also renders the writeup's HTML, PDF and DOCX, so the published
+  copies always match the source. `docs/` keeps sources and notes only.
 - New page **What Exactly Was Proved** (`website/fidelity.qmd`, from `data/fidelity.yml`): each of
   the 107 numbered statements against its Lean text, marked same, stronger, weaker, corrected,
   question or prose, with the encoding choices behind the definitions. `tests/test_fidelity.py`
@@ -33,8 +36,8 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   `mixed-sign-coxeter` (trusted publishing, `.github/workflows/release.yml`). The PyPI page
   has its own text, `README.pypi.md`.
 - `CITATION.cff` has the abstract, keywords and ORCID that Zenodo reads. GitHub's source
-  archives, which Zenodo stores, leave out the dissertation's quoted text and the rendered
-  site (`.gitattributes`); git clones still have everything.
+  archives, which Zenodo stores, leave out the dissertation's quoted text
+  (`.gitattributes`); git clones still have it.
 - CI now checks the Python code with `ruff` (all of it) and `mypy --strict` (the package). The
   package is fully annotated; no function changed its behaviour.
 - A weekly workflow builds the Lean library on the newest stable Mathlib release and opens an

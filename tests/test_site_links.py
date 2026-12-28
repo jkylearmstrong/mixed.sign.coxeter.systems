@@ -14,7 +14,7 @@ spec.loader.exec_module(links)
 
 
 def test_flags_links_outside_site_and_missing_files(tmp_path: Path):
-    site = tmp_path / "docs"
+    site = tmp_path / "_site"
     (site / "assets").mkdir(parents=True)
     (site / "assets" / "logo.png").write_bytes(b"")
     (tmp_path / "assets").mkdir()
@@ -38,13 +38,13 @@ def test_site_sources_do_not_link_outside_the_project():
     for path in [*(ROOT / "website").glob("*.qmd"), ROOT / "website" / "_quarto.yml"]:
         text = path.read_text(encoding="utf-8")
         text = re.sub(r"(?s)```\{python\}.*?```", "", text)  # code may read ../src etc.
-        text = text.replace("output-dir: ../docs", "")
+        text = text.replace("output-dir: ../_site", "")
         text = re.sub(r"(?m)^\{\{< include \.\./\S+ >\}\}$", "", text)  # copied in at build time
         assert "../" not in text, f"{path.name} links outside website/"
 
 
 def test_checks_pages_in_subfolders(tmp_path: Path):
-    site = tmp_path / "docs"
+    site = tmp_path / "_site"
     (site / "sub").mkdir(parents=True)
     (site / "index.html").write_text('<a href="sub/page.html">p</a>', encoding="utf-8")
     (site / "sub" / "page.html").write_text('<a href="gone.html">g</a>', encoding="utf-8")

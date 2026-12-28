@@ -55,9 +55,10 @@ The [research
 portal](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/)
 links all of these, theorem by theorem. The full writeup is in
 [`docs/mixed_sign_coxeter.qmd`](docs/mixed_sign_coxeter.qmd)
-([HTML](docs/mixed_sign_coxeter.html) ·
-[PDF](docs/mixed_sign_coxeter.pdf)), and the computational checks beyond
-the dissertation are in
+([HTML](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/mixed_sign_coxeter.html)
+·
+[PDF](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/mixed_sign_coxeter.pdf)),
+and the computational checks beyond the dissertation are in
 [`docs/verifications.md`](docs/verifications.md). To help, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -235,8 +236,8 @@ detail and how to reproduce it.
 | `data/theorems.yml` | Traceability registry for the headline results (23 entries): Dissertation → Lean 4 → Python → Interactive Explorer |
 | `original/` | The 107 numbered statements of Chapters 1–3 (definitions, theorems, examples, …) extracted from the dissertation PDF, with page, section and proof: `mixed_sign_coxeter_statements.csv`, and `mixed_sign_coxeter_statements_lean.csv` with a Lean link per statement. `original/code/` is the pipeline that extracted them; `scripts/audit_statement_extraction.py` checks the CSV against the raw text in CI. |
 | `slides/` | Manim presentation with 11 scenes (`dissertation_deck.py`) backed by exact package computations (`deck_content.py`) and speaker script (`SCRIPT.md`) |
-| `website/` | Quarto research portal source (`_quarto.yml`, `index.qmd`, `introduction.qmd`, `rank-two.qmd`, `dissertation.qmd`, `lean-verification.qmd`, `spectral-results.qmd`, `examples.qmd`, `explorer.qmd`) rendering to `docs/` |
-| `docs/` | Rendered Quarto research portal HTML output, plus the full writeup (`mixed_sign_coxeter.qmd` source with `bib.bib`, and its HTML/PDF/DOCX), `verifications.md`, `open-questions-notes.md` and the v0.0.1 review |
+| `website/` | Quarto research portal source (`_quarto.yml`, `index.qmd`, `introduction.qmd`, `rank-two.qmd`, `dissertation.qmd`, `lean-verification.qmd`, `spectral-results.qmd`, `examples.qmd`, `explorer.qmd`) rendering to `_site/` (not in git) |
+| `docs/` | Source of the full writeup (`mixed_sign_coxeter.qmd` with `bib.bib`), `verifications.md`, `open-questions-notes.md` and the v0.0.1 review. Rendered HTML/PDF/DOCX are not in git; CI builds them for the website |
 | `scripts/` | Maintenance & analysis scripts: `sync_theorem_registry.py` (refreshes `data/theorems.yml` source links), `lean_module_graph.py` (regenerates the Lean dependency diagrams), `statement_clusters.py` (TF-IDF clustering of the extracted dissertation statements in `original/` against sections and Lean views), `make_challenge.py`, `project_facts.py` (the counts and versions quoted here and on the website), `record_verification_run.py` (adds a kernel check to `data/verification_runs.yml`), `search_results.py` (re-runs the exhaustive searches), `generate_hex_sticker.py` |
 
 ## Interactive Explorer

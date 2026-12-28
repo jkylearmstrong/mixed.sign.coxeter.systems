@@ -3,14 +3,7 @@
 #
 # The dissertation's text is all rights reserved (see NOTICE), while the Zenodo record is
 # licensed Apache-2.0 and its files cannot be changed once published. So the statements and
-# proofs, and the rendered files that repeat them, stay out.
+# proofs, and the dependency graph that repeats them, stay out.
 # tests/test_release_files.py checks this list.
 /original/** export-ignore
 /assets/dependency_graph.* export-ignore
-/docs/assets/** export-ignore
-/docs/site_libs/** export-ignore
-/docs/*.html export-ignore
-/docs/*.pdf export-ignore
-/docs/*.docx export-ignore
-/docs/search.json export-ignore
-/docs/shinylive-sw.js export-ignore

@@ -14,7 +14,11 @@ lean/.lake/
 # Quarto
 /.quarto/
 docs/.quarto/
-docs/site_libs/quarto-contrib/
+# Rendered output: CI builds and deploys it (.github/workflows/pages.yml)
+/_site/
+/docs/*.html
+/docs/*.pdf
+/docs/*.docx
 *_files/
 media/
 

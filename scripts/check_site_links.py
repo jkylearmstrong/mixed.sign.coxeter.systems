@@ -1,10 +1,11 @@
 """Fail if the rendered site links to local files that are not published.
 
-GitHub Pages serves ``docs/`` under ``/mixed.sign.coxeter.systems/``, so any
-``href``/``src`` that resolves outside ``docs/`` (for example ``../assets/...``)
-or to a missing file is a 404 for visitors.  Run after ``quarto render website``::
+GitHub Pages serves ``_site/`` under ``/mixed.sign.coxeter.systems/``, so any
+``href``/``src`` that resolves outside ``_site/`` (for example ``../assets/...``)
+or to a missing file is a 404 for visitors.  Run after
+``quarto render website`` and the writeup render (see CONTRIBUTING.md)::
 
-    python scripts/check_site_links.py            # checks docs/
+    python scripts/check_site_links.py            # checks _site/
     python scripts/check_site_links.py path/to/site
 """
 
@@ -41,7 +42,7 @@ def broken_links(site: Path) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    site = Path(argv[0]) if argv else ROOT / "docs"
+    site = Path(argv[0]) if argv else ROOT / "_site"
     problems = broken_links(site)
     for problem in problems:
         print(problem, file=sys.stderr)
