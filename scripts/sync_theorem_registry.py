@@ -21,7 +21,7 @@ any Markdown link of the form ``[`lean_name`](.../SomeModule.lean#L123)`` is
 re-pointed at the line where ``lean_name`` is declared.
 
 The 107-statement index ``original/mixed_sign_coxeter_statements_lean.csv``
-(and its published copy under ``docs/assets/``) is synced the same way:
+is synced the same way:
 ``lean_symbol`` lists declarations separated by ``;``, and ``lean_file``,
 ``lean_line`` and ``lean_url`` are recomputed from where each one is declared
 in ``lean/MixedSignCoxeter/``; ``mathlib_draft_url`` is recomputed from the
@@ -48,7 +48,6 @@ LEAN_DIR = ROOT / "lean" / "MixedSignCoxeter"
 DRAFT_DIR = ROOT / "lean" / "MathlibDraft"
 STATEMENT_CSVS = [
     ROOT / "original" / "mixed_sign_coxeter_statements_lean.csv",
-    ROOT / "docs" / "assets" / "mixed_sign_coxeter_statements_lean.csv",
 ]
 PY_DIR = ROOT / "src" / "mixed_sign_coxeter"
 REPO_BLOB = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/"

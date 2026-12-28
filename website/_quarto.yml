@@ -1,6 +1,6 @@
 project:
   type: website
-  output-dir: ../docs
+  output-dir: ../_site
   pre-render: _sync_assets.py
   resources:
     - assets/

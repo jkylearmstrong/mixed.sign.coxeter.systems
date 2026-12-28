@@ -4,6 +4,12 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
+## Unreleased
+
+- The rendered website and writeup are no longer in git. `quarto render website` now writes to
+  the ignored `_site/`, and CI also renders the writeup's HTML, PDF and DOCX, so the published
+  copies always match the source. `docs/` keeps sources and notes only.
+
 ## v0.0.7 (2026-12-28)
 
 - Lean (new modules `Inertia` and `GraphGrowth`, 32 modules, no `sorry`): **growing a graph by

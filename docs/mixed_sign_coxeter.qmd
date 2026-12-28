@@ -667,7 +667,7 @@ theorem pBpEx333_has_root_gt_four :
 
 ## Computational Verifications Beyond the Dissertation
 
-*Results covered: Theorem 1.6 remark, Appendix D, Remark A.3, Question 3.35. Full details in [`verifications.md`](verifications.md); tests in [`tests/test_verifications.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/tests/test_verifications.py).*
+*Results covered: Theorem 1.6 remark, Appendix D, Remark A.3, Question 3.35. Full details in [`verifications.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/docs/verifications.md); tests in [`tests/test_verifications.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/tests/test_verifications.py).*
 
 1. **$W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for every even $n$** ([`isomorphisms.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py)). The integer matrix $T$ whose columns are the $D_{n+1}$ roots $r_i = (-1)^i(\varepsilon_{i+1} - \varepsilon_{i+2})$ ($0 \le i < n$) and $r_n = \varepsilon_1 + \varepsilon_{n+1}$ satisfies $T^T T = -B(\widetilde{A_{-n}})$, so $w \mapsto T w T^{-1}$ sends each $s_i$ to the reflection in $r_i$. The orbit of the $r_i$ is the whole $D_{n+1}$ root system, so the image is exactly $W(D_{n+1})$. For odd $n$ the cycle is bipartite and the group is infinite (Theorem 1.4). This proves the conjecture stated after Theorem 1.6.
 2. **Appendix D in Python.** The thesis's GAP matrices equal the package generators of $W(\widetilde{A_{-4}})$, all 16 GAP relators hold, and Todd–Coxeter enumeration gives $[G : \langle f_1,\dots,f_4\rangle] = 16$, so the presentation has order $16 \cdot 120 = 1920$ and is faithful.
