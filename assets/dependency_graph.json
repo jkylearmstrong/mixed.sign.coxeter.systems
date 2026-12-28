@@ -198,6 +198,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.IsAllPlusPath"
   },
   {
@@ -209,6 +219,91 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.SameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
   },
   {
    "kind": "lean-uses",
@@ -248,6 +343,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine"
   },
   {
@@ -263,12 +363,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
   },
   {
    "kind": "lean-uses",
@@ -289,6 +399,31 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle5_mpmpp_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'"
   },
   {
    "kind": "lean-uses",
@@ -319,6 +454,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.negate_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot"
   },
   {
    "kind": "lean-uses",
@@ -379,6 +519,21 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path4_two_le_pos"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
   },
   {
    "kind": "lean-uses",
@@ -498,6 +653,36 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign"
   },
   {
@@ -514,6 +699,16 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.singleNode"
   },
   {
    "kind": "lean-uses",
@@ -563,6 +758,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm"
   },
   {
@@ -578,7 +778,37 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
   },
   {
    "kind": "lean-uses",
@@ -691,6 +921,346 @@
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
    "kind": "lean-proves",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_isIndefinite_iff",
    "target": "reg:cosine_rank3_signatures"
@@ -762,6 +1332,26 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.IsAllPlusPath"
   },
@@ -769,6 +1359,36 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.SameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
   },
   {
    "kind": "lean-uses",
@@ -808,6 +1428,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one"
   },
   {
@@ -823,6 +1448,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_pmpm_signature"
   },
   {
@@ -834,6 +1464,31 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle5_mpmpp_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'"
   },
   {
    "kind": "lean-uses",
@@ -913,6 +1568,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_allPlus_negEigenCount_le"
   },
   {
@@ -923,7 +1583,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
   },
   {
    "kind": "lean-uses",
@@ -1013,7 +1683,42 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -1058,6 +1763,31 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.negate"
   },
   {
@@ -1073,12 +1803,37 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.sum_abs_cosine_le_one_of_unique"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_quadForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -1103,12 +1858,42 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
   },
   {
    "kind": "lean-uses",
@@ -1236,6 +2021,106 @@
    "target": "reg:sign_block_rigidity"
   },
   {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv_inl"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv_inr"
+  },
+  {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.mmppp",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.pentagon₁"
@@ -1298,6 +2183,31 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.negate"
   },
   {
@@ -1309,6 +2219,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.rank3_signProd_mul_det_nonneg"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge"
   },
   {
    "kind": "lean-uses",
@@ -1329,6 +2244,26 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.negate_toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.quadForm_nonpos_of_dominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
   },
   {
    "kind": "lean-proves",
@@ -1353,6 +2288,21 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_allPlus_negEigenCount_le"
   },
   {
@@ -1363,12 +2313,27 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_sameSignDominant"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_of_runs_le_two"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
   },
   {
    "kind": "lean-uses",
@@ -1581,6 +2546,11 @@
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path4_pppp_signature_of_det_neg"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
    "kind": "lean-proves",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_allPlus_negEigenCount_le",
    "target": "reg:sign_block_rigidity"
@@ -1597,6 +2567,16 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_sameSignDominant",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_of_runs_le_two"
   },
@@ -1604,6 +2584,21 @@
    "kind": "lean-proves",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_of_runs_le_two",
    "target": "reg:sign_block_rigidity"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
   },
   {
    "kind": "lean-uses",
@@ -2022,6 +3017,101 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.IsAllPlusPath"
   },
@@ -2034,6 +3124,26 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.SameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
   },
   {
    "kind": "lean-uses",
@@ -2058,7 +3168,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
   },
   {
    "kind": "lean-uses",
@@ -2079,6 +3199,31 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle5_mpmpp_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'"
   },
   {
    "kind": "lean-uses",
@@ -2153,7 +3298,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
   },
   {
    "kind": "lean-uses",
@@ -2253,6 +3413,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signNodes"
   },
   {
@@ -2264,6 +3434,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -2406,6 +3581,16 @@
    "target": "reg:sign_block_rigidity"
   },
   {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.singleNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.square₁",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_pppp_signature_two"
@@ -2478,6 +3663,56 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_eq"
   },
   {
@@ -2518,7 +3753,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.negate_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot"
   },
   {
    "kind": "lean-uses",
@@ -2578,7 +3828,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_of_runs_le_two"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
   },
   {
    "kind": "lean-uses",
@@ -2663,7 +3928,37 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -2688,6 +3983,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm"
   },
   {
@@ -2699,6 +3999,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form"
   },
   {
    "kind": "lean-uses",
@@ -2733,7 +4038,32 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_diag_ne_zero",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_diag_ne_zero",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toReflectionSystem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
   },
   {
    "kind": "lean-uses",
@@ -2743,7 +4073,32 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toReflectionSystem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
   },
   {
    "kind": "lean-uses",
@@ -2804,6 +4159,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle5_mpmpp_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -2878,6 +4238,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.pentagon₁_signature"
   },
   {
@@ -2918,7 +4283,22 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -2938,7 +4318,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form"
   },
   {
    "kind": "lean-uses",
@@ -2954,6 +4344,21 @@
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
    "target": "stmt:3.1"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
   },
   {
    "kind": "lean-uses",
@@ -2993,6 +4398,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.square₁_signature"
   },
   {
@@ -3004,6 +4419,16 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.square₃_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -3658,6 +5083,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.bipartite_mixed_sign_conjugation"
   },
   {
@@ -3858,6 +5288,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.rank3_mixed_signature"
   },
   {
@@ -3878,6 +5313,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toBilinearForm",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toBilinearForm",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.rank3_mixed_signature"
   },
   {
@@ -3888,7 +5328,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toReflectionSystem",
    "target": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.rank3_mixed_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -5528,12 +6978,102 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.IsAllPlusPath"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.IsMixed"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
   },
   {
    "kind": "lean-uses",
@@ -5558,12 +7098,27 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle"
   },
   {
    "kind": "lean-uses",
@@ -5598,6 +7153,21 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.mixed_sign_infinite"
   },
   {
@@ -5619,6 +7189,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.negEigenCount_le_of_dominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot"
   },
   {
    "kind": "lean-uses",
@@ -5718,6 +7293,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_allPlus_negEigenCount_le"
   },
   {
@@ -5728,12 +7308,27 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_sameSignDominant"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_of_runs_le_two"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ"
   },
   {
    "kind": "lean-uses",
@@ -5869,6 +7464,16 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signature_of_sameSignDominant"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.singleNode"
   },
   {
    "kind": "lean-uses",
@@ -6108,6 +7713,51 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_isIndefinite_iff"
   },
   {
@@ -6143,12 +7793,27 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.mixed_sign_infinite"
   },
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign.toReal",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.negate_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot"
   },
   {
    "kind": "lean-uses",
@@ -6199,6 +7864,21 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign.toReal",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path4_two_le_pos"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
   },
   {
    "kind": "lean-uses",
@@ -6273,7 +7953,17 @@
   {
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.signProd"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.Sign.toReal",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -6489,6 +8179,11 @@
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.adjacent_pm_infinite_order",
    "target": "stmt:3.17"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.adjugate_diag_eq_det_eraseNode",
+   "target": "lean:MixedSignCoxeter.charpoly_border_single"
   },
   {
    "kind": "lean-uses",
@@ -6842,6 +8537,121 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.border_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.charpoly_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.charpoly_border_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.det_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.det_border_schur"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.det_border_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.eigenvalues_border_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.inertia_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.inertia_border_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border",
+   "target": "lean:MixedSignCoxeter.isHermitian_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border_sub_smul_one",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.border_sub_smul_one",
+   "target": "lean:MixedSignCoxeter.eigenvalues_border_interlace"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.c3_twoDefect_has_eigenvalue_lt_neg_one",
    "target": "lean:MixedSignCoxeter.oddCycleAdjTwoDefect_has_eigenvalue_lt_neg_one"
   },
@@ -6864,6 +8674,36 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.c4_adjTwoDefect_complex_eigenvalue_norm_gt_one",
    "target": "lean:MixedSignCoxeter.evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.charmatrix_submatrix_val",
+   "target": "lean:MixedSignCoxeter.charpoly_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.charmatrix_submatrix_val",
+   "target": "lean:MixedSignCoxeter.charpoly_border_single"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.charpoly_add_edgeUnit",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.charpoly_border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.charpoly_border",
+   "target": "lean:MixedSignCoxeter.charpoly_border_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.charpoly_border_single",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
   },
   {
    "kind": "lean-uses",
@@ -7307,6 +9147,61 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_add_edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_add_edgeUnit",
+   "target": "lean:MixedSignCoxeter.charpoly_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_add_edgeUnit_eq_mul_det",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border",
+   "target": "lean:MixedSignCoxeter.charpoly_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border",
+   "target": "lean:MixedSignCoxeter.det_border_schur"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border",
+   "target": "lean:MixedSignCoxeter.det_border_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border_schur",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border_schur",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border_sub_eq_secular",
+   "target": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_border_sub_smul_one",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.det_rank2_pm",
    "target": "lean:MixedSignCoxeter.det_rank2_pm_neg"
   },
@@ -7314,6 +9209,16 @@
    "kind": "formalizes",
    "source": "lean:MixedSignCoxeter.det_rank2_pm_neg",
    "target": "stmt:3.15"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_sub_smul_one_eq_prod",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.det_sub_smul_one_eq_prod",
+   "target": "lean:MixedSignCoxeter.exists_eigenvalue_eq_iff"
   },
   {
    "kind": "lean-uses",
@@ -7562,6 +9467,66 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.charpoly_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.det_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.det_add_edgeUnit_eq_mul_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.edgeUnit",
+   "target": "lean:MixedSignCoxeter.isHermitian_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.eigen_AAt_le_four",
    "target": "lean:MixedSignCoxeter.forall_norm_eq_one"
   },
@@ -7609,6 +9574,56 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.eigen_one_of_affine",
    "target": "lean:MixedSignCoxeter.theorem_3_27_classification"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.eigenvalues_border_interlace",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.eraseNode",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.eraseNode",
+   "target": "lean:MixedSignCoxeter.adjugate_diag_eq_det_eraseNode"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.eraseNode",
+   "target": "lean:MixedSignCoxeter.charpoly_border_single"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.erasePair",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.erasePair",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.erasePair",
+   "target": "lean:MixedSignCoxeter.charpoly_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.erasePair",
+   "target": "lean:MixedSignCoxeter.det_add_edgeUnit"
   },
   {
    "kind": "lean-uses",
@@ -7762,6 +9777,31 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_congr_diagonal",
+   "target": "lean:MixedSignCoxeter.det_sub_smul_one_eq_prod"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_congr_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_eq_eigenvalues"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_congr_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_fromBlocks_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_congr_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_congr_diagonal",
+   "target": "lean:MixedSignCoxeter.schur_sub_smul_one_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.exists_eigen_neg_of_not_posSemidef",
    "target": "lean:MixedSignCoxeter.real_eigen_gt_one_of_indefinite"
   },
@@ -7774,6 +9814,21 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.exists_eigen_norm_ge_one",
    "target": "lean:MixedSignCoxeter.theorem_3_28_interlacing"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_eigenvalue_eq_iff",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_eigenvalue_eq_iff",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.exists_eigenvalue_eq_iff",
+   "target": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular"
   },
   {
    "kind": "lean-uses",
@@ -7922,8 +9977,293 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.haynsworth",
+   "target": "lean:MixedSignCoxeter.haynsworth₂₂"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.haynsworth",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.haynsworth",
+   "target": "lean:MixedSignCoxeter.inertia_border"
+  },
+  {
+   "kind": "lean-proves",
+   "source": "lean:MixedSignCoxeter.haynsworth",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.haynsworth₂₂",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.im_mulVec_map",
    "target": "lean:MixedSignCoxeter.real_parts_of_eigen"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.eigenvalues_border_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.haynsworth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.haynsworth₂₂"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_border_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_congr"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_diagonal"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_eq_eigenvalues"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_ext_of_card"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_fromBlocks_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_hyperbolic"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_of_equivalent"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:MixedSignCoxeter.inertia_sum"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia",
+   "target": "lean:ReflectionSystem.signature_eq_inertia"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_add_edgeUnit",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds",
+   "target": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_border_bounds",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_border_bounds",
+   "target": "lean:MixedSignCoxeter.eigenvalues_border_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_congr",
+   "target": "lean:MixedSignCoxeter.haynsworth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_congr",
+   "target": "lean:MixedSignCoxeter.inertia_eq_eigenvalues"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_congr",
+   "target": "lean:MixedSignCoxeter.inertia_fromBlocks_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_congr",
+   "target": "lean:MixedSignCoxeter.inertia_hyperbolic"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_congr",
+   "target": "lean:MixedSignCoxeter.inertia_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_eq_eigenvalues"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_fromBlocks_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_hyperbolic"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_diagonal",
+   "target": "lean:MixedSignCoxeter.inertia_sub_smul_one"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_eq_eigenvalues",
+   "target": "lean:MixedSignCoxeter.inertia_fromBlocks_zero"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_eq_eigenvalues",
+   "target": "lean:ReflectionSystem.signature_eq_inertia"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_ext_of_card",
+   "target": "lean:MixedSignCoxeter.inertia_diagonal"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_fromBlocks_zero",
+   "target": "lean:MixedSignCoxeter.haynsworth"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_hyperbolic",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_of_equivalent",
+   "target": "lean:MixedSignCoxeter.inertia_congr"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_of_equivalent",
+   "target": "lean:MixedSignCoxeter.inertia_submatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_sub_smul_one",
+   "target": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_sub_smul_one",
+   "target": "lean:MixedSignCoxeter.eigenvalues_border_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_submatrix",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_submatrix",
+   "target": "lean:MixedSignCoxeter.haynsworth₂₂"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.inertia_sum",
+   "target": "lean:MixedSignCoxeter.inertia_ext_of_card"
   },
   {
    "kind": "lean-uses",
@@ -7959,6 +10299,26 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.instReprSign.repr",
    "target": "lean:MixedSignCoxeter.instReprSign"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.isHermitian_add_edgeUnit",
+   "target": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.isHermitian_border",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.isHermitian_border",
+   "target": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.isHermitian_border",
+   "target": "lean:MixedSignCoxeter.eigenvalues_border_interlace"
   },
   {
    "kind": "lean-uses",
@@ -9502,6 +11862,31 @@
   },
   {
    "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.schur_sub_smul_one_eq_secular",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.secular",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.secular",
+   "target": "lean:MixedSignCoxeter.det_border_sub_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.secular",
+   "target": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.secular",
+   "target": "lean:MixedSignCoxeter.schur_sub_smul_one_eq_secular"
+  },
+  {
+   "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.shiftMat",
    "target": "lean:MixedSignCoxeter.conjT"
   },
@@ -9519,6 +11904,61 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.shiftMat",
    "target": "lean:MixedSignCoxeter.remark_3_26_det_neg_odd_cycle"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.sigNeg_le_add_of_le_on",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.sigPos_comp_bounds",
+   "target": "lean:MixedSignCoxeter.inertia_border_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.sigPos_le_add_of_le_on",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.sigPos_le_add_of_le_on",
+   "target": "lean:MixedSignCoxeter.sigNeg_le_add_of_le_on"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.inertia_border"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.signInertia_of_neg"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.signInertia_of_pos"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.signInertia",
+   "target": "lean:MixedSignCoxeter.signInertia_zero"
   },
   {
    "kind": "lean-uses",
@@ -9549,6 +11989,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.simplyLacedGraph",
    "target": "lean:MixedSignCoxeter.AnegFirstGraph"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.simplyLacedGraph",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -9594,6 +12039,11 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.simplyLacedGraph_bilinearForm_apply",
    "target": "lean:MixedSignCoxeter.A5Graph_reflectionMatrix"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.simplyLacedGraph_bilinearForm_apply",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
   },
   {
    "kind": "lean-uses",
@@ -9914,6 +12364,31 @@
    "kind": "lean-uses",
    "source": "lean:MixedSignCoxeter.tildeAminus2_generators",
    "target": "lean:MixedSignCoxeter.evalZ_cast"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "target": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "target": "lean:MixedSignCoxeter.inertia_border_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "target": "lean:MixedSignCoxeter.inertia_congr"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "target": "lean:MixedSignCoxeter.inertia_diagonal"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "target": "lean:MixedSignCoxeter.inertia_submatrix"
   },
   {
    "kind": "lean-uses",
@@ -10603,6 +13078,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path4_pppm_signature_of_det_neg"
   },
   {
@@ -10643,6 +13128,16 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.square₁_signature"
   },
   {
@@ -10659,6 +13154,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form"
   },
   {
    "kind": "lean-uses",
@@ -11993,6 +14493,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem",
+   "target": "lean:ReflectionSystem.signature_eq_inertia"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem",
    "target": "lean:ReflectionSystem.signature_sum"
   },
   {
@@ -12093,6 +14598,21 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_isIndefinite_iff"
   },
   {
@@ -12174,6 +14694,16 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.rank4Small_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
   },
   {
    "kind": "lean-uses",
@@ -13153,6 +15683,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B",
+   "target": "lean:ReflectionSystem.signature_eq_inertia"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B",
    "target": "lean:ReflectionSystem.signature_sum"
   },
   {
@@ -13308,6 +15843,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B_isHermitian",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B_isHermitian",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_eq"
   },
   {
@@ -13324,6 +15864,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B_isHermitian",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.rank3_mixed_signature_degenerate"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B_isHermitian",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian"
   },
   {
    "kind": "lean-uses",
@@ -13429,6 +15974,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.B_isHermitian",
    "target": "lean:ReflectionSystem.quadForm_eq_sum_eigenvalues_coord"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.B_isHermitian",
+   "target": "lean:ReflectionSystem.signature_eq_inertia"
   },
   {
    "kind": "lean-uses",
@@ -16498,6 +19048,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.negEigenCount",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.negEigenCount",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_eq"
   },
   {
@@ -16609,6 +19164,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.negEigenCount",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.rank4Small_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.negEigenCount",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
   },
   {
    "kind": "lean-uses",
@@ -16898,6 +19458,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.posEigenCount",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.posEigenCount",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_eq"
   },
   {
@@ -17004,6 +19569,11 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.posEigenCount",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.rank4Small_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.posEigenCount",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
   },
   {
    "kind": "lean-uses",
@@ -19213,6 +21783,21 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.allPlusPath_signature_of_eq"
   },
   {
@@ -19298,6 +21883,11 @@
   {
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.pentagon₁_signature"
   },
   {
@@ -19329,6 +21919,16 @@
    "kind": "lean-uses",
    "source": "lean:ReflectionSystem.signature",
    "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.rank4_mixed_signature_not_rigid"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
   },
   {
    "kind": "lean-uses",
@@ -19386,6 +21986,11 @@
    "target": "lean:ReflectionSystem.signatureType_eq_spherical_iff"
   },
   {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature",
+   "target": "lean:ReflectionSystem.signature_eq_inertia"
+  },
+  {
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.signature",
    "target": "stmt:2.47"
@@ -19424,6 +22029,26 @@
    "kind": "formalizes",
    "source": "lean:ReflectionSystem.signatureType_eq_spherical_iff",
    "target": "stmt:2.51"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature_eq_inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature_eq_inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature_eq_inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds"
+  },
+  {
+   "kind": "lean-uses",
+   "source": "lean:ReflectionSystem.signature_eq_inertia",
+   "target": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature"
   },
   {
    "kind": "lean-uses",
@@ -22098,12 +24723,22 @@
   {
    "kind": "python-checks",
    "source": "py:mixed_sign_coxeter.sign_blocks.edge_addition",
+   "target": "reg:graph_growth"
+  },
+  {
+   "kind": "python-checks",
+   "source": "py:mixed_sign_coxeter.sign_blocks.edge_addition",
    "target": "reg:sign_block_rigidity"
   },
   {
    "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.sign_blocks.is_same_sign_dominant",
    "target": "py:mixed_sign_coxeter.sign_blocks.sign_block_signature"
+  },
+  {
+   "kind": "python-checks",
+   "source": "py:mixed_sign_coxeter.sign_blocks.node_addition",
+   "target": "reg:graph_growth"
   },
   {
    "kind": "python-checks",
@@ -22342,6 +24977,40 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+   "kind": "inductive",
+   "label": "CosineCoxeterGraph.BuiltFrom",
+   "layer": "lean",
+   "line": 908,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L908"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.BuiltFrom.addNode",
+   "layer": "lean",
+   "line": 919,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L919"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/CosineGraph.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.IsAllPlusPath",
@@ -22382,6 +25051,295 @@
    "module": "SignBlocks",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L293"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.addNode",
+   "layer": "lean",
+   "line": 648,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L648"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_charpoly",
+   "layer": "lean",
+   "line": 776,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L776"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_charpoly_single",
+   "layer": "lean",
+   "line": 787,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L787"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_cosine_castSucc",
+   "layer": "lean",
+   "line": 683,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L683"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_cosine_last",
+   "layer": "lean",
+   "line": 685,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L685"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_cosine_last'",
+   "layer": "lean",
+   "line": 687,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L687"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_cosine_last_last",
+   "layer": "lean",
+   "line": 689,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L689"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_det",
+   "layer": "lean",
+   "line": 715,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L715"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+   "layer": "lean",
+   "line": 725,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L725"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_det_sub_smul_one",
+   "layer": "lean",
+   "line": 765,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L765"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_eigenCount_bounds",
+   "layer": "lean",
+   "line": 750,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L750"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_eigenvalue_iff_secular",
+   "layer": "lean",
+   "line": 804,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L804"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_sign_castSucc",
+   "layer": "lean",
+   "line": 680,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L680"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_sign_last",
+   "layer": "lean",
+   "line": 682,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L682"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_signature",
+   "layer": "lean",
+   "line": 731,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L731"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_signature_of_det",
+   "layer": "lean",
+   "line": 741,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L741"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "layer": "lean",
+   "line": 699,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L699"
   },
   {
    "axioms": [
@@ -22508,6 +25466,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.builtFrom_iff",
+   "layer": "lean",
+   "line": 972,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L972"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/CosineGraph.lean",
    "has_doc": false,
    "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.cosine",
@@ -22559,6 +25534,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.cycle",
+   "layer": "lean",
+   "line": 1143,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1143"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/SignBlocks.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4",
@@ -22586,6 +25578,23 @@
    "module": "SignBlocks",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L499"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.cycle4_eq_cycle",
+   "layer": "lean",
+   "line": 1206,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1206"
   },
   {
    "axioms": [
@@ -22705,6 +25714,139 @@
    "module": "SignBlocks",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L947"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.cycle_det",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.cycle_det",
+   "layer": "lean",
+   "line": 1171,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1171"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.deleteLast",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.deleteLast",
+   "layer": "lean",
+   "line": 950,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L950"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.eq_deleteLast_addNode",
+   "layer": "lean",
+   "line": 958,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L958"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.exists_builtFrom",
+   "layer": "lean",
+   "line": 1016,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1016"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.ext'",
+   "layer": "lean",
+   "line": 623,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L623"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.growEquiv",
+   "layer": "lean",
+   "line": 692,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L692"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv_inl",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.growEquiv_inl",
+   "layer": "lean",
+   "line": 696,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L696"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.growEquiv_inr",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.growEquiv_inr",
+   "layer": "lean",
+   "line": 697,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L697"
   },
   {
    "axioms": [
@@ -22837,6 +25979,23 @@
    "module": "SignBlocks",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L250"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.newPivot",
+   "layer": "lean",
+   "line": 722,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L722"
   },
   {
    "axioms": [
@@ -23218,6 +26377,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.path_adjugate_corner",
+   "layer": "lean",
+   "line": 1148,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1148"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/SignBlocks.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_allPlus_negEigenCount_le",
@@ -23252,6 +26428,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.path_det_succ_succ",
+   "layer": "lean",
+   "line": 1106,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1106"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/SignBlocks.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_sameSignDominant",
@@ -23279,6 +26472,40 @@
    "module": "SignBlocks",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L402"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.path_signature_succ_succ",
+   "layer": "lean",
+   "line": 1125,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1125"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.path_succ",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.path_succ",
+   "layer": "lean",
+   "line": 1078,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1078"
   },
   {
    "axioms": [
@@ -23779,6 +27006,108 @@
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L316"
   },
   {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.setEdge",
+   "layer": "lean",
+   "line": 664,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L664"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.setEdge_det",
+   "layer": "lean",
+   "line": 845,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L845"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.setEdge_det_eq_mul_det",
+   "layer": "lean",
+   "line": 859,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L859"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.setEdge_eigenCount_bounds",
+   "layer": "lean",
+   "line": 891,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L891"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.setEdge_signature",
+   "layer": "lean",
+   "line": 873,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L873"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.setEdge_toBilinearForm",
+   "layer": "lean",
+   "line": 825,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L825"
+  },
+  {
    "axioms": [],
    "file": "lean/MixedSignCoxeter/CosineGraph.lean",
    "has_doc": false,
@@ -23841,6 +27170,40 @@
    "module": "SignBlocks",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L330"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.simplyLaced_iff_builtFrom",
+   "layer": "lean",
+   "line": 1033,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1033"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.singleNode",
+   "kind": "def",
+   "label": "CosineCoxeterGraph.singleNode",
+   "layer": "lean",
+   "line": 640,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L640"
   },
   {
    "axioms": [
@@ -24001,6 +27364,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.toBilinearForm_isHermitian",
+   "layer": "lean",
+   "line": 631,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L631"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/CosineGraph.lean",
    "has_doc": false,
    "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm",
@@ -24045,6 +27425,23 @@
    "module": "CosineGraph",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L326"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+   "kind": "theorem",
+   "label": "CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+   "layer": "lean",
+   "line": 634,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L634"
   },
   {
    "axioms": [
@@ -25738,6 +29135,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.adjugate_diag_eq_det_eraseNode",
+   "kind": "theorem",
+   "label": "adjugate_diag_eq_det_eraseNode",
+   "layer": "lean",
+   "line": 142,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L142"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/TildeAminusEvenIso.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.altDiag",
@@ -26092,6 +29506,38 @@
   },
   {
    "axioms": [
+    "Quot.sound"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.border",
+   "kind": "def",
+   "label": "border",
+   "layer": "lean",
+   "line": 66,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L66"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.border_sub_smul_one",
+   "kind": "theorem",
+   "label": "border_sub_smul_one",
+   "layer": "lean",
+   "line": 371,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L371"
+  },
+  {
+   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -26306,6 +29752,74 @@
    "module": "TwoDefectCycle",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TwoDefectCycle.lean#L395"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.charmatrix_submatrix_val",
+   "kind": "theorem",
+   "label": "charmatrix_submatrix_val",
+   "layer": "lean",
+   "line": 215,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L215"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.charpoly_add_edgeUnit",
+   "kind": "theorem",
+   "label": "charpoly_add_edgeUnit",
+   "layer": "lean",
+   "line": 266,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L266"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.charpoly_border",
+   "kind": "theorem",
+   "label": "charpoly_border",
+   "layer": "lean",
+   "line": 225,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L225"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.charpoly_border_single",
+   "kind": "theorem",
+   "label": "charpoly_border_single",
+   "layer": "lean",
+   "line": 248,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L248"
   },
   {
    "axioms": [
@@ -26817,6 +30331,108 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_add_edgeUnit",
+   "kind": "theorem",
+   "label": "det_add_edgeUnit",
+   "layer": "lean",
+   "line": 186,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L186"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_add_edgeUnit_eq_mul_det",
+   "kind": "theorem",
+   "label": "det_add_edgeUnit_eq_mul_det",
+   "layer": "lean",
+   "line": 494,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L494"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_border",
+   "kind": "theorem",
+   "label": "det_border",
+   "layer": "lean",
+   "line": 101,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L101"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_border_schur",
+   "kind": "theorem",
+   "label": "det_border_schur",
+   "layer": "lean",
+   "line": 304,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L304"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_border_sub_eq_secular",
+   "kind": "theorem",
+   "label": "det_border_sub_eq_secular",
+   "layer": "lean",
+   "line": 451,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L451"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_border_sub_smul_one",
+   "kind": "theorem",
+   "label": "det_border_sub_smul_one",
+   "layer": "lean",
+   "line": 239,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L239"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/RankTwo.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.det_rank2_pm",
@@ -26844,6 +30460,23 @@
    "module": "RankTwo",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean#L90"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.det_sub_smul_one_eq_prod",
+   "kind": "theorem",
+   "label": "det_sub_smul_one_eq_prod",
+   "layer": "lean",
+   "line": 393,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L393"
   },
   {
    "axioms": [
@@ -27034,6 +30667,21 @@
   },
   {
    "axioms": [
+    "Quot.sound"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.edgeUnit",
+   "kind": "def",
+   "label": "edgeUnit",
+   "layer": "lean",
+   "line": 130,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L130"
+  },
+  {
+   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -27116,6 +30764,87 @@
    "module": "SpectralClassification",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L472"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.eigenvalue_border_iff_secular",
+   "kind": "theorem",
+   "label": "eigenvalue_border_iff_secular",
+   "layer": "lean",
+   "line": 463,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L463"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace",
+   "kind": "theorem",
+   "label": "eigenvalues_add_edgeUnit_interlace",
+   "layer": "lean",
+   "line": 598,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L598"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.eigenvalues_border_interlace",
+   "kind": "theorem",
+   "label": "eigenvalues_border_interlace",
+   "layer": "lean",
+   "line": 376,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L376"
+  },
+  {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.eraseNode",
+   "kind": "def",
+   "label": "eraseNode",
+   "layer": "lean",
+   "line": 133,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L133"
+  },
+  {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.erasePair",
+   "kind": "def",
+   "label": "erasePair",
+   "layer": "lean",
+   "line": 137,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L137"
   },
   {
    "axioms": [
@@ -27393,6 +31122,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.exists_congr_diagonal",
+   "kind": "theorem",
+   "label": "exists_congr_diagonal",
+   "layer": "lean",
+   "line": 174,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L174"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/SpectralClassification.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.exists_eigen_neg_of_not_posSemidef",
@@ -27437,6 +31183,23 @@
    "module": "SpectralClassification",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L702"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.exists_eigenvalue_eq_iff",
+   "kind": "theorem",
+   "label": "exists_eigenvalue_eq_iff",
+   "layer": "lean",
+   "line": 410,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L410"
   },
   {
    "axioms": [
@@ -27663,6 +31426,40 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.haynsworth",
+   "kind": "theorem",
+   "label": "haynsworth",
+   "layer": "lean",
+   "line": 231,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L231"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.haynsworth₂₂",
+   "kind": "theorem",
+   "label": "haynsworth₂₂",
+   "layer": "lean",
+   "line": 250,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L250"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/SpectralClassification.lean",
    "has_doc": false,
    "id": "lean:MixedSignCoxeter.im_mulVec_map",
@@ -27673,6 +31470,261 @@
    "module": "SpectralClassification",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean#L112"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia",
+   "kind": "def",
+   "label": "inertia",
+   "layer": "lean",
+   "line": 101,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L101"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_add_edgeUnit",
+   "kind": "theorem",
+   "label": "inertia_add_edgeUnit",
+   "layer": "lean",
+   "line": 526,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L526"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_add_edgeUnit_bounds",
+   "kind": "theorem",
+   "label": "inertia_add_edgeUnit_bounds",
+   "layer": "lean",
+   "line": 586,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L586"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_border",
+   "kind": "theorem",
+   "label": "inertia_border",
+   "layer": "lean",
+   "line": 323,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L323"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_border_bounds",
+   "kind": "theorem",
+   "label": "inertia_border_bounds",
+   "layer": "lean",
+   "line": 342,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L342"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_congr",
+   "kind": "theorem",
+   "label": "inertia_congr",
+   "layer": "lean",
+   "line": 131,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L131"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_diagonal",
+   "kind": "theorem",
+   "label": "inertia_diagonal",
+   "layer": "lean",
+   "line": 150,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L150"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_eq_eigenvalues",
+   "kind": "theorem",
+   "label": "inertia_eq_eigenvalues",
+   "layer": "lean",
+   "line": 191,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L191"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_ext_of_card",
+   "kind": "theorem",
+   "label": "inertia_ext_of_card",
+   "layer": "lean",
+   "line": 113,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L113"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_fromBlocks_zero",
+   "kind": "theorem",
+   "label": "inertia_fromBlocks_zero",
+   "layer": "lean",
+   "line": 217,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L217"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_hyperbolic",
+   "kind": "theorem",
+   "label": "inertia_hyperbolic",
+   "layer": "lean",
+   "line": 512,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L512"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.inertia_of_equivalent",
+   "kind": "theorem",
+   "label": "inertia_of_equivalent",
+   "layer": "lean",
+   "line": 126,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L126"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_sub_smul_one",
+   "kind": "theorem",
+   "label": "inertia_sub_smul_one",
+   "layer": "lean",
+   "line": 200,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L200"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_submatrix",
+   "kind": "theorem",
+   "label": "inertia_submatrix",
+   "layer": "lean",
+   "line": 141,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L141"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.inertia_sum",
+   "kind": "theorem",
+   "label": "inertia_sum",
+   "layer": "lean",
+   "line": 108,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L108"
   },
   {
    "axioms": [],
@@ -27712,6 +31764,40 @@
    "module": "MixedSign",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/MixedSign.lean#L45"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.isHermitian_add_edgeUnit",
+   "kind": "theorem",
+   "label": "isHermitian_add_edgeUnit",
+   "layer": "lean",
+   "line": 298,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L298"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.isHermitian_border",
+   "kind": "theorem",
+   "label": "isHermitian_border",
+   "layer": "lean",
+   "line": 291,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L291"
   },
   {
    "axioms": [
@@ -29777,6 +33863,40 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.schur_sub_smul_one_eq_secular",
+   "kind": "theorem",
+   "label": "schur_sub_smul_one_eq_secular",
+   "layer": "lean",
+   "line": 421,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L421"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.secular",
+   "kind": "def",
+   "label": "secular",
+   "layer": "lean",
+   "line": 416,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L416"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/RemarksAndClassical.lean",
    "has_doc": true,
    "id": "lean:MixedSignCoxeter.shiftMat",
@@ -29787,6 +33907,125 @@
    "module": "RemarksAndClassical",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean#L242"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.sigNeg_le_add_of_le_on",
+   "kind": "theorem",
+   "label": "sigNeg_le_add_of_le_on",
+   "layer": "lean",
+   "line": 61,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L61"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.sigPos_comp_bounds",
+   "kind": "theorem",
+   "label": "sigPos_comp_bounds",
+   "layer": "lean",
+   "line": 68,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L68"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.sigPos_le_add_of_le_on",
+   "kind": "theorem",
+   "label": "sigPos_le_add_of_le_on",
+   "layer": "lean",
+   "line": 45,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L45"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": true,
+   "id": "lean:MixedSignCoxeter.signInertia",
+   "kind": "def",
+   "label": "signInertia",
+   "layer": "lean",
+   "line": 310,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L310"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.signInertia_of_neg",
+   "kind": "theorem",
+   "label": "signInertia_of_neg",
+   "layer": "lean",
+   "line": 318,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L318"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.signInertia_of_pos",
+   "kind": "theorem",
+   "label": "signInertia_of_pos",
+   "layer": "lean",
+   "line": 315,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L315"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/GraphGrowth.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.signInertia_zero",
+   "kind": "theorem",
+   "label": "signInertia_zero",
+   "layer": "lean",
+   "line": 321,
+   "module": "GraphGrowth",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L321"
   },
   {
    "axioms": [
@@ -30344,6 +34583,23 @@
    "module": "MixedSign",
    "tainted": false,
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/MixedSign.lean#L160"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": false,
+   "id": "lean:MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "kind": "theorem",
+   "label": "toQuadraticForm'_apply_dotProduct",
+   "layer": "lean",
+   "line": 121,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L121"
   },
   {
    "axioms": [
@@ -35605,6 +39861,23 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "lean/MixedSignCoxeter/Inertia.lean",
+   "has_doc": true,
+   "id": "lean:ReflectionSystem.signature_eq_inertia",
+   "kind": "theorem",
+   "label": "ReflectionSystem.signature_eq_inertia",
+   "layer": "lean",
+   "line": 264,
+   "module": "Inertia",
+   "tainted": false,
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L264"
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "file": "lean/MixedSignCoxeter/SpectralClassification.lean",
    "has_doc": true,
    "id": "lean:ReflectionSystem.signature_sum",
@@ -38232,6 +42505,15 @@
    "status": "Verified (Lean 4 + Python)",
    "title": "6-Node Bipartite Mixed-Sign Benchmark",
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean#L298"
+  },
+  {
+   "id": "reg:graph_growth",
+   "kind": "registry",
+   "label": "Beyond the dissertation (real edge cosines)",
+   "layer": "registry",
+   "status": "Verified (Lean 4 + Python)",
+   "title": "Growing a Graph by a Node or an Edge; Every Graph from One Node",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L848"
   },
   {
    "id": "reg:howlett_formula",

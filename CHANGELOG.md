@@ -4,7 +4,27 @@ Notable changes to this repository. The full release notes are on the
 [releases page](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/releases).
 Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same number.
 
-## v0.0.6 (unreleased)
+## v0.0.7 (unreleased)
+
+- Lean (new modules `Inertia` and `GraphGrowth`, 32 modules, no `sorry`): **growing a graph by
+  a node or an edge**. The framework of the page "Adding One Node" is now proved, for cosine
+  graphs with any signs:
+  - Edge addition: `det B' = det B - 4c adj(B)_ij - 4c² det B∖{i,j}` for every form, singular or
+    not (`setEdge_det`), the `2 × 2` form `det B · det K` (`setEdge_det_eq_mul_det`), and the
+    signature rule with the matrix `L` (`setEdge_signature`).
+  - Node addition: the determinant without inverses (`addNode_det`), Haynsworth inertia
+    additivity (`haynsworth`) and the signature rule (`addNode_signature`), the characteristic
+    polynomial (`addNode_charpoly`) and the secular equation (`addNode_eigenvalue_iff_secular`).
+  - For singular forms: each eigenvalue count goes up by 0 or 1 for a node and moves by at most
+    1 for an edge, also at every threshold (Cauchy interlacing).
+  - Construction: the graphs built from one node by adding nodes and edges with cosines in `C`
+    are exactly the loop-free graphs with cosines in `C` (`builtFrom_iff`); for `C = {1/2}`,
+    the simply-laced graphs (`simplyLaced_iff_builtFrom`).
+  - Special cases: the path recursion and signature step, and the determinant of every cycle
+    (`path_det_succ_succ`, `path_signature_succ_succ`, `cycle_det`).
+- New registry entry `graph_growth`; the comparator challenge now has 183 theorems (none removed).
+
+## v0.0.6 (2026-12-24)
 
 - Lean (new module `SignBlocks`, 29 modules, no `sorry`): **sign-block rigidity**. For any
   cosine graph whose nodes have same-sign cosine sums `∑ |c| ≤ 1` (for example, every node

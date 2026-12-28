@@ -31,8 +31,9 @@ $$s = 2\delta - u^T B^{-1} u = 2\delta - 4\, c^T B^{-1} c.$$
 
 **Determinant.**
 $$\det B' = \det B \cdot s = 2\delta \det B - 4\, c^T \mathrm{adj}(B)\, c.$$
-The first form is proved in Lean as [`nodeAddition_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean)
-(for invertible $B$).
+Lean: [`addNode_det_eq_mul_newPivot`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L726)
+for the first form (invertible $B$) and
+[`addNode_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L717) for the second (every $B$).
 The second form needs no inverse: $c^T \mathrm{adj}(B)\, c$ is a polynomial
 in the cosines and the minors of $B$, so it stays meaningful even when $B$
 itself is singular and $s$ is undefined.
@@ -40,22 +41,34 @@ itself is singular and $s$ is undefined.
 **Signature** (Haynsworth inertia additivity). If $\det B \ne 0$, so $B$ has
 signature $(p, q, 0)$, then $B'$ has signature $(p+1, q, 0)$ if $s > 0$,
 $(p, q+1, 0)$ if $s < 0$, and $(p, q, 1)$ if $s = 0$. One new eigenvalue, whose
-sign is the sign of $s$. When $B$ is singular, $s$ is undefined and the rule
-does not apply; interlacing still says the counts move by at most one.
+sign is the sign of $s$ (Lean:
+[`addNode_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L733), from the general
+[`haynsworth`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean#L234)). When $B$ is singular, $s$ is undefined and the rule
+does not apply; interlacing still says that the numbers of positive and of negative
+eigenvalues each stay the same or go up by one (Lean:
+[`addNode_eigenCount_bounds`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L752)).
 
 **Characteristic polynomial.**
 $$\chi_{B'}(\lambda) = (2\delta-\lambda)\, \chi_B(\lambda) - 4\, c^T \mathrm{adj}(B - \lambda I)\, c.$$
+Here $\chi_B(\lambda) = \det(B - \lambda I)$. Lean:
+[`addNode_det_sub_smul_one`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L767).
 
 **Single edge.** If the new node attaches to one old node $i$ only, with
 cosine $c$, the adjugate term collapses to the minor deleting $i$:
 $$\chi_{B'}(\lambda) = (2\delta-\lambda)\, \chi_B(\lambda) - 4c^2\, \chi_{B \setminus i}(\lambda).$$
+Lean (with the sign convention $\det(\lambda I - B)$):
+[`addNode_charpoly_single`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L789).
 
 **Eigenvalues.** They interlace with $B$'s, and every eigenvalue of $B'$ that is
 not already an eigenvalue of $B$ is a root of
 $$2\delta - \lambda - \sum_j \frac{(u^T v_j)^2}{\lambda_j - \lambda} = 0,$$
 where $(\lambda_j, v_j)$ are the eigenpairs of $B$ — the standard
 rank-one-update (arrowhead) equation. So the spectrum of $B'$ is
-computable from the spectrum of $B$ and the overlaps $u^T v_j$.
+computable from the spectrum of $B$ and the overlaps $u^T v_j$. Lean:
+[`eigenvalues_border_interlace`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L378) for the interlacing and
+[`addNode_eigenvalue_iff_secular`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L807) for the
+equation, in both directions: a number that is not an eigenvalue of $B$ is an eigenvalue of
+$B'$ exactly when it is a root.
 
 ## The path and cycle rules are special cases
 
@@ -67,6 +80,16 @@ backwards — deleting a node from a cycle leaves a path, and the cycle's
 signature is the path's plus at most one, decided by the sign of the
 determinant ratio, which is the sign of $s$ for the deleted node.
 
+In Lean both are derived from the growth theorems, in any length and with any signs. For
+paths, [`path_det_succ_succ`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1108) is the recursion
+$\det P_{n+2} = 2\delta \det P_{n+1} - 4c^2 \det P_n$, and
+[`path_signature_succ_succ`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1127) is the signature step.
+For the cycle, close the path $P$ on all the nodes by an edge of cosine $d$ between its ends;
+the edge formula below gives
+$$\det C = \det P - 4d \prod_k 2c_k - 4d^2 \det P',$$
+where $c_k$ are the cosines of $P$ and $P'$ is $P$ without its two end nodes
+([`cycle_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1174)).
+
 ## Edge addition: the companion formula
 
 Adding an edge $(i, j)$ with cosine $c$ between two existing nodes is a
@@ -76,13 +99,21 @@ $a = (B^{-1})_{ij}$, $b = (B^{-1})_{ii}$, $d = (B^{-1})_{jj}$:
 **Determinant.**
 $$\det B' = \det B \cdot \det K, \qquad
 K = \begin{pmatrix} 1 - 2ca & -2cd \\ -2cb & 1 - 2ca \end{pmatrix}.$$
+As with nodes, there is a form that needs no inverse and holds for singular $B$ too:
+$$\det B' = \det B - 4c\, \mathrm{adj}(B)_{ij} - 4c^2 \det B_{\setminus \{i, j\}},$$
+where $B_{\setminus \{i, j\}}$ is $B$ with both rows and columns deleted. Lean:
+[`setEdge_det_eq_mul_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L862) and
+[`setEdge_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L848).
 
 **Signature.** With the symmetric $2 \times 2$ matrix
 $L = \begin{pmatrix} -b & 1/(2c) - a \\ 1/(2c) - a & -d \end{pmatrix}$,
 $$\mathrm{sig}(B') = \mathrm{sig}(B) + \mathrm{sig}(L) - (1, 1, 0).$$
 So an added edge changes the number of negative eigenvalues by $-1$, $0$ or $+1$,
-according as $L$ has signature $(2,0,0)$, $(1,1,0)$ or $(0,2,0)$. All three
-happen. Closing the all-plus path with cosines $(4/5, 4/5)$, which is
+according as $L$ has signature $(2,0,0)$, $(1,1,0)$ or $(0,2,0)$ (these are the cases
+with $\det B' \ne 0$). Lean:
+[`setEdge_signature`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L876), and
+[`setEdge_eigenCount_bounds`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L893) for the bound of one
+in each direction when $B$ is singular. All three happen. Closing the all-plus path with cosines $(4/5, 4/5)$, which is
 $(2,1,0)$, by an edge with cosine $-4/5$ gives a triangle with signature
 $(3,0,0)$: here $L$ is $(2,0,0)$ and the edge *removes* a negative eigenvalue.
 This is how the cycle comes from the path: the closing edge's $L$ decides whether
@@ -109,7 +140,11 @@ determinant formula $\det B/8 = -1.54$.
 ## What the two steps give, and what they don't
 
 Any mixed Coxeter graph is built from a single node by node additions and edge
-additions. The path automaton is the node-addition formula with $c$ supported on one
+additions. In Lean this is
+[`builtFrom_iff`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L974): the graphs built from one node
+with edge cosines in a set $C$ are exactly the graphs with at least one node, no loops, and
+every edge cosine in $C$. For $C = \{1/2\}$ these are the simply-laced graphs
+([`simplyLaced_iff_builtFrom`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean#L1036)). The path automaton is the node-addition formula with $c$ supported on one
 endpoint, the cycle induction is the same formula read backwards (delete a node), and
 the cycle-from-path step is the edge-addition formula. How much each step can update
 from the old graph alone depends on what "the old graph's data" includes.
@@ -146,9 +181,11 @@ Three limits are worth stating plainly.
   number: a positive definite form can come with an infinite group (see
   [Rank 3 with Real Cosines](rank-three-cosines.qmd)).
 
-Only the node-addition determinant (for invertible $B$) is proved in Lean
-([`nodeAddition_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean));
-the rest of this page is checked numerically at build time. The Python versions are
+The general formulas on this page are proved in Lean, in
+[`GraphGrowth.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/GraphGrowth.lean) and
+[`Inertia.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Inertia.lean).
+The numerical examples (the `++-` triangle, the edge that removes a negative eigenvalue and
+the stuck triangle) are checked numerically at build time, as are the formulas again. The Python versions are
 `node_addition` and `edge_addition` in `mixed_sign_coxeter.sign_blocks`.
 
 ```{python}

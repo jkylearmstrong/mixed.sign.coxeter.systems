@@ -264,6 +264,54 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 917,
+   "has_doc": true,
+   "kind": "inductive",
+   "line": 908,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph"
+   ],
+   "uses_external": [],
+   "uses_external_count": 3
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 948,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 919,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode.congr_simp",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.ext'",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 108
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 810,
    "has_doc": true,
    "kind": "def",
@@ -315,6 +363,471 @@
    ],
    "uses_external": [],
    "uses_external_count": 15
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 662,
+   "has_doc": true,
+   "kind": "def",
+   "line": 648,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 44
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": null,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": null,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode.congr_simp",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 17
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 784,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 776,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.charpoly_border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 72
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 802,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 787,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_charpoly_single",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.charpoly_border_single",
+    "MixedSignCoxeter.eraseNode"
+   ],
+   "uses_external": [],
+   "uses_external_count": 166
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 684,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 683,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 28
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 686,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 685,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 30
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 688,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 687,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 30
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 690,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 689,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 28
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 720,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 715,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_det",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 122
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 729,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 725,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border_schur"
+   ],
+   "uses_external": [],
+   "uses_external_count": 122
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 773,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 765,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_det_sub_smul_one",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border_sub_smul_one"
+   ],
+   "uses_external": [],
+   "uses_external_count": 136
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 763,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 750,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenCount_bounds",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_border_bounds",
+    "MixedSignCoxeter.inertia_submatrix",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.negEigenCount",
+    "ReflectionSystem.posEigenCount",
+    "ReflectionSystem.signature",
+    "ReflectionSystem.signature_eq_inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 43
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 816,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 804,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_eigenvalue_iff_secular",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.eigenvalue_border_iff_secular",
+    "MixedSignCoxeter.exists_eigenvalue_eq_iff",
+    "MixedSignCoxeter.isHermitian_border",
+    "MixedSignCoxeter.secular",
+    "ReflectionSystem.B",
+    "ReflectionSystem.B_isHermitian"
+   ],
+   "uses_external": [],
+   "uses_external_count": 63
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 681,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 680,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 24
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 682,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 682,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 24
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 739,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 731,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_border",
+    "MixedSignCoxeter.inertia_submatrix",
+    "MixedSignCoxeter.signInertia",
+    "ReflectionSystem.B",
+    "ReflectionSystem.signature",
+    "ReflectionSystem.signature_eq_inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 123
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 748,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 741,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_signature_of_det",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+    "MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.signInertia",
+    "ReflectionSystem.signature"
+   ],
+   "uses_external": [],
+   "uses_external_count": 111
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 707,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 699,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.addNode_toBilinearForm_submatrix",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 70
   },
   {
    "axioms": [
@@ -539,6 +1052,41 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 1014,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 972,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+    "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+    "MixedSignCoxeter.CosineCoxeterGraph.deleteLast",
+    "MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.ext'",
+    "MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.singleNode",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 106
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 295,
    "has_doc": false,
    "kind": "def",
@@ -595,6 +1143,27 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 1146,
+   "has_doc": true,
+   "kind": "def",
+   "line": 1143,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.cycle",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 21
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 494,
    "has_doc": true,
    "kind": "def",
@@ -632,6 +1201,31 @@
    ],
    "uses_external": [],
    "uses_external_count": 307
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 1218,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1206,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.cycle4_eq_cycle",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cycle",
+    "MixedSignCoxeter.CosineCoxeterGraph.cycle4",
+    "MixedSignCoxeter.CosineCoxeterGraph.ext'",
+    "MixedSignCoxeter.CosineCoxeterGraph.mk.congr_simp",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 211
   },
   {
    "axioms": [
@@ -835,6 +1429,192 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 1204,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1171,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.cycle_det",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cycle",
+    "MixedSignCoxeter.CosineCoxeterGraph.mk.congr_simp",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge_det",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.erasePair"
+   ],
+   "uses_external": [],
+   "uses_external_count": 236
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 956,
+   "has_doc": true,
+   "kind": "def",
+   "line": 950,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.deleteLast",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 16
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 970,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 958,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.eq_deleteLast_addNode",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.deleteLast",
+    "MixedSignCoxeter.CosineCoxeterGraph.ext'",
+    "MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 27
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 1031,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1016,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.exists_builtFrom",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+    "MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+    "MixedSignCoxeter.Sign.toReal",
+    "ReflectionSystem"
+   ],
+   "uses_external": [],
+   "uses_external_count": 108
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 629,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 623,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.ext'",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 14
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 694,
+   "has_doc": true,
+   "kind": "def",
+   "line": 692,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.growEquiv",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 18
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 696,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 696,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.growEquiv_inl",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv"
+   ],
+   "uses_external": [],
+   "uses_external_count": 16
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 697,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 697,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.growEquiv_inr",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph.growEquiv"
+   ],
+   "uses_external": [],
+   "uses_external_count": 16
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 352,
    "has_doc": true,
    "kind": "theorem",
@@ -1026,6 +1806,27 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 723,
+   "has_doc": true,
+   "kind": "def",
+   "line": 722,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 32
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 979,
    "has_doc": true,
    "kind": "theorem",
@@ -1093,6 +1894,26 @@
    ],
    "uses_external": [],
    "uses_external_count": 94
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": null,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": null,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.path.congr_simp",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 13
   },
   {
    "axioms": [
@@ -1609,6 +2430,29 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 1169,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1148,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.path_adjugate_corner",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 204
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 460,
    "has_doc": true,
    "kind": "theorem",
@@ -1647,6 +2491,33 @@
    ],
    "uses_external": [],
    "uses_external_count": 31
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 1123,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1106,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_det",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.CosineCoxeterGraph.path_succ",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 194
   },
   {
    "axioms": [
@@ -1698,6 +2569,67 @@
    ],
    "uses_external": [],
    "uses_external_count": 29
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 1141,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1125,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.path_signature_succ_succ",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_det_eq_mul_newPivot",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_signature",
+    "MixedSignCoxeter.CosineCoxeterGraph.newPivot",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.CosineCoxeterGraph.path_det_succ_succ",
+    "MixedSignCoxeter.CosineCoxeterGraph.path_succ",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.signInertia",
+    "ReflectionSystem.signature"
+   ],
+   "uses_external": [],
+   "uses_external_count": 230
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 1104,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1078,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.path_succ",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last'",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_cosine_last_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_castSucc",
+    "MixedSignCoxeter.CosineCoxeterGraph.addNode_sign_last",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.ext'",
+    "MixedSignCoxeter.CosineCoxeterGraph.path",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 139
   },
   {
    "axioms": [
@@ -2472,6 +3404,169 @@
    "uses_external_count": 33
   },
   {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 674,
+   "has_doc": true,
+   "kind": "def",
+   "line": 664,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_le_one",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.neg_one_le_cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 37
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 856,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 845,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.setEdge_det",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm",
+    "MixedSignCoxeter.det_add_edgeUnit",
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.erasePair"
+   ],
+   "uses_external": [],
+   "uses_external_count": 142
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 870,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 859,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.setEdge_det_eq_mul_det",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+    "MixedSignCoxeter.det_add_edgeUnit_eq_mul_det",
+    "MixedSignCoxeter.edgeUnit"
+   ],
+   "uses_external": [],
+   "uses_external_count": 131
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 902,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 891,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.setEdge_eigenCount_bounds",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_add_edgeUnit_bounds",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.negEigenCount",
+    "ReflectionSystem.posEigenCount",
+    "ReflectionSystem.signature",
+    "ReflectionSystem.signature_eq_inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 43
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 888,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 873,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.setEdge_signature",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_B",
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_add_edgeUnit",
+    "ReflectionSystem.B",
+    "ReflectionSystem.signature",
+    "ReflectionSystem.signature_eq_inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 118
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 842,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 825,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.setEdge_toBilinearForm",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.setEdge",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.edgeUnit"
+   ],
+   "uses_external": [],
+   "uses_external_count": 158
+  },
+  {
    "axioms": [],
    "end_line": 294,
    "has_doc": false,
@@ -2560,6 +3655,61 @@
    ],
    "uses_external": [],
    "uses_external_count": 129
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 1072,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 1033,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.simplyLaced_iff_builtFrom",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.BuiltFrom",
+    "MixedSignCoxeter.CosineCoxeterGraph.builtFrom_iff",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine",
+    "MixedSignCoxeter.CosineCoxeterGraph.cosine_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.sign",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toCosineGraph_toReflectionSystem",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.simplyLacedGraph",
+    "MixedSignCoxeter.simplyLacedGraph_bilinearForm_apply",
+    "ReflectionSystem"
+   ],
+   "uses_external": [],
+   "uses_external_count": 177
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 646,
+   "has_doc": true,
+   "kind": "def",
+   "line": 640,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.singleNode",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.Sign"
+   ],
+   "uses_external": [],
+   "uses_external_count": 37
   },
   {
    "axioms": [
@@ -2815,6 +3965,27 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 632,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 631,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_isHermitian",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "ReflectionSystem.B_isHermitian"
+   ],
+   "uses_external": [],
+   "uses_external_count": 15
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 314,
    "has_doc": false,
    "kind": "theorem",
@@ -2874,6 +4045,29 @@
    ],
    "uses_external": [],
    "uses_external_count": 6
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 638,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 634,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem_eq_of_form",
+   "uses": [
+    "MixedSignCoxeter.CosineCoxeterGraph",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_diag_ne_zero",
+    "MixedSignCoxeter.CosineCoxeterGraph.toBilinearForm_symm",
+    "MixedSignCoxeter.CosineCoxeterGraph.toReflectionSystem",
+    "ReflectionSystem"
+   ],
+   "uses_external": [],
+   "uses_external_count": 12
   },
   {
    "axioms": [
@@ -5166,6 +6360,24 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 156,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 142,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.adjugate_diag_eq_det_eraseNode",
+   "uses": [
+    "MixedSignCoxeter.eraseNode"
+   ],
+   "uses_external": [],
+   "uses_external_count": 67
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 56,
    "has_doc": true,
    "kind": "def",
@@ -5563,6 +6775,38 @@
   },
   {
    "axioms": [
+    "Quot.sound"
+   ],
+   "end_line": 69,
+   "has_doc": true,
+   "kind": "def",
+   "line": 66,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.border",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 11
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 374,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 371,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.border_sub_smul_one",
+   "uses": [
+    "MixedSignCoxeter.border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 59
+  },
+  {
+   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -5848,6 +7092,84 @@
    ],
    "uses_external": [],
    "uses_external_count": 480
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 222,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 215,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.charmatrix_submatrix_val",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 45
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 280,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 266,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.charpoly_add_edgeUnit",
+   "uses": [
+    "MixedSignCoxeter.charmatrix_submatrix_val",
+    "MixedSignCoxeter.det_add_edgeUnit",
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.erasePair"
+   ],
+   "uses_external": [],
+   "uses_external_count": 187
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 237,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 225,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.charpoly_border",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 82
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 263,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 248,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.charpoly_border_single",
+   "uses": [
+    "MixedSignCoxeter.adjugate_diag_eq_det_eraseNode",
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.charmatrix_submatrix_val",
+    "MixedSignCoxeter.charpoly_border",
+    "MixedSignCoxeter.eraseNode"
+   ],
+   "uses_external": [],
+   "uses_external_count": 138
   },
   {
    "axioms": [
@@ -6589,6 +7911,123 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 213,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 186,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_add_edgeUnit",
+   "uses": [
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.erasePair"
+   ],
+   "uses_external": [],
+   "uses_external_count": 236
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 510,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 494,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_add_edgeUnit_eq_mul_det",
+   "uses": [
+    "MixedSignCoxeter.edgeUnit"
+   ],
+   "uses_external": [],
+   "uses_external_count": 230
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 128,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 101,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_border",
+   "uses": [
+    "MixedSignCoxeter.border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 256
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 308,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 304,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_border_schur",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 147
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 461,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 451,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_border_sub_eq_secular",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.border_sub_smul_one",
+    "MixedSignCoxeter.det_border_schur",
+    "MixedSignCoxeter.det_sub_smul_one_eq_prod",
+    "MixedSignCoxeter.exists_eigenvalue_eq_iff",
+    "MixedSignCoxeter.schur_sub_smul_one_eq_secular",
+    "MixedSignCoxeter.secular"
+   ],
+   "uses_external": [],
+   "uses_external_count": 59
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 245,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 239,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_border_sub_smul_one",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 85
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 88,
    "has_doc": true,
    "kind": "theorem",
@@ -6616,6 +8055,24 @@
    ],
    "uses_external": [],
    "uses_external_count": 166
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 408,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 393,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.det_sub_smul_one_eq_prod",
+   "uses": [
+    "MixedSignCoxeter.exists_congr_diagonal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 211
   },
   {
    "axioms": [
@@ -6817,6 +8274,20 @@
   },
   {
    "axioms": [
+    "Quot.sound"
+   ],
+   "end_line": 131,
+   "has_doc": true,
+   "kind": "def",
+   "line": 130,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.edgeUnit",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 19
+  },
+  {
+   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -6928,6 +8399,101 @@
    ],
    "uses_external": [],
    "uses_external_count": 397
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 469,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 463,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.eigenvalue_border_iff_secular",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.det_border_sub_eq_secular",
+    "MixedSignCoxeter.exists_eigenvalue_eq_iff",
+    "MixedSignCoxeter.isHermitian_border",
+    "MixedSignCoxeter.secular"
+   ],
+   "uses_external": [],
+   "uses_external_count": 87
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 613,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 598,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.eigenvalues_add_edgeUnit_interlace",
+   "uses": [
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_add_edgeUnit_bounds",
+    "MixedSignCoxeter.inertia_sub_smul_one",
+    "MixedSignCoxeter.isHermitian_add_edgeUnit"
+   ],
+   "uses_external": [],
+   "uses_external_count": 66
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 391,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 376,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.eigenvalues_border_interlace",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.border_sub_smul_one",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_border_bounds",
+    "MixedSignCoxeter.inertia_sub_smul_one",
+    "MixedSignCoxeter.isHermitian_border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 60
+  },
+  {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "end_line": 135,
+   "has_doc": true,
+   "kind": "def",
+   "line": 133,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.eraseNode",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 5
+  },
+  {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "end_line": 140,
+   "has_doc": true,
+   "kind": "def",
+   "line": 137,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.erasePair",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 7
   },
   {
    "axioms": [
@@ -7278,6 +8844,22 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 189,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 174,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.exists_congr_diagonal",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 105
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 219,
    "has_doc": true,
    "kind": "theorem",
@@ -7330,6 +8912,24 @@
    ],
    "uses_external": [],
    "uses_external_count": 417
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 414,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 410,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.exists_eigenvalue_eq_iff",
+   "uses": [
+    "MixedSignCoxeter.det_sub_smul_one_eq_prod"
+   ],
+   "uses_external": [],
+   "uses_external_count": 80
   },
   {
    "axioms": [
@@ -7646,6 +9246,46 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 248,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 231,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.haynsworth",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_congr",
+    "MixedSignCoxeter.inertia_fromBlocks_zero"
+   ],
+   "uses_external": [],
+   "uses_external_count": 147
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 258,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 250,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.haynsworth\u2082\u2082",
+   "uses": [
+    "MixedSignCoxeter.haynsworth",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_submatrix"
+   ],
+   "uses_external": [],
+   "uses_external_count": 62
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 114,
    "has_doc": false,
    "kind": "theorem",
@@ -7655,6 +9295,326 @@
    "uses": [],
    "uses_external": [],
    "uses_external_count": 52
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 106,
+   "has_doc": true,
+   "kind": "def",
+   "line": 101,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 29
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": null,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": null,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia.congr_simp",
+   "uses": [
+    "MixedSignCoxeter.inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 12
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 552,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 526,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.inertia_add_edgeUnit",
+   "uses": [
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.haynsworth",
+    "MixedSignCoxeter.haynsworth\u2082\u2082",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_hyperbolic"
+   ],
+   "uses_external": [],
+   "uses_external_count": 328
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 596,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 586,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.inertia_add_edgeUnit_bounds",
+   "uses": [
+    "MixedSignCoxeter.edgeUnit",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.sigNeg_le_add_of_le_on",
+    "MixedSignCoxeter.sigPos_le_add_of_le_on",
+    "MixedSignCoxeter.toQuadraticForm'_apply_dotProduct"
+   ],
+   "uses_external": [],
+   "uses_external_count": 339
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 340,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 323,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.inertia_border",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.haynsworth",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_diagonal",
+    "MixedSignCoxeter.signInertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 107
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 368,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 342,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.inertia_border_bounds",
+   "uses": [
+    "MixedSignCoxeter.border",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.sigPos_comp_bounds",
+    "MixedSignCoxeter.toQuadraticForm'_apply_dotProduct"
+   ],
+   "uses_external": [],
+   "uses_external_count": 206
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 139,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 131,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_congr",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_of_equivalent",
+    "MixedSignCoxeter.toQuadraticForm'_apply_dotProduct"
+   ],
+   "uses_external": [],
+   "uses_external_count": 60
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 172,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 150,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_diagonal",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_ext_of_card",
+    "MixedSignCoxeter.toQuadraticForm'_apply_dotProduct"
+   ],
+   "uses_external": [],
+   "uses_external_count": 184
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 198,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 191,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_eq_eigenvalues",
+   "uses": [
+    "MixedSignCoxeter.exists_congr_diagonal",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_congr",
+    "MixedSignCoxeter.inertia_diagonal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 76
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 119,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 113,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_ext_of_card",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_sum"
+   ],
+   "uses_external": [],
+   "uses_external_count": 76
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 229,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 217,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_fromBlocks_zero",
+   "uses": [
+    "MixedSignCoxeter.exists_congr_diagonal",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_congr",
+    "MixedSignCoxeter.inertia_diagonal",
+    "MixedSignCoxeter.inertia_eq_eigenvalues"
+   ],
+   "uses_external": [],
+   "uses_external_count": 121
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 524,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 512,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.inertia_hyperbolic",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_congr",
+    "MixedSignCoxeter.inertia_diagonal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 280
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 129,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 126,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_of_equivalent",
+   "uses": [
+    "MixedSignCoxeter.inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 70
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 215,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 200,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_sub_smul_one",
+   "uses": [
+    "MixedSignCoxeter.exists_congr_diagonal",
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_congr",
+    "MixedSignCoxeter.inertia_diagonal"
+   ],
+   "uses_external": [],
+   "uses_external_count": 168
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 148,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 141,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_submatrix",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_of_equivalent",
+    "MixedSignCoxeter.toQuadraticForm'_apply_dotProduct"
+   ],
+   "uses_external": [],
+   "uses_external_count": 58
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 111,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 108,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.inertia_sum",
+   "uses": [
+    "MixedSignCoxeter.inertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 55
   },
   {
    "axioms": [],
@@ -7700,6 +9660,42 @@
    ],
    "uses_external": [],
    "uses_external_count": 14
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 302,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 298,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.isHermitian_add_edgeUnit",
+   "uses": [
+    "MixedSignCoxeter.edgeUnit"
+   ],
+   "uses_external": [],
+   "uses_external_count": 56
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 295,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 291,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.isHermitian_border",
+   "uses": [
+    "MixedSignCoxeter.border"
+   ],
+   "uses_external": [],
+   "uses_external_count": 32
   },
   {
    "axioms": [
@@ -10111,6 +12107,41 @@
     "Quot.sound",
     "propext"
    ],
+   "end_line": 449,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 421,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.schur_sub_smul_one_eq_secular",
+   "uses": [
+    "MixedSignCoxeter.exists_congr_diagonal",
+    "MixedSignCoxeter.secular"
+   ],
+   "uses_external": [],
+   "uses_external_count": 238
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 419,
+   "has_doc": true,
+   "kind": "def",
+   "line": 416,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.secular",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 61
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
    "end_line": 244,
    "has_doc": true,
    "kind": "def",
@@ -10120,6 +12151,126 @@
    "uses": [],
    "uses_external": [],
    "uses_external_count": 25
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 66,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 61,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.sigNeg_le_add_of_le_on",
+   "uses": [
+    "MixedSignCoxeter.sigPos_le_add_of_le_on"
+   ],
+   "uses_external": [],
+   "uses_external_count": 57
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 95,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 68,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.sigPos_comp_bounds",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 185
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 59,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 45,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.sigPos_le_add_of_le_on",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 151
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 313,
+   "has_doc": true,
+   "kind": "def",
+   "line": 310,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.signInertia",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 13
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 319,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 318,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.signInertia_of_neg",
+   "uses": [
+    "MixedSignCoxeter.signInertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 28
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 316,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 315,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.signInertia_of_pos",
+   "uses": [
+    "MixedSignCoxeter.signInertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 28
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 321,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 321,
+   "module": "MixedSignCoxeter.GraphGrowth",
+   "name": "MixedSignCoxeter.signInertia_zero",
+   "uses": [
+    "MixedSignCoxeter.signInertia"
+   ],
+   "uses_external": [],
+   "uses_external_count": 24
   },
   {
    "axioms": [
@@ -10943,6 +13094,22 @@
    ],
    "uses_external": [],
    "uses_external_count": 182
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 124,
+   "has_doc": false,
+   "kind": "theorem",
+   "line": 121,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "MixedSignCoxeter.toQuadraticForm'_apply_dotProduct",
+   "uses": [],
+   "uses_external": [],
+   "uses_external_count": 35
   },
   {
    "axioms": [
@@ -17521,6 +19688,29 @@
    ],
    "uses_external": [],
    "uses_external_count": 43
+  },
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "end_line": 267,
+   "has_doc": true,
+   "kind": "theorem",
+   "line": 264,
+   "module": "MixedSignCoxeter.Inertia",
+   "name": "ReflectionSystem.signature_eq_inertia",
+   "uses": [
+    "MixedSignCoxeter.inertia",
+    "MixedSignCoxeter.inertia_eq_eigenvalues",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.B_isHermitian",
+    "ReflectionSystem.signature"
+   ],
+   "uses_external": [],
+   "uses_external_count": 20
   },
   {
    "axioms": [
