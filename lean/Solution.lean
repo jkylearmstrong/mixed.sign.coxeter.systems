@@ -94,6 +94,20 @@ theorem Challenge.MixedSignCoxeter__oddCycle_not_O_conjugate :
               P.toMatrix.transpose * MixedSignCoxeter.cyclePosForm m * P.toMatrix = -MixedSignCoxeter.cycleNegForm m :=
   @MixedSignCoxeter.oddCycle_not_O_conjugate
 
+theorem Challenge.MixedSignCoxeter__theorem_3_34_bipartite_not_minimal :
+    ∃ (Γ : MixedSignCoxeter.MixedSignCoxeterGraph 6) (G : ReflectionSystem.BipartiteReflectionSystem 6) (a : List (Fin 6))
+      (b : List (Fin 6)) (w : List (Fin 6)),
+      G.toReflectionSystem = Γ.toReflectionSystem ∧
+        (∀ i ∈ a, G.part i = Bool.true) ∧
+          (∀ i ∈ b, G.part i = Bool.false) ∧
+            ReflectionSystem.IsPrincipalWord (a ++ b) ∧
+              ReflectionSystem.IsPrincipalWord w ∧
+                ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w) <
+                    ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd (a ++ b)) ∧
+                  Γ.toReflectionSystem.minPrincipalSpectralRadius <
+                    ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd (a ++ b)) :=
+  @MixedSignCoxeter.theorem_3_34_bipartite_not_minimal
+
 theorem Challenge.MixedSignCoxeter__theorem_3_34_spectralRadius :
     ReflectionSystem.spectralRadius MixedSignCoxeter.wLinEx333 ≤ 3.7 ∧
       5.5 ≤ ReflectionSystem.spectralRadius MixedSignCoxeter.wBpEx333 ∧
@@ -151,6 +165,22 @@ theorem Challenge.ReflectionSystem__reflectionMatrix_mul_self :
       ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B i = 1 :=
   @ReflectionSystem.reflectionMatrix_mul_self
 
+theorem Challenge.ReflectionSystem__definition_2_4_reflectAlong :
+    ∀ {n : ℕ} (S : ReflectionSystem n) (v : Fin n → ℝ),
+      ReflectionSystem.bilinForm S.B v v ≠ 0 →
+        (∀ (a : ℝ) (x y : Fin n → ℝ),
+            ReflectionSystem.reflectAlong S.B v (a • x + y) =
+              a • ReflectionSystem.reflectAlong S.B v x + ReflectionSystem.reflectAlong S.B v y) ∧
+          ReflectionSystem.reflectAlong S.B v v = -v ∧
+            (∀ u ∈ ReflectionSystem.orthHyperplane S.B v, ReflectionSystem.reflectAlong S.B v u = u) ∧
+              ∀ (u : Fin n → ℝ), ReflectionSystem.reflectAlong S.B v (ReflectionSystem.reflectAlong S.B v u) = u :=
+  @ReflectionSystem.definition_2_4_reflectAlong
+
+theorem Challenge.ReflectionSystem__reflectionMatrix_mulVec_eq_reflectAlong :
+    ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n) (u : Fin n → ℝ),
+      (ReflectionSystem.reflectionMatrix S.B i).mulVec u = ReflectionSystem.reflectAlong S.B (Pi.single i 1) u :=
+  @ReflectionSystem.reflectionMatrix_mulVec_eq_reflectAlong
+
 theorem Challenge.ReflectionSystem__reflectionMatrix_preserves_B :
     ∀ {n : ℕ} (S : ReflectionSystem n) (i : Fin n),
       (ReflectionSystem.reflectionMatrix S.B i).transpose * S.B * ReflectionSystem.reflectionMatrix S.B i = S.B :=
@@ -166,6 +196,18 @@ theorem Challenge.ReflectionSystem__reflectionMatrix_apply :
     ∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) (i r c : Fin n),
       ReflectionSystem.reflectionMatrix B i r c = (if r = c then 1 else 0) - if r = i then 2 * B i c / B i i else 0 :=
   @ReflectionSystem.reflectionMatrix_apply
+
+theorem Challenge.ReflectionSystem__definition_2_8_signedPerm_iff :
+    ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ),
+      (∃ (P : ReflectionSystem.SignedPerm n), P.toMatrix = M) ↔
+        M.transpose * M = 1 ∧
+          ∀ (j : Fin n), ∃ (i : Fin n), M.mulVec (Pi.single j 1) = Pi.single i 1 ∨ M.mulVec (Pi.single j 1) = -Pi.single i 1 :=
+  @ReflectionSystem.definition_2_8_signedPerm_iff
+
+theorem Challenge.ReflectionSystem__definition_2_10_mem_W_group_iff :
+    ∀ {n : ℕ} (S : ReflectionSystem n) (M : Matrix (Fin n) (Fin n) ℝ),
+      M ∈ S.W_group ↔ ∃ g ∈ Subgroup.closure (Set.range S.reflectionGL), ↑g = M :=
+  @ReflectionSystem.definition_2_10_mem_W_group_iff
 
 theorem Challenge.ReflectionSystem__W_group_preserves_B :
     ∀ {n : ℕ} (S : ReflectionSystem n) {w : Matrix (Fin n) (Fin n) ℝ}, w ∈ S.W_group → w.transpose * S.B * w = S.B :=
@@ -189,6 +231,11 @@ theorem Challenge.ReflectionSystem__roots_quadForm_eq :
       v ∈ S.roots → ∃ (i : Fin n), ReflectionSystem.quadForm S.B v = S.B i i :=
   @ReflectionSystem.roots_quadForm_eq
 
+theorem Challenge.ReflectionSystem__definition_2_16_isReducedWord_iff :
+    ∀ {n : ℕ} (S : ReflectionSystem n) (w : List (Fin n)),
+      MixedSignCoxeter.IsReducedWord S w ↔ w.length = MixedSignCoxeter.RootPositivity.len S (S.wordProd w) :=
+  @ReflectionSystem.definition_2_16_isReducedWord_iff
+
 theorem Challenge.ReflectionSystem__odd_word_ne_one :
     ∀ {n : ℕ} (S : ReflectionSystem n) {w : List (Fin n)}, Odd w.length → S.wordProd w ≠ 1 :=
   @ReflectionSystem.odd_word_ne_one
@@ -203,6 +250,14 @@ theorem Challenge.ReflectionSystem__reflectionMatrix_comm_of_orthogonal :
         ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j =
           ReflectionSystem.reflectionMatrix S.B j * ReflectionSystem.reflectionMatrix S.B i :=
   @ReflectionSystem.reflectionMatrix_comm_of_orthogonal
+
+theorem Challenge.ReflectionSystem__remark_2_26 :
+    ∀ {n : ℕ},
+      (∀ (Γ : ReflectionSystem.ReflectionDiagram n),
+          ReflectionSystem.diagramEquivSymm.symm (ReflectionSystem.diagramEquivSymm Γ) = Γ) ∧
+        ∀ (B : { B : Matrix (Fin n) (Fin n) ℝ // B.IsSymm }),
+          ReflectionSystem.diagramEquivSymm (ReflectionSystem.diagramEquivSymm.symm B) = B :=
+  @ReflectionSystem.remark_2_26
 
 theorem Challenge.ReflectionSystem__reflectionMatrix_comm_of_not_adjacent :
     ∀ {n : ℕ} (S : ReflectionSystem n) (i j : Fin n),
@@ -236,6 +291,79 @@ theorem Challenge.ReflectionSystem__reflectionMatrix_neg :
       ReflectionSystem.reflectionMatrix (-B) i = ReflectionSystem.reflectionMatrix B i :=
   @ReflectionSystem.reflectionMatrix_neg
 
+theorem Challenge.ReflectionSystem__lemma_2_32_areConjugate :
+    ∀ {n : Nat} (S₁ S₂ : ReflectionSystem n) (P : ReflectionSystem.SignedPerm n),
+      Or
+          (@Eq (Matrix (Fin n) (Fin n) Real) (@ReflectionSystem.B n S₂)
+            (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                Real.instAddCommMonoid)
+              (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                  Real.instAddCommMonoid)
+                (@Matrix.transpose (Fin n) (Fin n) Real (@ReflectionSystem.SignedPerm.toMatrix n P))
+                (@ReflectionSystem.B n S₁))
+              (@ReflectionSystem.SignedPerm.toMatrix n P)))
+          (@Eq (Matrix (Fin n) (Fin n) Real) (@ReflectionSystem.B n S₂)
+            (@Neg.neg (Matrix (Fin n) (Fin n) Real) (@Matrix.neg (Fin n) (Fin n) Real Real.instNeg)
+              (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                  Real.instAddCommMonoid)
+                (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                  (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                    Real.instAddCommMonoid)
+                  (@Matrix.transpose (Fin n) (Fin n) Real (@ReflectionSystem.SignedPerm.toMatrix n P))
+                  (@ReflectionSystem.B n S₁))
+                (@ReflectionSystem.SignedPerm.toMatrix n P)))) →
+        And
+          (@Eq (Set (Matrix (Fin n) (Fin n) Real)) (@ReflectionSystem.generatingReflections n S₂)
+            (@Set.image (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+              (fun (M : Matrix (Fin n) (Fin n) Real) =>
+                @HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                  (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                    Real.instAddCommMonoid)
+                  (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                    (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                      Real.instAddCommMonoid)
+                    (@Matrix.transpose (Fin n) (Fin n) Real (@ReflectionSystem.SignedPerm.toMatrix n P)) M)
+                  (@ReflectionSystem.SignedPerm.toMatrix n P))
+              (@ReflectionSystem.generatingReflections n S₁)))
+          (@Eq (Set (Matrix (Fin n) (Fin n) Real))
+            (@SetLike.coe
+              (@Submonoid (Matrix (Fin n) (Fin n) Real)
+                (@MulZeroOneClass.toMulOneClass (Matrix (Fin n) (Fin n) Real)
+                  (@instMulZeroOneClassOfSemiring (Matrix (Fin n) (Fin n) Real)
+                    (@Matrix.semiring (Fin n) Real Real.semiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (Matrix (Fin n) (Fin n) Real)
+              (@Submonoid.instSetLike (Matrix (Fin n) (Fin n) Real)
+                (@MulZeroOneClass.toMulOneClass (Matrix (Fin n) (Fin n) Real)
+                  (@instMulZeroOneClassOfSemiring (Matrix (Fin n) (Fin n) Real)
+                    (@Matrix.semiring (Fin n) Real Real.semiring (Fin.fintype n) (instDecidableEqFin n)))))
+              (@ReflectionSystem.W_group n S₂))
+            (@Set.image (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+              (fun (M : Matrix (Fin n) (Fin n) Real) =>
+                @HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                  (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                    Real.instAddCommMonoid)
+                  (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+                    (@instHMul (Matrix (Fin n) (Fin n) Real)
+                      (@Matrix.instMulOfFintypeOfAddCommMonoid (Fin n) Real (Fin.fintype n) Real.instMul
+                        Real.instAddCommMonoid))
+                    (@Matrix.transpose (Fin n) (Fin n) Real (@ReflectionSystem.SignedPerm.toMatrix n P)) M)
+                  (@ReflectionSystem.SignedPerm.toMatrix n P))
+              (@SetLike.coe
+                (@Submonoid (Matrix (Fin n) (Fin n) Real)
+                  (@MulZeroOneClass.toMulOneClass (Matrix (Fin n) (Fin n) Real)
+                    (@instMulZeroOneClassOfSemiring (Matrix (Fin n) (Fin n) Real)
+                      (@Matrix.semiring (Fin n) Real Real.semiring (Fin.fintype n) (instDecidableEqFin n)))))
+                (Matrix (Fin n) (Fin n) Real)
+                (@Submonoid.instSetLike (Matrix (Fin n) (Fin n) Real)
+                  (@MulZeroOneClass.toMulOneClass (Matrix (Fin n) (Fin n) Real)
+                    (@instMulZeroOneClassOfSemiring (Matrix (Fin n) (Fin n) Real)
+                      (@Matrix.semiring (Fin n) Real Real.semiring (Fin.fintype n) (instDecidableEqFin n)))))
+                (@ReflectionSystem.W_group n S₁)))) :=
+  @ReflectionSystem.lemma_2_32_areConjugate
+
 theorem Challenge.ReflectionSystem__reflectionMatrix_conj_by_graphIso :
     ∀ {n : Nat} (S₁ S₂ : ReflectionSystem n) {φ : Equiv.Perm (Fin n)},
       @ReflectionSystem.IsGraphIso n (@ReflectionSystem.B n S₁) (@ReflectionSystem.B n S₂) φ →
@@ -256,6 +384,27 @@ theorem Challenge.ReflectionSystem__reflectionMatrix_conj_by_graphIso :
               (@ReflectionSystem.SignedPerm.toMatrix n P))
             (@ReflectionSystem.reflectionMatrix n (@ReflectionSystem.B n S₂) i) :=
   @ReflectionSystem.reflectionMatrix_conj_by_graphIso
+
+theorem Challenge.MixedSignCoxeter__example_2_36_B2_infinite :
+    MixedSignCoxeter.example236Graph.toBilinearForm = !![2, -√2, 0, -√2; -√2, 2, -√2, 0; 0, -√2, 2, -√2; -√2, 0, -√2, 2] ∧
+      ¬Finite ↥MixedSignCoxeter.example236Graph.toReflectionSystem.W_group :=
+  @MixedSignCoxeter.example_2_36_B2_infinite
+
+theorem Challenge.ReflectionSystem__graphIso_conjugates_forms :
+    ∀ {n : Nat} {B₁ B₂ : Matrix (Fin n) (Fin n) Real} {φ : Equiv.Perm (Fin n)},
+      @ReflectionSystem.IsGraphIso n B₁ B₂ φ →
+        have P := @ReflectionSystem.SignedPerm.mk n φ fun (x : Fin n) => Bool.false;
+        @Eq (Matrix (Fin n) (Fin n) Real)
+          (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+            (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+              Real.instAddCommMonoid)
+            (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
+              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
+                Real.instAddCommMonoid)
+              (@Matrix.transpose (Fin n) (Fin n) Real (@ReflectionSystem.SignedPerm.toMatrix n P)) B₁)
+            (@ReflectionSystem.SignedPerm.toMatrix n P))
+          B₂ :=
+  @ReflectionSystem.graphIso_conjugates_forms
 
 theorem Challenge.ReflectionSystem__example_2_36_form_conjugate :
     ∀ (a b c : Real),
@@ -385,22 +534,6 @@ theorem Challenge.ReflectionSystem__example_2_36_form_conjugate :
           (@ReflectionSystem.SignedPerm.toMatrix (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) P)) :=
   @ReflectionSystem.example_2_36_form_conjugate
 
-theorem Challenge.ReflectionSystem__graphIso_conjugates_forms :
-    ∀ {n : Nat} {B₁ B₂ : Matrix (Fin n) (Fin n) Real} {φ : Equiv.Perm (Fin n)},
-      @ReflectionSystem.IsGraphIso n B₁ B₂ φ →
-        have P := @ReflectionSystem.SignedPerm.mk n φ fun (x : Fin n) => Bool.false;
-        @Eq (Matrix (Fin n) (Fin n) Real)
-          (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
-            (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
-              Real.instAddCommMonoid)
-            (@HMul.hMul (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real) (Matrix (Fin n) (Fin n) Real)
-              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin n) (Fin n) (Fin n) Real (Fin.fintype n) Real.instMul
-                Real.instAddCommMonoid)
-              (@Matrix.transpose (Fin n) (Fin n) Real (@ReflectionSystem.SignedPerm.toMatrix n P)) B₁)
-            (@ReflectionSystem.SignedPerm.toMatrix n P))
-          B₂ :=
-  @ReflectionSystem.graphIso_conjugates_forms
-
 theorem Challenge.ReflectionSystem__graphIso_iff_perm_conjugate :
     ∀ {n : ℕ} (B₁ B₂ : Matrix (Fin n) (Fin n) ℝ),
       (∃ (φ : Equiv.Perm (Fin n)), ReflectionSystem.IsGraphIso B₁ B₂ φ) ↔
@@ -432,6 +565,10 @@ theorem Challenge.SimpleGraph__isBipartite_iff_no_odd_cycle.{u_1} :
     ∀ {V : Type u_1} {G : SimpleGraph V}, G.IsBipartite ↔ ∀ (u : V) (c : G.Walk u u), c.IsCycle → ¬Odd c.length :=
   @SimpleGraph.isBipartite_iff_no_odd_cycle.{u_1}
 
+theorem Challenge.ReflectionSystem__definition_2_44_isConnected_iff :
+    ∀ {n : ℕ} (S : ReflectionSystem n), 0 < n → (S.IsConnected ↔ S.diagram.Connected) :=
+  @ReflectionSystem.definition_2_44_isConnected_iff
+
 theorem Challenge.ReflectionSystem__wordProd_split_components :
     ∀ {n : ℕ} (S : ReflectionSystem n) (part : Fin n → Bool),
       (∀ (i j : Fin n), part i ≠ part j → S.B i j = 0) →
@@ -447,6 +584,15 @@ theorem Challenge.ReflectionSystem__component_fixes_other :
           (∀ a ∈ w, part a = Bool.true) →
             ∀ {j : Fin n}, part j = Bool.false → ∀ (r : Fin n), S.wordProd w r j = if r = j then 1 else 0 :=
   @ReflectionSystem.component_fixes_other
+
+theorem Challenge.ReflectionSystem__corollary_2_46_component :
+    ∀ {n m k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k),
+      (∀ (i j : Fin n), comp i ≠ comp j → S.B i j = 0) →
+        ∀ (c : Fin k) (f : Fin m → Fin n),
+          Function.Injective f →
+            (∀ (i : Fin n), comp i = c ↔ ∃ (a : Fin m), f a = i) →
+              Nonempty (↥(S.W_component comp c) ≃* ↥(S.restrict f).W_group) :=
+  @ReflectionSystem.corollary_2_46_component
 
 theorem Challenge.ReflectionSystem__wordProd_split_k_components :
     ∀ {n k : ℕ} (S : ReflectionSystem n) (comp : Fin n → Fin k),
@@ -498,6 +644,15 @@ theorem Challenge.ReflectionSystem__example_2_52_A2_pp_posDef :
     have B := !![2, -1; -1, 2];
     ∀ (v : Fin 2 → ℝ), v ≠ 0 → 0 < ReflectionSystem.quadForm B v :=
   @ReflectionSystem.example_2_52_A2_pp_posDef
+
+theorem Challenge.ReflectionSystem__definition_2_53_isPrincipalWord_iff :
+    ∀ {n : ℕ} (w : List (Fin n)),
+      ReflectionSystem.IsPrincipalWord w ↔ ∃ (σ : Equiv.Perm (Fin n)), w = List.map (⇑σ) (List.finRange n) :=
+  @ReflectionSystem.definition_2_53_isPrincipalWord_iff
+
+theorem Challenge.ReflectionSystem__principalElement_eq_ofPerm_one :
+    ∀ {n : ℕ} (S : ReflectionSystem n), S.principalElement = S.principalElementOfPerm 1 :=
+  @ReflectionSystem.principalElement_eq_ofPerm_one
 
 theorem Challenge.ReflectionSystem__card_principalElements_bounds :
     ∀ {n : ℕ} (S : ReflectionSystem n), 1 ≤ S.principalElements.ncard ∧ S.principalElements.ncard ≤ n.factorial :=
@@ -575,6 +730,13 @@ theorem Challenge.ReflectionSystem__exists_principal_eq_minPrincipalSpectralRadi
         ReflectionSystem.spectralRadius (S.principalElementOfPerm σ) = S.minPrincipalSpectralRadius :=
   @ReflectionSystem.exists_principal_eq_minPrincipalSpectralRadius
 
+theorem Challenge.ReflectionSystem__minPrincipalSpectralRadius_of_isAcyclic :
+    ∀ {n : ℕ} (S : ReflectionSystem n),
+      S.diagram.IsAcyclic →
+        ∀ {w : List (Fin n)},
+          ReflectionSystem.IsPrincipalWord w → S.minPrincipalSpectralRadius = ReflectionSystem.spectralRadius (S.wordProd w) :=
+  @ReflectionSystem.minPrincipalSpectralRadius_of_isAcyclic
+
 theorem Challenge.ReflectionSystem__isPalindromic_iff_reverse_eq :
     ∀ {n : ℕ} (p : Polynomial ℝ), p.natDegree = n → (ReflectionSystem.IsPalindromic p n ↔ p.reverse = p) :=
   @ReflectionSystem.isPalindromic_iff_reverse_eq
@@ -587,12 +749,44 @@ theorem Challenge.ReflectionSystem__one_le_mahlerMeasure_of_monic :
     ∀ {p : Polynomial ℂ}, p.Monic → 1 ≤ ReflectionSystem.mahlerMeasure p :=
   @ReflectionSystem.one_le_mahlerMeasure_of_monic
 
+theorem Challenge.ReflectionSystem__definition_2_65_principal_reciprocal :
+    ∀ {n : ℕ} (S : ReflectionSystem n), ReflectionSystem.IsPalindromic S.principalElement.charpoly n :=
+  @ReflectionSystem.definition_2_65_principal_reciprocal
+
+theorem Challenge.MixedSignCoxeter__definition_3_1_iff :
+    ∀ {n : ℕ} (S : ReflectionSystem n),
+      (∃ (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n), Γ.toReflectionSystem = S) ↔
+        MixedSignCoxeter.IsMixedSignCoxeterSystem S :=
+  @MixedSignCoxeter.definition_3_1_iff
+
+theorem Challenge.MixedSignCoxeter__definition_3_4_iff :
+    ∀ {n : ℕ} (S : ReflectionSystem n),
+      (∃ (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n), Γ.IsClassical ∧ Γ.toReflectionSystem = S) ↔
+        MixedSignCoxeter.IsMixedSignCoxeterSystem S ∧ ∀ (i : Fin n), S.B i i = 2 :=
+  @MixedSignCoxeter.definition_3_4_iff
+
 theorem Challenge.MixedSignCoxeter__proposition_3_5_classical_form :
     ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n),
       Γ.IsClassical →
         (∀ (i : Fin n), Γ.toBilinearForm i i = 2) ∧
           ∀ (i j : Fin n), i ≠ j → Γ.toBilinearForm i j = MixedSignCoxeter.edgeEntry (Γ.weight i j) :=
   @MixedSignCoxeter.proposition_3_5_classical_form
+
+theorem Challenge.MixedSignCoxeter__RootPositivity__deletion_of_isCoxeterForm :
+    ∀ {n : ℕ} {S : ReflectionSystem n},
+      MixedSignCoxeter.RootPositivity.IsCoxeterForm S → MixedSignCoxeter.SatisfiesDeletionProperty S :=
+  @MixedSignCoxeter.RootPositivity.deletion_of_isCoxeterForm
+
+theorem Challenge.MixedSignCoxeter__deletion_of_coxeterSystem.{u_1, u_2} :
+    ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : List B),
+      (∃ (u : List B), u.length < w.length ∧ cs.wordProd w = cs.wordProd u) →
+        ∃ (i : ℕ) (j : ℕ), i < j ∧ j < w.length ∧ cs.wordProd (MixedSignCoxeter.deleteTwo w i j) = cs.wordProd w :=
+  @MixedSignCoxeter.deletion_of_coxeterSystem.{u_1, u_2}
+
+theorem Challenge.MixedSignCoxeter__RootPositivity__exchange_of_isCoxeterForm :
+    ∀ {n : ℕ} {S : ReflectionSystem n},
+      MixedSignCoxeter.RootPositivity.IsCoxeterForm S → MixedSignCoxeter.SatisfiesExchangeProperty S :=
+  @MixedSignCoxeter.RootPositivity.exchange_of_isCoxeterForm
 
 theorem Challenge.MixedSignCoxeter__theorem_3_9_classical_iff_deletion :
     ∀ {n : ℕ} (S : ReflectionSystem n),
@@ -654,6 +848,18 @@ theorem Challenge.ReflectionSystem__prop_3_11_infinite_order :
             ∀ (k : ℕ), 1 ≤ k → (ReflectionSystem.reflectionMatrix S.B i * ReflectionSystem.reflectionMatrix S.B j) ^ k ≠ 1 :=
   @ReflectionSystem.prop_3_11_infinite_order
 
+theorem Challenge.MixedSignCoxeter__proposition_3_12_words :
+    ∃ (w : ℕ → List (Fin 2)),
+      (∀ (p : ℕ), ∃ (i : Fin 2), w (p + 1) = i :: w p) ∧
+        (∀ (p : ℕ),
+            MixedSignCoxeter.RootPositivity.len MixedSignCoxeter.A2pmSystem (MixedSignCoxeter.A2pmSystem.wordProd (w p)) <
+              MixedSignCoxeter.RootPositivity.len MixedSignCoxeter.A2pmSystem
+                (MixedSignCoxeter.A2pmSystem.wordProd (w (p + 1)))) ∧
+          {p : ℕ |
+              ¬MixedSignCoxeter.RootPositivity.IsPositive
+                  ((MixedSignCoxeter.A2pmSystem.wordProd (w p)).mulVec (MixedSignCoxeter.RootPositivity.e 0))}.Infinite :=
+  @MixedSignCoxeter.proposition_3_12_words
+
 theorem Challenge.MixedSignCoxeter__prop_3_12_root_oscillation :
     ∀ (k : ℕ),
       ((MixedSignCoxeter.s0A2PM * MixedSignCoxeter.s1A2PM) ^ k).mulVec ![1, 0] 0 = (-1) ^ k * ↑(Nat.fib (2 * k + 1)) ∧
@@ -661,6 +867,13 @@ theorem Challenge.MixedSignCoxeter__prop_3_12_root_oscillation :
             ((MixedSignCoxeter.s0A2PM * MixedSignCoxeter.s1A2PM) ^ (k + 1)).mulVec ![1, 0] 0 <
           0 :=
   @MixedSignCoxeter.prop_3_12_root_oscillation
+
+theorem Challenge.MixedSignCoxeter__example_3_13_six_roots :
+    ∀ (hm : ∀ (k : ℕ), Option.some 3 = Option.some k → 2 ≤ k),
+      (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.pos (Option.some 3)
+              hm).toReflectionSystem.roots =
+        {![1, 0], ![0, 1], ![1, 1], -![1, 0], -![0, 1], -![1, 1]} :=
+  @MixedSignCoxeter.example_3_13_six_roots
 
 theorem Challenge.MixedSignCoxeter__example_3_13_A2_3_order_three :
     have s0 := !![(-1 : ℤ), (1 : ℤ); (0 : ℤ), (1 : ℤ)];
@@ -676,6 +889,23 @@ theorem Challenge.MixedSignCoxeter__example_3_13_A2_inf_infinite_order :
         (s0 * s1) ^ k ≠ (1 : Matrix (Fin (2 : ℕ)) (Fin (2 : ℕ)) ℤ) :=
   @MixedSignCoxeter.example_3_13_A2_inf_infinite_order
 
+theorem Challenge.MixedSignCoxeter__lemma_3_14_infinite_dihedral :
+    ∀ (m : Option ℕ) (hm : ∀ (k : ℕ), m = Option.some k → 2 ≤ k),
+      m ≠ Option.some 2 →
+        ∃ (e :
+          DihedralGroup 0 ≃*
+            ↥(MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg m
+                    hm).toReflectionSystem.W_group),
+          e (DihedralGroup.sr 0) =
+              (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg m
+                      hm).toReflectionSystem.generator
+                0 ∧
+            e (DihedralGroup.sr 1) =
+              (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg m
+                      hm).toReflectionSystem.generator
+                1 :=
+  @MixedSignCoxeter.lemma_3_14_infinite_dihedral
+
 theorem Challenge.MixedSignCoxeter__rank2_pm_infinite_order :
     ∀ (c : ℝ), c ≠ 0 → ∀ (k : ℕ), 1 ≤ k → (MixedSignCoxeter.s0PM c * MixedSignCoxeter.s1PM c) ^ k ≠ 1 :=
   @MixedSignCoxeter.rank2_pm_infinite_order
@@ -687,6 +917,12 @@ theorem Challenge.MixedSignCoxeter__edgeEntry_ne_zero_of_three_le :
 theorem Challenge.MixedSignCoxeter__edgeEntry_none_ne_zero :
     MixedSignCoxeter.edgeEntry Option.none ≠ 0 :=
   @MixedSignCoxeter.edgeEntry_none_ne_zero
+
+theorem Challenge.MixedSignCoxeter__remark_3_15_signature :
+    ∀ (m : Option ℕ) (hm : ∀ (k : ℕ), m = Option.some k → 2 ≤ k),
+      (MixedSignCoxeter.rank2Graph MixedSignCoxeter.Sign.pos MixedSignCoxeter.Sign.neg m hm).toReflectionSystem.signature =
+        (1, 1, 0) :=
+  @MixedSignCoxeter.remark_3_15_signature
 
 theorem Challenge.MixedSignCoxeter__det_rank2_pm_neg :
     ∀ (c : ℝ), !![2, c; c, -2].det < 0 :=
@@ -810,6 +1046,267 @@ theorem Challenge.MixedSignCoxeter__a2_pm_3_fibonacci_powers :
                   (@Matrix.vecEmpty (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)))))) :=
   @MixedSignCoxeter.a2_pm_3_fibonacci_powers
 
+theorem Challenge.MixedSignCoxeter__example_3_16_s2_mul_pow :
+    ∀ (k : Nat),
+      @Eq
+        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+        (@HMul.hMul
+          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+          (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
+            (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real.instMul Real.instAddCommMonoid)
+          MixedSignCoxeter.s1A2PM
+          (@HPow.hPow
+            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+            Nat
+            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+            (@instHPow
+              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+              Nat
+              (@NPow.toPow
+                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+                (@Monoid.toNPow
+                  (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+                  (@Semiring.toMonoid
+                    (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+                    (@Matrix.semiring (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real.semiring
+                      (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))
+            (@HMul.hMul
+              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+              (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real
+                (Fin.fintype (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real.instMul Real.instAddCommMonoid)
+              MixedSignCoxeter.s0A2PM MixedSignCoxeter.s1A2PM)
+            k))
+        (@HSMul.hSMul Real
+          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+          (@instHSMul Real
+            (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+            (@Matrix.smul (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real Real (@instSMulOfMul Real Real.instMul)))
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@Neg.neg Real Real.instNeg (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) k)
+          (@DFunLike.coe
+            (Equiv
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real))
+            (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+              Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+            (fun
+                (x :
+                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+                    Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real) =>
+              Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+            (@EquivLike.toFunLike
+              (Equiv
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real))
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+                Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+              (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+              (@Equiv.instEquivLike
+                (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+                  Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+                (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)))
+            (@Matrix.of (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Real)
+            (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@Nat.cast Real Real.instNatCast
+                  (Nat.fib
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                  (@Nat.cast Real Real.instNatCast
+                    (Nat.fib
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)))
+                  (@Matrix.vecEmpty Real)))
+              (@Matrix.vecCons (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+                (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (@Neg.neg Real Real.instNeg
+                    (@Nat.cast Real Real.instNatCast
+                      (Nat.fib
+                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                  (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                    (@Neg.neg Real Real.instNeg
+                      (@Nat.cast Real Real.instNatCast
+                        (Nat.fib
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+                    (@Matrix.vecEmpty Real)))
+                (@Matrix.vecEmpty (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)))))) :=
+  @MixedSignCoxeter.example_3_16_s2_mul_pow
+
+theorem Challenge.MixedSignCoxeter__example_3_16_roots :
+    ∀ (v : Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real),
+      Iff
+        (@Membership.mem (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real)
+          (Set (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real))
+          (@Set.instMembership (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real))
+          (@ReflectionSystem.roots (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) MixedSignCoxeter.A2pmSystem) v)
+        (@Exists Nat fun (k : Nat) =>
+          @Exists Real fun (σ : Real) =>
+            And
+              (Or (@Eq Real σ (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+                (@Eq Real σ (@Neg.neg Real Real.instNeg (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+              (Or
+                (@Eq (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real) v
+                  (@HSMul.hSMul Real (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                    (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                    (@instHSMul Real (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                      (@Function.hasSMul (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ)
+                        Real Real (@instSMulOfMul Real Real.instMul)))
+                    σ
+                    (@Matrix.vecCons Real (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                      (@Nat.cast Real Real.instNatCast
+                        (Nat.fib
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                        (@Nat.cast Real Real.instNatCast
+                          (Nat.fib
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)))
+                        (@Matrix.vecEmpty Real)))))
+                (Or
+                  (@Eq (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real) v
+                    (@HSMul.hSMul Real
+                      (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                      (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                      (@instHSMul Real
+                        (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                        (@Function.hasSMul (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ)
+                          Real Real (@instSMulOfMul Real Real.instMul)))
+                      σ
+                      (@Matrix.vecCons Real (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                        (@Nat.cast Real Real.instNatCast
+                          (Nat.fib
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                        (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                          (@Neg.neg Real Real.instNeg
+                            (@Nat.cast Real Real.instNatCast
+                              (Nat.fib
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                          (@Matrix.vecEmpty Real)))))
+                  (Or
+                    (@Eq (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real) v
+                      (@HSMul.hSMul Real
+                        (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                        (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                        (@instHSMul Real
+                          (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                          (@Function.hasSMul (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ)
+                            Real Real (@instSMulOfMul Real Real.instMul)))
+                        σ
+                        (@Matrix.vecCons Real (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                          (@Nat.cast Real Real.instNatCast
+                            (Nat.fib
+                              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                          (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                            (@Nat.cast Real Real.instNatCast
+                              (Nat.fib
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                            (@Matrix.vecEmpty Real)))))
+                    (@Eq (Fin (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) → Real) v
+                      (@HSMul.hSMul Real
+                        (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                        (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                        (@instHSMul Real
+                          (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ → Real)
+                          (@Function.hasSMul (Fin (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))).succ)
+                            Real Real (@instSMulOfMul Real Real.instMul)))
+                        σ
+                        (@Matrix.vecCons Real (Nat.succ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+                          (@Nat.cast Real Real.instNatCast
+                            (Nat.fib
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)))
+                          (@Matrix.vecCons Real (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                            (@Neg.neg Real Real.instNeg
+                              (@Nat.cast Real Real.instNatCast
+                                (Nat.fib
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+                            (@Matrix.vecEmpty Real))))))))) :=
+  @MixedSignCoxeter.example_3_16_roots
+
+theorem Challenge.MixedSignCoxeter__lemma_3_17_orderOf :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n) {i j : Fin n},
+      i ≠ j →
+        Γ.sign i = Γ.sign j ∨ Γ.weight i j ≠ Option.some 2 →
+          orderOf
+              (ReflectionSystem.reflectionMatrix Γ.toBilinearForm i *
+                ReflectionSystem.reflectionMatrix Γ.toBilinearForm j) =
+            if Γ.sign i = Γ.sign j then (Γ.weight i j).getD 0 else 0 :=
+  @MixedSignCoxeter.lemma_3_17_orderOf
+
+theorem Challenge.MixedSignCoxeter__lemma_3_17_label_two :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n) {i j : Fin n},
+      i ≠ j →
+        Γ.weight i j = Option.some 2 →
+          orderOf
+              (ReflectionSystem.reflectionMatrix Γ.toBilinearForm i *
+                ReflectionSystem.reflectionMatrix Γ.toBilinearForm j) =
+            2 :=
+  @MixedSignCoxeter.lemma_3_17_label_two
+
 theorem Challenge.MixedSignCoxeter__adjacent_pm_infinite_order :
     ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n) (i j : Fin n),
       i ≠ j →
@@ -828,10 +1325,22 @@ theorem Challenge.ReflectionSystem__corollary_3_18_mixed_sign_infinite :
     ∀ {n : ℕ} (S : ReflectionSystem n), S.IsConnected → ∀ (i j : Fin n), 0 < S.B i i → S.B j j < 0 → ¬Finite ↥S.W_group :=
   @ReflectionSystem.corollary_3_18_mixed_sign_infinite
 
+theorem Challenge.ReflectionSystem__proposition_3_19_quotient :
+    ∀ {n : ℕ} (S : ReflectionSystem n),
+      ∃ (φ : (MixedSignCoxeter.freeCoxeterMatrix n).Group →* ↥S.W_group), Function.Surjective ⇑φ :=
+  @ReflectionSystem.proposition_3_19_quotient
+
 theorem Challenge.MixedSignCoxeter__reflectionSystem_isLiftable_freeCoxeter :
     ∀ {n : ℕ} (S : ReflectionSystem n),
       (MixedSignCoxeter.freeCoxeterMatrix n).IsLiftable (ReflectionSystem.reflectionMatrix S.B) :=
   @MixedSignCoxeter.reflectionSystem_isLiftable_freeCoxeter
+
+theorem Challenge.MixedSignCoxeter__definition_3_24_cycle_forms :
+    ∀ (m : ℕ) [inst : NeZero m],
+      3 ≤ m →
+        (MixedSignCoxeter.cycleGraph MixedSignCoxeter.Sign.pos m).toBilinearForm = MixedSignCoxeter.cyclePosForm m ∧
+          (MixedSignCoxeter.cycleGraph MixedSignCoxeter.Sign.neg m).toBilinearForm = MixedSignCoxeter.cycleNegForm m :=
+  @MixedSignCoxeter.definition_3_24_cycle_forms
 
 theorem Challenge.MixedSignCoxeter__tildeAminus2_fails_deletion :
     have S := MixedSignCoxeter.tildeAminus2Graph.toReflectionSystem;
@@ -845,9 +1354,19 @@ theorem Challenge.MixedSignCoxeter__tildeA2_infinite_order :
       1 ≤ k → (MixedSignCoxeter.sA2TildeZ 0 * MixedSignCoxeter.sA2TildeZ 1 * MixedSignCoxeter.sA2TildeZ 2) ^ (2 * k) ≠ 1 :=
   @MixedSignCoxeter.tildeA2_infinite_order
 
+theorem Challenge.MixedSignCoxeter__remark_3_23_graph :
+    Nonempty (↥(MixedSignCoxeter.cycleGraph MixedSignCoxeter.Sign.neg 3).toReflectionSystem.W_group ≃* Equiv.Perm (Fin 4)) :=
+  @MixedSignCoxeter.remark_3_23_graph
+
 theorem Challenge.MixedSignCoxeter__remark_3_23_card :
     Nat.card ↥MixedSignCoxeter.W_tildeAminus2Z = 24 :=
   @MixedSignCoxeter.remark_3_23_card
+
+theorem Challenge.MixedSignCoxeter__lemma_3_25_graph :
+    IsEmpty
+      (↥(MixedSignCoxeter.cycleGraph MixedSignCoxeter.Sign.pos 3).toReflectionSystem.W_group ≃*
+        ↥(MixedSignCoxeter.cycleGraph MixedSignCoxeter.Sign.neg 3).toReflectionSystem.W_group) :=
+  @MixedSignCoxeter.lemma_3_25_graph
 
 theorem Challenge.MixedSignCoxeter__lemma_3_25_not_isomorphic :
     IsEmpty (↥MixedSignCoxeter.W_tildeA2Z ≃* ↥MixedSignCoxeter.W_tildeAminus2Z) :=
@@ -860,6 +1379,21 @@ theorem Challenge.MixedSignCoxeter__appendixD_relators_hold :
 theorem Challenge.MixedSignCoxeter__theorem_1_6_tildeAminus_nonempty_iso_D :
     ∀ (k : ℕ), 1 ≤ k → Nonempty (↥(MixedSignCoxeter.W_tildeAminus (2 * k + 1)) ≃* ↥(MixedSignCoxeter.W_D (2 * k + 1))) :=
   @MixedSignCoxeter.theorem_1_6_tildeAminus_nonempty_iso_D
+
+theorem Challenge.MixedSignCoxeter__theorem_3_27_general :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n),
+      Γ.IsClassical →
+        ∀ {w : List (Fin n)},
+          ReflectionSystem.IsPrincipalWord w →
+            (MixedSignCoxeter.FormSpherical Γ.toBilinearForm ↔
+                (∀ (lam : ℂ), MixedSignCoxeter.HasEigenC (Γ.toReflectionSystem.wordProd w) lam → ‖lam‖ = 1) ∧
+                  ¬MixedSignCoxeter.HasEigenC (Γ.toReflectionSystem.wordProd w) 1) ∧
+              (MixedSignCoxeter.FormAffine Γ.toBilinearForm ↔
+                  (∀ (lam : ℂ), MixedSignCoxeter.HasEigenC (Γ.toReflectionSystem.wordProd w) lam → ‖lam‖ = 1) ∧
+                    MixedSignCoxeter.HasEigenC (Γ.toReflectionSystem.wordProd w) 1) ∧
+                (MixedSignCoxeter.FormIndefinite Γ.toBilinearForm ↔
+                  ∃ (lam : ℝ), 1 < lam ∧ MixedSignCoxeter.HasEigenC (Γ.toReflectionSystem.wordProd w) ↑lam) :=
+  @MixedSignCoxeter.theorem_3_27_general
 
 theorem Challenge.MixedSignCoxeter__theorem_3_27_classification :
     ∀ {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ),
@@ -891,6 +1425,40 @@ theorem Challenge.MixedSignCoxeter__theorem_3_28_strict :
               ∃ (lam : ℂ), MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) lam ∧ ‖lam'‖ < ‖lam‖ :=
   @MixedSignCoxeter.theorem_3_28_strict
 
+theorem Challenge.MixedSignCoxeter__theorem_3_28_general :
+    ∀ {n : ℕ} {S : ReflectionSystem n} {m : ℕ},
+      (∀ (i : Fin n), S.B i i = 2) →
+        (∀ (i j : Fin n), i ≠ j → S.B i j ≤ 0) →
+          ∀ {f : Fin m → Fin n},
+            StrictMono f →
+              ∀ {lam' : ℝ},
+                1 < lam' →
+                  MixedSignCoxeter.HasEigenC (S.restrict f).principalElement ↑lam' →
+                    ∃ (lam : ℝ), lam' ≤ lam ∧ MixedSignCoxeter.HasEigenC S.principalElement ↑lam :=
+  @MixedSignCoxeter.theorem_3_28_general
+
+theorem Challenge.MixedSignCoxeter__theorem_3_28_order_counterexample :
+    MixedSignCoxeter.cycleTailGraph.IsClassical ∧
+      ReflectionSystem.IsPrincipalWord
+          [(0 : Fin (5 : ℕ)), (2 : Fin (5 : ℕ)), (1 : Fin (5 : ℕ)), (3 : Fin (5 : ℕ)), (4 : Fin (5 : ℕ))] ∧
+        ReflectionSystem.IsPrincipalWord [(0 : Fin (4 : ℕ)), (1 : Fin (4 : ℕ)), (2 : Fin (4 : ℕ)), (3 : Fin (4 : ℕ))] ∧
+          ReflectionSystem.spectralRadius
+              (MixedSignCoxeter.cycleTailGraph.toReflectionSystem.wordProd
+                [(0 : Fin (5 : ℕ)), (2 : Fin (5 : ℕ)), (1 : Fin (5 : ℕ)), (3 : Fin (5 : ℕ)), (4 : Fin (5 : ℕ))]) <
+            ReflectionSystem.spectralRadius
+              ((MixedSignCoxeter.cycleTailGraph.toReflectionSystem.deleteNode (4 : Fin ((4 : ℕ) + (1 : ℕ)))).wordProd
+                [(0 : Fin (4 : ℕ)), (1 : Fin (4 : ℕ)), (2 : Fin (4 : ℕ)), (3 : Fin (4 : ℕ))]) :=
+  @MixedSignCoxeter.theorem_3_28_order_counterexample
+
+theorem Challenge.MixedSignCoxeter__example_3_29_minRadius :
+    MixedSignCoxeter.A3ppmGraph.toReflectionSystem.signature = (2, 1, 0) ∧
+      MixedSignCoxeter.A3ppmGraph.toReflectionSystem.signatureType = ReflectionSystem.SignatureType.hyperbolic ∧
+        MixedSignCoxeter.A3ppmGraph.toReflectionSystem.minPrincipalSpectralRadius = 1 ∧
+          MixedSignCoxeter.A2pmGraph.toReflectionSystem.minPrincipalSpectralRadius = (3 + √5) / 2 ∧
+            MixedSignCoxeter.A3ppmGraph.toReflectionSystem.minPrincipalSpectralRadius <
+              MixedSignCoxeter.A2pmGraph.toReflectionSystem.minPrincipalSpectralRadius :=
+  @MixedSignCoxeter.example_3_29_minRadius
+
 theorem Challenge.MixedSignCoxeter__det_B_A3_ppm :
     MixedSignCoxeter.B_A3_ppm.det = -8 :=
   @MixedSignCoxeter.det_B_A3_ppm
@@ -902,6 +1470,16 @@ theorem Challenge.MixedSignCoxeter__w_A3_ppm_add_one_cube :
 theorem Challenge.MixedSignCoxeter__w_A3_ppm_eigenvalue_eq_neg_one :
     ∀ (lam : ℝ) (v : Fin 3 → ℝ), v ≠ 0 → MixedSignCoxeter.w_A3_ppm.mulVec v = lam • v → lam = -1 :=
   @MixedSignCoxeter.w_A3_ppm_eigenvalue_eq_neg_one
+
+theorem Challenge.MixedSignCoxeter__remark_3_30_minRadius :
+    (MixedSignCoxeter.AnegFirstGraph 3).toReflectionSystem.minPrincipalSpectralRadius = 1 ∧
+      (MixedSignCoxeter.AnegFirstGraph 3).toReflectionSystem.minPrincipalSpectralRadius <
+          MixedSignCoxeter.A2pmGraph.toReflectionSystem.minPrincipalSpectralRadius ∧
+        (MixedSignCoxeter.AnegFirstGraph 3).toReflectionSystem.minPrincipalSpectralRadius <
+            (MixedSignCoxeter.AnegFirstGraph 4).toReflectionSystem.minPrincipalSpectralRadius ∧
+          (MixedSignCoxeter.AnegFirstGraph 5).toReflectionSystem.minPrincipalSpectralRadius <
+            (MixedSignCoxeter.AnegFirstGraph 4).toReflectionSystem.minPrincipalSpectralRadius :=
+  @MixedSignCoxeter.remark_3_30_minRadius
 
 theorem Challenge.MixedSignCoxeter__remark_3_30_oscillation :
     2.6 < ReflectionSystem.spectralRadius MixedSignCoxeter.wA2 ∧
@@ -932,6 +1510,16 @@ theorem Challenge.ReflectionSystem__bipartite_principalElements_conjugate :
                 ∃ (g : Matrix (Fin n) (Fin n) ℝ) (g_inv : Matrix (Fin n) (Fin n) ℝ),
                   g * g_inv = 1 ∧ g_inv * g = 1 ∧ g_inv * G.wordProd (a₁ ++ b₁) * g = G.wordProd (b₂ ++ a₂) :=
   @ReflectionSystem.bipartite_principalElements_conjugate
+
+theorem Challenge.ReflectionSystem__proposition_3_32_conjInW :
+    ∀ {n : ℕ} (G : ReflectionSystem.BipartiteReflectionSystem n) {a₁ a₂ b₁ b₂ : List (Fin n)},
+      a₁.Perm a₂ →
+        b₁.Perm b₂ →
+          (∀ i ∈ a₁, G.part i = Bool.true) →
+            (∀ i ∈ b₁, G.part i = Bool.false) →
+              G.ConjInW (G.wordProd (a₁ ++ b₁)) (G.wordProd (a₂ ++ b₂)) ∧
+                G.ConjInW (G.wordProd (a₁ ++ b₁)) (G.wordProd (b₂ ++ a₂)) :=
+  @ReflectionSystem.proposition_3_32_conjInW
 
 theorem Challenge.MixedSignCoxeter__wLinEx333Z_annihilated :
     MixedSignCoxeter.wLinEx333Z ^ 6 + 8 • MixedSignCoxeter.wLinEx333Z ^ 5 + 24 • MixedSignCoxeter.wLinEx333Z ^ 4 +
