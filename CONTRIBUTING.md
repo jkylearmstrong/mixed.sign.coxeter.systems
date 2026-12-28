@@ -44,9 +44,10 @@ The upstreaming plan is one small Mathlib PR at a time
 ([`docs/review-v0.0.1.md` §5](docs/review-v0.0.1.md#5-integration-tips)). Good first
 Lean tasks:
 
-- **Bipartite iff no odd cycle.** `lean/MathlibDraft/BipartiteOddCycles.lean` closes a
-  TODO in Mathlib's `Combinatorics/SimpleGraph/Bipartite.lean`. Getting it into Mathlib
-  shape (names, imports, under about 300 lines) is the planned first upstream PR.
+- **Bipartite iff no odd cycle.** This closes a TODO in Mathlib's
+  `Combinatorics/SimpleGraph/Bipartite.lean` and is the planned first upstream PR. The patch
+  against Mathlib master, and what to do before posting it, are in
+  [`lean/mathlib_pr/`](lean/mathlib_pr/README.md).
 - **Readable challenge statements.** A few statements in `lean/Challenge.lean` print
   in the fully explicit `@`-form. Adding a short `notation` or `abbrev` for the objects they
   mention, so that they read like the dissertation, is self-contained
