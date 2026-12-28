@@ -5,6 +5,7 @@ filters:
   - shinylive
 ---
 
+::: {.content-visible when-format="html"}
 This interactive explorer runs **Shinylive for Python** in your browser via Pyodide/WebAssembly. The mathematics is the package's own [`mixed_sign_coxeter.numeric`](reference.qmd#numeric) module, copied into the page when the site is built. For the full local app backed by `mixed_sign_coxeter` and `data/theorems.yml`, run `shiny run explorer/app.py`.
 
 ```{shinylive-python}
@@ -377,3 +378,21 @@ app = App(app_ui, server)
 })();
 </script>
 ```
+:::
+
+::: {.content-visible when-format="pdf"}
+The **Interactive Explorer** is a browser-based Shinylive application available in the online HTML edition of this book (`https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/explorer.html`).
+
+It lets you click directly on a Coxeter graph to toggle vertex signs ($\pm 1$), draw or remove weighted edges, and immediately inspect:
+
+- The bilinear form $B(\Gamma)$, its signature $(p, q, \ell)$, and 4-way classification;
+- Howlett's $U$ matrix and principal element $w = -U^{-1} U^T$;
+- Eigenvalues in the complex plane and spectral radius comparison between linear and bipartite principal orderings;
+- Live theorem checks (Theorem 1.1, Theorem 1.4, Example 3.33, and Question 3.35).
+
+To run the full local Shiny application backed by `mixed_sign_coxeter` and `data/theorems.yml`, execute:
+
+```bash
+shiny run explorer/app.py
+```
+:::

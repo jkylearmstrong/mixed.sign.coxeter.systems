@@ -1,6 +1,6 @@
 ---
-title: "Mixed-Sign Coxeter Systems"
-subtitle: "Computation, formal verification, and exploration of signed Coxeter dynamics."
+title: "Preface"
+subtitle: "Classical and Mixed-Sign Coxeter Theory through Python and Lean 4"
 jupyter: python3
 ---
 
@@ -11,93 +11,50 @@ sys.path.insert(0, "../scripts/maintenance")
 import project_facts as facts
 ```
 
+::: {.content-visible when-format="html"}
 ::: {.columns}
 ::: {.column width="72%"}
-This portal accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), connecting the original mathematical theory with a **sorry-free Lean 4 formalization**, an **exact Python library**, and an **interactive Shiny Explorer**.
+This book accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), unifying **classical Coxeter theory**, **mixed-sign signed geometry**, an **exact symbolic Python library** (`mixed_sign_coxeter`), and a **`{python} facts.modules()`-module `sorry`-free Lean 4 formalization** (`MixedSignCoxeter`).
 
-[FSU Dissertation PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view){.btn .btn-primary .btn-sm}
+[Download Book PDF](Mixed-Sign-Coxeter-Systems.pdf){.btn .btn-primary .btn-sm}
+[FSU Dissertation PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view){.btn .btn-outline-primary .btn-sm}
 [GitHub Repository](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems){.btn .btn-outline-secondary .btn-sm}
-[Lean 4 Source](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean/MixedSignCoxeter){.btn .btn-outline-secondary .btn-sm}
-[Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
+[Launch Explorer](explorer.qmd){.btn .btn-outline-secondary .btn-sm}
 :::
 ::: {.column width="28%"}
 ![](assets/hex-sticker.svg){width="210" fig-align="center" fig-alt="Mixed-Sign Coxeter Systems hex sticker"}
 :::
 :::
+:::
 
+::: {.content-visible when-format="pdf"}
+This book accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), unifying **classical Coxeter theory**, **mixed-sign signed geometry**, an **exact symbolic Python library** (`mixed_sign_coxeter`), and a **`{python} facts.modules()`-module `sorry`-free Lean 4 formalization** (`MixedSignCoxeter`).
+:::
+
+## A Book for the Age of AI Informational Programming
+
+Mathematical research is entering a new era. Historically, a monograph presented definitions, theorems, and proofs on paper, while any accompanying code—if it existed at all—lived in a separate, unverified script. Today, **AI-assisted informational programming** makes it possible to maintain a *single, tightly coupled triad*:
+
+1. **Mathematical Theory (Pen, Paper, and Exposition):** Clear geometric intuition—hyperplanes, bilinear forms, root systems, interlacing, and spectral radii—showing *why* a theorem is true and *where* classical hypotheses break.
+2. **Exact Computational Exploration (Python):** Symbolic and arbitrary-precision linear algebra (`SymPy`, `NumPy`, `mixed_sign_coxeter`) that lets you test conjectures across thousands of graphs in seconds, discover counterexamples, and visualize parameter spaces.
+3. **Machine-Checked Formal Proof (Lean 4 + Mathlib):** Every theorem, lemma, and counterexample is compiled and verified by the Lean 4 kernel (`v4.35.0`), eliminating hidden edge-case assumptions and recording exact dependencies.
+
+In this workflow, Python acts as the **conjecture engine** and Lean 4 acts as the **truth oracle**, while human and AI collaborators iterate rapidly between intuition, computation, and formalization. Several results in this book—including the exhaustive classification of 4–6 node cyclic counterexamples to Question 3.35, the parity dichotomy on single-defect cycles, and corrections to minor sign/rigidity statements—emerged directly from this triad.
+
+## How This Book Is Organized
+
+| Part | Chapters | Focus |
+| :--- | :--- | :--- |
+| **Part I: Foundations** | Ch. 1–4 | Classical Coxeter groups, geometric representations, mixed-sign forms, rank-2 hand calculations, rank-3 cosines, and real edge-label bands. |
+| **Part II: Induction & Graph Operations** | Ch. 5–7 | Rank-4 paths by induction, sign-block rigidity, cycles by vertex insertion, and Schur-complement node/edge addition. |
+| **Part III: Principal Elements & Spectra** | Ch. 8–9 | Howlett's formula, A'Campo's classification, failure of spectral-radius minimality, non-monotonicity of $\Lambda$, and worked case studies. |
+| **Part IV: Verification & Appendices** | Ch. 10–11, App. A–B | Lean 4 architecture, 107-statement dissertation audit, Python API reference, and the interactive Shinylive Explorer. |
+
+::: {.content-visible when-format="html"}
 ::: {.callout-tip}
-## New here?
-Start with [The Idea in Ten Minutes](introduction.qmd), a plain-language introduction, then
-[Rank 2 by Hand](rank-two.qmd), the case you can check on paper, and
-[Rank 3 with Real Cosines](rank-three-cosines.qmd). To play without installing
-anything, open the [in-browser Explorer](explorer.qmd).
+## Where to begin?
+Start with [The Idea in Ten Minutes](introduction.qmd), then work through [Rank 2 by Hand](rank-two.qmd) and [Rank 3 with Real Cosines](rank-three-cosines.qmd). To experiment interactively in your browser without installing anything, open the [Interactive Explorer](explorer.qmd).
 :::
-
-## Explore the Portal
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### 📖 Dissertation
-Full theorem-by-theorem audit mapping Chapters 1–3 and Appendices A–D to Lean 4 proofs and Python verifications.
-
-[Open Dissertation Audit →](dissertation.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### ✅ Lean Verification
-`{python} facts.modules()` `sorry`-free Lean `{python} facts.lean_version()` + Mathlib modules with formalization progress metrics and end-to-end traceability.
-
-[Open Lean Dashboard →](lean-verification.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### 🐍 Python Package
-Exact symbolic `ReflectionSystem` and `MixedSignCoxeterGraph` computations, spectral plots, and Manim slides.
-
-[Results](spectral-results.qmd) · [Executable Examples →](examples.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### 🔬 Interactive Explorer
-Build signed Coxeter graphs, compare linear vs. bipartite principal orderings, inspect spectra, and check theorems live.
-
-[Launch Interactive Explorer →](explorer.qmd)
-:::
-:::
-:::
-
-:::
-
-## What Is a Mixed-Sign Coxeter System?
-
-This section is the short version for readers who know Coxeter groups; [The Idea in Ten Minutes](introduction.qmd) starts from scratch.
-
-A classical Coxeter system is realized geometrically by a symmetric bilinear form $B$ with **all positive** diagonal entries ($B_{ii} = 2$) and reflections
-$$s_i(v) = v - \frac{2 B(e_i, v)}{B(e_i, e_i)} e_i.$$
-A **mixed-sign Coxeter system** relaxes the positivity requirement on the diagonal: each node $i$ of the signed Coxeter graph $\Gamma$ carries a sign $+1$ ($B_{ii} = +2$) or $-1$ ($B_{ii} = -2$), while edges carry weights $m(i,j) \in \{2, 3, \dots, \infty\}$.
-
-## Why Is It Interesting?
-
-Allowing negative diagonal entries preserves the local reflection structure ($s_i^2 = I$, form preservation, Howlett's $U$-matrix factorization), yet **breaks** several cornerstones of classical Coxeter theory:
-
-- **Deletion Property fails**: Odd negative cycles such as $\widetilde{A_{-2}}$ generate finite groups ($W(\widetilde{A_{-2}}) \cong S_4$ of order $24$) that violate the classical Deletion Property and cannot be $\mathcal{O}$-conjugate to any classical Coxeter system (**Theorem 1.2**, **Corollary 1.3**).
-- **Signature obstructions**: Odd negative cycles $\widetilde{A_{-n}}$ ($n$ even) are strictly negative definite ($\det(-B) = 4$), hence never $\mathcal{O}$-conjugate to affine $\widetilde{A_n}$ (**Theorem 1.6**); in fact $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for all even $n$.
-- **Spectral-radius minimality fails**: A hyperbolic system can have spectral radius $\lambda(w) = 1$ (**Example 3.29**), and on a bipartite mixed-sign graph the bipartite principal element need not minimize the spectral radius (**Theorem 1.7**, **Example 3.33**).
 
 ## Research Portal Architecture
 
@@ -109,10 +66,11 @@ flowchart LR
   P --> T["Pytest Suite &amp; Searches<br/>isomorphisms, finite &amp; principal search"]
   P --> M["Manim Slide Deck<br/>slides/dissertation_deck.py"]
 ```
+:::
 
-| Layer | Role | Where to Look |
-| :--- | :--- | :--- |
-| **Dissertation & Audit** | Full theorem-by-theorem verification matrix | [Dissertation & Audit](dissertation.qmd) |
-| **Lean 4 Proofs** | `{python} facts.modules()` `sorry`-free Lean 4 modules covering Ch. 1–3 | [Lean Proofs](lean-verification.qmd) |
-| **Spectral & Combinatorial Results** | Live Python plots, signature & search summaries | [Results](spectral-results.qmd) |
-| **Executable Examples** | Interactive Python snippets + Manim slide deck | [Examples](examples.qmd) |
+## How to Use the Code and Proofs
+
+Every chapter pairs mathematical exposition with runnable Python blocks and direct links to Lean 4 declarations:
+
+- **Python (`mixed_sign_coxeter`)**: Install locally with `pip install -e ".[dev]"` from the repository root. Every code block in this book is executed live by Quarto during rendering.
+- **Lean 4 (`MixedSignCoxeter`)**: Run `lake build` inside `lean/` using Lean `v4.35.0` and the cached Mathlib build. All `{python} facts.modules()` modules build with zero `sorry` and zero custom `axiom` declarations.

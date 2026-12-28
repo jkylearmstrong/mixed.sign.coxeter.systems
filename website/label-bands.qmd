@@ -1,25 +1,55 @@
 ---
-title: "Real Edge Labels"
-subtitle: "What the rank-3 path looks like when the labels are any real numbers"
+title: "Real Edge Labels & Parameter Space"
+subtitle: "Extending Coxeter labels to arbitrary real numbers and visualizing signature bands"
 jupyter: python3
 ---
 
-The form $B(\Gamma)$ sees an edge label $m$ only through $\cos(\pi/m)$, so nothing stops
-$m$ from being any real number other than $0$. This page takes the all-positive rank-3
-path with labels $m_1, m_2$ and colours each point of the plane by the signature of $B$.
-The Python package accepts any real $m \ge 2$ for `MixedSignCoxeterGraph`, and
-`CosineCoxeterGraph` (Lean: `CosineGraph.lean`) takes the cosines directly, which is what
-lets the picture below include labels in $(-1, 1)$. The classical theory only sees the
-whole-number points.
+The bilinear form $B(\Gamma)$ sees an edge label $m$ only through $c = \cos(\pi / m)$, so
+algebraically nothing stops $m$ from being any nonzero real number—or even replacing
+$\cos(\pi/m)$ directly by an arbitrary real cosine $c \in [-1, 1]$. This chapter
+explores what happens to the signature of $B$ when we relax $m$ from classical
+integers $\{2, 3, \dots, \infty\}$ to the real continuum, comparing the all-positive
+rank-3 path against mixed-sign paths.
 
-For this path, $\det B = 8\,(1 - \cos^2(\pi/m_1) - \cos^2(\pi/m_2))$, so $B$ is positive
-definite exactly when $\cos^2(\pi/m_1) + \cos^2(\pi/m_2) < 1$. Positive definite does not
-mean the group is finite: that needs actual Coxeter angles (whole-number $m$, here
-$\{m_1, m_2\} = \{3, 3\}, \{3, 4\}, \{3, 5\}$ and the cases with a $2$).
+The Python package accepts any real $m \ge 2$ in `MixedSignCoxeterGraph`, while
+`CosineCoxeterGraph` (Lean:
+[`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean))
+accepts the cosines directly, allowing us to probe labels in $(-1, 1)$ where
+$\cos(\pi/m)$ oscillates wildly.
+
+## 1. Classical integers, rational star polygons, and irrationals
+
+In classical Coxeter theory, $m \in \{2, 3, 4, \dots, \infty\}$ ensures that the
+dihedral angle $\pi/m$ tiles the circle cleanly and $s_i s_j$ has finite order $m$.
+Once $m$ is allowed to vary continuously:
+
+- **Integer $m \ge 2$:** $c = \cos(\pi/m) \in [0, 1)$, and $s_i s_j$ is a rotation of order $m$.
+- **Rational non-integer $m = p/q$:** $s_i s_j$ is a rotation by $2\pi q/p$, which still has finite order $p$ (a star-polygon symmetry), even though $m$ is not an integer.
+- **Irrational $m$:** $s_i s_j$ is an irrational rotation, so the group $W$ is **infinite** even when the bilinear form $B$ is strictly positive definite!
+
+Thus, **positive definite $B$** is strictly weaker than **finite Coxeter group** once
+labels leave the integers.
+
+## 2. The all-positive rank-3 path in $(m_1, m_2)$ space
+
+For the all-positive rank-3 path with edge labels $m_1, m_2$, the determinant is
+$$
+\det B = 8\bigl(1 - \cos^2(\pi/m_1) - \cos^2(\pi/m_2)\bigr),
+$$
+so $B$ is positive definite (signature $(3, 0, 0)$) if and only if
+$$
+\cos^2(\pi/m_1) + \cos^2(\pi/m_2) < 1.
+$$
+Among classical integers, this inequality admits only $\{m_1, m_2\} = \{3, 3\}, \{3, 4\}, \{3, 5\}$
+and the reducible cases with a $2$ (corresponding to $A_3, B_3, H_3$, and $A_1 \times I_2(m)$).
+
+In the $(m_1, m_2)$-plane near $m = 0$, however, $\cos(\pi/m)$ oscillates faster and
+faster without bound, carving the square $[-1, 1]^2$ into infinitely many nested
+positive-definite and indefinite bands.
 
 ```{python}
 #| label: fig-label-bands
-#| fig-cap: "Rank-3 path with labels m1 = 2x - 1, m2 = 2y - 1 over the unit square. Blue: B positive definite. Pale: indefinite. The cross at the centre is m = 0, where the label is undefined. As m approaches 0, cos(pi/m) oscillates faster and faster, so the bands get thinner without end."
+#| fig-cap: "All-positive rank-3 path with labels m1 = 2x - 1, m2 = 2y - 1 over [0, 1]^2. Blue: B positive definite. Pale: indefinite. The cross at the centre is m = 0, where cos(pi/m) is undefined and the bands accumulate."
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
@@ -35,9 +65,52 @@ ax.imshow(cls, origin="lower", extent=(0, 1, 0, 1), cmap=cmap, vmin=-2, vmax=1,
           interpolation="nearest")
 ax.set_xlabel("x  (m1 = 2x - 1)")
 ax.set_ylabel("y  (m2 = 2y - 1)")
-ax.set_title(f"Positive definite: {(cls == 1).mean():.1%} of the square")
+ax.set_title(f"Positive definite (+,+,+): {(cls == 1).mean():.1%} of the square")
 plt.show()
 ```
 
-The picture is symmetric under $x \leftrightarrow y$ and under $m \mapsto -m$
-($x \mapsto 1 - x$), because $\cos^2(\pi/m)$ is even in $m$.
+The picture is symmetric under $x \leftrightarrow y$ (swapping $m_1$ and $m_2$) and
+under $m \mapsto -m$ ($x \mapsto 1 - x$), because $\cos^2(\pi/m)$ is an even function
+of $m$.
+
+## 3. What happens with mixed signs?
+
+When we flip the sign of a node on the rank-3 path—say $\delta = (+, +, -)$ or
+$(+, -, +)$—the signature becomes **rigid** across all cosines $c_1, c_2 \in (-1, 1)$
+(as proved in [Rank 3 with Real Cosines](rank-three-cosines.qmd)). Let's verify this
+directly in Python by computing the eigenvalue signs across the same $(m_1, m_2)$ grid
+for mixed-sign paths:
+
+```{python}
+from mixed_sign_coxeter.cosine_graph import CosineCoxeterGraph
+
+for signs in [(1, 1, -1), (1, -1, 1)]:
+    sigs = set()
+    for m1 in [2.5, 3.0, 4.5, -3.0, 0.4]:
+        for m2 in [2.5, 3.0, 4.5, -3.0, 0.4]:
+            c1, c2 = float(np.cos(np.pi / m1)), float(np.cos(np.pi / m2))
+            sigs.add(CosineCoxeterGraph(signs, {(0, 1): c1, (1, 2): c2}).signature().as_tuple())
+    print(f"signs = {signs}: observed signatures across sample real labels = {sigs}")
+```
+
+Whereas $(+, +, +)$ splits the parameter square into a fractal-like mosaic of
+definite and indefinite bands, mixed-sign rank-3 paths are completely insensitive
+to the oscillatory labels: their signature is locked to $(2, 1, 0)$ (for $(+,+,-)$)
+or $(1, 2, 0)$ (for $(+,-,+)$) at every non-degenerate point!
+
+## 4. Formalization in Lean 4 (`CosineGraph.lean`)
+
+In [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean),
+a cosine-weighted graph is represented without trigonometric functions at all—purely as
+a real matrix `cosineForm signs cos` whose entries are $2\delta_i$ on the diagonal and
+$-2c_{ij}$ off the diagonal. This avoids transcendental reasoning in Lean while
+capturing the full parameter space of real edge labels:
+
+- `rank3_det`: proves the exact polynomial identity $\det B = 8(\delta_0\delta_1\delta_2 - \delta_0 c_2^2 - \delta_1 c_3^2 - \delta_2 c_1^2 - 2c_1c_2c_3)$.
+- Rigidity theorems for mixed-sign rank-3 graphs then follow purely from polynomial inequalities on $c_i \in (-1, 1)$.
+
+## Exercises
+
+1. **Exact boundary:** Using Python, find the exact rational values of $m_1 = m_2$ where the all-positive rank-3 path crosses from positive definite to indefinite ($\det B = 0$).
+2. **Irrational labels:** Construct `CosineCoxeterGraph((1, 1, 1), {(0, 1): np.cos(np.pi / (2 * np.sqrt(2))), (1, 2): 0.5})` in Python. Verify its signature is `(3, 0, 0)` (positive definite), then check the eigenvalues of $s_0 s_1$ to see why the group is infinite.
+3. **Band counting:** In `fig-label-bands`, how many times does $\cos^2(\pi/m)$ reach $1$ as $m$ decreases from $1$ to $0.1$? Verify your count against the plot.

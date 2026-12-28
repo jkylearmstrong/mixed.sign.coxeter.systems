@@ -1,12 +1,20 @@
 ---
-title: "Executable Examples & Slides"
-subtitle: "Live Python computations from mixed_sign_coxeter and the Manim presentation"
+title: "Worked Computational Case Studies"
+subtitle: "Live Python computations from mixed_sign_coxeter, Lean 4 counterparts, and the Manim slide deck"
 jupyter: python3
 ---
 
-All code blocks below execute directly against `src/mixed_sign_coxeter/` during `quarto render`.
+This chapter collects five self-contained computational case studies from
+`src/mixed_sign_coxeter/`. Every code block executes directly against the package
+during rendering, illustrating how exact symbolic computation in Python pairs with
+machine-checked proofs in Lean 4.
 
 ## 1. Howlett's Formula (Theorem 1.1)
+
+For any mixed-sign Coxeter graph $\Gamma$ and vertex ordering $\sigma$, Howlett's
+matrix $U$ (upper triangular with $U_{ii} = \delta_i$) gives $w = -U^{-1} U^T$
+(Lean: [`howlett_principalElement_eq_neg_inv_mul_transpose`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/Howlett.lean#L223)).
+Let's verify this on the negative 3-cycle $\widetilde{A_{-2}}$:
 
 ```{python}
 from mixed_sign_coxeter import MixedSignCoxeterGraph
@@ -20,18 +28,48 @@ print("Matches -U^{-1} U^T:", w == -(U.inv() * U.T))
 print("Principal polynomial:", g.principal_polynomial())
 ```
 
-## 2. Failure of the Deletion Property on $\widetilde{A_{-2}}$ (Lemma 3.21)
+Notice that the principal polynomial is $(t^2 - 1)(t - 1)$? Let's check the roots
+printed above: every root lies on the unit circle because $W(\widetilde{A_{-2}}) \cong S_4$
+is finite!
+
+## 2. Failure of the Deletion Property on $\widetilde{A_{-2}}$ {#sec-deletion-failure}
+
+\index{Deletion Property}
+\index{negative triangle}
+\index{Lean 4!tildeAminus2\_fails\_deletion}
+
+::: {#exm-tilde-a2-deletion}
+## Deletion Failure on $\widetilde{A_{-2}}$ (Lemma 3.21 & Theorem 1.2)
+In a classical Coxeter group, any non-reduced word admits a 2-letter deletion representing the same element. On the all-negative 3-cycle $\widetilde{A_{-2}}$, the 5-letter word $s_0 s_1 s_0 s_2 s_0$ equals the 3-letter word $s_2 s_0 s_1$, yet **no** 2-letter deletion produces the same element.
+
+**Lean 4 & Python connection:** Formalized as `tildeAminus2_fails_deletion` in [`CyclesAndDeletion.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CyclesAndDeletion.lean#L124) and transferred to all supergraphs via `not_deletion_of_contains_tildeAminus2` in [`ParabolicTransfer.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ParabolicTransfer.lean#L199).
+:::
 
 ```{python}
 from mixed_sign_coxeter.group import evaluate_word, find_two_deletions
 
 w_word = (0, 1, 0, 2, 0)
 short_word = (2, 0, 1)
-print("s1 s2 s1 s3 s1 == s3 s1 s2:", evaluate_word(g, w_word) == evaluate_word(g, short_word))
+print("s0 s1 s0 s2 s0 == s2 s0 s1:", evaluate_word(g, w_word) == evaluate_word(g, short_word))
 print("Valid 2-letter deletions of (0,1,0,2,0):", find_two_deletions(g, w_word))
 ```
 
-## 3. $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for Even $n$
+In Lean 4, [`tildeAminus2_fails_deletion`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CyclesAndDeletion.lean#L124)
+formalizes this exact 5-letter counterexample, and
+[`not_deletion_of_contains_tildeAminus2`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/ParabolicTransfer.lean#L199)
+transfers the failure to every graph containing $\widetilde{A_{-2}}$ as an induced subgraph.
+
+## 3. $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for Even $n$ {#sec-tilde-a-iso}
+
+\index{isomorphism!W(A\_tilde\_minus\_n) = W(D\_n+1)}
+\index{Lean 4!theorem\_1\_6\_tildeAminus\_iso\_D}
+
+::: {#thm-tilde-a-even-iso}
+## Even Negative Cycle Isomorphism (Theorem 1.6)
+For every **even** $n \ge 2$, the all-negative $(n+1)$-cycle $\widetilde{A_{-n}}$ admits an explicit integer root-embedding matrix $T$ satisfying $T^T T = -B(\widetilde{A_{-n}})$ that conjugates $W(\widetilde{A_{-n}})$ isomorphically onto $W(D_{n+1})$ of order $2^n (n+1)!$. For odd $n$, $\widetilde{A_{-n}}$ is bipartite and $W(\widetilde{A_{-n}})$ is infinite.
+
+**Lean 4 & Python connection:** Proved as `theorem_1_6_tildeAminus_iso_D` in [`TildeAminusEvenIso.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L374) and verified symbolically by `verify_a_tilde_minus_isomorphism` in `mixed_sign_coxeter.isomorphisms`.
+:::
 
 ```{python}
 from mixed_sign_coxeter.isomorphisms import verify_a_tilde_minus_isomorphism
@@ -44,7 +82,12 @@ for n in (2, 4, 6):
 
 ## 4. Single-Defect Cycle Parity Dichotomy
 
-On a single cycle $C_k(+, -, \dots, -)$ with one positive vertex and $k - 1$ negative vertices, the spectral radius of the standard principal element $w = s_{k-1}\cdots s_1 s_0$ depends on the parity of $k$: $\rho(w) = 1$ for odd $k = 2m+1$ (`OddCycleSingleDefect.lean`), whereas $\rho(w) > 1$ for even $k = 2m \ge 4$ (`EvenCycleSingleDefect.lean`).
+On a single cycle $C_k(+, -, \dots, -)$ with one positive vertex and $k - 1$ negative
+vertices, the spectral radius of the standard principal element $w = s_{k-1} \cdots s_1 s_0$
+depends sharply on the **parity** of $k$:
+
+- **Odd $k = 2m+1$:** $(w + I)^2 (w^{2m} - I) = 0$, so every eigenvalue is a root of unity and $\rho(w) = 1$ ([`OddCycleSingleDefect.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/OddCycleSingleDefect.lean)).
+- **Even $k = 2m \ge 4$:** $w$ has a real eigenvalue $\lambda \in (-5, -1)$, forcing $\rho(w) > 1$ ([`EvenCycleSingleDefect.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/EvenCycleSingleDefect.lean)).
 
 ```{python}
 import numpy as np
@@ -95,8 +138,11 @@ print(Counter(form_signature(path_form([1, 1, 1, -1], rng.uniform(-1, 1, 3))) fo
 
 ## 7. Manim Slide Deck (`slides/`)
 
-Eleven Manim scenes in [`slides/dissertation_deck.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/slides/dissertation_deck.py) render these live computations visually, accompanied by a speaker script in [`slides/SCRIPT.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/slides/SCRIPT.md).
+Eleven Manim scenes in [`slides/dissertation_deck.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/slides/dissertation_deck.py)
+render these live computations visually, accompanied by a speaker script in
+[`slides/SCRIPT.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/slides/SCRIPT.md).
 
+::: {.content-visible when-format="html"}
 ### Highlight Clips
 
 ::: {.panel-tabset}
@@ -114,8 +160,19 @@ Eleven Manim scenes in [`slides/dissertation_deck.py`](https://github.com/jkylea
 {{< video assets/slides/SpectralRadiusSeparationScene.mp4 >}}
 
 :::
+:::
+
+::: {.content-visible when-format="pdf"}
+*(The interactive Manim video clips—Overview, Howlett's Formula, Single-Defect Parity Dichotomy, and Spectral Radius Separation—are available in the online HTML edition of this book or by rendering `slides/dissertation_deck.py` locally.)*
+:::
 
 ```bash
 pip install -e ".[manim]"
 manim -qh slides/dissertation_deck.py -a   # 1080p60 full deck
 ```
+
+## Exercises
+
+1. **Deletion in $W(D_3)$:** Verify in Python that $W(\widetilde{A_{-2}})$ has order $24$ by enumerating words or checking `verify_a_tilde_minus_isomorphism(2)`, and find a *second* 5-letter word that violates the Deletion Property.
+2. **Even vs. Odd $\widetilde{A_{-n}}$:** Run `MixedSignCoxeterGraph.A_tilde(3, negative=True)` (4 negative nodes in a 4-cycle) and explain why its group is infinite even though $\widetilde{A_{-2}}$ and $\widetilde{A_{-4}}$ are finite.
+3. **Circulations on $C_6$:** Compute $\rho(w)$ for three different vertex orderings of $C_6(+, -, +, -, +, -)$ and observe how the circulation separates the spectral radii.

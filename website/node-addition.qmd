@@ -24,6 +24,9 @@ $$B' = \begin{pmatrix} B & u \\ u^T & 2\delta \end{pmatrix}.$$
 
 ## Node addition: the Schur complement
 
+\index{Schur complement}
+\index{node addition}
+
 The one number that decides everything is the Schur complement — the new
 pivot:
 
@@ -303,3 +306,15 @@ Markdown("Checked at build time: the node-addition determinant and "
          "removes a negative eigenvalue), the `++-` triangle worked example, and "
          "the all-plus triangle with cosines $1$ that every build order gets stuck on.")
 ```
+
+## Chapter Summary: The Triad in Graph Operations
+
+- **Classical vs. Mixed:** Both node addition (rank-1 Schur complement $s = 2\delta - u^T B^{-1} u$) and edge addition (rank-2 update via $K$ and $L$) apply uniformly to classical and mixed-sign bilinear forms whenever the intermediate block is nondegenerate.
+- **Python:** `node_addition` and `edge_addition` in `mixed_sign_coxeter.sign_blocks` compute exact determinants and signatures step by step.
+- **Lean 4:** `nodeAddition_det` in [`SignBlocks.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L969) formalizes the determinant update.
+
+## Exercises
+
+1. **Removing a negative eigenvalue:** Reproduce the 3-node example where adding an edge with $c = -0.8$ turns a $(2, 1, 0)$ path into a $(3, 0, 0)$ positive-definite triangle, and inspect the eigenvalues of the $2 \times 2$ matrix $L$.
+2. **Stuck build orders:** Verify that for the all-plus triangle with $c_1 = c_2 = c_3 = 1$, every $2 \times 2$ principal submatrix is singular, yet $\det B \neq 0$.
+3. **Perturbation:** Show symbolically in SymPy that perturbing $c_i = 1 - \varepsilon$ yields a nondegenerate build order whose limit as $\varepsilon \to 0^+$ recovers signature $(2, 1, 0)$.

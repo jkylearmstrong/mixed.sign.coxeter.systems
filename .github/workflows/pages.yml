@@ -32,6 +32,8 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           tinytex: true
+      - name: Regenerate social card and book cover
+        run: python scripts/analysis/generate_hex_sticker.py
       - name: Render Quarto website
         run: quarto render website
       - name: Render the writeup (HTML, PDF, DOCX) into the site

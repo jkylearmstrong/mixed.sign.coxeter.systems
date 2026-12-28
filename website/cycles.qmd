@@ -29,6 +29,9 @@ rng = np.random.default_rng(2026)
 
 ## Delete a node, get a path
 
+\index{Cauchy interlacing}
+\index{cycles!rigidity}
+
 Deleting node $v$ from a cycle $C$ leaves a path $P$, a principal submatrix of $B_C$, so
 Cauchy interlacing applies: $q(C)$ is $q(P)$ or $q(P) + 1$. When both determinants are
 nonzero, the parity of $q$ is the sign of the determinant, so
@@ -192,6 +195,18 @@ for _ in range(4000):
         seen.add(t)
 assert {(1, 3, 0), (2, 2, 0)} <= seen and not cycle_is_rigid((1, -1, -1, -1))
 ```
+
+## Chapter Summary: The Triad on Cycles
+
+- **Classical vs. Mixed:** Deleting a vertex from a cycle reduces it to a path, and Cauchy interlacing bounds $q(C) \in \{q(P), q(P)+1\}$. A cycle's signature is rigid if and only if every *cyclic* run of equal signs has length at most $2$.
+- **Python:** `cycle_graph`, `cycle_is_rigid`, and `sign_runs` in `mixed_sign_coxeter.sign_blocks` automate cyclic run checks and random/exact signature sweeps.
+- **Lean 4:** [`SignBlocks.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean) proves `cycle4_det`, `cycle5_mmppp_not_rigid`, and `cycle5_mpmpp_signature`.
+
+## Exercises
+
+1. **Pentagon rigidity:** Explain why $C_5(+, -, +, -, -)$ is rigid while $C_5(+, -, -, -, +)$ is not, and verify both with `cycle_is_rigid` in Python.
+2. **All-plus ceiling:** Construct an all-plus 4-cycle in Python with signature $(2, 2, 0)$ (two negative eigenvalues), and confirm that deleting any single vertex leaves a path with at most $1$ negative eigenvalue.
+3. **AI-assisted correction:** Notice how automated testing in Python caught the bug in the earlier draft regarding $(+, -, -, -)$. Write a 10-line Python test that exhaustively checks `cycle_is_rigid` against 1,000 random cosine samples for $n = 6$.
 
 [`cycle4_det`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L501
 [`cycle5_mmppp_not_rigid`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L939

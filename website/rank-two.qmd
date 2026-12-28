@@ -410,3 +410,15 @@ elements are conjugate (Theorem 2.58,
 so the question needs a cycle. The smallest graph where the bipartite principal
 element fails to minimize is the 4-cycle with alternating signs
 ([`alternatingSquare_bipartite_not_min`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/AlternatingSquare.lean#L194)).
+
+## Chapter Summary: The Triad in Rank 2
+
+- **Classical vs. Mixed:** Same-sign pairs $(\delta_0 = \delta_1)$ give classical dihedral rotations of order $m$; opposite-sign pairs $(\delta_0 \neq \delta_1)$ give hyperbolic boosts of infinite order for every $m \ge 3$ (and even at $m = \infty$, the classical affine translation becomes a Pell-number boost with $\lambda = 3 + 2\sqrt{2}$).
+- **Python:** `MixedSignCoxeterGraph.I_2(m, signs=(...))` computes exact symbolic matrices, traces, signatures, and root orbits.
+- **Lean 4:** [`RankTwo.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwo.lean) proves `adjacent_pm_infinite_order`, and [`RankTwoRoots.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean) formalizes the root orbit dichotomy.
+
+## Exercises
+
+1. **Trace & eigenvalues:** Verify by hand and in Python that for $I_2(4)$ with signs $(+, -)$, $\operatorname{tr}(s_0 s_1) = -4$ and $\rho(s_0 s_1) = 2 + \sqrt{3}$.
+2. **Root positivity failure:** For $I_2(3)$ with signs $(+, -)$, compute the first four roots $(s_0 s_1)^k e_0$ in Python and identify which coordinate turns negative first, breaking $\Phi = \Phi^+ \sqcup (-\Phi^+)$.
+3. **Affine vs. Pell:** Check the Pell-number matrix formula for $(s_0 s_1)^k$ at $m = \infty$, signs $(+, -)$, up to $k = 5$.

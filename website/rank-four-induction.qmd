@@ -267,6 +267,9 @@ and all `−` nodes at once gives:
 ::: {.callout-note}
 ## Sign-block rigidity ([`signature_of_sameSignDominant`])
 
+\index{sign-block rigidity}
+\index{Lean 4!SignBlocks}
+
 If every node's cosines to the other nodes of its own sign satisfy
 $\sum_j \lvert c(i, j)\rvert \le 1$, then $p \le \#\text{plus}$ and $q \le \#\text{minus}$
 for every choice of cosines, and the signature is $(\#\text{plus}, \#\text{minus}, 0)$
@@ -303,6 +306,18 @@ assert sn.as_tuple() == (3, 0, 0) and P.signature().as_tuple() == (2, 1, 0)
 
 The Python functions are `path_pivots`, `path_negative_range`, `node_addition` and
 `edge_addition` in `mixed_sign_coxeter.sign_blocks`, tested in `tests/test_sign_blocks.py`.
+
+## Chapter Summary: The Triad in Rank 4 & Paths
+
+- **Classical vs. Mixed:** Classical all-plus paths have at most $\lfloor (n+1)/3 \rfloor$ negative eigenvalues, whereas mixed-sign paths are rigid if and only if every run of equal signs has length $\le 2$.
+- **Python:** `path_pivots`, `path_negative_range`, and `sign_runs` compute exact signature ranges and rigidity for arbitrary path sign patterns.
+- **Lean 4:** [`SignBlocks.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean) proves `path_signature_of_runs_le_two` and `signature_of_sameSignDominant` via matching-based block dominance.
+
+## Exercises
+
+1. **Pivot recurrence:** Use `path_pivots` in Python to find a set of cosines on $A_5(+, +, +, +, +)$ that achieves the maximum $q = 2$ negative eigenvalues.
+2. **Rigidity boundary:** List all $2^5 = 32$ sign patterns of length $5$ and use `sign_runs` to count how many are rigid.
+3. **Correction check:** Verify in Python that $(+, -, -, -)$ on a rank-4 path can achieve both $(1, 3, 0)$ and $(2, 2, 0)$.
 
 [`card_add_negEigenCount_le`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L89
 [`nodeAddition_det`]: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SignBlocks.lean#L969

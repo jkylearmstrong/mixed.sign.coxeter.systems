@@ -195,8 +195,8 @@ def build_social_card() -> None:
     n_lean = len(list((ROOT / "lean" / "MixedSignCoxeter").glob("*.lean")))
     pills = [
         (530, f"Lean 4 ({n_lean} modules)", LEAN_BLUE),
-        (765, "Python + SymPy", GARNET),
-        (965, "Shiny Explorer", GRAPHITE),
+        (780, "Python + SymPy", GARNET),
+        (985, "Shiny Explorer", GRAPHITE),
     ]
     for px, label, color in pills:
         ax.text(
@@ -225,8 +225,151 @@ def build_social_card() -> None:
     plt.close(fig)
 
 
+def build_book_cover() -> None:
+    """Generate an 8.5x11 portrait book cover (1275x1650) matching the hex sticker theme."""
+    fig, ax = plt.subplots(figsize=(8.5, 11.0), dpi=150)
+    fig.patch.set_facecolor(BG_EDGE)
+    ax.set_facecolor(BG_EDGE)
+    ax.set_xlim(0, 850)
+    ax.set_ylim(1100, 0)
+    ax.axis("off")
+
+    # Outer parchment frame
+    ax.add_patch(
+        patches.FancyBboxPatch(
+            (40, 40),
+            770,
+            1020,
+            boxstyle="round,pad=0,rounding_size=18",
+            facecolor=BG_CENTER,
+            edgecolor=GRAPHITE,
+            linewidth=2.2,
+            alpha=0.98,
+        )
+    )
+    ax.add_patch(
+        patches.FancyBboxPatch(
+            (54, 54),
+            742,
+            992,
+            boxstyle="round,pad=0,rounding_size=14",
+            facecolor="none",
+            edgecolor=GARNET,
+            linewidth=0.9,
+            alpha=0.45,
+        )
+    )
+
+    # Top kicker
+    ax.text(
+        425,
+        118,
+        "CLASSICAL & SIGNED GEOMETRY  ·  PYTHON  ·  LEAN 4",
+        ha="center",
+        va="center",
+        fontsize=11.5,
+        fontweight="bold",
+        family="sans-serif",
+        color=GARNET,
+    )
+
+    # Main Title & Subtitle
+    ax.text(
+        425,
+        205,
+        "Mixed-Sign",
+        ha="center",
+        va="center",
+        fontsize=40,
+        fontweight="bold",
+        family="serif",
+        color=MATH_TEXT,
+    )
+    ax.text(
+        425,
+        262,
+        "Coxeter Systems",
+        ha="center",
+        va="center",
+        fontsize=40,
+        fontweight="bold",
+        family="serif",
+        color=MATH_TEXT,
+    )
+    ax.text(
+        425,
+        326,
+        "Classical Theory, Signed Geometry,\nExact Python, and Lean 4 Verification",
+        ha="center",
+        va="center",
+        fontsize=16,
+        family="sans-serif",
+        color=GRAPHITE,
+        linespacing=1.4,
+    )
+
+    # Centered hex sticker
+    sticker_img = plt.imread(ASSETS / "hex-sticker.png")
+    ax.imshow(sticker_img, extent=(215, 635, 815, 395), zorder=3)
+
+    # Live stack badges
+    n_lean = len(list((ROOT / "lean" / "MixedSignCoxeter").glob("*.lean")))
+    pills = [
+        (240, f"Lean 4 ({n_lean} modules)", LEAN_BLUE),
+        (435, "Python + SymPy", GARNET),
+        (615, "Quarto Book", GRAPHITE),
+    ]
+    for px, label, color in pills:
+        ax.text(
+            px,
+            878,
+            label,
+            ha="center",
+            va="center",
+            fontsize=11.5,
+            fontweight="bold",
+            color="#FFFFFF",
+            bbox=dict(boxstyle="round,pad=0.42", facecolor=color, edgecolor="none"),
+        )
+
+    # Author & footer
+    ax.text(
+        425,
+        955,
+        "J Kyle Armstrong, PhD",
+        ha="center",
+        va="center",
+        fontsize=18,
+        fontweight="bold",
+        family="serif",
+        color=MATH_TEXT,
+    )
+    ax.text(
+        425,
+        995,
+        "jkylearmstrong.github.io/mixed.sign.coxeter.systems",
+        ha="center",
+        va="center",
+        fontsize=10.5,
+        family="monospace",
+        color=LEAN_BLUE,
+    )
+
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    fig.savefig(ASSETS / "book-cover.png", dpi=150, facecolor=BG_EDGE)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     (ASSETS / "hex-sticker.svg").write_text(build_svg(), encoding="utf-8")
     build_png()
     build_social_card()
-    print("Regenerated:", ASSETS / "hex-sticker.svg", ASSETS / "hex-sticker.png", "and", ASSETS / "github-social-card.png")
+    build_book_cover()
+    print(
+        "Regenerated:",
+        ASSETS / "hex-sticker.svg",
+        ASSETS / "hex-sticker.png",
+        ASSETS / "github-social-card.png",
+        "and",
+        ASSETS / "book-cover.png",
+    )

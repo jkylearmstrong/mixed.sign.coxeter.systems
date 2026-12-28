@@ -350,3 +350,14 @@ flowchart TB
 | [`FiniteReduction.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean) | App. A (Rem. A.3) & Cor. 3.18 | `finite_connected_isDefinite`, `corollary_3_18_mixed_sign_infinite` |
 | [`PrincipalSpectra.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/PrincipalSpectra.lean) | Ch. 1 (1.7), 3 (3.5) | `theorem_3_34_spectralRadius` (Thm. 1.7 / 3.34), `question_3_35_spectralRadius` (Q. 3.35), `remark_3_30_oscillation` (Rem. 3.30): eigenvalues and spectral radii of the graphs' own principal elements |
 | [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) | Beyond the dissertation | `CosineCoxeterGraph`, `toCosineGraph`, `rank3_det_eq_zero_iff`, `rank3_mixed_signature` (rank-3 signature with real edge cosines), `allPlusPath_isPosDef_iff` and `allPlusPath_signature_of_lt/eq/gt` (the all-plus path's disk), `rank4_mixed_signature_not_rigid` (the rigidity fails in rank 4) |
+
+## AI-Assisted Formalization Patterns
+
+\index{AI informational programming}
+\index{Lean 4!formalization patterns}
+
+Building this library highlighted several reusable patterns for formalizing linear-algebraic and combinatorial mathematics in Lean 4 with AI assistance:
+
+1. **Separate transcendental cosines from polynomial forms:** Rather than dragging `Real.cos (Real.pi / m)` through every matrix proof, `CosineGraph.lean` and `SignBlocks.lean` work directly over symmetric real matrices parameterized by `c : Fin n → Fin n → ℝ`, reducing signature proofs to pure polynomial arithmetic.
+2. **Use `ReflectionSystem` over arbitrary fields/rings:** Proving `s_i^2 = 1`, `B`-invariance, and Howlett's formula once at the `BilinForm` level allows both rational counterexamples (`ℚ`) and real cosine graphs (`ℝ`) to inherit the same theorems.
+3. **Verify counterexamples symbolically first:** Python (`SymPy`) discovers exact annihilating polynomials (e.g., $(w+I)^3 = 0$ on $A_3(+,+,-)$ or the 5-letter Deletion counterexample on $\widetilde{A_{-2}}$), which then become `decide`/`norm_num`/`ring` proofs in Lean 4.

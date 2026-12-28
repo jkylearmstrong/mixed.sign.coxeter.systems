@@ -22,10 +22,15 @@ group with that label. This page says "positive definite", "degenerate" and
 "indefinite" for the form, and keeps "finite" for whole-number labels.
 :::
 
-## The set-up
+## The set-up {#sec-rank3-setup}
 
-Three nodes with signs $\delta_0, \delta_1, \delta_2 \in \{+1, -1\}$ and cosines $c_1$ on
-edge $(0, 1)$, $c_2$ on $(1, 2)$ and $c_3$ on $(0, 2)$:
+\index{cosine graph}
+\index{Lean 4!CosineCoxeterGraph}
+\index{determinant!rank 3}
+
+::: {#def-cosine-graph}
+## Cosine-Weighted Signed Graph
+A **cosine-weighted signed graph** on $n$ vertices assigns signs $\delta_i \in \{+1, -1\}$ and symmetric edge cosines $c_{ij} \in [-1, 1]$ ($c_{ii} = -\delta_i$), defining the symmetric bilinear form $B_{ii} = 2\delta_i$ and $B_{ij} = -2c_{ij}$ for $i \neq j$. On three vertices:
 $$
 B = \begin{pmatrix}
 2\delta_0 & -2c_1 & -2c_3 \\
@@ -33,15 +38,23 @@ B = \begin{pmatrix}
 -2c_3 & -2c_2 & 2\delta_2
 \end{pmatrix}.
 $$
+
+**Lean 4 & Python connection:** Formalized as `structure CosineCoxeterGraph` and `def toCosineGraph` in [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean), and implemented in Python by `CosineCoxeterGraph` in `mixed_sign_coxeter.cosine_graph`.
+:::
+
 The path is the case $c_3 = 0$; the triangle has all three cosines nonzero. A
 classical label $m$ is $c = \cos(\pi/m) \in [0, 1]$; negative cosines are allowed too.
-The determinant of every such graph is
+
+::: {#thm-rank3-det}
+## Rank-3 Determinant Formula
+For any rank-3 cosine-weighted signed graph (@def-cosine-graph),
 $$
 \det B = 8\,\bigl(\delta_0\delta_1\delta_2 - \delta_0 c_2^2 - \delta_1 c_3^2
-  - \delta_2 c_1^2 - 2 c_1 c_2 c_3\bigr),
+  - \delta_2 c_1^2 - 2 c_1 c_2 c_3\bigr).
 $$
-which is [`rank3_det`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L362)
-in Lean and `rank3_det` in Python.
+
+**Lean 4 & Python connection:** Proved as `theorem rank3_det` in [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean#L362) and computed by `rank3_det` in Python.
+:::
 
 ```{python}
 #| code-fold: true
@@ -308,3 +321,15 @@ $(9/10, 9/10, 1/10)$, $\det B = 6181/625 > 0$ makes that number even, and the no
 
 If the edge labels $m$ themselves (rather than the cosines) run over an interval, the
 picture is a pattern of bands instead of a disk; see [Real Edge Labels](label-bands.qmd).
+
+## Chapter Summary: The Triad in Rank 3
+
+- **Classical vs. Mixed:** In rank 3, the all-positive path and triangle exhibit rich spherical/degenerate/hyperbolic boundaries in cosine space, whereas every mixed-sign rank-3 graph has a **rigid** signature across all $c_i \in (-1, 1)$.
+- **Python:** `CosineCoxeterGraph(signs, cos)` lets you sweep continuous cosines without trigonometric rounding.
+- **Lean 4:** [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) proves `rank3_det` and the rank-4 counterexample `rank4_mixed_signature_not_rigid` purely via polynomial inequalities.
+
+## Exercises
+
+1. **Triangle angle sum:** For the all-positive triangle with $c_i = \cos(\pi/m_i)$, verify that $\det B = 0$ corresponds to $\pi/m_1 + \pi/m_2 + \pi/m_3 = \pi$ (Euclidean triangles).
+2. **Negative triangle:** Compute $\det B$ and the signature of the all-negative triangle $\widetilde{A}_{-2}$ ($c_1 = c_2 = c_3 = 1/2$, signs $(-,-,-)$) in Python, and explain why it is strictly negative definite while $\widetilde{A}_2$ is degenerate.
+3. **Rank-4 break:** Use `CosineCoxeterGraph` to find the exact threshold $c$ along $(c, c, 0.1)$ where $(+, +, +, -)$ transitions from signature $(3, 1, 0)$ to $(2, 2, 0)$.
