@@ -1,0 +1,2 @@
+# The tests read files from the whole repository, so they cannot run from the sdist.
+prune tests

@@ -1,9 +1,24 @@
 cff-version: 1.2.0
+type: software
 message: "If you use this software, Lean 4 formalization, or research portal, please cite it as below."
 title: "Mixed-Sign Coxeter Systems: Python Library, Lean 4 Formalization, and Research Portal"
 authors:
   - family-names: Armstrong
     given-names: Johnathon Kyle
+    orcid: "https://orcid.org/0000-0002-4269-0121"
+abstract: >-
+  A Python library, a Lean 4 formalization and a website for mixed-sign Coxeter systems:
+  reflection systems whose bilinear form lets some simple roots have negative length. They
+  accompany and check the results of the 2012 dissertation "Principal Elements of Mixed-Sign
+  Coxeter Systems". The dissertation's own text is not part of the archived source and is
+  not covered by the Apache License (see NOTICE).
+keywords:
+  - Coxeter groups
+  - reflection groups
+  - signed graphs
+  - principal elements
+  - spectral radius
+  - Lean 4
 version: "0.0.7"
 license: Apache-2.0
 repository-code: "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"
@@ -15,6 +30,7 @@ preferred-citation:
     - family-names: Armstrong
       given-names: Johnathon Kyle
   title: "Principal Elements of Mixed-Sign Coxeter Systems"
-  institution: "Florida State University"
+  institution:
+    name: "Florida State University"
   year: 2012
   url: "https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view"

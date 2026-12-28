@@ -6,6 +6,12 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Packaging: publishing a GitHub release now uploads the package to PyPI as
+  `mixed-sign-coxeter` (trusted publishing, `.github/workflows/release.yml`). The PyPI page
+  has its own text, `README.pypi.md`.
+- `CITATION.cff` has the abstract, keywords and ORCID that Zenodo reads. GitHub's source
+  archives, which Zenodo stores, leave out the dissertation's quoted text and the rendered
+  site (`.gitattributes`); git clones still have everything.
 - CI now checks the Python code with `ruff` (all of it) and `mypy --strict` (the package). The
   package is fully annotated; no function changed its behaviour.
 - A weekly workflow builds the Lean library on the newest stable Mathlib release and opens an

@@ -1,13 +1,22 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mixed-sign-coxeter"
 version = "0.0.7"
 description = "Python library for reflection systems and mixed-sign Coxeter systems (supporting Armstrong 2012)"
-readme = "README.md"
-license = { text = "Apache-2.0" }
+readme = "README.pypi.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Johnathon Kyle Armstrong" }]
+keywords = ["Coxeter groups", "reflection groups", "signed graphs", "spectral radius", "bilinear forms"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.22",
