@@ -14,10 +14,12 @@ signature results below are about the form only.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from itertools import combinations, permutations
-from typing import Mapping, Sequence
 
+import numpy as np
 import sympy as sp
+from numpy.typing import ArrayLike
 
 from .mixed_sign import MixedSignCoxeterGraph, SignLike, _parse_sign
 from .reflection_system import ReflectionSystem, Signature
@@ -100,7 +102,7 @@ class CosineCoxeterGraph(ReflectionSystem):
         return 1 in self._signs and -1 in self._signs
 
 
-def random_cosine(rng, denominator: int = 10) -> sp.Rational:
+def random_cosine(rng: np.random.Generator, denominator: int = 10) -> sp.Rational:
     """A random nonzero multiple of 1/denominator in [-1, 1], as an exact rational.
 
     ``rng`` is a NumPy generator (``numpy.random.default_rng(seed)``).
@@ -110,7 +112,7 @@ def random_cosine(rng, denominator: int = 10) -> sp.Rational:
 
 
 def random_cosine_graph(
-    n: int, rng, density: float = 0.5, denominator: int = 10
+    n: int, rng: np.random.Generator, density: float = 0.5, denominator: int = 10
 ) -> CosineCoxeterGraph:
     """A graph with random signs, for testing conjectures with exact arithmetic.
 
@@ -173,7 +175,7 @@ def path3_cosine_signature(c1: object, c2: object) -> Signature:
     return Signature(3, 0, 0) if bool(s < 0) else Signature(2, 1, 0)
 
 
-def path3_label_map(m1, m2):
+def path3_label_map(m1: ArrayLike, m2: ArrayLike) -> np.ndarray:
     """Classify the all-positive rank-3 path with real labels m1, m2 (issue #47).
 
     The labels enter only through c_k = cos(pi / m_k), so any real m != 0 makes sense.
@@ -184,8 +186,6 @@ def path3_label_map(m1, m2):
     Returns an integer array: 1 = positive definite, 0 = degenerate
     (c1^2 + c2^2 = 1 up to 1e-12), -1 = indefinite, -2 = undefined (m = 0).
     """
-    import numpy as np
-
     m1 = np.asarray(m1, dtype=float)
     m2 = np.asarray(m2, dtype=float)
     bad = (np.abs(m1) < 1e-12) | (np.abs(m2) < 1e-12)

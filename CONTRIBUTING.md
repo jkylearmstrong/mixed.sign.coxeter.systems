@@ -108,6 +108,12 @@ it on every pull request, so you do not need to commit rendered HTML.
 - **Functions live in the package, not in the pages.** A `.qmd` page should import what it
   uses from `mixed_sign_coxeter`, so that readers can reuse it (`tests/test_pages.py`
   checks this). Page formatting helpers go in `website/_site_helpers.py`.
+- **Python lint and types.** `pip install -e ".[lint]"`, then `ruff check .` and `mypy`
+  (strict, `src/` only). CI runs both. The settings are in `pyproject.toml`.
+- **Newer Lean versions.** The Lean pin only moves on purpose. A weekly job
+  (`.github/workflows/lean-latest.yml`) builds the library on the newest Mathlib release and
+  opens an issue if that fails. To try it yourself, run
+  `python scripts/latest_mathlib.py --write`, then `lake update` in `lean/`.
 - **Tests.** Python changes come with a test in `tests/`. CI runs `pytest` on Python
   3.10, 3.12 and 3.13, `lake build --wfail`, and a full site render.
 - **AI-assisted contributions** are fine here; say so in the pull request. Mathlib has

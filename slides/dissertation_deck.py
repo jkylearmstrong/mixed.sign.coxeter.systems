@@ -57,6 +57,7 @@ from manim import (
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import deck_content as dc  # noqa: E402
+
 from mixed_sign_coxeter import MixedSignCoxeterGraph  # noqa: E402
 
 Point = tuple[float, float, float]
@@ -438,7 +439,7 @@ class FormalizationScene(Scene):
             MarkupText("W(Ã<sub>-n</sub>) ≅ W(D<sub>n+1</sub>) for all even n; Remark A.3 &amp; Question 3.35 searches", font_size=20),
             Text("Every number in this deck is computed live", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        cols = VGroup(lean, python).arrange(DOWN, buff=0.6, aligned_edge=LEFT).next_to(title, DOWN, buff=0.6)
+        VGroup(lean, python).arrange(DOWN, buff=0.6, aligned_edge=LEFT).next_to(title, DOWN, buff=0.6)
         footer = Text("github.com/jkylearmstrong/mixed.sign.coxeter.systems", font_size=20, color=GREY_B).to_edge(DOWN, buff=0.5)
 
         self.play(Write(title))

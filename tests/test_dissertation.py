@@ -2,11 +2,11 @@
 
 import itertools
 import math
+
 import sympy as sp
 
 from mixed_sign_coxeter import (
     MixedSignCoxeterGraph,
-    ReflectionSystem,
     element_order,
     enumerate_group,
     evaluate_word,
@@ -23,7 +23,7 @@ def test_reflection_properties_and_howlett():
     n = g.n
     I = sp.eye(n)
 
-    for i, s in enumerate(gens):
+    for s in gens:
         # Involution
         assert sp.simplify(s * s - I) == sp.zeros(n, n)
         # Preserves B (Prop. 2.17)
