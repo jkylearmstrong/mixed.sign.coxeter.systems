@@ -16,7 +16,7 @@
 
 ## Scene Order & Coverage
 
-The 10 scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headline Chapter 1 results (**Theorems 1.1, 1.2, 1.4, 1.6, 1.7** and **Corollaries 1.3, 1.5**) plus the key Chapter 3 counterexamples and appendices:
+The scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headline Chapter 1 results (**Theorems 1.1, 1.2, 1.4, 1.6, 1.7** and **Corollaries 1.3, 1.5**) plus the key Chapter 3 counterexamples and appendices:
 
 1. `TitleOverviewScene` — Overview of the dissertation and main theorems
 2. `HowlettFormulaScene` — Theorem 1.1 ($w = -U^{-1} U^T$) and Lemma 2.63 on $\widetilde{A_{-2}}$
@@ -24,12 +24,13 @@ The 10 scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headlin
 4. `RankTwoHyperbolicScene` — Example 3.16, Proposition 3.12, and Lemma 3.14 (Fibonacci roots & infinite order)
 5. `DeletionFailureScene` — Lemma 3.21, Theorem 1.2, Corollary 1.3, and Remark 3.23 ($\widetilde{A_{-2}}$ and $\Gamma_n$)
 6. `OddCycleSignatureScene` — Theorem 1.6 and Remark 3.26 ($\widetilde{A_n}$ vs. $\widetilde{A_{-n}}$)
-7. `HyperbolicRadiusOneScene` — Example 3.29 vs. Theorems 3.27 and 3.28 ($A_3(+,+,-)$)
-8. `SpectralRadiusSeparationScene` — Example 3.33, Table 3.1, and Theorem 1.7 / 3.34
-9. `AppendixBScene` — Table B.1 and Remark 3.30 (non-monotonicity of $\Lambda$)
-10. `FormalizationScene` — Summary of Lean 4 (`v4.35.0`) and Python verifications
+7. `SingleDefectParityScene` — Cycles with a single positive node: the odd/even dichotomy for $\rho(w)$
+8. `HyperbolicRadiusOneScene` — Example 3.29 vs. Theorems 3.27 and 3.28 ($A_3(+,+,-)$)
+9. `SpectralRadiusSeparationScene` — Example 3.33, Table 3.1, and Theorem 1.7 / 3.34
+10. `AppendixBScene` — Table B.1 and Remark 3.30 (non-monotonicity of $\Lambda$)
+11. `FormalizationScene` — Summary of Lean 4 and Python verifications
 
-*(Note: **Theorem 2.58** — conjugacy of all principal elements of a tree/forest — and **Proposition 2.41** — bipartite iff no odd cycle — are summarized on Slide 10 rather than having standalone visual slides.)*
+*(Note: **Theorem 2.58** — conjugacy of all principal elements of a tree/forest — and **Proposition 2.41** — bipartite iff no odd cycle — are summarized on the last slide rather than having standalone visual slides.)*
 
 ---
 
@@ -77,4 +78,4 @@ The 10 scenes in `SCENE_ORDER` (`slides/dissertation_deck.py`) cover all headlin
 
 ### 11. `FormalizationScene`
 
-> Finally, every number shown in this deck is computed live by the `mixed_sign_coxeter` Python package, and all numbered results from Chapters 1–3 of the dissertation are formally verified—`sorry`-free—in Lean 4 (`v4.35.0`) across 32 modules, alongside Python verifications for Appendices A, B, and D, the general even-$n$ isomorphism $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$, and exhaustive searches for Remark A.3 and Question 3.35.
+> Finally, every number shown in this deck is computed live by the `mixed_sign_coxeter` Python package, and all numbered results from Chapters 1–3 of the dissertation are formally verified—`sorry`-free—in Lean 4, alongside Python verifications for Appendices A, B, and D, the general even-$n$ isomorphism $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$, and exhaustive searches for Remark A.3 and Question 3.35.

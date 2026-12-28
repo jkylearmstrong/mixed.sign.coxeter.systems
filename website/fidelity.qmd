@@ -5,9 +5,16 @@ jupyter: python3
 page-layout: full
 ---
 
+```{python}
+#| echo: false
+import sys
+sys.path.insert(0, "../scripts/maintenance")
+import project_facts as facts
+```
+
 Lean guarantees that the proofs are correct. [`lake comparator`](lean-verification.qmd#independent-kernel-checking) guarantees that the library proves the statements in [`Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean). Neither can tell whether those statements are the ones in the dissertation, because `Challenge.lean` is generated from the library itself. That step needs a reader.
 
-This page is a guide for that reader. It compares each of the 107 numbered statements with its Lean text and says where the two differ. The comparison is a reading by hand, not a machine check. Its source is [`data/fidelity.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/fidelity.yml), and corrections are welcome.
+This page is a guide for that reader. It compares each of the `{python} facts.statements()` numbered statements with its Lean text and says where the two differ. The comparison is a reading by hand, not a machine check. Its source is [`data/fidelity.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/fidelity.yml), and corrections are welcome.
 
 ```{python}
 #| echo: false
@@ -67,7 +74,7 @@ Five choices matter most:
 - **Labels are whole numbers $m \geq 2$ or $\infty$,** as printed. [`CosineGraph.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CosineGraph.lean) and the pages built on it are more general than the dissertation: any real cosine in $[-1, 1]$ is allowed on an edge.
 - **"Classical" has two readings.** Definition 3.4 is a condition on the form, and Theorem 3.9 needs the condition that the generators give a faithful Coxeter presentation. Lean keeps them apart. `classical_graph_isClassicalCoxeter` proves that the first implies the second.
 
-## All 107 Statements {#statements}
+## All Statements {#statements}
 
 The printed text is transcribed as it stands, misprints included.
 
@@ -124,7 +131,7 @@ print(fence)
 
 ## Appendices {#appendices}
 
-The appendices have no numbered statements among the 107. These are their mathematical claims.
+The appendices have no numbered statements. These are their mathematical claims.
 
 ```{python}
 #| echo: false
