@@ -1,0 +1,119 @@
+{
+ "snappy": "3.3.2",
+ "braids": [
+  {
+   "nodes": 3,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 4
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 12
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 6
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 42
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 8
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 120
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 10
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 310
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 12
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 756
+  }
+ ],
+ "surfaces": [
+  {
+   "nodes": 3,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 4
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 12
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 6
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 42
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 8
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 120
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "hyperbolic": false,
+   "count": 10
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "hyperbolic": true,
+   "count": 310
+  }
+ ],
+ "volumes": {
+  "checked": 484,
+  "within_1e-9": 484
+ }
+}
