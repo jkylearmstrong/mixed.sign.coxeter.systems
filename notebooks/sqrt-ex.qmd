@@ -1,8 +1,11 @@
 ---
-title: "Irrationality of $\sqrt{2}$ in Lean 4"
+title: 'Irrationality of $\sqrt{2}$ in Lean 4'
 format:
   html:
     code-annotations: hover
+  pdf:
+    pdf-engine: xelatex
+    code-annotations: below
 ---
 
 ```lean

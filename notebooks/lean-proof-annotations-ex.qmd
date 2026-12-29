@@ -6,6 +6,10 @@ format:
     toc: true
     code-annotations: hover
     html-math-method: mathml
+  pdf:
+    toc: true
+    pdf-engine: xelatex
+    code-annotations: below
 ---
 
 These two examples apply the `code-annotations: hover` pattern from
