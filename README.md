@@ -109,8 +109,8 @@ that Lean does not need Python.
 | Level | What it does | Download | Disk | Time |
 |----|----|----|----|----|
 | 1\. Read | Statements, Python and Lean side by side on the [website](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/) | none | none | none |
-| 2\. Run the Python | Recomputes the examples and tests them | about 50 MB | about 0.2 GB | about 1 minute to install, 3 to 5 for all tests |
-| 3\. Build the Lean | Your own computer checks every proof | about 1.2 GB | about 12 GB | 5 to 15 minutes |
+| 2\. Run the Python | Recomputes the examples and tests them | about 50 MB | about 0.2 GB | about 1 minute to install, 2 to 4 for all tests |
+| 3\. Build the Lean | Your own computer checks every proof | about 1.2 GB | about 12 GB | 6 to 9 minutes |
 
 The sizes and times are from clean Linux, Windows and macOS machines on
 GitHub, which have fast connections; most of the time at home is the
