@@ -11,7 +11,16 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   Dissertation page is merged into What Exactly Was Proved, which now also filters by chapter and
   type; old links to `dissertation.html` still work. The home page says what was proved and what was
   not, and the pages with later results say that they go beyond the dissertation.
+- The home page and the book's preface name the book's first audience, readers who know surfaces and
+  pseudo-Anosov maps, and start them from the torus example.
 - For Reviewers asks whether the same-order condition is the right correction to Theorem 3.28.
+- Notebook 6 (`notebooks/06-mirrors-and-spirals.qmd`), for review: the path of a point between two,
+  three and four mirrors, with Fibonacci numbers on a hyperbola in rank 2 and on a logarithmic spiral
+  in rank 4, and the category of non-symmetric forms behind both sides. New module `mirrors.py`. Its section on
+  a dual flips the signs of one colour class of a bipartite graph (`flip_colour`).
+- Notebook 5 (`notebooks/05-one-manifold.qmd`), for review: signed cycles with the same number of sign
+  changes are Dehn fillings of one 3-manifold, with a volume bound, and balanced node orders have the
+  smallest stretch factor. `scripts/analysis/one_manifold_census.py` checks both numerically.
 - New page **For Reviewers** (`website/for-reviewers.qmd`): what to read, how long it is, what is
   not proved, how to report a problem, and how AI was used. The README and the home page say so too.
 - `lean/Headline.lean`: ten headline theorems with every definition written out, on top of Mathlib
