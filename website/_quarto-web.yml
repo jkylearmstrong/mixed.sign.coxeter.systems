@@ -65,12 +65,10 @@ website:
             text: What Exactly Was Proved
           - href: lean-verification.qmd
             text: Lean Proofs
-      - text: Tools
-        menu:
-          - href: explorer.qmd
-            text: Explorer
-          - href: reference.qmd
-            text: API Reference
+      - href: explorer.qmd
+        text: Explorer
+      - href: reference.qmd
+        text: API Reference
     right:
       - icon: github
         href: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems

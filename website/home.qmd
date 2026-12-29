@@ -103,8 +103,8 @@ What to read, how long it is, and what your reading would settle.
 ::: {.g-col-12 .g-col-md-6}
 ::: {.card .h-100}
 ::: {.card-body}
-### Tools
-Build a signed graph in the browser, or use the Python package.
+### Explore
+Build a signed graph in the browser and watch its spectrum change, or use the Python package.
 
 [Explorer](explorer.qmd) · [API Reference](reference.qmd)
 :::

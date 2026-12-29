@@ -6,8 +6,8 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
-- The site's menus are grouped as For Reviewers, The Book, Verification and Tools. The Book menu
-  follows the parts and chapters of the PDF book, and a test keeps the two in step. The
+- The site's menus are For Reviewers, The Book, Verification, Explorer and API Reference. The Book
+  menu follows the parts and chapters of the PDF book, and a test keeps the two in step. The
   Dissertation page is merged into What Exactly Was Proved, which now also filters by chapter and
   type; old links to `dissertation.html` still work. The home page says what was proved and what was
   not, and the pages with later results say that they go beyond the dissertation.
