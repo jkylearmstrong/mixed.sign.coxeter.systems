@@ -49,5 +49,5 @@ items = [
     },
 ]
 
-json.dump(items, open(WORK / 'clean_ch1.json', 'w'), indent=1, ensure_ascii=False)
+json.dump(items, open(WORK / 'clean_ch1.json', 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 print('wrote clean_ch1.json with', len(items), 'items')

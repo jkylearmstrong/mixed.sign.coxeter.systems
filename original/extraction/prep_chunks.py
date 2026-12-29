@@ -38,7 +38,7 @@ def prep(it):
     }
 
 def main():
-    items = json.load(open(WORK / 'items_raw.json'))
+    items = json.load(open(WORK / 'items_raw.json', encoding='utf-8'))
     os.makedirs(CHUNKS, exist_ok=True)
 
     chunks = {
@@ -51,12 +51,12 @@ def main():
     for name, pred in chunks.items():
         sel = [prep(it) for it in items if pred(it['number'])]
         out = CHUNKS / f'{name}.json'
-        json.dump(sel, open(out, 'w'), indent=1, ensure_ascii=False)
+        json.dump(sel, open(out, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
         print(name, len(sel), 'items ->', out)
 
     # ch1 for myself
     sel = [prep(it) for it in items if it['number'].startswith('1.')]
-    json.dump(sel, open(CHUNKS / 'ch1.json', 'w'), indent=1, ensure_ascii=False)
+    json.dump(sel, open(CHUNKS / 'ch1.json', 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
     print('ch1', len(sel), 'items')
 
 

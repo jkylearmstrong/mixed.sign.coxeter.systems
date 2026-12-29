@@ -202,7 +202,8 @@ class Index:
         modules = set()
         for folder in LEAN_FOLDERS:
             path = ROOT / folder
-            for file in sorted(path.rglob("*.lean")) if path.is_dir() else [path]:
+            # By `parts`, because Windows orders paths without regard to case.
+            for file in sorted(path.rglob("*.lean"), key=lambda f: f.parts) if path.is_dir() else [path]:
                 module = file.stem if not path.is_dir() else f"{path.name}.{file.stem}"
                 modules.add(module)
                 for kind, name in lean_declarations(file):
@@ -222,7 +223,7 @@ class Index:
                         e["supports"] = self.supports[name]
                     entries.append(e)
         for folder in PYTHON_FOLDERS:
-            for file in sorted((ROOT / folder).glob("*.py")):
+            for file in sorted((ROOT / folder).glob("*.py"), key=lambda f: f.parts):
                 for kind, name, doc in python_functions(file):
                     module, _, short = name.partition(f"{file.stem}.")
                     module += file.stem

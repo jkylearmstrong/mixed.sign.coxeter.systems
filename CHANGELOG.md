@@ -6,6 +6,13 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- "Run It Yourself" in the README: three levels (read, run the Python, build the Lean) with download sizes and
+  times, for Windows, macOS and Linux. `papers/README.md` now says which pipeline steps can be repeated from
+  this repository and which cannot.
+- `fresh-install.yml` follows those steps on clean Windows, macOS and Linux machines, and builds the Lean
+  libraries under `papers/`. `.devcontainer/` sets up Python and Lean in GitHub Codespaces or VS Code.
+- Fixed on Windows: the extraction scripts read their files in the system's encoding, and the index by author
+  depended on `/` in paths and on the order of file names.
 - `papers/`: a library for each of two published papers, A. D. Valdivia (arXiv:1006.4409) and E. Hironaka
   (arXiv:1110.1013), made with one pipeline: a list of the numbered statements, Lean, Python checks and a
   dependency graph. `papers/joined` proves in Lean where the two papers and the dissertation meet. The

@@ -14,7 +14,7 @@ PLAIN_O = re.compile(r'(?<![\\a-zA-Z])O(?![a-zA-Z])')
 
 c = Counter()
 for n in FILES:
-    arr = json.load(open(BASE + n))
+    arr = json.load(open(BASE + n, encoding='utf-8'))
     for it in arr:
         for f in ['statement', 'proof']:
             txt = it[f]
@@ -34,7 +34,7 @@ for k, v in c.most_common(30):
 print()
 print('plain O occurrences (candidate for mathcal):')
 for n in FILES:
-    arr = json.load(open(BASE + n))
+    arr = json.load(open(BASE + n, encoding='utf-8'))
     for it in arr:
         for f in ['statement', 'proof']:
             txt = it[f]
