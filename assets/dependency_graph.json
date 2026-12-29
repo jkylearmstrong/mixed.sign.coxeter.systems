@@ -46685,9 +46685,9 @@
    "kind": "class",
    "label": "finite_search.FiniteGraph",
    "layer": "python",
-   "line": 161,
+   "line": 162,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L161"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L162"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46696,9 +46696,9 @@
    "kind": "method",
    "label": "finite_search.FiniteGraph.catalog_source",
    "layer": "python",
-   "line": 182,
+   "line": 183,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L182"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L183"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46707,9 +46707,9 @@
    "kind": "method",
    "label": "finite_search.FiniteGraph.rank",
    "layer": "python",
-   "line": 170,
+   "line": 171,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L170"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L171"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46718,9 +46718,9 @@
    "kind": "method",
    "label": "finite_search.FiniteGraph.sign_class",
    "layer": "python",
-   "line": 174,
+   "line": 175,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L174"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L175"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46729,9 +46729,9 @@
    "kind": "class",
    "label": "finite_search.FiniteSearchResult",
    "layer": "python",
-   "line": 194,
+   "line": 195,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L194"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L195"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46740,9 +46740,9 @@
    "kind": "function",
    "label": "finite_search._is_bipartite",
    "layer": "python",
-   "line": 138,
+   "line": 139,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L138"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L139"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46762,9 +46762,9 @@
    "kind": "function",
    "label": "finite_search._simple_graphs",
    "layer": "python",
-   "line": 256,
+   "line": 257,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L256"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L257"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46773,9 +46773,9 @@
    "kind": "function",
    "label": "finite_search.bounded_group_order",
    "layer": "python",
-   "line": 102,
+   "line": 103,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L102"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L103"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46784,9 +46784,9 @@
    "kind": "function",
    "label": "finite_search.canonical_form",
    "layer": "python",
-   "line": 142,
+   "line": 143,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L142"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L143"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46828,9 +46828,9 @@
    "kind": "function",
    "label": "finite_search.root_count",
    "layer": "python",
-   "line": 272,
+   "line": 273,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L272"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L273"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46839,9 +46839,9 @@
    "kind": "function",
    "label": "finite_search.search_finite_graphs",
    "layer": "python",
-   "line": 203,
+   "line": 204,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L203"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L204"
   },
   {
    "file": "src/mixed_sign_coxeter/finite_search.py",
@@ -46850,9 +46850,9 @@
    "kind": "function",
    "label": "finite_search.simply_laced_negative_finite",
    "layer": "python",
-   "line": 295,
+   "line": 296,
    "module": "mixed_sign_coxeter.finite_search",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L295"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/finite_search.py#L296"
   },
   {
    "file": "src/mixed_sign_coxeter/group.py",
