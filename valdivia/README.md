@@ -52,7 +52,10 @@ quarto render valdivia/penner-bridge.qmd           # the walkthrough, with live 
 ```
 
 `penner-bridge.qmd` explains each proof line by line (Quarto code annotations) next to
-Python cells you can edit. `tests/test_penner_bridge.py` checks that its Lean excerpts
+Python cells you can edit. Its section 5 sets a contrasting case beside Lemma 2.2:
+Theorem 2.58 of the dissertation, where the Lean proof (`TreeConjugacy.lean`) inducts on
+moves between words instead of following the printed induction, whose step from `n` to
+`n + 1` is incomplete. `tests/test_penner_bridge.py` checks that its Lean excerpts
 match `Penner.lean`, so change both together.
 
 ## Ways to extend it
