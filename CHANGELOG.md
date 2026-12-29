@@ -14,6 +14,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   no cycles, any two orders are allowed (`theorem_3_28_deleteNode_of_isAcyclic`). All of this is for
   classical graphs (all nodes positive). It fails with mixed signs: `A₃(+,+,−)` has spectral radius
   1, but its subgraph `A₂(+,−)` has `(3 + √5)/2` (Example 3.29).
+- New web page `website/lean-side-by-side.qmd`: four proofs in prose, Python and annotated Lean, from
+  line-by-line (√2, new in `lean/Bridges/SqrtTwo.lean`) to a different structure (Theorem 2.58). The
+  Penner walkthrough now presents the printed proof of Theorem 2.58 without a verdict.
 - Notebook 4 (`notebooks/04-signed-cycles.qmd`), for review: a proof that the twist product of a
   signed cycle is pseudo-Anosov exactly when both signs appear, through annular braids, and one
   family of matrices that contains both the reflections and the Dehn twists. New module
