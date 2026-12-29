@@ -29,8 +29,10 @@ This site connects three versions of the same mathematics: the **math** on paper
 :::
 
 ::: {.callout-tip}
-## New here?
-Start with [The Idea in Ten Minutes](introduction.qmd), then [Rank 2 by Hand](rank-two.qmd), the case you can check on paper. To play without installing anything, open the [Explorer](explorer.qmd).
+## Where to start
+**If you know surfaces and pseudo-Anosov maps**, start with one example you already know. For two curves meeting once on the torus, Penner's map $T_a T_b^{-1}$ acts by $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Up to sign, that matrix is the product of the two reflections of a rank-2 mixed-sign Coxeter system. The [Penner walkthrough](valdivia/penner-bridge.html) shows this in math, Python and Lean. Continue with [Rank 2 by Hand](rank-two.qmd) and [Principal Elements and Spectra](spectral-results.qmd). You do not need to know Lean: the annotated proofs explain it line by line.
+
+**If Coxeter groups are new to you**, start with [The Idea in Ten Minutes](introduction.qmd). To play without installing anything, open the [Explorer](explorer.qmd).
 :::
 
 ## What Was Proved, and What Was Not {#status}
