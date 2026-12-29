@@ -49,7 +49,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "Compare.lean"
         path.write_text(lean_program(cases), encoding="utf-8")
-        run = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN, capture_output=True, text=True)
+        run = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN, capture_output=True, text=True, encoding="utf-8")
     if run.returncode:
         print(run.stdout + run.stderr, file=sys.stderr)
         return 1

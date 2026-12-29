@@ -211,7 +211,7 @@ class Index:
                     keys = [k for i in range(len(parts)) if (k := ".".join(parts[i:])) in lean_links]
                     if not folder.startswith("lean/"):
                         keys = [k for k in keys if k == name]
-                    place = str(file.relative_to(ROOT))
+                    place = file.relative_to(ROOT).as_posix()
                     keys = [k for k in keys if k == name or k not in self.files or place in self.files[k]]
                     links = {s for k in keys for s in lean_links[k]}
                     used.update(keys)
@@ -232,7 +232,7 @@ class Index:
                     links = {s for k in keys for s in python_links[k]}
                     if folder.startswith("src/"):
                         links |= {f"dissertation:{n}" for n in cited(doc) if n in self.rows}
-                    entries.append(self.entry(name, kind, str(file.relative_to(ROOT)), links, self.data["python"].get(module)))
+                    entries.append(self.entry(name, kind, file.relative_to(ROOT).as_posix(), links, self.data["python"].get(module)))
         for table in ("lean", "python"):
             self.problems += [f"papers/sources.yml: no module {m}" for m in self.data[table] if m not in modules]
         self.problems += [f"no declaration found for the linked name {k}" for k in sorted({*lean_links, *python_links} - used)]

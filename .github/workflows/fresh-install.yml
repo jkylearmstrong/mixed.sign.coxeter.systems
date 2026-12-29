@@ -34,6 +34,7 @@ jobs:
       - name: Checks for the papers
         run: python -m pytest papers
       - name: All tests
+        if: always()
         run: python -m pytest
 
   lean:
@@ -56,7 +57,7 @@ jobs:
         shell: powershell
         run: |
           curl.exe -sSfLO https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1
-          powershell -ExecutionPolicy Bypass -f elan-init.ps1 -NoPrompt 1 -DefaultToolchain none
+          powershell -ExecutionPolicy Bypass -Command ".\elan-init.ps1 -NoPrompt 1 -DefaultToolchain none"
           del elan-init.ps1
       - name: Put Lean on the path
         run: |
