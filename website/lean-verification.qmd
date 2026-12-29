@@ -118,7 +118,7 @@ Every module ultimately builds on `ReflectionSystem.lean` (`ReflectionSystem`, b
 
 <!-- lean-module-graph options: detail=false reduce=false -->
 
-These diagrams are generated from the `import` lines of all 35 modules (58 direct imports between them). Each module belongs to one of 6 views. The overview shows how the 6 views connect; each view below shows its own modules (solid boxes and arrows) along with dashed stubs for direct upstream imports from other views.
+These diagrams are generated from the `import` lines of all 36 modules (62 direct imports between them). Each module belongs to one of 6 views. The overview shows how the 6 views connect; each view below shows its own modules (solid boxes and arrows) along with dashed stubs for direct upstream imports from other views.
 
 ### Overview
 
@@ -127,23 +127,23 @@ flowchart LR
   V1["<b>1. Reflection Systems & Graph Structure (Ch. 2)</b><br/>6 modules"]
   V2["<b>2. Mixed-Sign Systems, Rank Two & Finiteness (Ch. 3.1–3.2)</b><br/>6 modules"]
   V3["<b>3. Howlett Matrix & Cycle Families</b><br/>5 modules"]
-  V4["<b>4. Spectral Radius & Classification (Ch. 3.5)</b><br/>7 modules"]
+  V4["<b>4. Spectral Radius & Classification (Ch. 3.5)</b><br/>8 modules"]
   V5["<b>5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)</b><br/>9 modules"]
   V6["<b>6. Fidelity to the Printed Statements</b><br/>2 modules"]
   V1 -->|"Bipartite, ReflectionSystem<br/>(3 imports)"| V2
   V1 -->|"ReflectionSystem<br/>(2 imports)"| V3
   V1 -->|"Conjugacy<br/>(1 import)"| V5
   V1 -->|"ComponentsAndTrees, TreeConjugacy<br/>(2 imports)"| V6
-  V2 -->|"MixedSign, SignBlocks<br/>(2 imports)"| V4
+  V2 -->|"FiniteReduction, MixedSign, SignBlocks<br/>(3 imports)"| V4
   V2 -->|"FiniteReduction, MixedSign, RankTwo, RankTwoRoots<br/>(5 imports)"| V5
   V2 -->|"FiniteReduction<br/>(1 import)"| V6
   V3 -->|"Howlett<br/>(1 import)"| V6
   V4 -->|"SpectralClassification<br/>(1 import)"| V2
   V4 -->|"SpectralRadius<br/>(1 import)"| V5
   V4 -->|"GraphGrowth, PrincipalSpectra<br/>(2 imports)"| V6
-  V5 -->|"ParabolicTransfer, RemarksAndClassical<br/>(2 imports)"| V4
+  V5 -->|"ParabolicTransfer, RemarksAndClassical, RootPositivity<br/>(3 imports)"| V4
   V5 -->|"CyclesAndDeletion, ParabolicTransfer, RankTwoGroups, RootPositivity<br/>(4 imports)"| V6
-  V6 -->|"Fidelity<br/>(1 import)"| V4
+  V6 -->|"Fidelity, FidelityResults<br/>(2 imports)"| V4
 ```
 
 ### 1. Reflection Systems & Graph Structure (Ch. 2)
@@ -213,9 +213,12 @@ flowchart TB
 flowchart TB
   classDef ext stroke-dasharray: 5 5
   ext_Fidelity(["Fidelity.lean<br/>(View 6)"])
+  ext_FidelityResults(["FidelityResults.lean<br/>(View 6)"])
+  ext_FiniteReduction(["FiniteReduction.lean<br/>(View 2)"])
   ext_MixedSign(["MixedSign.lean<br/>(View 2)"])
   ext_ParabolicTransfer(["ParabolicTransfer.lean<br/>(View 5)"])
   ext_RemarksAndClassical(["RemarksAndClassical.lean<br/>(View 5)"])
+  ext_RootPositivity(["RootPositivity.lean<br/>(View 5)"])
   ext_SignBlocks(["SignBlocks.lean<br/>(View 2)"])
   SpectralRadius["SpectralRadius.lean<br/>Thm 1.7, 3.34; Ex 3.29, 3.33"]
   SpectralClassification["SpectralClassification.lean<br/>Thm 3.27, 3.28; Rem 2.39; Def 2.47 (+4 more)"]
@@ -224,6 +227,7 @@ flowchart TB
   Inertia["Inertia.lean<br/>inertia of symmetric matrices; Haynsworth"]
   GraphGrowth["GraphGrowth.lean<br/>Def 2.55"]
   CoxeterElementSpectrum["CoxeterElementSpectrum.lean<br/>Thm 3.27, 3.28"]
+  CoxeterInterlacing["CoxeterInterlacing.lean<br/>Thm 3.28"]
   ext_MixedSign -.-> SpectralRadius
   SpectralRadius --> SpectralClassification
   SpectralRadius --> AlternatingSquare
@@ -238,7 +242,11 @@ flowchart TB
   ext_Fidelity -.-> CoxeterElementSpectrum
   ext_ParabolicTransfer -.-> CoxeterElementSpectrum
   PrincipalSpectra --> CoxeterElementSpectrum
-  class ext_Fidelity,ext_MixedSign,ext_ParabolicTransfer,ext_RemarksAndClassical,ext_SignBlocks ext
+  CoxeterElementSpectrum --> CoxeterInterlacing
+  ext_FidelityResults -.-> CoxeterInterlacing
+  ext_FiniteReduction -.-> CoxeterInterlacing
+  ext_RootPositivity -.-> CoxeterInterlacing
+  class ext_Fidelity,ext_FidelityResults,ext_FiniteReduction,ext_MixedSign,ext_ParabolicTransfer,ext_RemarksAndClassical,ext_RootPositivity,ext_SignBlocks ext
 ```
 
 ### 5. Coxeter Presentation, Deletion & Cycles (Ch. 3.3–3.4)
@@ -345,6 +353,8 @@ flowchart TB
 | [`BipartiteDuality.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/BipartiteDuality.lean) | General Bipartite | `principalElement_bipartiteSignFlip`, `charpoly_eval_bipartiteSignFlip`, `evenCycleSingleMinus_has_eigenvalue_lt_neg_one` |
 | [`TwoDefectCycle.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TwoDefectCycle.lean) | Two-Defect Cycles | `c3_twoDefect_has_eigenvalue_lt_neg_one`, `c4_adjTwoDefect_complex_eigenvalue_norm_gt_one`, `c5_adjTwoDefect_has_eigenvalue_lt_neg_one`, `oddCycleAdjTwoDefect_has_eigenvalue_lt_neg_one` ($C_{2m+1}(+,+,-,\dots,-)$), `evenCycleAdjTwoDefect_complex_eigenvalue_norm_gt_one` ($C_{2m}(+,+,-,\dots,-)$) |
 | [`SpectralClassification.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/SpectralClassification.lean) | Ch. 2 (2.5–2.6) & 3 (3.5.1) | `signature` & `signatureType` (Defs. 2.47, 2.51), `spectralRadius` (Def. 2.61), `theorem_3_27_classification` (Thm. 3.27), `theorem_3_28_interlacing` & `theorem_3_28_strict` (Thm. 3.28) |
+| [`CoxeterElementSpectrum.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterElementSpectrum.lean) | Ch. 3 (3.5.1) | `theorem_3_27_general` (Thm. 3.27 for every classical graph and every Coxeter element), `theorem_3_28_order_counterexample` (Thm. 3.28 needs the same node order) |
+| [`CoxeterInterlacing.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean) | Ch. 3 (3.5.1) | `spectralRadius_isEigenvalue` (the spectral radius is a real eigenvalue), `theorem_3_28_spectralRadius`, `theorem_3_28_spectralRadius_lt_iff` & `theorem_3_28_deleteNode` (Thm. 3.28 for every classical graph) |
 | [`RemarksAndClassical.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RemarksAndClassical.lean) | Ch. 3 (3.3–3.5) | `remark_3_23_card` (Rem. 3.23), `remark_3_26_det_neg_odd_cycle` (Rem. 3.26), `remark_3_30_A2_root_gt`–`A5_roots_lt` (polynomial root bounds behind Rem. 3.30) |
 | [`TildeAminusEvenIso.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean) | Ch. 1 (1.6 Rem.) & App. D | `theorem_1_6_tildeAminus_iso_D` ($W(\widetilde{A}_{-n}) \cong W(D_{n+1})$ for all even $n \ge 2$), `appendixD_relators_hold` |
 | [`FiniteReduction.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean) | App. A (Rem. A.3) & Cor. 3.18 | `finite_connected_isDefinite`, `corollary_3_18_mixed_sign_infinite` |
