@@ -28307,6 +28307,61 @@
   },
   {
    "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface._crossings",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.homology_action"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface._crossings",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.stretch_estimate"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface._loop",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.stretch_estimate"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface._off_spanning_tree",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.homology_action"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface.boundary_components",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.genus"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface.euler_characteristic",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.genus"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface.monodromy_word",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.mapping_torus"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.TwistSurface.twister_file",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.mapping_torus"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class._Segment",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.__init__"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class._substitute",
+   "target": "py:mixed_sign_coxeter.mapping_class.TwistSurface.stretch_estimate"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.mapping_class.twist_matrix",
+   "target": "py:mixed_sign_coxeter.mapping_class.twist_product"
+  },
+  {
+   "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.mixed_sign.MixedSignCoxeterGraph.A_n",
    "target": "py:mixed_sign_coxeter.catalog.A_n_sign_table"
   },
@@ -47095,6 +47150,226 @@
    "line": 109,
    "module": "mixed_sign_coxeter.isomorphisms",
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/isomorphisms.py#L109"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface",
+   "kind": "class",
+   "label": "mapping_class.TwistSurface",
+   "layer": "python",
+   "line": 86,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L86"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": false,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.__init__",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.__init__",
+   "layer": "python",
+   "line": 94,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L94"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface._crossings",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface._crossings",
+   "layer": "python",
+   "line": 143,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L143"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface._loop",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface._loop",
+   "layer": "python",
+   "line": 213,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L213"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": false,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface._off_spanning_tree",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface._off_spanning_tree",
+   "layer": "python",
+   "line": 175,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L175"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.boundary_components",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.boundary_components",
+   "layer": "python",
+   "line": 118,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L118"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.euler_characteristic",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.euler_characteristic",
+   "layer": "python",
+   "line": 113,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L113"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": false,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.genus",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.genus",
+   "layer": "python",
+   "line": 138,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L138"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.homology_action",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.homology_action",
+   "layer": "python",
+   "line": 151,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L151"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.mapping_torus",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.mapping_torus",
+   "layer": "python",
+   "line": 245,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L245"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.monodromy_word",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.monodromy_word",
+   "layer": "python",
+   "line": 240,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L240"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.stretch_estimate",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.stretch_estimate",
+   "layer": "python",
+   "line": 188,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L188"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.TwistSurface.twister_file",
+   "kind": "method",
+   "label": "mapping_class.TwistSurface.twister_file",
+   "layer": "python",
+   "line": 221,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L221"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class._Segment",
+   "kind": "class",
+   "label": "mapping_class._Segment",
+   "layer": "python",
+   "line": 78,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L78"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class._substitute",
+   "kind": "function",
+   "label": "mapping_class._substitute",
+   "layer": "python",
+   "line": 252,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L252"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.intersection_form",
+   "kind": "function",
+   "label": "mapping_class.intersection_form",
+   "layer": "python",
+   "line": 38,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L38"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.is_hyperbolic_bundle",
+   "kind": "function",
+   "label": "mapping_class.is_hyperbolic_bundle",
+   "layer": "python",
+   "line": 267,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L267"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.ribbon_structures",
+   "kind": "function",
+   "label": "mapping_class.ribbon_structures",
+   "layer": "python",
+   "line": 64,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L64"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.twist_matrix",
+   "kind": "function",
+   "label": "mapping_class.twist_matrix",
+   "layer": "python",
+   "line": 44,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L44"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mapping_class.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mapping_class.twist_product",
+   "kind": "function",
+   "label": "mapping_class.twist_product",
+   "layer": "python",
+   "line": 56,
+   "module": "mixed_sign_coxeter.mapping_class",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L56"
   },
   {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",

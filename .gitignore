@@ -31,4 +31,4 @@ media/
 # ignore .agents
 .agents/
 AGENTS.md
-.claude/
+.claude/notebooks/*.html

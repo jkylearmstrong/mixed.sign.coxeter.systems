@@ -44,6 +44,10 @@ lint = [
 plot = [
     "matplotlib>=3.7",
 ]
+# Mapping tori of the twist products (mapping_class.py, notebooks/).
+surfaces = [
+    "snappy>=3.1",
+]
 explorer = [
     "shiny>=1.0",
     "pyyaml>=6.0",
@@ -84,5 +88,5 @@ files = ["src"]
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["sympy.*", "mpmath.*"]
+module = ["sympy.*", "mpmath.*", "snappy.*"]
 ignore_missing_imports = true

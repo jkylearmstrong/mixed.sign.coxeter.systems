@@ -6,6 +6,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New folder `notebooks/`, for review: from ordered signed graphs to products of signed Dehn twists
+  on surfaces, a proof for paths and a census of which products are pseudo-Anosov. New module
+  `mapping_class.py` (`TwistSurface`, `twist_product`), optional extra `surfaces` (SnapPy), and
+  `scripts/analysis/pseudo_anosov_census.py`, which writes `data/pseudo_anosov_census.json`.
 - Penner bridge (`lean/Bridges/Penner.lean`): Lemma 2.2 of Valdivia's paper and the matrix step of
   Theorem 3.1 now hold for the spectral radius of every nonnegative matrix, with no eigenvector
   hypothesis. The spectral radius of `[[2, 1], [1, 1]]`, and of `s₀ s₁` in `A₂(+,−)[3]`, is

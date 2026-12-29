@@ -1,0 +1,224 @@
+---
+title: "1. From Reflections to Twists"
+subtitle: "One triangular matrix gives both a mixed-sign Coxeter element and a product of Dehn twists"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathml
+jupyter: python3
+---
+
+**The question.** Is there a functor from mixed-sign Coxeter systems to pseudo-Anosov mapping
+classes?
+
+**The short answer.** There is a functor, with two changes. Its source is *ordered* signed graphs
+with a ribbon structure, because the surface depends on both. Its target is surfaces with a list of
+signed curves, and "pseudo-Anosov" is a property that the resulting mapping class may or may not
+have. Notebook 2 studies when it does.
+
+The labels **Lean**, **Proof here**, **Cited**, **Computed** and **Conjecture** are explained in
+[`notebooks/README.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notebooks/README.md).
+
+```{python}
+import sympy as sp
+
+from mixed_sign_coxeter import (
+    MixedSignCoxeterGraph,
+    ReflectionSystem,
+    TwistSurface,
+    intersection_form,
+    ribbon_structures,
+    twist_matrix,
+    twist_product,
+)
+```
+
+## 1. Two groups from one matrix
+
+Let $B$ be the bilinear form of a reflection system, with its nodes in a fixed order. Write
+$$
+B = U + U^{T}, \qquad J = U^{T} - U, \qquad U \text{ upper triangular}.
+$$
+For a mixed-sign graph, $u_{ii} = \pm 1$ is the sign of node $i$. The symmetric part $B$ gives the
+reflections of the dissertation. The skew part $J$ gives transvections, the matrices by which Dehn
+twists act on homology:
+$$
+s_i = I - \tfrac{1}{u_{ii}}\, e_i\,(\text{row } i \text{ of } B), \qquad
+t_i = I + \tfrac{1}{u_{ii}}\, e_i\,(\text{row } i \text{ of } J).
+$$
+
+**Proposition 1.** $\;s_0 s_1 \cdots s_{n-1} = -U^{-1}U^{T}\;$ and $\;t_0 t_1 \cdots t_{n-1} = U^{-1}U^{T}$.
+So the Coxeter element is minus the twist product.
+
+The first formula is Howlett's (Theorem 1.1 of the dissertation; **Lean**,
+`howlett_principalElement_eq_neg_inv_mul_transpose`). The second is
+**Cited** for simply-laced graphs: it is Lemma 2.7 of Hironaka's
+[Mapping classes associated to mixed-sign Coxeter graphs](https://arxiv.org/abs/1110.1013), whose device of
+one parameter $c$ for both products is used below. The argument here (**Proof here**) covers
+every reflection system.
+
+*Proof.* For $c = \pm 1$ let $f_i = I - \frac{1}{u_{ii}} e_i\,(\text{row } i \text{ of } U + cU^{T})$,
+so that $c = 1$ gives $s_i$ and $c = -1$ gives $t_i$. Let $y = f_0 f_1 \cdots f_{n-1}\,x$. The factor
+$f_i$ changes only coordinate $i$. When it acts, the coordinates $j > i$ already hold $y_j$ and the
+coordinates $j \le i$ still hold $x_j$. Since $U$ is upper triangular, coordinate $i$ becomes
+$$
+y_i = x_i - \frac{1}{u_{ii}}\Big(u_{ii}x_i + \sum_{j>i} u_{ij}y_j + c\,(U^{T}x)_i\Big),
+$$
+that is, $(Uy)_i = -c\,(U^{T}x)_i$ for every $i$. Hence $y = -c\,U^{-1}U^{T}x$. $\square$
+
+The proof uses no property of the entries of $U$ except $u_{ii} \neq 0$. It holds for every
+real edge cosine, and it should be short in Lean, next to the existing proof of the first formula.
+
+```{python}
+a, b, c, p, q, r = sp.symbols("a b c p q r", nonzero=True)
+symbolic = ReflectionSystem(sp.Matrix([[2 * p, a, b], [a, 2 * q, c], [b, c, 2 * r]]))
+U = symbolic.howlett_U()
+s0, s1, s2 = symbolic.generators()
+assert sp.simplify(s0 * s1 * s2 + U.inv() * U.T) == sp.zeros(3, 3)
+assert sp.simplify(twist_product(symbolic) - U.inv() * U.T) == sp.zeros(3, 3)
+print("Proposition 1 holds for rank 3 with symbolic entries")
+```
+
+The rank 2 example of the dissertation (Example 3.16) becomes the torus map of
+[the Penner bridge](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/valdivia/penner-bridge.html):
+
+```{python}
+A2 = MixedSignCoxeterGraph.I_2(3, signs="+-")
+print("U =", A2.howlett_U().tolist(), "  B =", A2.B.tolist(), "  J =", intersection_form(A2).tolist())
+print("Coxeter element s0 s1 =", A2.principal_element().tolist())
+print("twist product   t0 t1 =", twist_product(A2).tolist())
+```
+
+## 2. Why this is not a homomorphism
+
+It is tempting to send each reflection $s_i$ to the twist $t_i$. This does not extend to the group
+$W$: $s_i^2 = 1$, but $t_i$ has infinite order. The sign rule of Proposition 1 also holds only for
+the product that uses each node once in order, not for other words.
+
+```{python}
+s, t = A2.generators(), [twist_matrix(A2, i) for i in range(2)]
+print("s0^2 =", (s[0] ** 2).tolist(), "  t0^2 =", (t[0] ** 2).tolist())
+word = [0, 1, 0]
+print("s0 s1 s0 =", (s[0] * s[1] * s[0]).tolist(), "  t0 t1 t0 =", (t[0] * t[1] * t[0]).tolist())
+assert s[0] * s[1] * s[0] not in (t[0] * t[1] * t[0], -(t[0] * t[1] * t[0]))
+```
+
+What the two sides share is the matrix $U$, not a group.
+
+## 3. The surface
+
+Now let the graph be simply laced: every edge has label 3. Choose a **ribbon structure**, a cyclic
+order of the edges at each node. Following Hironaka, build a surface $S$:
+
+- each node $v$ is an annulus with core curve $\gamma_v$;
+- each edge $vw$ is one square where the two annuli cross, with $i(\gamma_v, \gamma_w) = +1$ when
+  $v < w$;
+- the squares along annulus $v$ follow the cyclic order at $v$.
+
+The mapping class is $\varphi = T_0^{\varepsilon_0} T_1^{\varepsilon_1} \cdots T_{n-1}^{\varepsilon_{n-1}}$,
+where $T_v$ is the right Dehn twist about $\gamma_v$ and $\varepsilon_v$ is the sign of node $v$.
+
+The Euler characteristic of $S$ is $-|E|$, so $H_1(S)$ has rank $|E| + 1$. The $n$ curves $\gamma_v$ are
+independent in $H_1(S)$, but they span it only when the graph is a tree. On their span $\varphi$ acts by
+the twist product, and on the quotient it acts trivially, since a twist changes a class only by a
+multiple of its curve (Hironaka, Proposition 2.12). Hence
+$$
+\chi(\varphi_* \text{ on } H_1(S)) = \chi(U^{-1}U^{T}) \cdot (x-1)^{|E| + 1 - n}.
+$$
+
+`TwistSurface` finds $\varphi_*$ from the squares and annuli without using $U$, so the
+next cell is a real check. It covers every ribbon structure of the 4-cycle and of the triangle
+with a tail, with every choice of signs.
+
+```{python}
+from itertools import product
+
+x = sp.Symbol("x")
+shapes = {"4-cycle": [(0, 1), (1, 2), (2, 3), (0, 3)], "triangle with a tail": [(0, 1), (0, 2), (1, 2), (2, 3)]}
+for name, edges in shapes.items():
+    checked, surfaces = 0, set()
+    for signs in product("+-", repeat=4):
+        graph = MixedSignCoxeterGraph(signs, [(i, j, 3) for i, j in edges])
+        expected = twist_product(graph).charpoly(x).as_expr() * (x - 1) ** (len(edges) + 1 - graph.n)
+        for ribbon in ribbon_structures(graph):
+            S = TwistSurface(graph, ribbon)
+            assert sp.expand(S.homology_action().charpoly(x).as_expr() - expected) == 0
+            surfaces.add((S.genus, S.boundary_components))
+            checked += 1
+    print(f"{name}: {checked} cases agree; (genus, boundary components) = {sorted(surfaces)}")
+```
+
+**The order matters.** Swapping two adjacent nodes changes $U$, the surface and the mapping class.
+Different orders of the 4-cycle give different surfaces:
+
+```{python}
+for name, edges in {"0-1-2-3 around the cycle": [(0, 1), (1, 2), (2, 3), (0, 3)],
+                    "0, 1 on one side, 2, 3 on the other": [(0, 2), (0, 3), (1, 2), (1, 3)]}.items():
+    S = TwistSurface(MixedSignCoxeterGraph("++++", [(i, j, 3) for i, j in edges]))
+    print(f"{name}: genus {S.genus}, {S.boundary_components} boundary components")
+```
+
+## 4. The functor
+
+**Source category $\mathcal{G}$.** Objects are connected simply-laced signed graphs with a total order on
+the nodes and a ribbon structure. A morphism $\Gamma' \to \Gamma$ is an injection of nodes onto an
+*induced* subgraph that preserves signs, order and cyclic orders.
+
+**Target category $\mathcal{S}$.** Objects are pairs $(S, (\gamma_1^{\varepsilon_1}, \dots, \gamma_n^{\varepsilon_n}))$:
+a compact oriented surface with an ordered list of signed simple closed curves. A morphism is an
+isotopy class of orientation-preserving embeddings that carries the first list to a sublist of the second,
+in order.
+
+**Proposition 2** (**Proof here**, please check). The construction of section 3 is a functor
+$F : \mathcal{G} \to \mathcal{S}$, and each embedding $S_{\Gamma'} \subset S_\Gamma$ is injective on $\pi_1$.
+
+*Proof.* The annuli and squares of an induced subgraph form a subsurface with the same crossings,
+signs and cyclic orders, and inclusions compose. For injectivity, $S_\Gamma$ retracts to the graph
+formed by its core curves. After homotopy, the core curves of $\Gamma'$ form a subgraph of it, and
+the inclusion of a connected subgraph is injective on $\pi_1$. $\square$
+
+**What happens to the mapping class.** An object of $\mathcal{S}$ has a mapping class, the product of
+its signed twists. A morphism does *not* carry $\varphi_{\Gamma'}$ to the restriction of
+$\varphi_\Gamma$, which need not preserve $S_{\Gamma'}$ at all. What survives is a factorization. If the
+nodes of $\Gamma'$ come before the nodes of $\Gamma''$ and together they are all the nodes, then
+$$
+\varphi_\Gamma = \iota'_*(\varphi_{\Gamma'}) \circ \iota''_*(\varphi_{\Gamma''}),
+$$
+where $\iota_*$ extends a class by the identity. The Coxeter element factors in the same way into
+elements of two parabolic subgroups:
+
+```{python}
+G = MixedSignCoxeterGraph("++-+-", [(0, 1, 3), (1, 2, 3), (2, 3, 3), (3, 4, 3), (0, 4, 3)])
+s = G.generators()
+t = [twist_matrix(G, i) for i in range(G.n)]
+assert (s[0] * s[1]) * (s[2] * s[3] * s[4]) == G.principal_element()
+assert (t[0] * t[1]) * (t[2] * t[3] * t[4]) == twist_product(G) == -G.principal_element()
+first = MixedSignCoxeterGraph("++", [(0, 1, 3)])
+assert (s[0] * s[1])[:2, :2] == first.principal_element()
+print("the factorization holds on both sides")
+```
+
+**The linear shadow.** Sending $\Gamma$ to $(\mathbb{Z}^n, U)$ is also a functor, to lattices with a
+bilinear form that need not be symmetric, because the matrix of an induced subgraph in the inherited
+order is a submatrix of $U$. The symmetric part of $U$ is the reflection side and the skew part is the
+surface side. For trees, $U$ is, up to sign conventions, a Seifert matrix of the fibered link whose
+fiber is $S$. This functor is defined for all real edge cosines, over $\mathbb{R}$. It is the most
+general statement that covers the dissertation's setting.
+
+The twist product also preserves $U$ itself, not only $J$ (**Proof here**: with $M = U^{-1}U^{T}$,
+$M^{T}UM = U U^{-T} U U^{-1} U^{T} = U$).
+
+```{python}
+M, U = twist_product(G), G.howlett_U()
+assert M.T * U * M == U
+print("U is preserved")
+```
+
+## 5. Questions for a reviewer
+
+1. Is $\mathcal{S}$ the right target, or is there a standard category in which the factorization above
+   is the definition of a morphism (for instance through Murasugi sums of open books)?
+2. For edge labels other than 3 there is no surface here. Labels 4 and 6 may come from curves that
+   cross twice or three times, or from folding a simply-laced graph. Is one of these natural for mixed signs?
+3. Is Proposition 2 already in the literature?

@@ -36,6 +36,14 @@ from .group import (
     root_sign,
     verify_prop_3_10,
 )
+from .mapping_class import (
+    TwistSurface,
+    intersection_form,
+    is_hyperbolic_bundle,
+    ribbon_structures,
+    twist_matrix,
+    twist_product,
+)
 from .mixed_sign import MixedSignCoxeterGraph, format_signs
 from .rank_two import alternating_word, generalized_fibonacci, mixed_rank_two_power, pell
 from .reflection_system import ReflectionSystem, Signature
@@ -60,6 +68,7 @@ __all__ = [
     "MixedSignCoxeterGraph",
     "ReflectionSystem",
     "Signature",
+    "TwistSurface",
     "alternating_word",
     "classify_signature",
     "cycle_graph",
@@ -76,6 +85,8 @@ __all__ = [
     "format_signs",
     "generalized_fibonacci",
     "generate_roots",
+    "intersection_form",
+    "is_hyperbolic_bundle",
     "is_positive_vector",
     "length_table",
     "mahler_measure",
@@ -92,11 +103,14 @@ __all__ = [
     "rank3_det",
     "rank3_is_degenerate",
     "rank3_mixed_signature",
+    "ribbon_structures",
     "root_sign",
     "sign_block_signature",
     "sign_runs",
     "table_a1",
     "table_a2",
+    "twist_matrix",
+    "twist_product",
     "verify_prop_3_10",
 ]
 
