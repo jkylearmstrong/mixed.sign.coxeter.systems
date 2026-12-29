@@ -11,7 +11,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   indefinite classical graph is a real eigenvalue greater than 1 (`spectralRadius_isEigenvalue`).
   Deleting a node never increases it when the other nodes keep their order, and strictly decreases
   it when the graph is connected and indefinite (`theorem_3_28_deleteNode`). If the smaller graph has
-  no cycles, any two orders are allowed (`theorem_3_28_deleteNode_of_isAcyclic`).
+  no cycles, any two orders are allowed (`theorem_3_28_deleteNode_of_isAcyclic`). All of this is for
+  classical graphs (all nodes positive). It fails with mixed signs: `A₃(+,+,−)` has spectral radius
+  1, but its subgraph `A₂(+,−)` has `(3 + √5)/2` (Example 3.29).
 - Notebook 3 (`notebooks/03-signed-trees.qmd`), for review: a proof that the twist product of a
   signed tree is pseudo-Anosov exactly when its bilinear form is indefinite. New module
   `signed_trees.py` (`exceptional_family`, `chain_fraction`, `trees`) runs the case analysis exactly,

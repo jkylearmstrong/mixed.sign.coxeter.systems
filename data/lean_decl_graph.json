@@ -4190,10 +4190,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 99,
+   "end_line": 102,
    "has_doc": true,
    "kind": "theorem",
-   "line": 94,
+   "line": 97,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.IsConnected.forall_of_closed",
    "uses": [
@@ -7685,10 +7685,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 70,
+   "end_line": 73,
    "has_doc": false,
    "kind": "theorem",
-   "line": 60,
+   "line": 63,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.coxeterForm_off_nonpos",
    "uses": [
@@ -8506,10 +8506,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 481,
+   "end_line": 484,
    "has_doc": true,
    "kind": "theorem",
-   "line": 353,
+   "line": 356,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.dominant_eigenvalue_of_isConnected",
    "uses": [
@@ -9546,10 +9546,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 266,
+   "end_line": 269,
    "has_doc": true,
    "kind": "theorem",
-   "line": 242,
+   "line": 245,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_abs_wordProd_le",
    "uses": [
@@ -9584,10 +9584,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 331,
+   "end_line": 334,
    "has_doc": true,
    "kind": "theorem",
-   "line": 281,
+   "line": 284,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_dominant_eigenvalue",
    "uses": [
@@ -9708,10 +9708,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 969,
+   "end_line": 972,
    "has_doc": true,
    "kind": "theorem",
-   "line": 954,
+   "line": 957,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_isPrincipalWord_deleteNode",
    "uses": [
@@ -9788,10 +9788,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 203,
+   "end_line": 206,
    "has_doc": true,
    "kind": "theorem",
-   "line": 130,
+   "line": 133,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_pos_mulVec_neg",
    "uses": [
@@ -9811,10 +9811,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 629,
+   "end_line": 632,
    "has_doc": true,
    "kind": "theorem",
-   "line": 568,
+   "line": 571,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_pos_pencil_nonneg",
    "uses": [
@@ -9837,10 +9837,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 564,
+   "end_line": 567,
    "has_doc": true,
    "kind": "theorem",
-   "line": 483,
+   "line": 486,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_real_eigenvalue_ge",
    "uses": [
@@ -9869,10 +9869,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 821,
+   "end_line": 824,
    "has_doc": true,
    "kind": "theorem",
-   "line": 808,
+   "line": 811,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_strictMono_of_sublist",
    "uses": [],
@@ -9885,10 +9885,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 128,
+   "end_line": 131,
    "has_doc": false,
    "kind": "theorem",
-   "line": 103,
+   "line": 106,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.exists_support_subsolution",
    "uses": [
@@ -10378,10 +10378,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 351,
+   "end_line": 354,
    "has_doc": false,
    "kind": "theorem",
-   "line": 348,
+   "line": 351,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.howlettU_mul_sub",
    "uses": [
@@ -10438,10 +10438,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 834,
+   "end_line": 837,
    "has_doc": false,
    "kind": "theorem",
-   "line": 823,
+   "line": 826,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.indefinite_iff_not_posSemidef",
    "uses": [
@@ -10827,10 +10827,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 806,
+   "end_line": 809,
    "has_doc": false,
    "kind": "theorem",
-   "line": 799,
+   "line": 802,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.isConnected_restrict_perm",
    "uses": [
@@ -10849,10 +10849,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 74,
+   "end_line": 77,
    "has_doc": false,
    "kind": "theorem",
-   "line": 72,
+   "line": 75,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.isCoxeterForm_restrict",
    "uses": [
@@ -10956,10 +10956,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 240,
+   "end_line": 243,
    "has_doc": true,
    "kind": "theorem",
-   "line": 208,
+   "line": 211,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.le_wordProd_mulVec",
    "uses": [
@@ -11222,10 +11222,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 275,
+   "end_line": 278,
    "has_doc": false,
    "kind": "theorem",
-   "line": 270,
+   "line": 273,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.mem_spectrum_iff_hasEigenC",
    "uses": [
@@ -11652,10 +11652,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 748,
+   "end_line": 751,
    "has_doc": false,
    "kind": "theorem",
-   "line": 741,
+   "line": 744,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.one_lt_spectralRadius_iff",
    "uses": [
@@ -12235,10 +12235,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 92,
+   "end_line": 95,
    "has_doc": false,
    "kind": "theorem",
-   "line": 81,
+   "line": 84,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.pencil_off_ne_zero",
    "uses": [
@@ -12301,10 +12301,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 79,
+   "end_line": 82,
    "has_doc": false,
    "kind": "theorem",
-   "line": 76,
+   "line": 79,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.pencil_restrict",
    "uses": [
@@ -12323,10 +12323,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 714,
+   "end_line": 717,
    "has_doc": true,
    "kind": "theorem",
-   "line": 631,
+   "line": 634,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.pencil_restrict_det_ne_zero",
    "uses": [
@@ -12546,10 +12546,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 797,
+   "end_line": 800,
    "has_doc": false,
    "kind": "theorem",
-   "line": 795,
+   "line": 798,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.posSemidef_restrict_perm",
    "uses": [
@@ -12582,10 +12582,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 346,
+   "end_line": 349,
    "has_doc": true,
    "kind": "theorem",
-   "line": 337,
+   "line": 340,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.principalElement_pow_eq_wordProd",
    "uses": [
@@ -14290,10 +14290,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 739,
+   "end_line": 742,
    "has_doc": false,
    "kind": "theorem",
-   "line": 732,
+   "line": 735,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.spectralRadius_eq_one_of_posSemidef",
    "uses": [
@@ -14316,10 +14316,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 730,
+   "end_line": 733,
    "has_doc": true,
    "kind": "theorem",
-   "line": 718,
+   "line": 721,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.spectralRadius_eq_threshold",
    "uses": [
@@ -14347,10 +14347,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 859,
+   "end_line": 862,
    "has_doc": true,
    "kind": "theorem",
-   "line": 836,
+   "line": 839,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.spectralRadius_isEigenvalue",
    "uses": [
@@ -14393,10 +14393,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 769,
+   "end_line": 772,
    "has_doc": false,
    "kind": "theorem",
-   "line": 750,
+   "line": 753,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.spectralRadius_restrict_le",
    "uses": [
@@ -14426,10 +14426,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 787,
+   "end_line": 790,
    "has_doc": false,
    "kind": "theorem",
-   "line": 771,
+   "line": 774,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.spectralRadius_restrict_lt",
    "uses": [
@@ -14460,10 +14460,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 793,
+   "end_line": 796,
    "has_doc": false,
    "kind": "theorem",
-   "line": 791,
+   "line": 794,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.spectralRadius_submatrix_perm",
    "uses": [
@@ -14809,10 +14809,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 952,
+   "end_line": 955,
    "has_doc": true,
    "kind": "theorem",
-   "line": 927,
+   "line": 930,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.theorem_3_28_deleteNode",
    "uses": [
@@ -14843,10 +14843,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 984,
+   "end_line": 987,
    "has_doc": true,
    "kind": "theorem",
-   "line": 971,
+   "line": 974,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.theorem_3_28_deleteNode_of_isAcyclic",
    "uses": [
@@ -14975,10 +14975,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 885,
+   "end_line": 888,
    "has_doc": true,
    "kind": "theorem",
-   "line": 869,
+   "line": 872,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.theorem_3_28_spectralRadius",
    "uses": [
@@ -15014,10 +15014,10 @@
     "Quot.sound",
     "propext"
    ],
-   "end_line": 923,
+   "end_line": 926,
    "has_doc": true,
    "kind": "theorem",
-   "line": 887,
+   "line": 890,
    "module": "MixedSignCoxeter.CoxeterInterlacing",
    "name": "MixedSignCoxeter.theorem_3_28_spectralRadius_lt_iff",
    "uses": [

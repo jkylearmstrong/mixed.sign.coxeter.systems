@@ -20,6 +20,9 @@ public import MixedSignCoxeter.RootPositivity
 `CoxeterElementSpectrum.lean` compares the real eigenvalues `> 1` of the Coxeter elements of a
 graph and of an induced subgraph. Here we prove that the spectral radius is one of these
 eigenvalues, so the comparison holds for the spectral radius itself, with odd cycles allowed.
+Everything here needs a classical graph (all nodes positive). With mixed signs the comparison
+fails: see Example 3.29 (`example_3_29_minRadius`), where `A₃(+,+,-)` has a smaller spectral
+radius than its subgraph `A₂(+,-)`.
 
 ## Method
 

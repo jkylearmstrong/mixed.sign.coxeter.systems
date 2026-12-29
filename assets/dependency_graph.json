@@ -33424,10 +33424,10 @@
    "kind": "theorem",
    "label": "IsConnected.forall_of_closed",
    "layer": "lean",
-   "line": 94,
+   "line": 97,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L94"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L97"
   },
   {
    "axioms": [
@@ -36092,10 +36092,10 @@
    "kind": "theorem",
    "label": "coxeterForm_off_nonpos",
    "layer": "lean",
-   "line": 60,
+   "line": 63,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L60"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L63"
   },
   {
    "axioms": [
@@ -36700,10 +36700,10 @@
    "kind": "theorem",
    "label": "dominant_eigenvalue_of_isConnected",
    "layer": "lean",
-   "line": 353,
+   "line": 356,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L353"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L356"
   },
   {
    "axioms": [
@@ -37458,10 +37458,10 @@
    "kind": "theorem",
    "label": "exists_abs_wordProd_le",
    "layer": "lean",
-   "line": 242,
+   "line": 245,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L242"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L245"
   },
   {
    "axioms": [
@@ -37492,10 +37492,10 @@
    "kind": "theorem",
    "label": "exists_dominant_eigenvalue",
    "layer": "lean",
-   "line": 281,
+   "line": 284,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L281"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L284"
   },
   {
    "axioms": [
@@ -37594,10 +37594,10 @@
    "kind": "theorem",
    "label": "exists_isPrincipalWord_deleteNode",
    "layer": "lean",
-   "line": 954,
+   "line": 957,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L954"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L957"
   },
   {
    "axioms": [
@@ -37662,10 +37662,10 @@
    "kind": "theorem",
    "label": "exists_pos_mulVec_neg",
    "layer": "lean",
-   "line": 130,
+   "line": 133,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L130"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L133"
   },
   {
    "axioms": [
@@ -37679,10 +37679,10 @@
    "kind": "theorem",
    "label": "exists_pos_pencil_nonneg",
    "layer": "lean",
-   "line": 568,
+   "line": 571,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L568"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L571"
   },
   {
    "axioms": [
@@ -37696,10 +37696,10 @@
    "kind": "theorem",
    "label": "exists_real_eigenvalue_ge",
    "layer": "lean",
-   "line": 483,
+   "line": 486,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L483"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L486"
   },
   {
    "axioms": [
@@ -37713,10 +37713,10 @@
    "kind": "theorem",
    "label": "exists_strictMono_of_sublist",
    "layer": "lean",
-   "line": 808,
+   "line": 811,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L808"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L811"
   },
   {
    "axioms": [
@@ -37730,10 +37730,10 @@
    "kind": "theorem",
    "label": "exists_support_subsolution",
    "layer": "lean",
-   "line": 103,
+   "line": 106,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L103"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L106"
   },
   {
    "axioms": [
@@ -38085,10 +38085,10 @@
    "kind": "theorem",
    "label": "howlettU_mul_sub",
    "layer": "lean",
-   "line": 348,
+   "line": 351,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L348"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L351"
   },
   {
    "axioms": [
@@ -38136,10 +38136,10 @@
    "kind": "theorem",
    "label": "indefinite_iff_not_posSemidef",
    "layer": "lean",
-   "line": 823,
+   "line": 826,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L823"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L826"
   },
   {
    "axioms": [
@@ -38447,10 +38447,10 @@
    "kind": "theorem",
    "label": "isConnected_restrict_perm",
    "layer": "lean",
-   "line": 799,
+   "line": 802,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L799"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L802"
   },
   {
    "axioms": [
@@ -38464,10 +38464,10 @@
    "kind": "theorem",
    "label": "isCoxeterForm_restrict",
    "layer": "lean",
-   "line": 72,
+   "line": 75,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L72"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L75"
   },
   {
    "axioms": [
@@ -38566,10 +38566,10 @@
    "kind": "theorem",
    "label": "le_wordProd_mulVec",
    "layer": "lean",
-   "line": 208,
+   "line": 211,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L208"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L211"
   },
   {
    "axioms": [
@@ -38717,10 +38717,10 @@
    "kind": "theorem",
    "label": "mem_spectrum_iff_hasEigenC",
    "layer": "lean",
-   "line": 270,
+   "line": 273,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L270"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L273"
   },
   {
    "axioms": [
@@ -39057,10 +39057,10 @@
    "kind": "theorem",
    "label": "one_lt_spectralRadius_iff",
    "layer": "lean",
-   "line": 741,
+   "line": 744,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L741"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L744"
   },
   {
    "axioms": [
@@ -39506,10 +39506,10 @@
    "kind": "theorem",
    "label": "pencil_off_ne_zero",
    "layer": "lean",
-   "line": 81,
+   "line": 84,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L81"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L84"
   },
   {
    "axioms": [
@@ -39557,10 +39557,10 @@
    "kind": "theorem",
    "label": "pencil_restrict",
    "layer": "lean",
-   "line": 76,
+   "line": 79,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L76"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L79"
   },
   {
    "axioms": [
@@ -39574,10 +39574,10 @@
    "kind": "theorem",
    "label": "pencil_restrict_det_ne_zero",
    "layer": "lean",
-   "line": 631,
+   "line": 634,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L631"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L634"
   },
   {
    "axioms": [
@@ -39761,10 +39761,10 @@
    "kind": "theorem",
    "label": "posSemidef_restrict_perm",
    "layer": "lean",
-   "line": 795,
+   "line": 798,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L795"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L798"
   },
   {
    "axioms": [
@@ -39795,10 +39795,10 @@
    "kind": "theorem",
    "label": "principalElement_pow_eq_wordProd",
    "layer": "lean",
-   "line": 337,
+   "line": 340,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L337"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L340"
   },
   {
    "axioms": [
@@ -41237,10 +41237,10 @@
    "kind": "theorem",
    "label": "spectralRadius_eq_one_of_posSemidef",
    "layer": "lean",
-   "line": 732,
+   "line": 735,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L732"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L735"
   },
   {
    "axioms": [
@@ -41254,10 +41254,10 @@
    "kind": "theorem",
    "label": "spectralRadius_eq_threshold",
    "layer": "lean",
-   "line": 718,
+   "line": 721,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L718"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L721"
   },
   {
    "axioms": [
@@ -41271,10 +41271,10 @@
    "kind": "theorem",
    "label": "spectralRadius_isEigenvalue",
    "layer": "lean",
-   "line": 836,
+   "line": 839,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L836"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L839"
   },
   {
    "axioms": [
@@ -41288,10 +41288,10 @@
    "kind": "theorem",
    "label": "spectralRadius_restrict_le",
    "layer": "lean",
-   "line": 750,
+   "line": 753,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L750"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L753"
   },
   {
    "axioms": [
@@ -41305,10 +41305,10 @@
    "kind": "theorem",
    "label": "spectralRadius_restrict_lt",
    "layer": "lean",
-   "line": 771,
+   "line": 774,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L771"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L774"
   },
   {
    "axioms": [
@@ -41322,10 +41322,10 @@
    "kind": "theorem",
    "label": "spectralRadius_submatrix_perm",
    "layer": "lean",
-   "line": 791,
+   "line": 794,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L791"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L794"
   },
   {
    "axioms": [
@@ -41543,10 +41543,10 @@
    "kind": "theorem",
    "label": "theorem_3_28_deleteNode",
    "layer": "lean",
-   "line": 927,
+   "line": 930,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L927"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L930"
   },
   {
    "axioms": [
@@ -41560,10 +41560,10 @@
    "kind": "theorem",
    "label": "theorem_3_28_deleteNode_of_isAcyclic",
    "layer": "lean",
-   "line": 971,
+   "line": 974,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L971"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L974"
   },
   {
    "axioms": [
@@ -41628,10 +41628,10 @@
    "kind": "theorem",
    "label": "theorem_3_28_spectralRadius",
    "layer": "lean",
-   "line": 869,
+   "line": 872,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L869"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L872"
   },
   {
    "axioms": [
@@ -41645,10 +41645,10 @@
    "kind": "theorem",
    "label": "theorem_3_28_spectralRadius_lt_iff",
    "layer": "lean",
-   "line": 887,
+   "line": 890,
    "module": "CoxeterInterlacing",
    "tainted": false,
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L887"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L890"
   },
   {
    "axioms": [
@@ -51948,7 +51948,7 @@
    "section": "3.5 Classification by principal elements",
    "status": "Verified (corrected statement)",
    "title": "(Interlacing Theorem for classical Coxeter graphs) Suppose \\Gamma is a classical Coxeter graph and w_1 is a Coxeter element of W(\\Gamma). Suppose r_i \\in Node\\Gamma and w_2 is a Coxeter element of W(\\Gamma/(r_i)) then \\lambda(w_1) > \\lambda(w_2).",
-   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L931"
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean#L934"
   },
   {
    "id": "stmt:3.29",
