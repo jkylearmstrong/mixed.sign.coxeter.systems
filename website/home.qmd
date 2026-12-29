@@ -15,7 +15,7 @@ import project_facts as facts
 
 ::: {.columns}
 ::: {.column width="72%"}
-This portal accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), connecting the original mathematical theory with a **sorry-free Lean 4 formalization**, an **exact Python library**, and an **interactive Shiny Explorer**.
+This site connects three versions of the same mathematics: the **math** on paper, exact **Python** you can run, and **Lean 4** proofs a computer has checked. It is based on **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012).
 
 [FSU Dissertation PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view){.btn .btn-primary .btn-sm}
 [Book PDF](Mixed-Sign-Coxeter-Systems.pdf){.btn .btn-outline-primary .btn-sm}
@@ -68,6 +68,17 @@ Allowing negative diagonal entries preserves the local reflection structure ($s_
 ::: {.g-col-12 .g-col-md-6}
 ::: {.card .h-100}
 ::: {.card-body}
+### The Book
+The subject from scratch, in three parts. Each chapter ties the math to exact Python and to Lean proofs. The pages on later results say that they go beyond the dissertation.
+
+[Proofs Side by Side](lean-side-by-side.qmd) · [Part I: Foundations](introduction.qmd) · [Part II: Induction](rank-four-induction.qmd) · [Part III: Spectra](spectral-results.qmd) · [PDF](Mixed-Sign-Coxeter-Systems.pdf)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
 ### Verification
 Every numbered statement next to its Lean version, and the `{python} facts.modules()` Lean modules behind them.
 
@@ -79,21 +90,10 @@ Every numbered statement next to its Lean version, and the `{python} facts.modul
 ::: {.g-col-12 .g-col-md-6}
 ::: {.card .h-100}
 ::: {.card-body}
-### Learn
-The subject from scratch, with pictures, exact Python and links to the proofs.
+### For Reviewers
+What to read, how long it is, and what your reading would settle.
 
-[The Idea in Ten Minutes](introduction.qmd) · [Rank 2 by Hand](rank-two.qmd) · [Principal Elements and Spectra](spectral-results.qmd) · [Proofs Side by Side](lean-side-by-side.qmd) · [Examples](examples.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### Beyond the Dissertation
-Later results, such as real edge cosines and growing a graph one node at a time.
-
-[Rank 3](rank-three-cosines.qmd) · [Rank 4](rank-four-induction.qmd) · [Cycles](cycles.qmd) · [Adding One Node](node-addition.qmd) · [Real Edge Labels](label-bands.qmd)
+[Start here](for-reviewers.qmd)
 :::
 :::
 :::

@@ -6,10 +6,12 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
-- The site's menus are grouped as For Reviewers, Verification, Learn, Beyond the Dissertation and
-  Tools. The Dissertation page is merged into What Exactly Was Proved, which now also filters by
-  chapter and type; old links to `dissertation.html` still work. The home page says what was proved
-  and what was not, and the pages with later results say that they go beyond the dissertation.
+- The site's menus are grouped as For Reviewers, The Book, Verification and Tools. The Book menu
+  follows the parts and chapters of the PDF book, and a test keeps the two in step. The
+  Dissertation page is merged into What Exactly Was Proved, which now also filters by chapter and
+  type; old links to `dissertation.html` still work. The home page says what was proved and what was
+  not, and the pages with later results say that they go beyond the dissertation.
+- For Reviewers asks whether the same-order condition is the right correction to Theorem 3.28.
 - New page **For Reviewers** (`website/for-reviewers.qmd`): what to read, how long it is, what is
   not proved, how to report a problem, and how AI was used. The README and the home page say so too.
 - `lean/Headline.lean`: ten headline theorems with every definition written out, on top of Mathlib

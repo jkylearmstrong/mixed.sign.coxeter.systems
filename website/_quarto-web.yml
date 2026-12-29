@@ -33,36 +33,38 @@ website:
         text: Home
       - href: for-reviewers.qmd
         text: For Reviewers
-      - text: Verification
+      # The parts and chapters of the PDF book (_quarto-pdf.yml), in the same order.
+      - text: The Book
         menu:
-          - href: fidelity.qmd
-            text: What Exactly Was Proved
-          - href: lean-verification.qmd
-            text: Lean Proofs
-      - text: Learn
-        menu:
+          - href: lean-side-by-side.qmd
+            text: Proofs Side by Side
+          - text: "Part I: Foundations"
           - href: introduction.qmd
             text: The Idea in Ten Minutes
           - href: rank-two.qmd
             text: Rank 2 by Hand
-          - href: spectral-results.qmd
-            text: Principal Elements and Spectra
-          - href: lean-side-by-side.qmd
-            text: Proofs Side by Side
-          - href: examples.qmd
-            text: Examples
-      - text: Beyond the Dissertation
-        menu:
           - href: rank-three-cosines.qmd
             text: Rank 3 with Real Cosines
+          - href: label-bands.qmd
+            text: Real Edge Labels
+          - text: "Part II: Induction and Graph Operations"
           - href: rank-four-induction.qmd
             text: Rank 4 by Induction
           - href: cycles.qmd
             text: Cycles by Insertion
           - href: node-addition.qmd
             text: Adding One Node
-          - href: label-bands.qmd
-            text: Real Edge Labels
+          - text: "Part III: Principal Elements and Spectra"
+          - href: spectral-results.qmd
+            text: Principal Elements and Spectra
+          - href: examples.qmd
+            text: Examples
+      - text: Verification
+        menu:
+          - href: fidelity.qmd
+            text: What Exactly Was Proved
+          - href: lean-verification.qmd
+            text: Lean Proofs
       - text: Tools
         menu:
           - href: explorer.qmd
