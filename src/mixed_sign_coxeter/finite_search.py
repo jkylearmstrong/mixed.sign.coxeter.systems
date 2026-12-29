@@ -96,7 +96,7 @@ def is_definite(B: np.ndarray, tol: float = 1e-9) -> bool:
 
 def _key(M: np.ndarray) -> bytes:
     # "+ 0.0" folds -0.0 into 0.0 so equal matrices hash equally.
-    return (np.round(M, 6) + 0.0).tobytes()
+    return bytes((np.round(M, 6) + 0.0).tobytes())
 
 
 def bounded_group_order(B: np.ndarray, cap: int) -> tuple[int, int] | None:
