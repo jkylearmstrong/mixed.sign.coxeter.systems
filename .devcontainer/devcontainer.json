@@ -1,0 +1,10 @@
+// Python and Lean ready to use, in GitHub Codespaces or in VS Code with Docker.
+// Setup downloads Mathlib, so choose a machine with at least 4 cores and 16 GB of memory.
+{
+  "name": "Mixed-sign Coxeter systems",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "remoteEnv": { "PATH": "/home/vscode/.elan/bin:${containerEnv:PATH}" },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": { "vscode": { "extensions": ["leanprover.lean4", "ms-python.python"] } }
+}
