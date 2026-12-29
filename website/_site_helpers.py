@@ -153,6 +153,23 @@ def load_statements() -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def headline_statements() -> dict[str, str]:
+    """The Lean statements in ``lean/Headline.lean``, by theorem name, without docstrings."""
+    text = (ROOT / "lean" / "Headline.lean").read_text(encoding="utf-8")
+    return {m[1]: m[0] for m in
+            re.finditer(r"(?ms)^theorem (\w+).*?(?= := by\n  sorry$)", text)}
+
+
+def headline_printed() -> dict[str, str]:
+    """The printed text of the headline theorems with its formulas marked (``data/headline.yml``)."""
+    return yaml.safe_load((ROOT / "data" / "headline.yml").read_text(encoding="utf-8"))
+
+
+def headline_number(name: str) -> str:
+    """``3.18`` for ``corollary_3_18``."""
+    return ".".join(name.split("_")[1:])
+
+
 def verdict_badge(verdict: str) -> str:
     text, css = FIDELITY_VERDICTS[verdict]
     return f'<span class="badge {css}">{text}</span>'

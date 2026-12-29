@@ -13,7 +13,8 @@ name = "MixedSignCoxeter"
 [[lean_lib]]
 name = "MathlibDraft"
 
-# Worked bridges to other papers, built on the library (see valdivia/README.md).
+# Worked examples outside the dissertation: a bridge to another paper (see valdivia/README.md)
+# and the baseline of website/lean-side-by-side.qmd.
 [[lean_lib]]
 name = "Bridges"
 
@@ -24,3 +25,11 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# Ten headline theorems stated from scratch (Mathlib only) and their proofs, for outside readers.
+# Not default targets; check them with `lake comparator --config comparator-headline.json`.
+[[lean_lib]]
+name = "Headline"
+
+[[lean_lib]]
+name = "HeadlineSolution"

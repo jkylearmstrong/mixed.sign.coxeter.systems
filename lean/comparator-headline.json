@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Headline",
+  "solution_module": "HeadlineSolution",
+  "theorem_names": [
+    "Headline.theorem_1_1",
+    "Headline.theorem_1_2",
+    "Headline.corollary_1_3",
+    "Headline.theorem_1_4",
+    "Headline.theorem_1_6",
+    "Headline.theorem_1_7",
+    "Headline.theorem_2_58",
+    "Headline.theorem_3_9",
+    "Headline.corollary_3_18",
+    "Headline.theorem_3_27"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

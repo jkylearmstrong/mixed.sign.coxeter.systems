@@ -21,9 +21,9 @@ Mathematical research is entering a new era. Historically, a monograph presented
 
 1. **Mathematical Theory (Pen, Paper, and Exposition):** Clear geometric intuition—hyperplanes, bilinear forms, root systems, interlacing, and spectral radii—showing *why* a theorem is true and *where* classical hypotheses break.
 2. **Exact Computational Exploration (Python):** Symbolic and arbitrary-precision linear algebra (`SymPy`, `NumPy`, `mixed_sign_coxeter`) that lets you test conjectures across thousands of graphs in seconds, discover counterexamples, and visualize parameter spaces.
-3. **Machine-Checked Formal Proof (Lean 4 + Mathlib):** Every theorem, lemma, and counterexample is compiled and verified by the Lean 4 kernel (`{python} facts.lean_version()`), eliminating hidden edge-case assumptions and recording exact dependencies.
+3. **Machine-Checked Formal Proof (Lean 4 + Mathlib):** The dissertation's theorems, some of them in corrected form, and the counterexamples of this book that are marked as Lean results are checked by the Lean 4 kernel (`{python} facts.lean_version()`). Some results are checked in Python only, such as the lists of finite groups in ranks 3 and 4, and the text says so. Lean checks the proofs. Whether a Lean statement says what the dissertation says still needs a human reader.
 
-In this workflow, Python acts as the **conjecture engine** and Lean 4 acts as the **truth oracle**, while human and AI collaborators iterate rapidly between intuition, computation, and formalization. Several results in this book—including the exhaustive classification of 4–6 node cyclic counterexamples to Question 3.35, the parity dichotomy on single-defect cycles, and corrections to minor sign/rigidity statements—emerged directly from this triad.
+In this workflow, Python acts as the **conjecture engine** and Lean 4 acts as the **proof checker**, while human and AI collaborators iterate rapidly between intuition, computation, and formalization. Several results in this book emerged from this triad, including the exhaustive search for 4–6 node cyclic counterexamples to Question 3.35 (Python only), the parity dichotomy on single-defect cycles, and corrections to minor sign/rigidity statements.
 
 ## How This Book Is Organized
 
