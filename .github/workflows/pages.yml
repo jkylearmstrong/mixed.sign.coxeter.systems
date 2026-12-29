@@ -36,6 +36,10 @@ jobs:
         run: python scripts/analysis/generate_hex_sticker.py
       - name: Render Quarto website
         run: quarto render website
+      - name: Render the PDF book (Parts I-III and appendices) into the site
+        run: |
+          quarto render website --profile pdf --to pdf
+          cp _book/Mixed-Sign-Coxeter-Systems.pdf _site/
       - name: Render the writeup (HTML, PDF, DOCX) into the site
         run: |
           quarto render docs/mixed_sign_coxeter.qmd

@@ -1,79 +1,20 @@
+# Shared settings. The web site and the PDF book each have a profile:
+#   quarto render website                         -> web site (_quarto-web.yml, the default)
+#   quarto render website --profile pdf --to pdf  -> PDF book (_quarto-pdf.yml), without Part IV
+profile:
+  default: web
+
 project:
-  type: book
   output-dir: ../_site
   pre-render: _sync_assets.py
   resources:
     - assets/
 
-book:
-  title: "Mixed-Sign Coxeter Systems"
-  subtitle: "Classical Theory, Signed Geometry, Exact Python, and Lean 4 Verification"
-  favicon: assets/hex-sticker.png
-  site-url: https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/
-  repo-url: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems
-  repo-actions: [source, issue]
-  downloads: [pdf]
-  cover-image: assets/book-cover.png
-  open-graph:
-    image: assets/github-social-card.png
-  twitter-card:
-    image: assets/github-social-card.png
-    card-style: summary_large_image
-  search: true
-  sidebar:
-    logo: assets/hex-sticker.png
-  chapters:
-    - index.qmd
-    - part: "I. Foundations: Classical & Mixed-Sign Coxeter Theory"
-      chapters:
-        - introduction.qmd
-        - rank-two.qmd
-        - rank-three-cosines.qmd
-        - label-bands.qmd
-    - part: "II. Induction, Signatures & Graph Operations"
-      chapters:
-        - rank-four-induction.qmd
-        - cycles.qmd
-        - node-addition.qmd
-    - part: "III. Principal Elements, Spectra & Counterexamples"
-      chapters:
-        - spectral-results.qmd
-        - examples.qmd
-    - part: "IV. Formal Verification & Computational Practice"
-      chapters:
-        - fidelity.qmd
-        - lean-verification.qmd
-        - dissertation.qmd
-  appendices:
-    - reference.qmd
-    - explorer.qmd
-
-format:
-  html:
-    theme:
-      light: cosmo
-      dark: [darkly, theme-dark.scss]
-    toc: true
-    html-math-method: mathjax
-  pdf:
-    documentclass: scrbook
-    pdf-engine: xelatex
-    toc: true
-    lof: true
-    lot: true
-    number-sections: true
-    colorlinks: true
-    include-in-header: preamble.tex
-    include-before-body: cover.tex
-    include-after-body: after-body.tex
-    geometry:
-      - margin=1in
-
 author:
-  - name: J Kyle Armstrong, PhD
-    orcid: 0000-0002-4269-0121
-    email: j.kyle.armstrong@temple.edu
-    affiliations:
+- name: J Kyle Armstrong, PhD
+  orcid: 0000-0002-4269-0121
+  email: j.kyle.armstrong@temple.edu
+  affiliations:
       - ref: temple
       - ref: fsu
 affiliations:

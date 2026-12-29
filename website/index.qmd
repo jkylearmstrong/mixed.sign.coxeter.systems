@@ -1,8 +1,10 @@
 ---
-title: "Preface"
-subtitle: "Classical and Mixed-Sign Coxeter Theory through Python and Lean 4"
+title: "Preface {.unnumbered}"
 jupyter: python3
 ---
+
+<!-- The PDF book's preface (profile `pdf`, see _quarto-pdf.yml). The web landing page is
+     home.qmd, which renders to index.html; the web profile does not render this file. -->
 
 ```{python}
 #| echo: false
@@ -11,25 +13,7 @@ sys.path.insert(0, "../scripts/maintenance")
 import project_facts as facts
 ```
 
-::: {.content-visible when-format="html"}
-::: {.columns}
-::: {.column width="72%"}
 This book accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), unifying **classical Coxeter theory**, **mixed-sign signed geometry**, an **exact symbolic Python library** (`mixed_sign_coxeter`), and a **`{python} facts.modules()`-module `sorry`-free Lean 4 formalization** (`MixedSignCoxeter`).
-
-[Download Book PDF](Mixed-Sign-Coxeter-Systems.pdf){.btn .btn-primary .btn-sm}
-[FSU Dissertation PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view){.btn .btn-outline-primary .btn-sm}
-[GitHub Repository](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems){.btn .btn-outline-secondary .btn-sm}
-[Launch Explorer](explorer.qmd){.btn .btn-outline-secondary .btn-sm}
-:::
-::: {.column width="28%"}
-![](assets/hex-sticker.svg){width="210" fig-align="center" fig-alt="Mixed-Sign Coxeter Systems hex sticker"}
-:::
-:::
-:::
-
-::: {.content-visible when-format="pdf"}
-This book accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), unifying **classical Coxeter theory**, **mixed-sign signed geometry**, an **exact symbolic Python library** (`mixed_sign_coxeter`), and a **`{python} facts.modules()`-module `sorry`-free Lean 4 formalization** (`MixedSignCoxeter`).
-:::
 
 ## A Book for the Age of AI Informational Programming
 
@@ -37,7 +21,7 @@ Mathematical research is entering a new era. Historically, a monograph presented
 
 1. **Mathematical Theory (Pen, Paper, and Exposition):** Clear geometric intuition—hyperplanes, bilinear forms, root systems, interlacing, and spectral radii—showing *why* a theorem is true and *where* classical hypotheses break.
 2. **Exact Computational Exploration (Python):** Symbolic and arbitrary-precision linear algebra (`SymPy`, `NumPy`, `mixed_sign_coxeter`) that lets you test conjectures across thousands of graphs in seconds, discover counterexamples, and visualize parameter spaces.
-3. **Machine-Checked Formal Proof (Lean 4 + Mathlib):** Every theorem, lemma, and counterexample is compiled and verified by the Lean 4 kernel (`v4.35.0`), eliminating hidden edge-case assumptions and recording exact dependencies.
+3. **Machine-Checked Formal Proof (Lean 4 + Mathlib):** Every theorem, lemma, and counterexample is compiled and verified by the Lean 4 kernel (`{python} facts.lean_version()`), eliminating hidden edge-case assumptions and recording exact dependencies.
 
 In this workflow, Python acts as the **conjecture engine** and Lean 4 acts as the **truth oracle**, while human and AI collaborators iterate rapidly between intuition, computation, and formalization. Several results in this book—including the exhaustive classification of 4–6 node cyclic counterexamples to Question 3.35, the parity dichotomy on single-defect cycles, and corrections to minor sign/rigidity statements—emerged directly from this triad.
 
@@ -48,29 +32,13 @@ In this workflow, Python acts as the **conjecture engine** and Lean 4 acts as th
 | **Part I: Foundations** | Ch. 1–4 | Classical Coxeter groups, geometric representations, mixed-sign forms, rank-2 hand calculations, rank-3 cosines, and real edge-label bands. |
 | **Part II: Induction & Graph Operations** | Ch. 5–7 | Rank-4 paths by induction, sign-block rigidity, cycles by vertex insertion, and Schur-complement node/edge addition. |
 | **Part III: Principal Elements & Spectra** | Ch. 8–9 | Howlett's formula, A'Campo's classification, failure of spectral-radius minimality, non-monotonicity of $\Lambda$, and worked case studies. |
-| **Part IV: Verification & Appendices** | Ch. 10–11, App. A–B | Lean 4 architecture, 107-statement dissertation audit, Python API reference, and the interactive Shinylive Explorer. |
+| **Appendices** | App. A–B | Python API reference and the interactive Shinylive Explorer. |
 
-::: {.content-visible when-format="html"}
-::: {.callout-tip}
-## Where to begin?
-Start with [The Idea in Ten Minutes](introduction.qmd), then work through [Rank 2 by Hand](rank-two.qmd) and [Rank 3 with Real Cosines](rank-three-cosines.qmd). To experiment interactively in your browser without installing anything, open the [Interactive Explorer](explorer.qmd).
-:::
-
-## Research Portal Architecture
-
-```{mermaid}
-flowchart LR
-  D["Dissertation (FSU, 2012)<br/>Ch. 1–3 &amp; Appendices A, B, D"] --> L["Lean 4 + Mathlib<br/>sorry-free modules"]
-  D --> P["Python Package<br/>mixed_sign_coxeter"]
-  L --> G["GitHub Source<br/>lean/MixedSignCoxeter/*.lean"]
-  P --> T["Pytest Suite &amp; Searches<br/>isomorphisms, finite &amp; principal search"]
-  P --> M["Manim Slide Deck<br/>slides/dissertation_deck.py"]
-```
-:::
+The Lean 4 architecture, the statement-by-statement fidelity audit and the dissertation index are in the online edition at <https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/>.
 
 ## How to Use the Code and Proofs
 
 Every chapter pairs mathematical exposition with runnable Python blocks and direct links to Lean 4 declarations:
 
 - **Python (`mixed_sign_coxeter`)**: Install locally with `pip install -e ".[dev]"` from the repository root. Every code block in this book is executed live by Quarto during rendering.
-- **Lean 4 (`MixedSignCoxeter`)**: Run `lake build` inside `lean/` using Lean `v4.35.0` and the cached Mathlib build. All `{python} facts.modules()` modules build with zero `sorry` and zero custom `axiom` declarations.
+- **Lean 4 (`MixedSignCoxeter`)**: Run `lake build` inside `lean/` using Lean `{python} facts.lean_version()` and the cached Mathlib build. All `{python} facts.modules()` modules build with zero `sorry` and zero custom `axiom` declarations.

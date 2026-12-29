@@ -36,7 +36,7 @@ Then $U + U^T = B$.
 
 ::: {#thm-howlett}
 ## Howlett's Formula (Theorem 1.1 & Lemma 2.63)
-For *every* mixed-sign Coxeter system (@def-mixed-sign-coxeter) and *every* ordering $\sigma$, the principal element (@def-principal-element) satisfies
+For *every* mixed-sign Coxeter system ([@def-mixed-sign-coxeter]{.content-visible when-profile="pdf"}[[Definition](introduction.qmd#def-mixed-sign-coxeter)]{.content-visible when-profile="web"}) and *every* ordering $\sigma$, the principal element ([@def-principal-element]{.content-visible when-profile="pdf"}[[Definition](introduction.qmd#def-principal-element)]{.content-visible when-profile="web"}) satisfies
 $$
 w_\sigma = -U^{-1} U^T .
 $$

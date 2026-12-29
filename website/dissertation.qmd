@@ -51,7 +51,6 @@ Of the `{python} n_items` numbered statements in **Chapters 1–3** (where the d
 | **Appendices A, B, D** (Rem. A.3 reduction, 16 GAP relators, exhaustive catalogs) | [`finite_connected_isDefinite`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/FiniteReduction.lean#L197), [`appendixD_relators_hold`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/TildeAminusEvenIso.lean#L539), `catalog.py`, `finite_search.py`, `isomorphisms.py` | ✅ Lean 4 + Python (A, D); 🐍 Python only (B sign tables, A catalog completeness, D order 1920) |
 | **Questions 2.59 & 3.35** (Open research questions & cycle families) | `AlternatingSquare.lean`, `OddCycleSingleDefect.lean`, `EvenCycleSingleDefect.lean`, `BipartiteDuality.lean`, `TwoDefectCycle.lean`, [`principal_search.py`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/principal_search.py) | ✅ Lean 4 (counterexamples) + 🐍 Python (search) |
 
-::: {.content-visible when-format="html"}
 ## Complete Statement Index {#complete-statement-index}
 
 The table below is generated directly from [`original/mixed_sign_coxeter_statements_lean.csv`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/original/mixed_sign_coxeter_statements_lean.csv) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)), linking every numbered item from Chapters 1–3 of the 2012 dissertation to its exact Lean 4 declaration in `lean/MixedSignCoxeter/` (and its upstream `lean/MathlibDraft/` counterpart where applicable).
@@ -226,8 +225,3 @@ print("""
 </script>
 """ + fence)
 ```
-:::
-
-::: {.content-visible when-format="pdf"}
-*(The searchable 107-statement index mapping every numbered item in Chapters 1–3 of the dissertation to its Lean 4 declaration is available in the online HTML edition at `dissertation.html` and in `original/mixed_sign_coxeter_statements_lean.csv`.)*
-:::
