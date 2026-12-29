@@ -20,12 +20,12 @@ Every claim carries one of these labels:
 | :--- | :--- | :--- | :--- |
 | 1 | [`01-reflections-to-twists.qmd`](01-reflections-to-twists.qmd) | What is the map from signed graphs to mapping classes, and in what sense is it a functor? | Linear algebra; Dehn twists for sections 3 and 4 |
 | 2 | [`02-pseudo-anosov-census.qmd`](02-pseudo-anosov-census.qmd) | Which signed graphs give pseudo-Anosov classes? | Nielsen–Thurston theory, fibered links |
+| 3 | [`03-signed-trees.qmd`](03-signed-trees.qmd) | Is the conjecture of notebook 2 a theorem for trees? | Arborescent links, continued fractions |
 
 Planned, in the order they look most useful:
 
 | | Notebook | Question |
 | :--- | :--- | :--- |
-| 3 | Trees | Is the conjecture of notebook 2 a theorem for trees, through the classification of hyperbolic arborescent links? |
 | 4 | Stretch factors | How far is the stretch factor from the spectral radius, as a function of the signs? |
 | 5 | Adding a node | How do both change when a node is added? This starts from the graph-growth theorems in `lean/MixedSignCoxeter/GraphGrowth.lean`. |
 
@@ -35,8 +35,11 @@ Planned, in the order they look most useful:
 pip install -e ".[dev]" jupyter
 quarto render notebooks/01-reflections-to-twists.qmd
 quarto render notebooks/02-pseudo-anosov-census.qmd
+quarto render notebooks/03-signed-trees.qmd
 ```
 
 Notebook 2 reads `data/pseudo_anosov_census.json`. To recompute it, install SnapPy with
 `pip install -e ".[surfaces]"` and run `python scripts/analysis/pseudo_anosov_census.py`.
-The code behind both is `src/mixed_sign_coxeter/mapping_class.py`.
+Notebook 3 reads
+`data/signed_tree_census.json`, from `python scripts/analysis/signed_tree_census.py`. The code behind them is
+`mapping_class.py` and `signed_trees.py` in `src/mixed_sign_coxeter/`.

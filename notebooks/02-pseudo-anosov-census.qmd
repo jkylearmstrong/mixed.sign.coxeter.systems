@@ -21,7 +21,7 @@ pseudo-Anosov.
 - **The spectral radius does not decide it.** The Coxeter element can have spectral radius 1, and the
   reflection group can even be finite, while $\varphi$ is pseudo-Anosov.
 
-The labels are explained in [`notebooks/README.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notebooks/README.md).
+[Notebook 3](03-signed-trees.html) gives a proof of the conjecture for trees, for review. The labels are explained in [`notebooks/README.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notebooks/README.md).
 
 ```{python}
 import json
@@ -180,7 +180,8 @@ a keyword search, so an expert may still know one. The closest results are:
 | A'Campo, as quoted by [Misev](https://arxiv.org/abs/1601.01933) | Trees with all signs $+$: for knots, the complement is hyperbolic exactly when the tree is neither spherical nor affine. |
 | [Gong–Wang–Xue](https://arxiv.org/abs/2611.39272) (preprint, November 2026) | Any product of twists on any tree. It bounds the entropy of a matching product of four-dimensional symplectic twists below by $\log$ of the largest stretch factor. It proves pseudo-Anosov only for Penner's sign pattern. |
 
-The remaining trees with both signs, and all graphs with cycles outside Penner's pattern, seem to be open. The last
+The other trees with both signs seem to be new; [Notebook 3](03-signed-trees.html) treats them. Graphs with cycles outside
+Penner's pattern seem to be open. The last
 source also gives stretch factors a use: on the path $(+,+,-)$ the spectral radius gives an entropy bound of $0$, while
 the stretch factor gives a positive one.
 
@@ -254,9 +255,7 @@ $\rho$ depends on the signs is the subject planned for notebook 4.
 ## 6. Questions for a reviewer
 
 1. Is the conjecture known, or false for a reason that small graphs hide?
-2. For trees, $\varphi$ is the monodromy of a fibered arborescent link. The non-hyperbolic arborescent links
-   are classified (Bonahon–Siebenmann;
-   [Futer–Guéritaud](https://arxiv.org/abs/math/0610775)). Does that classification prove the conjecture for trees?
+2. Is the proof for trees in notebook 3 correct?
 3. Is the proof for paths in section 2 correct, in particular step 3?
 4. Can the gap in the proof of Proposition 2.13 of arXiv:1110.1013 be closed? Is there a connected graph with
    $\rho(\omega) > 1$ whose map is reducible?
