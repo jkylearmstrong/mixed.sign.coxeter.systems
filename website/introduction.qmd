@@ -144,8 +144,8 @@ In classical Coxeter theory, $\rho(w)$ is a remarkably sharp invariant (A'Campo,
 | affine | $\rho = 1$, and $1$ is an eigenvalue |
 | hyperbolic or larger | $\rho > 1$ |
 
-Moreover, deleting a node never increases $\rho$ (Theorem 3.28), and Howlett's formula
-(Theorem 1.1) gives $w$ directly from the upper triangle $U$ of $B$ (with half the diagonal):
+Moreover, in a classical group, deleting a node never increases $\rho$, as long as the other
+generators keep their order (Theorem 3.28). Howlett's formula (Theorem 1.1) gives $w$ directly from the upper triangle $U$ of $B$ (with half the diagonal):
 $$
 w = -U^{-1} U^T .
 $$

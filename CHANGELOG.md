@@ -6,6 +6,14 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Theorem 3.28 (interlacing) is now proved in Lean for the spectral radius on every classical graph,
+  bipartite or not (new module `CoxeterInterlacing`). The spectral radius of a Coxeter element of an
+  indefinite classical graph is a real eigenvalue greater than 1 (`spectralRadius_isEigenvalue`).
+  Deleting a node never increases it when the other nodes keep their order, and strictly decreases
+  it when the graph is connected and indefinite (`theorem_3_28_deleteNode`). If the smaller graph has
+  no cycles, any two orders are allowed (`theorem_3_28_deleteNode_of_isAcyclic`). All of this is for
+  classical graphs (all nodes positive). It fails with mixed signs: `A₃(+,+,−)` has spectral radius
+  1, but its subgraph `A₂(+,−)` has `(3 + √5)/2` (Example 3.29).
 - New web page `website/lean-side-by-side.qmd`: four proofs in prose, Python and annotated Lean, from
   line-by-line (√2, new in `lean/Bridges/SqrtTwo.lean`) to a different structure (Theorem 2.58). The
   Penner walkthrough now presents the printed proof of Theorem 2.58 without a verdict.
@@ -55,7 +63,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - New errata in `original/extraction/README.md`: Remark 2.30, Example 2.36, Proposition 3.12, Example
   3.16, Lemma 3.17, Definition 3.24, Remark 3.26, and a second one for Theorem 3.28 (the two
   Coxeter elements must use the same order).
-- The comparator challenge now has 221 theorems (none removed).
+- The comparator challenge now has 226 theorems (none removed).
 - The counts and versions in the README, the website, the writeup and the slides are computed by
   `scripts/maintenance/project_facts.py` instead of typed. Kernel verdicts for each release are in
   `data/verification_runs.yml` (read from the workflow logs) and search counts are in

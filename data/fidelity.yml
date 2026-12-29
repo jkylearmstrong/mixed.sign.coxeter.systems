@@ -306,8 +306,7 @@ statements:
     note: 'Proved as "if and only if", for every classical graph, bipartite or not, and every Coxeter element. In the indefinite case Lean gives a real eigenvalue greater than 1. "Affine" means positive semidefinite and singular, and "hyperbolic or higher-rank" means indefinite.'
   "3.28":
     verdict: corrected
-    note: The strict inequality fails for spherical and affine graphs, where both sides are 1. If Γ/(r_i) contains a cycle, even ≥ fails when the two Coxeter elements use unrelated orders (theorem_3_28_order_counterexample, a graph with 5 nodes). With the same order Lean proves ≥ for bipartite Coxeter elements, and for real eigenvalues greater than 1 on every classical graph.
-    missing: For graphs that are not bipartite, that the spectral radius is itself a real eigenvalue.
+    note: The strict inequality fails for spherical and affine graphs, where both sides are 1. If Γ/(r_i) contains a cycle, even ≥ fails when the two Coxeter elements use unrelated orders (theorem_3_28_order_counterexample, a graph with 5 nodes). With the same order Lean proves ≥ for the spectral radius on every classical graph, bipartite or not. For a connected graph with at least two nodes it proves that > holds exactly when the graph is indefinite. If Γ/(r_i) has no cycles, any two orders are allowed (theorem_3_28_deleteNode_of_isAcyclic).
   "3.29":
     verdict: same
     note: The signature (2, 1, 0) and both values of Λ, with (3 + √5)/2 exact.

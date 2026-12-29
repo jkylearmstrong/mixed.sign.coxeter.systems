@@ -1407,6 +1407,99 @@ theorem Challenge.MixedSignCoxeter__theorem_3_27_classification :
             ∃ (lam : ℝ), 1 < lam ∧ MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) ↑lam) :=
   @MixedSignCoxeter.theorem_3_27_classification
 
+theorem Challenge.MixedSignCoxeter__theorem_3_28_deleteNode :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph (n + 1)),
+      Γ.IsClassical →
+        ∀ (r : Fin (n + 1)) {w₁ : List (Fin (n + 1))} {w₂ : List (Fin n)},
+          ReflectionSystem.IsPrincipalWord w₁ →
+            ReflectionSystem.IsPrincipalWord w₂ →
+              (List.map r.succAbove w₂).Sublist w₁ →
+                ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.deleteNode r).wordProd w₂) ≤
+                    ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w₁) ∧
+                  (Γ.toReflectionSystem.IsConnected →
+                    MixedSignCoxeter.FormIndefinite Γ.toBilinearForm →
+                      ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.deleteNode r).wordProd w₂) <
+                        ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w₁)) :=
+  @MixedSignCoxeter.theorem_3_28_deleteNode
+
+theorem Challenge.MixedSignCoxeter__theorem_3_28_deleteNode_of_isAcyclic :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph (n + 1)),
+      Γ.IsClassical →
+        ∀ (r : Fin (n + 1)),
+          (Γ.toReflectionSystem.deleteNode r).diagram.IsAcyclic →
+            ∀ {w₁ : List (Fin (n + 1))} {w₂ : List (Fin n)},
+              ReflectionSystem.IsPrincipalWord w₁ →
+                ReflectionSystem.IsPrincipalWord w₂ →
+                  ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.deleteNode r).wordProd w₂) ≤
+                      ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w₁) ∧
+                    (Γ.toReflectionSystem.IsConnected →
+                      MixedSignCoxeter.FormIndefinite Γ.toBilinearForm →
+                        ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.deleteNode r).wordProd w₂) <
+                          ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w₁)) :=
+  @MixedSignCoxeter.theorem_3_28_deleteNode_of_isAcyclic
+
+theorem Challenge.MixedSignCoxeter__theorem_3_28_spectralRadius :
+    ∀ {n m : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n),
+      Γ.IsClassical →
+        ∀ {f : Fin m → Fin n} {w : List (Fin n)} {w' : List (Fin m)},
+          ReflectionSystem.IsPrincipalWord w →
+            ReflectionSystem.IsPrincipalWord w' →
+              (List.map f w').Sublist w →
+                ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.restrict f).wordProd w') ≤
+                  ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w) :=
+  @MixedSignCoxeter.theorem_3_28_spectralRadius
+
+theorem Challenge.MixedSignCoxeter__theorem_3_28_spectralRadius_lt_iff :
+    ∀ {n m : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n),
+      Γ.IsClassical →
+        ∀ {f : Fin m → Fin n} {w : List (Fin n)} {w' : List (Fin m)},
+          ReflectionSystem.IsPrincipalWord w →
+            ReflectionSystem.IsPrincipalWord w' →
+              (List.map f w').Sublist w →
+                Γ.toReflectionSystem.IsConnected →
+                  0 < m →
+                    m < n →
+                      (ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.restrict f).wordProd w') <
+                          ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w) ↔
+                        MixedSignCoxeter.FormIndefinite Γ.toBilinearForm) :=
+  @MixedSignCoxeter.theorem_3_28_spectralRadius_lt_iff
+
+theorem Challenge.MixedSignCoxeter__spectralRadius_isEigenvalue :
+    ∀ {n : ℕ} (Γ : MixedSignCoxeter.MixedSignCoxeterGraph n),
+      Γ.IsClassical →
+        MixedSignCoxeter.FormIndefinite Γ.toBilinearForm →
+          ∀ {w : List (Fin n)},
+            ReflectionSystem.IsPrincipalWord w →
+              1 < ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w) ∧
+                MixedSignCoxeter.HasEigenC (Γ.toReflectionSystem.wordProd w)
+                  ↑(ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w)) :=
+  @MixedSignCoxeter.spectralRadius_isEigenvalue
+
+theorem Challenge.MixedSignCoxeter__theorem_3_28_order_counterexample :
+    MixedSignCoxeter.cycleTailGraph.IsClassical ∧
+      ReflectionSystem.IsPrincipalWord
+          [(0 : Fin (5 : ℕ)), (2 : Fin (5 : ℕ)), (1 : Fin (5 : ℕ)), (3 : Fin (5 : ℕ)), (4 : Fin (5 : ℕ))] ∧
+        ReflectionSystem.IsPrincipalWord [(0 : Fin (4 : ℕ)), (1 : Fin (4 : ℕ)), (2 : Fin (4 : ℕ)), (3 : Fin (4 : ℕ))] ∧
+          ReflectionSystem.spectralRadius
+              (MixedSignCoxeter.cycleTailGraph.toReflectionSystem.wordProd
+                [(0 : Fin (5 : ℕ)), (2 : Fin (5 : ℕ)), (1 : Fin (5 : ℕ)), (3 : Fin (5 : ℕ)), (4 : Fin (5 : ℕ))]) <
+            ReflectionSystem.spectralRadius
+              ((MixedSignCoxeter.cycleTailGraph.toReflectionSystem.deleteNode (4 : Fin ((4 : ℕ) + (1 : ℕ)))).wordProd
+                [(0 : Fin (4 : ℕ)), (1 : Fin (4 : ℕ)), (2 : Fin (4 : ℕ)), (3 : Fin (4 : ℕ))]) :=
+  @MixedSignCoxeter.theorem_3_28_order_counterexample
+
+theorem Challenge.MixedSignCoxeter__theorem_3_28_general :
+    ∀ {n : ℕ} {S : ReflectionSystem n} {m : ℕ},
+      (∀ (i : Fin n), S.B i i = 2) →
+        (∀ (i j : Fin n), i ≠ j → S.B i j ≤ 0) →
+          ∀ {f : Fin m → Fin n},
+            StrictMono f →
+              ∀ {lam' : ℝ},
+                1 < lam' →
+                  MixedSignCoxeter.HasEigenC (S.restrict f).principalElement ↑lam' →
+                    ∃ (lam : ℝ), lam' ≤ lam ∧ MixedSignCoxeter.HasEigenC S.principalElement ↑lam :=
+  @MixedSignCoxeter.theorem_3_28_general
+
 theorem Challenge.MixedSignCoxeter__theorem_3_28_interlacing :
     ∀ {p q : ℕ} (A : Matrix (Fin p) (Fin q) ℝ) {p' q' : ℕ} (f : Fin p' → Fin p) (g : Fin q' → Fin q),
       Function.Injective f →
@@ -1424,31 +1517,6 @@ theorem Challenge.MixedSignCoxeter__theorem_3_28_strict :
             MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter (A.submatrix f g)) lam' →
               ∃ (lam : ℂ), MixedSignCoxeter.HasEigenC (MixedSignCoxeter.bipCoxeter A) lam ∧ ‖lam'‖ < ‖lam‖ :=
   @MixedSignCoxeter.theorem_3_28_strict
-
-theorem Challenge.MixedSignCoxeter__theorem_3_28_general :
-    ∀ {n : ℕ} {S : ReflectionSystem n} {m : ℕ},
-      (∀ (i : Fin n), S.B i i = 2) →
-        (∀ (i j : Fin n), i ≠ j → S.B i j ≤ 0) →
-          ∀ {f : Fin m → Fin n},
-            StrictMono f →
-              ∀ {lam' : ℝ},
-                1 < lam' →
-                  MixedSignCoxeter.HasEigenC (S.restrict f).principalElement ↑lam' →
-                    ∃ (lam : ℝ), lam' ≤ lam ∧ MixedSignCoxeter.HasEigenC S.principalElement ↑lam :=
-  @MixedSignCoxeter.theorem_3_28_general
-
-theorem Challenge.MixedSignCoxeter__theorem_3_28_order_counterexample :
-    MixedSignCoxeter.cycleTailGraph.IsClassical ∧
-      ReflectionSystem.IsPrincipalWord
-          [(0 : Fin (5 : ℕ)), (2 : Fin (5 : ℕ)), (1 : Fin (5 : ℕ)), (3 : Fin (5 : ℕ)), (4 : Fin (5 : ℕ))] ∧
-        ReflectionSystem.IsPrincipalWord [(0 : Fin (4 : ℕ)), (1 : Fin (4 : ℕ)), (2 : Fin (4 : ℕ)), (3 : Fin (4 : ℕ))] ∧
-          ReflectionSystem.spectralRadius
-              (MixedSignCoxeter.cycleTailGraph.toReflectionSystem.wordProd
-                [(0 : Fin (5 : ℕ)), (2 : Fin (5 : ℕ)), (1 : Fin (5 : ℕ)), (3 : Fin (5 : ℕ)), (4 : Fin (5 : ℕ))]) <
-            ReflectionSystem.spectralRadius
-              ((MixedSignCoxeter.cycleTailGraph.toReflectionSystem.deleteNode (4 : Fin ((4 : ℕ) + (1 : ℕ)))).wordProd
-                [(0 : Fin (4 : ℕ)), (1 : Fin (4 : ℕ)), (2 : Fin (4 : ℕ)), (3 : Fin (4 : ℕ))]) :=
-  @MixedSignCoxeter.theorem_3_28_order_counterexample
 
 theorem Challenge.MixedSignCoxeter__example_3_29_minRadius :
     MixedSignCoxeter.A3ppmGraph.toReflectionSystem.signature = (2, 1, 0) ∧

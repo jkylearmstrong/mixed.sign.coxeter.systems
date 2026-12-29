@@ -42,7 +42,7 @@ The [research portal](https://jkylearmstrong.github.io/mixed.sign.coxeter.system
 The dissertation ends at Chapter 3 and has `{python} facts.statements()` numbered statements. The page [What Exactly Was Proved](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/fidelity.html) compares each one with its Lean version. These are the gaps:
 
 - **Corrected statements.** In `{python} facts.word(facts.with_verdict('corrected'))` items the print has a false or misprinted claim, and Lean proves a repaired one: `{python} facts.items('corrected')`. The [errata](original/extraction/README.md#known-printed-errata-kept-as-printed-in-the-csv) say what was wrong.
-- **Partly proved.** `{python} facts.items('weaker')` say more than Lean proves. So does the corrected Theorem 3.28: for a classical graph that is not bipartite, Lean compares only the real eigenvalues greater than 1, with the nodes in the same order, and not the full spectral radius.
+- **Partly proved.** `{python} facts.items('weaker')` say more than Lean proves.
 - **Checked in Python, not in Lean.** These are the complete lists of finite groups of ranks 3 and 4 that extend Appendix A, the sign tables of Appendix B, the faithfulness of the presentation in Appendix D (which gives the group order 1920), and the graph searches for Question 3.35. The order 14400 of the type H4 groups in the rank 4 list comes from a floating-point search and has no exact cross-check ([details](notes/verifications.md)).
 - **No claim to prove.** `{python} facts.items('prose')` are notation or commentary and have no Lean counterpart. Appendix C contains no theorems.
 
