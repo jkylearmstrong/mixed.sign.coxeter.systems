@@ -6,6 +6,12 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Theorem 3.28 (interlacing) is now proved in Lean for the spectral radius on every classical graph,
+  bipartite or not (new module `CoxeterInterlacing`). The spectral radius of a Coxeter element of an
+  indefinite classical graph is a real eigenvalue greater than 1 (`spectralRadius_isEigenvalue`).
+  Deleting a node never increases it when the other nodes keep their order, and strictly decreases
+  it when the graph is connected and indefinite (`theorem_3_28_deleteNode`). If the smaller graph has
+  no cycles, any two orders are allowed (`theorem_3_28_deleteNode_of_isAcyclic`).
 - Notebook 3 (`notebooks/03-signed-trees.qmd`), for review: a proof that the twist product of a
   signed tree is pseudo-Anosov exactly when its bilinear form is indefinite. New module
   `signed_trees.py` (`exceptional_family`, `chain_fraction`, `trees`) runs the case analysis exactly,
@@ -48,7 +54,7 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 - New errata in `original/extraction/README.md`: Remark 2.30, Example 2.36, Proposition 3.12, Example
   3.16, Lemma 3.17, Definition 3.24, Remark 3.26, and a second one for Theorem 3.28 (the two
   Coxeter elements must use the same order).
-- The comparator challenge now has 221 theorems (none removed).
+- The comparator challenge now has 226 theorems (none removed).
 - The counts and versions in the README, the website, the writeup and the slides are computed by
   `scripts/maintenance/project_facts.py` instead of typed. Kernel verdicts for each release are in
   `data/verification_runs.yml` (read from the workflow logs) and search counts are in
