@@ -1,2 +1,9 @@
 \usepackage{makeidx}
 \makeindex
+
+% Lean code uses symbols (subscripts, logic signs, angle brackets) that the default mono font lacks.
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.74]{DejaVu Sans Mono}}{}
+
+% Wrap long code lines instead of running them into the margin.
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}

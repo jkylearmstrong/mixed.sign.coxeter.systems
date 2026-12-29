@@ -36,6 +36,8 @@ jobs:
         run: python scripts/analysis/generate_hex_sticker.py
       - name: Render Quarto website
         run: quarto render website
+      - name: Install the font for Lean code in the PDF
+        run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
       - name: Render the PDF book (Parts I-III and appendices) into the site
         run: |
           quarto render website --profile pdf --to pdf

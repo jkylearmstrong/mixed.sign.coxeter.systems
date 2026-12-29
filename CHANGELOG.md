@@ -6,6 +6,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New page "Deleting a Node, Side by Side" (`website/theorem-3-28.qmd`), on the web site and in the PDF
+  book: Theorem 3.28 in math, Python and Lean, with its link to dilatations of surface maps. The PDF
+  book now shows Lean symbols and numbered notes, and wraps long code lines.
 - Theorem 3.28 (interlacing) is now proved in Lean for the spectral radius on every classical graph,
   bipartite or not (new module `CoxeterInterlacing`). The spectral radius of a Coxeter element of an
   indefinite classical graph is a real eigenvalue greater than 1 (`spectralRadius_isEigenvalue`).
