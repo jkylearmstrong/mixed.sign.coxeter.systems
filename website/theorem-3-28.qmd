@@ -4,8 +4,6 @@ subtitle: "Theorem 3.28 in math, Python and Lean"
 format:
   html:
     code-annotations: hover
-  pdf:
-    code-annotations: below
 filters:
   - ../valdivia/lean-annotations.lua
 jupyter: python3
