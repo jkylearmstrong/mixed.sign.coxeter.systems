@@ -36,5 +36,6 @@ public import MixedSignCoxeter.GraphGrowth
 public import MixedSignCoxeter.Fidelity
 public import MixedSignCoxeter.FidelityResults
 public import MixedSignCoxeter.CoxeterElementSpectrum
+public import MixedSignCoxeter.Penner
 
 @[expose] public section
