@@ -30622,6 +30622,11 @@
   },
   {
    "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.signed_cycles.annular_braid",
+   "target": "py:mixed_sign_coxeter.signed_cycles.annular_mapping_torus"
+  },
+  {
+   "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.signed_trees._canonical",
    "target": "py:mixed_sign_coxeter.signed_trees.trees"
   },
@@ -50757,6 +50762,50 @@
    "line": 60,
    "module": "mixed_sign_coxeter.sign_blocks",
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L60"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_cycles.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_cycles.annular_braid",
+   "kind": "function",
+   "label": "signed_cycles.annular_braid",
+   "layer": "python",
+   "line": 38,
+   "module": "mixed_sign_coxeter.signed_cycles",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_cycles.py#L38"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_cycles.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_cycles.annular_mapping_torus",
+   "kind": "function",
+   "label": "signed_cycles.annular_mapping_torus",
+   "layer": "python",
+   "line": 57,
+   "module": "mixed_sign_coxeter.signed_cycles",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_cycles.py#L57"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_cycles.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_cycles.cycle_monodromy",
+   "kind": "function",
+   "label": "signed_cycles.cycle_monodromy",
+   "layer": "python",
+   "line": 30,
+   "module": "mixed_sign_coxeter.signed_cycles",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_cycles.py#L30"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_cycles.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_cycles.interpolated_generator",
+   "kind": "function",
+   "label": "signed_cycles.interpolated_generator",
+   "layer": "python",
+   "line": 19,
+   "module": "mixed_sign_coxeter.signed_cycles",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_cycles.py#L19"
   },
   {
    "file": "src/mixed_sign_coxeter/signed_trees.py",

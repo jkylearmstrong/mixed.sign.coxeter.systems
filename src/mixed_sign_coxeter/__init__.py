@@ -60,9 +60,14 @@ from .sign_blocks import (
     sign_block_signature,
     sign_runs,
 )
+from .signed_cycles import annular_braid, annular_mapping_torus, cycle_monodromy, interpolated_generator
 from .signed_trees import chain_fraction, exceptional_family, trees
 
 __all__ = [
+    "interpolated_generator",
+    "cycle_monodromy",
+    "annular_mapping_torus",
+    "annular_braid",
     "AnTableEntry",
     "A_n_sign_table",
     "CosineCoxeterGraph",

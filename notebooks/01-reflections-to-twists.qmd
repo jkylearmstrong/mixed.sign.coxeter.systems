@@ -12,10 +12,13 @@ jupyter: python3
 **The question.** Is there a functor from mixed-sign Coxeter systems to pseudo-Anosov mapping
 classes?
 
-**The short answer.** There is a functor, with two changes. Its source is *ordered* signed graphs
-with a ribbon structure, because the surface depends on both. Its target is surfaces with a list of
-signed curves, and "pseudo-Anosov" is a property that the resulting mapping class may or may not
-have. Notebook 2 studies when it does.
+**The short answer.** There is a functor. 
+
+Its source is *ordered* signed graphs with a ribbon structure, because the surface depends on both its target as well as its source. 
+
+It is surfaces with a list of signed curves, and "pseudo-Anosov" is a property that the resulting mapping class may or may not have. 
+
+Notebook 2 studies when the resulting mapping class is pseudo-Anosov.
 
 The labels **Lean**, **Proof here**, **Cited**, **Computed** and **Conjecture** are explained in
 [`notebooks/README.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notebooks/README.md).
@@ -41,8 +44,10 @@ $$
 B = U + U^{T}, \qquad J = U^{T} - U, \qquad U \text{ upper triangular}.
 $$
 For a mixed-sign graph, $u_{ii} = \pm 1$ is the sign of node $i$. The symmetric part $B$ gives the
-reflections of the dissertation. The skew part $J$ gives transvections, the matrices by which Dehn
-twists act on homology:
+reflections of Johnathon "Kyle" Armstrong's 2012 dissertation
+([FSU Digital Library](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view)). 
+
+The skew part $J$ gives transvections, the matrices by which Dehn twists act on homology:
 $$
 s_i = I - \tfrac{1}{u_{ii}}\, e_i\,(\text{row } i \text{ of } B), \qquad
 t_i = I + \tfrac{1}{u_{ii}}\, e_i\,(\text{row } i \text{ of } J).
