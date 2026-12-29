@@ -52,8 +52,11 @@ $$
 So the Coxeter element is minus the twist product.
 
 The first formula is Howlett's (Theorem 1.1 of the dissertation; **Lean**,
-`howlett_principalElement_eq_neg_inv_mul_transpose`). The second is **Proof here**, by an argument
-that does both at once.
+`howlett_principalElement_eq_neg_inv_mul_transpose`). The second is
+**Cited** for simply-laced graphs: it is Lemma 2.7 of Hironaka's
+[Mapping classes associated to mixed-sign Coxeter graphs](https://arxiv.org/abs/1110.1013), whose device of
+one parameter $c$ for both products is used below. The argument here (**Proof here**) covers
+every reflection system.
 
 *Proof.* For $c = \pm 1$ let $f_i = I - \frac{1}{u_{ii}} e_i\,(\text{row } i \text{ of } U + cU^{T})$,
 so that $c = 1$ gives $s_i$ and $c = -1$ gives $t_i$. Let $y = f_0 f_1 \cdots f_{n-1}\,x$. The factor
@@ -66,8 +69,6 @@ that is, $(Uy)_i = -c\,(U^{T}x)_i$ for every $i$. Hence $y = -c\,U^{-1}U^{T}x$. 
 
 The proof uses no property of the entries of $U$ except $u_{ii} \neq 0$. It holds for every
 real edge cosine, and it should be short in Lean, next to the existing proof of the first formula.
-For simply-laced graphs this is Propositions 2.6 and 2.8 of Hironaka's
-[Mapping classes associated to mixed-sign Coxeter graphs](https://arxiv.org/abs/1110.1013).
 
 ```{python}
 a, b, c, p, q, r = sp.symbols("a b c p q r", nonzero=True)
@@ -121,7 +122,7 @@ where $T_v$ is the right Dehn twist about $\gamma_v$ and $\varepsilon_v$ is the 
 The Euler characteristic of $S$ is $-|E|$, so $H_1(S)$ has rank $|E| + 1$. The $n$ curves $\gamma_v$ are
 independent in $H_1(S)$, but they span it only when the graph is a tree. On their span $\varphi$ acts by
 the twist product, and on the quotient it acts trivially, since a twist changes a class only by a
-multiple of its curve. **Proof here**, and it gives
+multiple of its curve (Hironaka, Proposition 2.12). Hence
 $$
 \chi(\varphi_* \text{ on } H_1(S)) = \chi(U^{-1}U^{T}) \cdot (x-1)^{|E| + 1 - n}.
 $$

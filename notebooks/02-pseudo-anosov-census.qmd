@@ -41,11 +41,12 @@ census = json.loads((root / "data" / "pseudo_anosov_census.json").read_text(enco
 is connected and the Coxeter element $\omega$ has spectral radius $\rho(\omega) > 1$, then $\varphi$ is
 pseudo-Anosov, and its stretch factor satisfies $\lambda(\varphi) \ge \rho(\omega)$.
 
-*Status of this citation.* The statement and the outline of its proof were read through a summary of the
-paper, not checked against the PDF. As summarized, the proof says that a connected graph makes the action on
-homology irreducible, so $\varphi$ is not reducible. That step needs a closer look. A connected graph makes
-the reflection group act irreducibly when $B$ is nondegenerate, but the single matrix $\omega$ can still
-have invariant subspaces:
+The printed proof has a gap. It says: "Since $\Gamma$ is connected, $\omega_\Gamma$ is irreducible, and hence so
+is the homological action of $\varphi_\Gamma$. This implies that $\varphi_\Gamma$ is not reducible." This step does
+not use $\rho(\omega) > 1$, and it fails in two ways.
+
+*The matrix need not be irreducible.* A connected graph makes the reflection *group* irreducible when $B$ is
+nondegenerate, but the single matrix $\omega$ can still have invariant subspaces:
 
 ```{python}
 x = sp.Symbol("x")
@@ -55,9 +56,25 @@ for signs in ("+-+", "++-"):
     print(format_signs(path.signs), " char. polynomial of the Coxeter element:", sp.factor(chi))
 ```
 
-This is not a counterexample to the proposition, only to that reading of its proof. The usual homological
-test (Casson–Bleiler) asks for more: a characteristic polynomial that is irreducible over $\mathbb{Z}$, has
-no roots of unity as zeros, and is not a polynomial in $x^k$ for any $k > 1$.
+*A connected graph can give a reducible map.* Take the star with four leaves and all signs $+$ (the affine
+graph $\widetilde{D}_4$). Its adjacency matrix has largest eigenvalue $\mu = 2$. By Thurston's construction $\varphi$
+is affine for a flat structure, with derivative of trace $2 - \mu^2 = -2$, so the derivative is $\pm I$ or
+parabolic. The Coxeter element has infinite order, so $\varphi$ is not periodic, and a parabolic affine map is reducible.
+
+```{python}
+star = MixedSignCoxeterGraph("+++++", [(0, i, 3) for i in range(1, 5)])
+print("char. polynomial:", sp.factor(star.principal_polynomial(var=x).as_expr()))
+assert star.spectrum_on_unit_circle() and star.B.det() == 0
+w2 = star.principal_element() ** 2
+assert w2 != sp.eye(5) and (w2 - sp.eye(5)) ** 2 == sp.zeros(5, 5)
+print("w^2 is unipotent and not the identity, so w has infinite order")
+```
+
+This is not a counterexample to the proposition, because here $\rho(\omega) = 1$. It shows that the proof must use
+$\rho(\omega) > 1$ to exclude reducible maps, and the printed one does not. Every case in the census below with
+$\rho(\omega) > 1$ is hyperbolic, so the proposition itself may well be true. The usual homological test
+(Casson–Bleiler) asks for a characteristic polynomial that is irreducible over $\mathbb{Z}$, has no roots of
+unity as zeros, and is not a polynomial in $x^k$ for any $k > 1$.
 
 ## 2. Paths: a complete answer
 
@@ -71,7 +88,7 @@ and only if both signs occur. If all signs are equal, $\varphi$ is periodic (up 
    2-bridge link.
 2. The mapping torus of $\varphi$ is the complement of $L$. By Thurston, $\varphi$ is pseudo-Anosov exactly
    when that complement is hyperbolic. By Menasco, a non-split 2-bridge link is hyperbolic unless it is a
-   torus link $T(2, q)$. A fibered link with connected fiber is not split.
+   torus link $T(2, q)$ (see Theorem 1.5 of [Futer–Guéritaud](https://arxiv.org/abs/math/0610775)). A fibered link with connected fiber is not split.
 3. Suppose both signs occur and $L = T(2, q)$. The matrix $U$ is a Seifert matrix of $L$ up to sign
    conventions, so the signature of $L$ is, up to sign, the signature of $B = U + U^{T}$. With parallel
    orientations, the fiber of $T(2, q)$ has first Betti number $|q| - 1$, and the signature has the same
@@ -137,7 +154,10 @@ structure. The sample is random and covers a small part of the graphs with 5 to 
 **Conjecture.** If $\Gamma$ is connected, simply laced and has nodes of both signs, then $\varphi$ is
 pseudo-Anosov, for every order and every ribbon structure.
 
-What supports it: the theorem for paths and the census. What would refute it: one graph with both signs
+What supports it: the theorem for paths, the census, and one known case. **Cited:** for a connected bipartite
+graph with all $+$ nodes on one side and all $-$ nodes on the other, in bipartite order, $\varphi$ is
+pseudo-Anosov (Hironaka–Liechti,
+[On Coxeter mapping classes and fibered alternating links](https://arxiv.org/abs/1506.02000)). What would refute it: one graph with both signs
 whose mapping torus has an essential torus or is Seifert fibered. Graphs with many nodes and several cycles
 are barely sampled, so that is where to look.
 
@@ -215,5 +235,5 @@ $\rho$ depends on the signs is the subject planned for notebook 4.
    are classified (Bonahon–Siebenmann;
    [Futer–Guéritaud](https://arxiv.org/abs/math/0610775)). Does that classification prove the conjecture for trees?
 3. Is the proof for paths in section 2 correct, in particular step 3?
-4. Is the irreducibility step in Proposition 2.13 of arXiv:1110.1013 justified by an argument that the
-   summary leaves out?
+4. Can the gap in the proof of Proposition 2.13 of arXiv:1110.1013 be closed? Is there a connected graph with
+   $\rho(\omega) > 1$ whose map is reducible?
