@@ -25,6 +25,7 @@ book:
         - node-addition.qmd
     - part: "III. Principal Elements, Spectra & Counterexamples"
       chapters:
+        - product-formula.qmd
         - spectral-results.qmd
         - theorem-3-28.qmd
         - examples.qmd

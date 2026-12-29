@@ -25,8 +25,10 @@ worked out with Claude, an AI model, and are waiting for review.
 **Theorem.** Let $\Gamma$ be a cycle with $n \ge 3$ nodes, all edges labelled 3, with any signs and any node order.
 Its product of signed Dehn twists $\varphi$ is pseudo-Anosov exactly when both signs appear.
 
-This is the same rule as for trees: $\varphi$ is pseudo-Anosov exactly when the form $B$ is indefinite. With one sign, $B$ is
-the affine form $\widetilde A_{n-1}$ or its negative. With both signs, $B$ has diagonal entries $2$ and $-2$.
+This is the same rule as for trees: $\varphi$ is pseudo-Anosov exactly when the form $B$ is indefinite. With all signs $+$, $B$ is
+the affine form $\widetilde A_{n-1}$. With all signs $-$,
+$B$ is negative definite when $n$ is odd. When $n$ is even, it becomes the negative of the affine form after flipping every other
+basis vector. With both signs, $B$ has diagonal entries $2$ and $-2$.
 
 ```{python}
 import json

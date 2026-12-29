@@ -1,6 +1,8 @@
 import MathlibDraft.ReflectionSystem
 import MathlibDraft.FiniteReduction
 import MathlibDraft.Howlett
+import MathlibDraft.ProductFormula
+import MathlibDraft.HowlettOfProduct
 import MathlibDraft.Bipartite
 import MathlibDraft.ParabolicTransfer
 import MathlibDraft.CoxeterDeletion

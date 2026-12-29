@@ -15,6 +15,7 @@ project:
     - fidelity.qmd
     - lean-side-by-side.qmd
     - lean-verification.qmd
+    - product-formula.qmd
     - spectral-results.qmd
     - theorem-3-28.qmd
     - examples.qmd
@@ -56,6 +57,8 @@ website:
           - href: node-addition.qmd
             text: Adding One Node
           - text: "Part III: Principal Elements and Spectra"
+          - href: product-formula.qmd
+            text: One Formula, Three Ways
           - href: spectral-results.qmd
             text: Principal Elements and Spectra
           - href: theorem-3-28.qmd
