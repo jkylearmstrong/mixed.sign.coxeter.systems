@@ -6,6 +6,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New folder `notebooks/`, for review: from ordered signed graphs to products of signed Dehn twists
+  on surfaces, a proof for paths and a census of which products are pseudo-Anosov. New module
+  `mapping_class.py` (`TwistSurface`, `twist_product`), optional extra `surfaces` (SnapPy), and
+  `scripts/analysis/pseudo_anosov_census.py`, which writes `data/pseudo_anosov_census.json`.
 - The Lean library now builds on Lean 4.37.1 and Mathlib v4.37.1 (it was pinned to v4.35.0).
   Only proofs changed, and three definitions are now marked `noncomputable`; no statement
   changed its meaning. In `lean/Challenge.lean` two of the 221 statements print differently,

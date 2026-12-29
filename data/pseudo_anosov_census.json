@@ -1,0 +1,1284 @@
+{
+ "snappy": "3.3.2",
+ "seed": 20261229,
+ "exhaustive": [
+  {
+   "nodes": 2,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 2,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 2
+  },
+  {
+   "nodes": 3,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 8
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 9
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 15
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 64
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 46
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 64
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 1050
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 168
+  }
+ ],
+ "sample": [
+  {
+   "nodes": 5,
+   "mixed": false,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 54
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 5
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 34
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 1169
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 238
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 10
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 4
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 3
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 355
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 28
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 5
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 2
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 276
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 17
+  }
+ ],
+ "paths": [
+  {
+   "nodes": 2,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 2,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 2
+  },
+  {
+   "nodes": 3,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 2
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 4
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 14
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 26
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 4
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 62
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": false,
+   "count": 2
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "radius_one": false,
+   "hyperbolic": true,
+   "count": 110
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "radius_one": true,
+   "hyperbolic": true,
+   "count": 16
+  }
+ ],
+ "mixed_not_hyperbolic": [],
+ "finite_group_and_hyperbolic": [
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     2,
+     3
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 2,
+   "group_order": 120
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 1,
+   "boundary": 5,
+   "group_order": 192
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 3,
+   "group_order": 192
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 3,
+   "boundary": 1,
+   "group_order": 192
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 1,
+   "boundary": 5,
+   "group_order": 192
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     3,
+     4
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 3,
+   "group_order": 192
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     1,
+     3,
+     4
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 1,
+   "boundary": 5,
+   "group_order": 192
+  },
+  {
+   "signs": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ribbon": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     2,
+     4,
+     5
+    ]
+   ],
+   "mixed": false,
+   "radius_one": true,
+   "hyperbolic": true,
+   "genus": 2,
+   "boundary": 4,
+   "group_order": 120
+  }
+ ]
+}

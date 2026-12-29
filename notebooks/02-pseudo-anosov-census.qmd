@@ -1,0 +1,219 @@
+---
+title: "2. Which Signed Graphs Are Pseudo-Anosov?"
+subtitle: "A theorem for paths, a census of small graphs, and a conjecture"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathml
+jupyter: python3
+---
+
+[Notebook 1](01-reflections-to-twists.html) attaches a surface $S$ and a product of signed Dehn twists
+$\varphi$ to an ordered signed graph with a ribbon structure. This notebook asks when $\varphi$ is
+pseudo-Anosov.
+
+**What it finds**
+
+- **Conjecture.** If the graph is connected and has nodes of both signs, $\varphi$ is pseudo-Anosov.
+  The census below has no counterexample.
+- **Theorem for paths.** On a path, $\varphi$ is pseudo-Anosov exactly when both signs occur.
+- **The spectral radius does not decide it.** The Coxeter element can have spectral radius 1, and the
+  reflection group can even be finite, while $\varphi$ is pseudo-Anosov.
+
+The labels are explained in [`notebooks/README.md`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/notebooks/README.md).
+
+```{python}
+import json
+from pathlib import Path
+
+import sympy as sp
+
+from mixed_sign_coxeter import MixedSignCoxeterGraph, TwistSurface, element_order, format_signs
+
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir())
+census = json.loads((root / "data" / "pseudo_anosov_census.json").read_text(encoding="utf-8"))
+```
+
+## 1. The known criterion and its gap
+
+**Cited** (Hironaka, [arXiv:1110.1013](https://arxiv.org/abs/1110.1013), Proposition 2.13). If the graph
+is connected and the Coxeter element $\omega$ has spectral radius $\rho(\omega) > 1$, then $\varphi$ is
+pseudo-Anosov, and its stretch factor satisfies $\lambda(\varphi) \ge \rho(\omega)$.
+
+*Status of this citation.* The statement and the outline of its proof were read through a summary of the
+paper, not checked against the PDF. As summarized, the proof says that a connected graph makes the action on
+homology irreducible, so $\varphi$ is not reducible. That step needs a closer look. A connected graph makes
+the reflection group act irreducibly when $B$ is nondegenerate, but the single matrix $\omega$ can still
+have invariant subspaces:
+
+```{python}
+x = sp.Symbol("x")
+for signs in ("+-+", "++-"):
+    path = MixedSignCoxeterGraph.A_n(signs)
+    chi = path.principal_polynomial(var=x).as_expr()
+    print(format_signs(path.signs), " char. polynomial of the Coxeter element:", sp.factor(chi))
+```
+
+This is not a counterexample to the proposition, only to that reading of its proof. The usual homological
+test (Casson–Bleiler) asks for more: a characteristic polynomial that is irreducible over $\mathbb{Z}$, has
+no roots of unity as zeros, and is not a polynomial in $x^k$ for any $k > 1$.
+
+## 2. Paths: a complete answer
+
+**Theorem.** Let $\Gamma$ be the path with $n \ge 2$ nodes and any signs. Then $\varphi$ is pseudo-Anosov if
+and only if both signs occur. If all signs are equal, $\varphi$ is periodic (up to twists about the boundary).
+
+*Proof* (**Proof here** from **Cited** theorems, please check).
+
+1. Annuli plumbed along a path are plumbed Hopf bands, right- or left-handed by sign. So $S$ is the fiber of
+   a fibered link $L$ in $S^3$ with monodromy $\varphi$ (Stallings, Gabai). Bands plumbed along a path give a
+   2-bridge link.
+2. The mapping torus of $\varphi$ is the complement of $L$. By Thurston, $\varphi$ is pseudo-Anosov exactly
+   when that complement is hyperbolic. By Menasco, a non-split 2-bridge link is hyperbolic unless it is a
+   torus link $T(2, q)$. A fibered link with connected fiber is not split.
+3. Suppose both signs occur and $L = T(2, q)$. The matrix $U$ is a Seifert matrix of $L$ up to sign
+   conventions, so the signature of $L$ is, up to sign, the signature of $B = U + U^{T}$. With parallel
+   orientations, the fiber of $T(2, q)$ has first Betti number $|q| - 1$, and the signature has the same
+   absolute value. The fiber of a fibered link is unique, so $|q| - 1 = n$ and $B$ would be definite. But
+   $B$ has diagonal entries $2$ and $-2$. With opposite orientations, $T(2, q)$ bounds an annulus, so it is
+   fibered only when the fiber is an annulus, which means $n = 1$.
+4. If all signs are equal, $L = T(2, n+1)$, whose complement is Seifert fibered, and $\varphi$ is periodic
+   up to boundary twists. $\square$
+
+The census agrees for every signed path with up to
+`{python} str(max(r["nodes"] for r in census["paths"]))` nodes:
+
+```{python}
+path_rows = [(r["nodes"], "both signs" if r["mixed"] else "one sign", r["hyperbolic"], r["count"])
+            for r in census["paths"]]
+assert all((kind == "both signs") == hyperbolic for _, kind, hyperbolic, _ in path_rows)
+print(sum(c for _, k, _, c in path_rows if k == "both signs"), "paths with both signs: all hyperbolic")
+print(sum(c for _, k, _, c in path_rows if k == "one sign"), "paths with one sign: none hyperbolic")
+```
+
+**The smallest surprise.** On the path $(+,+,-)$ the Coxeter element is minus a unipotent matrix, so
+its spectral radius is 1 and homology sees no stretching. The map is still pseudo-Anosov. Iterating a
+curve gives an estimate of its stretch factor, good to about 0.01:
+
+```{python}
+rows = []
+for signs in ("+-", "+-+", "++-", "++--", "+-+-", "+++-"):
+    path = MixedSignCoxeterGraph.A_n(signs)
+    rows.append((signs, path.spectral_radius(), TwistSurface(path).stretch_estimate()))
+print("signs   rho(omega)   lambda (estimate)")
+for signs, rho, lam in rows:
+    print(f"{signs:6}  {rho:9.4f}   {lam:9.4f}")
+```
+
+## 3. The census
+
+By Thurston's theorem, $\varphi$ is pseudo-Anosov exactly when its mapping torus is hyperbolic. The
+script `scripts/analysis/pseudo_anosov_census.py` builds each mapping torus with Twister and asks SnapPy
+for a hyperbolic structure.
+
+```{python}
+print("nodes  signs  spectral radius   graphs   hyperbolic")
+for part in ("exhaustive", "sample"):
+    print(f"-- {part}")
+    table = {}
+    for r in census[part]:
+        key = (r["nodes"], "both" if r["mixed"] else "one ", "= 1" if r["radius_one"] else "> 1")
+        total, hyp = table.get(key, (0, 0))
+        table[key] = (total + r["count"], hyp + r["count"] * r["hyperbolic"])
+    for (n, kind, rho), (total, hyp) in sorted(table.items()):
+        print(f"{n:5}  {kind}   {rho:15}  {total:6}   {hyp:6}")
+
+mixed = [r for part in ("exhaustive", "sample") for r in census[part] if r["mixed"]]
+total = sum(r["count"] for r in mixed)
+flat = sum(r["count"] for r in mixed if r["radius_one"])
+assert not census["mixed_not_hyperbolic"]
+print(f"\nBoth signs: {total} cases, all hyperbolic, {flat} of them with spectral radius 1")
+```
+
+"Exhaustive" means every connected labelled graph with 2 to 4 nodes, every choice of signs and every ribbon
+structure. The sample is random and covers a small part of the graphs with 5 to 7 nodes.
+
+**Conjecture.** If $\Gamma$ is connected, simply laced and has nodes of both signs, then $\varphi$ is
+pseudo-Anosov, for every order and every ribbon structure.
+
+What supports it: the theorem for paths and the census. What would refute it: one graph with both signs
+whose mapping torus has an essential torus or is Seifert fibered. Graphs with many nodes and several cycles
+are barely sampled, so that is where to look.
+
+**How far to trust the computation**
+
+- *Hyperbolic* means that SnapPy found a triangulation with all tetrahedra positively oriented, in double
+  precision. This is strong evidence, but it is not a proof. SnapPy can certify these structures with
+  interval arithmetic inside SageMath, and that has not been run.
+- *Not hyperbolic* means that no such triangulation turned up in repeated attempts. The conjecture does
+  not depend on these cases.
+- The surfaces were checked separately. `tests/test_mapping_class.py` compares the homology of
+  mapping tori of $\varphi, \varphi^2$ and $\varphi^3$ with the action on $H_1(S)$ found in Notebook 1. That
+  comparison also fixes the order in which the twists are applied.
+
+## 4. Finite reflection groups with pseudo-Anosov twist products
+
+If both signs occur in a connected simply-laced graph, some edge joins a $+$ to a $-$, and the product
+of those two reflections has infinite order (Example 3.16). So a finite group needs all signs equal. With
+all signs $-1$ and a cycle in the graph, the group can be finite, as in the dissertation's
+$\widetilde{A}_{-n}$ for even $n$. Some of these finite groups come with pseudo-Anosov maps:
+
+```{python}
+finite = census["finite_group_and_hyperbolic"]
+print(len(finite), "labelled graphs with 4 nodes have a finite group and a hyperbolic mapping torus")
+print("group orders:", sorted({r["group_order"] for r in finite}))
+r = finite[0]
+graph = MixedSignCoxeterGraph(r["signs"], [(i, j, 3) for i, j in r["edges"]])
+S = TwistSurface(graph, r["ribbon"])
+print("\nexample:", format_signs(graph.signs), "edges", r["edges"])
+print("order of the group:", r["group_order"], "  order of the Coxeter element:",
+      element_order(graph.principal_element()))
+print(f"surface: genus {S.genus} with {S.boundary_components} boundary components")
+print(f"stretch factor (estimate): {S.stretch_estimate():.4f}")
+```
+
+So neither a finite reflection group nor spectral radius 1 prevents $\varphi$ from being pseudo-Anosov.
+The mixed-sign Coxeter element is a lower bound for the dynamics on the surface, and it can miss
+all of it.
+
+## 5. Where the bound is sharp
+
+**Cited** (Thurston, Penner). Suppose $\Gamma$ is bipartite, all the $+$ nodes are on one side, all the $-$
+nodes are on the other, and the $+$ nodes come first. Then $\varphi$ is a Penner map, with every
+intersection of the same sign. Here $\lambda(\varphi) = \rho(\omega)$, and with $\mu$ the largest
+eigenvalue of the adjacency matrix,
+$$
+\lambda + \lambda^{-1} = \mu^2 + 2.
+$$
+
+```{python}
+examples = {
+    "edge": ("+-", [(0, 1)]),
+    "path with 3 nodes": ("++-", [(0, 2), (1, 2)]),
+    "star with 4 leaves": ("+----", [(0, 1), (0, 2), (0, 3), (0, 4)]),
+    "4-cycle": ("++--", [(0, 2), (0, 3), (1, 2), (1, 3)]),
+}
+for name, (signs, edges) in examples.items():
+    g = MixedSignCoxeterGraph(signs, [(i, j, 3) for i, j in edges])
+    A = sp.zeros(g.n, g.n)
+    for i, j in edges:
+        A[i, j] = A[j, i] = 1
+    mu = max(float(e) for e in A.eigenvals())
+    rho, lam = g.spectral_radius(), TwistSurface(g).stretch_estimate()
+    print(f"{name:19} rho = {rho:.5f}   lambda (estimate) = {lam:.5f}   mu^2 + 2 = {mu**2 + 2:.5f}")
+    assert abs(rho + 1 / rho - mu**2 - 2) < 1e-9 and abs(lam - rho) < 1e-2
+```
+
+Between this case and spectral radius 1 lies every other sign pattern. How the gap between $\lambda$ and
+$\rho$ depends on the signs is the subject planned for notebook 4.
+
+## 6. Questions for a reviewer
+
+1. Is the conjecture known, or false for a reason that small graphs hide?
+2. For trees, $\varphi$ is the monodromy of a fibered arborescent link. The non-hyperbolic arborescent links
+   are classified (Bonahon–Siebenmann;
+   [Futer–Guéritaud](https://arxiv.org/abs/math/0610775)). Does that classification prove the conjecture for trees?
+3. Is the proof for paths in section 2 correct, in particular step 3?
+4. Is the irreducibility step in Proposition 2.13 of arXiv:1110.1013 justified by an argument that the
+   summary leaves out?
