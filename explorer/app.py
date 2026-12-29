@@ -498,7 +498,7 @@ def server(input, output, session):
             hints.append(
                 "<li>✅ <strong>Hyperbolic Signature</strong>: "
                 "Indefinite form with signature (n−1, 1, 0) — compare with Example 3.29. "
-                "<a href='https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/dissertation.html' target='_blank'>Learn More →</a></li>"
+                "<a href='https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/fidelity.html#s-3.29' target='_blank'>Learn More →</a></li>"
             )
         if input.preset() in ("a_tilde_minus_2", "a_tilde_minus_4"):
             n_val = 2 if input.preset() == "a_tilde_minus_2" else 4

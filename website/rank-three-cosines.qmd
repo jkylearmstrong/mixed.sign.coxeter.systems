@@ -4,6 +4,8 @@ subtitle: "The path and the triangle with any edge cosines in [-1, 1], and where
 jupyter: python3
 ---
 
+{{< include _beyond-the-dissertation.qmd >}}
+
 [Rank 2 by Hand](rank-two.qmd) does one edge. This page does three nodes, with the edge
 labels replaced by arbitrary edge cosines $c \in [-1, 1]$, so the whole parameter space
 can be drawn. Everything here goes through `CosineCoxeterGraph`

@@ -15,7 +15,7 @@ import project_facts as facts
 
 ::: {.columns}
 ::: {.column width="72%"}
-This portal accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012), connecting the original mathematical theory with a **sorry-free Lean 4 formalization**, an **exact Python library**, and an **interactive Shiny Explorer**.
+This site connects three versions of the same mathematics: the **math** on paper, exact **Python** you can run, and **Lean 4** proofs a computer has checked. It is based on **Johnathon Kyle Armstrong**, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. Dissertation, Florida State University, 2012).
 
 [FSU Dissertation PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view){.btn .btn-primary .btn-sm}
 [Book PDF](Mixed-Sign-Coxeter-Systems.pdf){.btn .btn-outline-primary .btn-sm}
@@ -29,65 +29,23 @@ This portal accompanies **Johnathon Kyle Armstrong**, *Principal Elements of Mix
 :::
 
 ::: {.callout-tip}
-## New here?
-Start with [The Idea in Ten Minutes](introduction.qmd), a plain-language introduction, then
-[Rank 2 by Hand](rank-two.qmd), the case you can check on paper, and
-[Rank 3 with Real Cosines](rank-three-cosines.qmd). To play without installing
-anything, open the [in-browser Explorer](explorer.qmd).
+## Where to start
+**If you know surfaces and pseudo-Anosov maps**, start with one example you already know. For two curves meeting once on the torus, Penner's map $T_a T_b^{-1}$ acts by $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Up to sign, that matrix is the product of the two reflections of a rank-2 mixed-sign Coxeter system. The [Penner walkthrough](valdivia/penner-bridge.html) shows this in math, Python and Lean. Continue with [Rank 2 by Hand](rank-two.qmd) and [Principal Elements and Spectra](spectral-results.qmd). You do not need to know Lean: the annotated proofs explain it line by line.
 
-Here to check the work? Go to [For Reviewers](for-reviewers.qmd). It also says
-[how AI was used](for-reviewers.qmd#ai) to make this site and the Lean proofs.
+**If Coxeter groups are new to you**, start with [The Idea in Ten Minutes](introduction.qmd). To play without installing anything, open the [Explorer](explorer.qmd).
 :::
 
-## Explore the Portal
+## What Was Proved, and What Was Not {#status}
 
-::: {.grid}
+The dissertation has `{python} facts.statements()` numbered statements, and the page [What Exactly Was Proved](fidelity.qmd) compares each one with its Lean version. Lean proves or defines `{python} facts.with_verdict("same")` of them as printed, and `{python} facts.with_verdict("stronger")` in a stronger form. These are the exceptions:
 
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### 📖 Dissertation
-Full theorem-by-theorem audit mapping Chapters 1–3 and Appendices A–D to Lean 4 proofs and Python verifications.
+- **Corrected.** `{python} facts.word(facts.with_verdict("corrected")).capitalize()` items have a false or misprinted claim in print, and Lean proves a repaired one: `{python} facts.items("corrected")`.
+- **Weaker in Lean.** `{python} facts.items("weaker")` say more than Lean proves.
+- **Open questions.** `{python} facts.items("question")` are answered by counterexamples.
+- **Nothing to prove.** `{python} facts.items("prose")` are notation or commentary.
+- **Python only.** Some claims in the [appendices](fidelity.qmd#appendices) are checked by computation and not in Lean.
 
-[Open Dissertation Audit →](dissertation.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### ✅ Lean Verification
-`{python} facts.modules()` `sorry`-free Lean `{python} facts.lean_version()` + Mathlib modules with formalization progress metrics and end-to-end traceability.
-
-[Open Lean Dashboard →](lean-verification.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### 🐍 Python Package
-Exact symbolic `ReflectionSystem` and `MixedSignCoxeterGraph` computations, spectral plots, and Manim slides.
-
-[Results](spectral-results.qmd) · [Executable Examples →](examples.qmd)
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .h-100}
-::: {.card-body}
-### 🔬 Interactive Explorer
-Build signed Coxeter graphs, compare linear vs. bipartite principal orderings, inspect spectra, and check theorems live.
-
-[Launch Interactive Explorer →](explorer.qmd)
-:::
-:::
-:::
-
-:::
+Lean has checked the proofs. No outside reader has yet checked that the Lean statements say what the dissertation says. If you can help with that, go to [For Reviewers](for-reviewers.qmd), which also says [how AI was used](for-reviewers.qmd#ai).
 
 ## What Is a Mixed-Sign Coxeter System?
 
@@ -105,20 +63,52 @@ Allowing negative diagonal entries preserves the local reflection structure ($s_
 - **Signature obstructions**: Odd negative cycles $\widetilde{A_{-n}}$ ($n$ even) are strictly negative definite ($\det(-B) = 4$), hence never $\mathcal{O}$-conjugate to affine $\widetilde{A_n}$ (**Theorem 1.6**); in fact $W(\widetilde{A_{-n}}) \cong W(D_{n+1})$ for all even $n$.
 - **Spectral-radius minimality fails**: A hyperbolic system can have spectral radius $\lambda(w) = 1$ (**Example 3.29**), and on a bipartite mixed-sign graph the bipartite principal element need not minimize the spectral radius (**Theorem 1.7**, **Example 3.33**).
 
-## Research Portal Architecture
+## Find Your Way {#pages}
 
-```{mermaid}
-flowchart LR
-  D["Dissertation (FSU, 2012)<br/>Ch. 1–3 &amp; Appendices A, B, D"] --> L["Lean 4 + Mathlib<br/>sorry-free modules"]
-  D --> P["Python Package<br/>mixed_sign_coxeter"]
-  L --> G["GitHub Source<br/>lean/MixedSignCoxeter/*.lean"]
-  P --> T["Pytest Suite &amp; Searches<br/>isomorphisms, finite &amp; principal search"]
-  P --> M["Manim Slide Deck<br/>slides/dissertation_deck.py"]
-```
+::: {.grid}
 
-| Layer | Role | Where to Look |
-| :--- | :--- | :--- |
-| **Dissertation & Audit** | Full theorem-by-theorem verification matrix | [Dissertation & Audit](dissertation.qmd) |
-| **Lean 4 Proofs** | `{python} facts.modules()` `sorry`-free Lean 4 modules covering Ch. 1–3 | [Lean Proofs](lean-verification.qmd) |
-| **Spectral & Combinatorial Results** | Live Python plots, signature & search summaries | [Results](spectral-results.qmd) |
-| **Executable Examples** | Interactive Python snippets + Manim slide deck | [Examples](examples.qmd) |
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### The Book
+The subject from scratch, in three parts. Each chapter ties the math to exact Python and to Lean proofs. The pages on later results say that they go beyond the dissertation.
+
+[Proofs Side by Side](lean-side-by-side.qmd) · [Part I: Foundations](introduction.qmd) · [Part II: Induction](rank-four-induction.qmd) · [Part III: Spectra](spectral-results.qmd) · [PDF](Mixed-Sign-Coxeter-Systems.pdf)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### Verification
+Every numbered statement next to its Lean version, and the `{python} facts.modules()` Lean modules behind them.
+
+[What Exactly Was Proved](fidelity.qmd) · [Lean Proofs](lean-verification.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### For Reviewers
+What to read, how long it is, and what your reading would settle.
+
+[Start here](for-reviewers.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### Explore
+Build a signed graph in the browser and watch its spectrum change, or use the Python package.
+
+[Explorer](explorer.qmd) · [API Reference](reference.qmd)
+:::
+:::
+:::
+
+:::

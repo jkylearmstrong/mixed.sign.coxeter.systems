@@ -4,6 +4,8 @@ subtitle: "Extending Coxeter labels to arbitrary real numbers and visualizing si
 jupyter: python3
 ---
 
+{{< include _beyond-the-dissertation.qmd >}}
+
 The bilinear form $B(\Gamma)$ sees an edge label $m$ only through $c = \cos(\pi / m)$, so
 algebraically nothing stops $m$ from being any nonzero real number—or even replacing
 $\cos(\pi/m)$ directly by an arbitrary real cosine $c \in [-1, 1]$. This chapter

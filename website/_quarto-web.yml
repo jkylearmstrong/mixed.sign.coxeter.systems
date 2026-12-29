@@ -11,12 +11,12 @@ project:
     - rank-four-induction.qmd
     - cycles.qmd
     - node-addition.qmd
-    - dissertation.qmd
+    - for-reviewers.qmd
     - fidelity.qmd
     - lean-side-by-side.qmd
-    - for-reviewers.qmd
     - lean-verification.qmd
     - spectral-results.qmd
+    - theorem-3-28.qmd
     - examples.qmd
     - reference.qmd
     - explorer.qmd
@@ -32,40 +32,46 @@ website:
     left:
       - href: home.qmd
         text: Home
-      - text: Start Here
+      - href: for-reviewers.qmd
+        text: For Reviewers
+      # The parts and chapters of the PDF book (_quarto-pdf.yml), in the same order.
+      - text: The Book
         menu:
+          - href: lean-side-by-side.qmd
+            text: Proofs Side by Side
+          - text: "Part I: Foundations"
           - href: introduction.qmd
             text: The Idea in Ten Minutes
           - href: rank-two.qmd
             text: Rank 2 by Hand
           - href: rank-three-cosines.qmd
             text: Rank 3 with Real Cosines
+          - href: label-bands.qmd
+            text: Real Edge Labels
+          - text: "Part II: Induction and Graph Operations"
           - href: rank-four-induction.qmd
             text: Rank 4 by Induction
           - href: cycles.qmd
             text: Cycles by Insertion
           - href: node-addition.qmd
             text: Adding One Node
-          - href: label-bands.qmd
-            text: Real Edge Labels
-          - href: lean-side-by-side.qmd
-            text: Proofs Side by Side
-      - href: for-reviewers.qmd
-        text: For Reviewers
-      - href: dissertation.qmd
-        text: Dissertation
-      - href: fidelity.qmd
-        text: Fidelity
-      - href: lean-verification.qmd
-        text: Lean Proofs
-      - href: spectral-results.qmd
-        text: Results
-      - href: examples.qmd
-        text: Examples
-      - href: reference.qmd
-        text: API Reference
+          - text: "Part III: Principal Elements and Spectra"
+          - href: spectral-results.qmd
+            text: Principal Elements and Spectra
+          - href: theorem-3-28.qmd
+            text: Deleting a Node, Side by Side
+          - href: examples.qmd
+            text: Examples
+      - text: Verification
+        menu:
+          - href: fidelity.qmd
+            text: What Exactly Was Proved
+          - href: lean-verification.qmd
+            text: Lean Proofs
       - href: explorer.qmd
         text: Explorer
+      - href: reference.qmd
+        text: API Reference
     right:
       - icon: github
         href: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems
