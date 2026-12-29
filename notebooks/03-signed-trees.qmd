@@ -67,7 +67,7 @@ FG also give an algorithm (their section 3.2) that decides which case occurs. Th
 
 For a chain of signs $\varepsilon_1, \dots, \varepsilon_k$ put
 $$
-x = [2\varepsilon_1, \dots, 2\varepsilon_k] = 2\varepsilon_1 - \cfrac{1}{2\varepsilon_2 - \cfrac{1}{\ddots - \cfrac{1}{2\varepsilon_k}}} = \frac pq
+x = [2\varepsilon_1, \dots, 2\varepsilon_k] = 2\varepsilon_1 - 1/(2\varepsilon_2 - 1/(\cdots - 1/(2\varepsilon_k))) = \frac pq
 \quad\text{in lowest terms, } p > 0 .
 $$
 
@@ -110,7 +110,7 @@ valence 2 is absorbed into the gluing (their step 1). After that:
 - a chain between two branch nodes has $p \ne 0$, so their slopes differ.
 
 **No simplification occurs.** FG's steps 2 and 3 need an arm of integer or infinite slope, and (b) rules both out.
-So the algorithm never cuts $K$, and $K$ is prime. Four cases remain.
+So the algorithm never cuts $K$, and $K$ is prime. Three cases remain.
 
 **Case A: no branch node** (a path). $K$ is the 2-bridge link of $x = p/q$. It is in family I exactly when
 $q \equiv \pm 1 \pmod p$ (FG's step 7), and II and III do not occur. As $|q| < p$, either $|q| = 1$, so $x$ is an
@@ -143,7 +143,7 @@ $$
 - It merges with an unaugmented branch node across a chain only if $m = 1/x$ (or $m = 0$ if they are adjacent). This is
   impossible, since $|1/x| < 1 \le |m|$.
 - It merges with another augmented bracelet of slope $m'$ only if $m \cdot y = 1$, where
-  $y = 2\varepsilon_1 - \cfrac{1}{\ddots\, 2\varepsilon_k - 1/m'}$ runs along the chain between them ($y = m'$ if there is none).
+  $y = 2\varepsilon_1 - 1/(\cdots - 1/(2\varepsilon_k - 1/m'))$ runs along the chain between them ($y = m'$ if there is none).
   Since $|m'| \ge 1$, the induction of (a) gives $|y| \ge 1$, with equality only when $m'$ and all $\varepsilon_i$ have one
   common sign $\varepsilon'$ and $|m'| = 1$. So $|m| = |y| = 1$ and $m = m' = \varepsilon'$. Finally
   $2\varepsilon - \frac12(\delta_1 + \delta_2) = \varepsilon'$ forces
