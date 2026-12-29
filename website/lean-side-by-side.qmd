@@ -275,7 +275,8 @@ each line before you hover.
 
 Theorem 1.1 of the dissertation, from
 [`Howlett.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MathlibDraft/Howlett.lean):
-given $Uw = -U^T$ and $\det U \neq 0$, we get $w = -U^{-1}U^T$.
+given $Uw = -U^T$ and $\det U \neq 0$, we get $w = -U^{-1}U^T$. For the identity $Uw = -U^T$ itself,
+and the wider formula behind it, see [One Formula, Three Ways](product-formula.qmd).
 
 ```{python}
 G = MixedSignCoxeterGraph.A_n(["+", "-", "+"])

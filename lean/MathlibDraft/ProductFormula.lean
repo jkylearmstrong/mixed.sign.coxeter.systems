@@ -20,13 +20,15 @@ For any square matrix `A` over a commutative ring, with `N` its strictly upper p
 The formula is **known**: S. Ladkani, *On the periodicity of Coxeter transformations and the
 non-negativity of their Euler forms* (arXiv:math/0611201), Theorem 2.9 and Remark 2.10, states it
 for integer matrices. P. Boalch (arXiv:math/0308221), Theorem 2, gives the version for
-pseudo-reflections and credits Killing and Coxeter.
+pseudo-reflections and credits Killing and Coxeter. Stephanie Alexander proved it in Lean
+independently: `CoxElt.lean` in github.com/stalex444/stalex444-star-tree-coxeter-ladders.
 
 ## Main results
 
 * `exists_prod_rankOne`: a product of `L` rank-one changes `1 - x_a y_a` is `1 - X Z`, where
   `(1 + N) Z = Y` and `N` is the strictly upper part of `Y X`.
-* `one_add_upper_mul_prod`: the product formula for any square matrix.
+* `one_add_upper_mul_prod`: the product formula for any square matrix. Multiplying `1 + N` by the
+  factors one at a time turns its rows, from the top, into those of `1 + N - A`.
 * `triangular_mul_prod`: for an upper triangular `U` with nonzero diagonal and any `c`, the
   product of the maps `1 - (U a a)⁻¹ e_a (U + c Uᵀ)_a` is `-c U⁻¹ Uᵀ`. `c = 1` gives reflections
   and `c = -1` gives twists (`triangular_mul_prod_twist`).
@@ -92,19 +94,50 @@ theorem exists_prod_rankOne : ∀ {L : ℕ} (X : Matrix m (Fin L) R) (Y : Matrix
         hPij]
       ring
 
+/-- The factor `1 - e_k A_k`: the identity matrix with row `k` of `A` subtracted from row `k`. -/
+def factor {n : ℕ} (A : Matrix (Fin n) (Fin n) R) (k : Fin n) : Matrix (Fin n) (Fin n) R :=
+  1 - vecMulVec (Pi.single k 1) (A k)
+
+/-- After `k` factors: the first `k` rows are those of `1 + N - A`, the rest those of `1 + N`. -/
+def mixed {n : ℕ} (A : Matrix (Fin n) (Fin n) R) (k : ℕ) : Matrix (Fin n) (Fin n) R :=
+  of fun i j => if (i : ℕ) < k then (1 + upper A - A) i j else (1 + upper A) i j
+
+/-- Column `k` of `mixed A k` is the basis vector `e_k`. -/
+lemma mixed_mulVec_single {n : ℕ} (A : Matrix (Fin n) (Fin n) R) (k : Fin n) :
+    mixed A k *ᵥ Pi.single k 1 = Pi.single k 1 := by
+  ext i
+  rw [mulVec_single_one, col_apply]
+  rcases lt_trichotomy i k with h | rfl | h
+  · simp [mixed, upper, h, h.ne]
+  · simp [mixed, upper]
+  · simp [mixed, upper, h.not_gt, h.ne']
+
+/-- Each factor changes one more row. -/
+lemma mixed_mul_factor {n : ℕ} (A : Matrix (Fin n) (Fin n) R) (k : Fin n) :
+    mixed A k * factor A k = mixed A (k + 1) := by
+  rw [factor, Matrix.mul_sub, Matrix.mul_one, mul_vecMulVec, mixed_mulVec_single]
+  ext i j
+  rcases lt_trichotomy i k with h | rfl | h
+  · simp [mixed, vecMulVec_apply, h, h.ne, h.le]
+  · simp [mixed, vecMulVec_apply]
+  · simp [mixed, vecMulVec_apply, h.not_gt, h.ne', h.not_ge]
+
 /-- **The product formula** for any square matrix: `(1 + N) P = 1 + N - A`. -/
 theorem one_add_upper_mul_prod {n : ℕ} (A : Matrix (Fin n) (Fin n) R) :
-    (1 + upper A) * (List.ofFn fun i => 1 - vecMulVec (Pi.single i 1) (A i)).prod =
-      1 + upper A - A := by
-  obtain ⟨Z, hZ, hP⟩ := exists_prod_rankOne (1 : Matrix (Fin n) (Fin n) R) A
-  have hfac : (fun i => 1 - vecMulVec (Pi.single i 1) (A i)) = rankOne 1 A := by
-    funext i
-    rw [rankOne]
-    congr 2
-    ext j
-    simp [Matrix.one_apply, Pi.single_apply]
-  rw [Matrix.mul_one] at hZ
-  rw [hfac, hP, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, hZ]
+    (1 + upper A) * (List.ofFn (factor A)).prod = 1 + upper A - A := by
+  have step : ∀ k ≤ n, (1 + upper A) * ((List.ofFn (factor A)).take k).prod = mixed A k := by
+    intro k
+    induction k with
+    | zero => intro _; ext i j; simp [mixed]
+    | succ k ih =>
+      intro hk
+      rw [List.take_add_one, List.prod_append, ← Matrix.mul_assoc, ih (by omega)]
+      simpa [List.getElem?_ofFn, Nat.lt_of_succ_le hk] using mixed_mul_factor A ⟨k, hk⟩
+  have h := step n le_rfl
+  rw [List.take_of_length_le (by simp)] at h
+  rw [h]
+  ext i j
+  simp [mixed]
 
 /-- `1 + N` has determinant `1`, so the formula determines the product. -/
 theorem det_one_add_upper {n : ℕ} (A : Matrix (Fin n) (Fin n) R) : (1 + upper A).det = 1 := by
@@ -116,8 +149,7 @@ theorem det_one_add_upper {n : ℕ} (A : Matrix (Fin n) (Fin n) R) : (1 + upper 
 
 /-- The product formula, solved for the product. -/
 theorem prod_eq {n : ℕ} (A : Matrix (Fin n) (Fin n) R) :
-    (List.ofFn fun i => 1 - vecMulVec (Pi.single i 1) (A i)).prod =
-      (1 + upper A)⁻¹ * (1 + upper A - A) := by
+    (List.ofFn (factor A)).prod = (1 + upper A)⁻¹ * (1 + upper A - A) := by
   have h : IsUnit (1 + upper A).det := by rw [det_one_add_upper]; exact isUnit_one
   rw [← one_add_upper_mul_prod A, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ h, Matrix.one_mul]
 
@@ -147,8 +179,8 @@ theorem triangular_mul_prod (U : Matrix (Fin n) (Fin n) K) (c : K)
   have hD : diagonal (fun i => U i i) * diagonal (fun i => (U i i)⁻¹) = 1 := by
     rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
     congr 1; funext i; exact mul_inv_cancel₀ (hd i)
-  have hf : (node U c) = fun i => 1 - vecMulVec (Pi.single i 1) (A i) := by
-    funext i; rw [node, hrow]
+  have hf : node U c = factor A := by
+    funext i; rw [node, factor, hrow]
   have h := congrArg (diagonal (fun i => U i i) * ·) (one_add_upper_mul_prod A)
   beta_reduce at h
   rw [h1, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hD, Matrix.one_mul, hA, ← Matrix.mul_sub,
@@ -310,11 +342,11 @@ theorem charpoly_penner_word [NeZero (2 : K)] {n : ℕ} (w : Fin L → Fin n) (e
     ext i j
     simp [rankOne, X, Y, vecMulVec_apply, Pi.single_apply]
   have hone := one_add_upper_mul_prod (-T)
-  have hfac' : (fun a => 1 - vecMulVec (Pi.single a 1) ((-T) a)) =
+  have hfac' : factor (-T) =
       fun a => 1 + vecMulVec (Pi.single a 1) (T a) := by
     funext a
     ext i j
-    simp [vecMulVec_apply]
+    simp [factor, vecMulVec_apply]
   rw [hfac', ← hMeq, ← hYX] at hone
   have h := charpoly_word X Y M hone
   rwa [← hfac, Fintype.card_fin] at h

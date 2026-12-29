@@ -6,6 +6,12 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New page "One Formula, Three Ways" (`website/product-formula.qmd`), on the web site and in the PDF book:
+  the product of the maps `1 - e_k A_k` for any square matrix `A`, in prose, Python and Lean, with its uses
+  and its history. The formula is known (Ladkani, arXiv:math/0611201; Boalch, arXiv:math/0308221).
+- `lean/MathlibDraft/ProductFormula.lean` proves it over any commutative ring and derives Theorem 1.1 and
+  the product of twists from it. It also covers words with repeated letters, and Penner's nonnegative
+  matrices from unsigned crossing numbers.
 - New page "Deleting a Node, Side by Side" (`website/theorem-3-28.qmd`), on the web site and in the PDF
   book: Theorem 3.28 in math, Python and Lean, with its link to dilatations of surface maps. The PDF
   book now shows Lean symbols and numbered notes, and wraps long code lines.

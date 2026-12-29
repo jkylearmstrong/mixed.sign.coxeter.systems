@@ -27,6 +27,7 @@ SOURCES = {
         "MixedSignCoxeter/CoxeterInterlacing.lean",
         "MixedSignCoxeter/CoxeterElementSpectrum.lean",
     ],
+    "website/product-formula.qmd": ["MathlibDraft/ProductFormula.lean"],
 }
 
 MARKER = re.compile(r"\s+-- <\d+>$")
