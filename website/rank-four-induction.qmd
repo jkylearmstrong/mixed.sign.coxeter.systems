@@ -4,6 +4,8 @@ subtitle: "Add one node at a time: one pivot decides the signature, and one theo
 jupyter: python3
 ---
 
+{{< include _beyond-the-dissertation.qmd >}}
+
 [Rank 3 with Real Cosines](rank-three-cosines.qmd) classified the three-node path and
 triangle by computing determinants. This page does rank 4 by induction instead. Adding a
 node to the end of a path adds one step to the leading-minor recursion, and that step

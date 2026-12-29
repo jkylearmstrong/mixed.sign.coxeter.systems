@@ -56,7 +56,7 @@ flowchart TD
     A --> B --> C --> D
 ```
 
-The table below is generated directly from the registry [`data/theorems.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/theorems.yml), which also drives the whole-repository dependency graph. For the full statement-by-statement mapping of all `{python} facts.statements()` numbered items in Chapters 1–3 of the dissertation, see the [Complete Statement Index](dissertation.qmd#complete-statement-index) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)).
+The table below is generated directly from the registry [`data/theorems.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/theorems.yml), which also drives the whole-repository dependency graph. For the full statement-by-statement mapping of all `{python} facts.statements()` numbered items in Chapters 1–3 of the dissertation, see [What Exactly Was Proved](fidelity.qmd#statements) ([download CSV](assets/mixed_sign_coxeter_statements_lean.csv)).
 
 ```{python}
 #| echo: false

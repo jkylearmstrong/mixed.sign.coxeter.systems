@@ -11,10 +11,9 @@ project:
     - rank-four-induction.qmd
     - cycles.qmd
     - node-addition.qmd
-    - dissertation.qmd
+    - for-reviewers.qmd
     - fidelity.qmd
     - lean-side-by-side.qmd
-    - for-reviewers.qmd
     - lean-verification.qmd
     - spectral-results.qmd
     - examples.qmd
@@ -32,12 +31,28 @@ website:
     left:
       - href: home.qmd
         text: Home
-      - text: Start Here
+      - href: for-reviewers.qmd
+        text: For Reviewers
+      - text: Verification
+        menu:
+          - href: fidelity.qmd
+            text: What Exactly Was Proved
+          - href: lean-verification.qmd
+            text: Lean Proofs
+      - text: Learn
         menu:
           - href: introduction.qmd
             text: The Idea in Ten Minutes
           - href: rank-two.qmd
             text: Rank 2 by Hand
+          - href: spectral-results.qmd
+            text: Principal Elements and Spectra
+          - href: lean-side-by-side.qmd
+            text: Proofs Side by Side
+          - href: examples.qmd
+            text: Examples
+      - text: Beyond the Dissertation
+        menu:
           - href: rank-three-cosines.qmd
             text: Rank 3 with Real Cosines
           - href: rank-four-induction.qmd
@@ -48,24 +63,12 @@ website:
             text: Adding One Node
           - href: label-bands.qmd
             text: Real Edge Labels
-          - href: lean-side-by-side.qmd
-            text: Proofs Side by Side
-      - href: for-reviewers.qmd
-        text: For Reviewers
-      - href: dissertation.qmd
-        text: Dissertation
-      - href: fidelity.qmd
-        text: Fidelity
-      - href: lean-verification.qmd
-        text: Lean Proofs
-      - href: spectral-results.qmd
-        text: Results
-      - href: examples.qmd
-        text: Examples
-      - href: reference.qmd
-        text: API Reference
-      - href: explorer.qmd
-        text: Explorer
+      - text: Tools
+        menu:
+          - href: explorer.qmd
+            text: Explorer
+          - href: reference.qmd
+            text: API Reference
     right:
       - icon: github
         href: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems
