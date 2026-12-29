@@ -1,8 +1,9 @@
-"""The Lean excerpts in ``valdivia/penner-bridge.qmd`` must match ``Penner.lean``.
+"""The Lean excerpts in ``valdivia/penner-bridge.qmd`` must match the Lean sources.
 
 The page shows the proofs with Quarto annotation markers (``-- <1>``). With the markers
-removed, every paragraph of every ``lean`` block has to appear verbatim in the module, so
-the page cannot drift from the code that ``lake build`` checks.
+removed, every paragraph of every ``lean`` block has to appear verbatim in ``Penner.lean`` or
+in ``TreeConjugacy.lean`` (the Theorem 2.58 contrast), so the page cannot drift from the code
+that ``lake build`` checks.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "valdivia" / "penner-bridge.qmd"
 MODULE = ROOT / "lean" / "Bridges" / "Penner.lean"
+SOURCES = [MODULE, ROOT / "lean" / "MixedSignCoxeter" / "TreeConjugacy.lean"]
 
 MARKER = re.compile(r"\s+-- <\d+>$")
 
@@ -31,8 +33,8 @@ def test_page_has_lean_blocks():
 
 
 def test_lean_excerpts_match_module():
-    module = MODULE.read_text(encoding="utf-8")
+    sources = "\n".join(path.read_text(encoding="utf-8") for path in SOURCES)
     for block in lean_blocks(PAGE.read_text(encoding="utf-8")):
         lines = [MARKER.sub("", line) for line in block.splitlines()]
         for paragraph in "\n".join(lines).split("\n\n"):
-            assert paragraph.strip() in module, f"not in Penner.lean:\n{paragraph}"
+            assert paragraph.strip() in sources, f"not in the Lean sources:\n{paragraph}"

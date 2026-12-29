@@ -218,7 +218,102 @@ theorem torusPenner_eigenvalue_le_three : phi + 1 ≤ 3 := by
 The file also proves `torusPenner_eigenvalue_le_spectralRadius`, $\varphi^2 \le \rho(M)$ for the
 library's spectral radius. Equality needs the other eigenvalue, $\varphi^{-2}$.
 
-## 5. Ways to extend it
+## 5. A contrast: Theorem 2.58, where Lean takes another road
+
+In Lemma 2.2 the Lean proof follows the paper line for line. Theorem 2.58 of the dissertation
+is the opposite case. The theorem is the classical one, and Lean proves it, but not the way the
+printed proof argues.
+
+**Theorem 2.58.** If the reflection diagram $\Gamma$ is a tree, all principal elements of
+$W(\Gamma)$ are conjugate.
+
+**The printed proof**, by induction on the number of nodes:
+
+1. One or two nodes: $s_1 s_2$ and $s_2 s_1$ are conjugate by $s_1$.
+2. Assume all principal elements of the $n$-node tree are conjugate.
+3. Add a leaf $t$ joined only to $r_i$, and put $s_t$ anywhere in $w_\sigma = s_{\sigma(1)} \cdots s_{\sigma(n)}$.
+   By Proposition 2.28 it slides to the far right, or to the far left, where conjugating by
+   $s_t$ moves it to the right. Either way the new element is conjugate to $w_\sigma s_t$.
+
+What step 3 shows is that every new principal element is conjugate to $w_\sigma s_t$ *for its
+own* $\sigma$. To finish, $w_\sigma s_t$ and $w_\tau s_t$ must be conjugate for different
+orderings $\sigma, \tau$. The hypothesis gives some $g$ with $g w_\tau g^{-1} = w_\sigma$, but that
+carries over to $w_\tau s_t$ only if $g$ commutes with $s_t$. The last line of the printed proof
+writes $w_\sigma s_t = w_\sigma$, reusing the $n$-node name, which hides this step.
+
+Here is a $g$ that does not carry over. On the path $0 - 1 - 2 - 3$ with the leaf $t = 3$ joined
+to $i = 2$, the rotation $g = s_2$ conjugates $w_\sigma = s_0 s_1 s_2$ to $w_\tau = s_2 s_0 s_1$, but
+not $w_\sigma s_3$ to $w_\tau s_3$:
+
+```{python}
+P4 = MixedSignCoxeterGraph.A_n(["+", "+", "-", "+"])  # path 0-1-2-3, leaf t = 3 joined to i = 2
+s = P4.generators()
+w_sigma, w_tau, g = s[0] * s[1] * s[2], s[2] * s[0] * s[1], s[2]
+assert g * w_sigma * g.inv() == w_tau               # the n-node hypothesis holds with this g
+print("g commutes with s_t:", g * s[3] == s[3] * g)
+print("g (w_sigma s_t) g^-1 == w_tau s_t:", g * w_sigma * s[3] * g.inv() == w_tau * s[3])
+assert g * w_sigma * s[3] * g.inv() != w_tau * s[3]
+```
+
+**The Lean proof** (`lean/MixedSignCoxeter/TreeConjugacy.lean`) changes what the induction is
+about. It never inducts on conjugacy. It inducts on words, with two moves:
+
+```lean
+inductive MoveStep (S : ReflectionSystem n) : List (Fin n) → List (Fin n) → Prop
+  | swap (p q : List (Fin n)) (x y : Fin n) (h : S.B x y = 0) :  -- <1>
+      MoveStep S (p ++ x :: y :: q) (p ++ y :: x :: q)
+  | rotate (x : Fin n) (r : List (Fin n)) : MoveStep S (x :: r) (r ++ [x])  -- <2>
+
+theorem moves_of_isAcyclic (S : ReflectionSystem n) (hG : S.diagram.IsAcyclic) :
+    ∀ (k : ℕ) (s : Finset (Fin n)), s.card = k →
+      ∀ l₁ l₂ : List (Fin n), l₁.Nodup → l₂.Nodup →
+        (∀ x, x ∈ l₁ ↔ x ∈ s) → (∀ x, x ∈ l₂ ↔ x ∈ s) → S.Moves l₁ l₂ := by  -- <3>
+```
+1. Swap two neighbouring letters whose nodes are not joined: Proposition 2.28.
+2. Move the first letter to the end: conjugation by that reflection.
+3. In a forest, any two orderings of the same set of nodes are linked by a chain of moves. This is the stronger statement that the induction proves.
+
+The induction step, with the bookkeeping lines left out:
+
+```lean
+  | succ k ih =>
+    intro s hs l₁ l₂ hnd₁ hnd₂ h₁ h₂
+    have hne : s.Nonempty := Finset.card_pos.mp (by omega)
+    obtain ⟨t, hts, i, hleaf⟩ := exists_leaf_of_isAcyclic S hG s hne  -- <1>
+
+    obtain ⟨u₁, v₁, e₁, m₁⟩ := moves_leaf_to_end S t i l₁ hnd₁ ((h₁ t).mpr hts) hleaf₁  -- <2>
+    obtain ⟨u₂, v₂, e₂, m₂⟩ := moves_leaf_to_end S t i l₂ hnd₂ ((h₂ t).mpr hts) hleaf₂
+
+    have hmid := ih (s.erase t) hcard (u₁ ++ v₁) (u₂ ++ v₂) hnda₁ hnda₂ hma₁ hma₂  -- <3>
+
+    have hlift := moves_lift (t := t) (i := i) hmid hinv  -- <4>
+    exact m₁.trans' (hlift.trans' m₂.symm')  -- <5>
+```
+1. Find a leaf $t$ of the current node set, joined at most to $i$. The prose takes "a tree has a leaf" for granted; here it is the lemma `exists_leaf_of_isAcyclic`.
+2. Move $t$ to the end of each word: the prose's step 3, as moves instead of equalities.
+3. The induction hypothesis links the two shorter words by moves.
+4. The key step, and the one the printed proof is missing: a chain of moves still works after $t$ is appended. A conjugator need not commute with $s_t$, but each move can be redone with $s_t$ on the end.
+5. Chain the three pieces together.
+
+Only at the end are moves turned into conjugacy in $W$:
+
+```lean
+theorem theorem_2_58_principal_conj_of_isAcyclic (S : ReflectionSystem n)
+    (hG : S.diagram.IsAcyclic) {w₁ w₂ : List (Fin n)}
+    (h₁ : IsPrincipalWord w₁) (h₂ : IsPrincipalWord w₂) :
+    S.ConjInW (wordProd S w₁) (wordProd S w₂) :=
+  (principal_moves_of_isAcyclic S hG h₁ h₂).conjInW  -- <1>
+```
+1. Each move is a conjugation (`MoveStep.conjInW`), so a chain of moves is too. This proves the theorem for every forest, not only trees.
+
+| | Printed proof | Lean proof |
+| :--- | :--- | :--- |
+| Induction on | conjugacy of group elements | chains of moves between words |
+| Leaf | assumed | `exists_leaf_of_isAcyclic` |
+| Step from $n$ to $n+1$ | reduces to $w_\sigma s_t$, then stops | `moves_lift` carries the whole chain |
+| Becomes group theory | at every step | once, at the end |
+
+## 6. Ways to extend it
 
 - **The exact spectral radius.** Prove `ReflectionSystem.spectralRadius torusPenner = phi + 1`
   by showing that every complex eigenvalue is $\varphi^2$ or $\varphi^{-2}$, with
