@@ -84,7 +84,7 @@ and only if both signs occur. If all signs are equal, $\varphi$ is periodic (up 
 *Proof* (**Proof here** from **Cited** theorems, please check).
 
 1. Annuli plumbed along a path are plumbed Hopf bands, right- or left-handed by sign. So $S$ is the fiber of
-   a fibered link $L$ in $S^3$ with monodromy $\varphi$ (Stallings, Gabai). Bands plumbed along a path give a
+   a fibered link $L$ in $S^3$ with monodromy $\varphi$ (Stallings, Gabai; arXiv:1110.1013, Proposition 3.4). Bands plumbed along a path give a
    2-bridge link.
 2. The mapping torus of $\varphi$ is the complement of $L$. By Thurston, $\varphi$ is pseudo-Anosov exactly
    when that complement is hyperbolic. By Menasco, a non-split 2-bridge link is hyperbolic unless it is a
@@ -157,7 +157,13 @@ pseudo-Anosov, for every order and every ribbon structure.
 What supports it: the theorem for paths, the census, and one known case. **Cited:** for a connected bipartite
 graph with all $+$ nodes on one side and all $-$ nodes on the other, in bipartite order, $\varphi$ is
 pseudo-Anosov (Hironaka–Liechti,
-[On Coxeter mapping classes and fibered alternating links](https://arxiv.org/abs/1506.02000)). What would refute it: one graph with both signs
+[On Coxeter mapping classes and fibered alternating links](https://arxiv.org/abs/1506.02000)).
+Theorem 3.21 of arXiv:1110.1013 (from Brinkmann, Hironaka–Kin and Tsai) is another: the path whose first
+block of nodes has one sign and whose second block has the other.
+
+arXiv:1110.1013 neither states nor refutes the conjecture. Its periodic examples (the twist graphs of section
+3.4) have all signs $-1$. The proof of its Corollary 3.19 does say that a connected graph always gives a periodic
+or a pseudo-Anosov map, which the star in section 1 contradicts, so that remark cannot be used as a proof here. What would refute it: one graph with both signs
 whose mapping torus has an essential torus or is Seifert fibered. Graphs with many nodes and several cycles
 are barely sampled, so that is where to look.
 
