@@ -6,6 +6,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Notebook 4 (`notebooks/04-signed-cycles.qmd`), for review: a proof that the twist product of a
+  signed cycle is pseudo-Anosov exactly when both signs appear, through annular braids, and one
+  family of matrices that contains both the reflections and the Dehn twists. New module
+  `signed_cycles.py`; `scripts/analysis/signed_cycle_census.py` checks the proof with SnapPy.
 - Notebook 3 (`notebooks/03-signed-trees.qmd`), for review: a proof that the twist product of a
   signed tree is pseudo-Anosov exactly when its bilinear form is indefinite. New module
   `signed_trees.py` (`exceptional_family`, `chain_fraction`, `trees`) runs the case analysis exactly,
