@@ -57,7 +57,7 @@ def fetch(run_id: int) -> dict:
     entry = {"tag": run["head_branch"], "run": run_id, "commit": run["head_sha"],
              "date": run["created_at"][:10], "challenge_theorems": len(theorems)}
     for job in json.loads(_gh(f"{REPO}/actions/runs/{run_id}/jobs"))["jobs"]:
-        step = "comparator" if "comparator" in job["name"] else "closure"
+        step = next((s for s in ("comparator", "headline") if s in job["name"]), "closure")
         if job["status"] == "completed":
             entry[step] = parse_log(_gh(f"{REPO}/actions/jobs/{job['id']}/logs"))
     return entry

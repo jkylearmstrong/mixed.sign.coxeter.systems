@@ -28,7 +28,7 @@ jobs:
         run: lake exe cache get
       - name: Build (fails on any warning)
         run: lake build --wfail
-      - name: Build Mathlib staging library and comparator solution (fails on any warning)
-        run: lake build --wfail MathlibDraft Solution
-      - name: Build comparator challenge (its statements end in `sorry` by design)
-        run: lake build Challenge
+      - name: Build Mathlib staging library and comparator solutions (fails on any warning)
+        run: lake build --wfail MathlibDraft Solution HeadlineSolution
+      - name: Build comparator challenges (their statements end in `sorry` by design)
+        run: lake build Challenge Headline

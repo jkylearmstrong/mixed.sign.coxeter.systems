@@ -24,3 +24,11 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# Ten headline theorems stated from scratch (Mathlib only) and their proofs, for outside readers.
+# Not default targets; check them with `lake comparator --config comparator-headline.json`.
+[[lean_lib]]
+name = "Headline"
+
+[[lean_lib]]
+name = "HeadlineSolution"

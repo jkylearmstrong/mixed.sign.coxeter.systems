@@ -6,6 +6,13 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New page **For Reviewers** (`website/for-reviewers.qmd`): what to read, how long it is, what is
+  not proved, how to report a problem, and how AI was used. The README and the home page say so too.
+- `lean/Headline.lean`: ten headline theorems with every definition written out, on top of Mathlib
+  alone. `lean/HeadlineSolution.lean` proves them from the library, and
+  `lake comparator --config comparator-headline.json` checks the pair. The release workflow runs it
+  with every bundled kernel.
+- The PDF book's preface no longer says that every result is verified by Lean.
 - Notebook 3 (`notebooks/03-signed-trees.qmd`), for review: a proof that the twist product of a
   signed tree is pseudo-Anosov exactly when its bilinear form is indefinite. New module
   `signed_trees.py` (`exceptional_family`, `chain_fraction`, `trees`) runs the case analysis exactly,

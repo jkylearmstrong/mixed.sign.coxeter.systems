@@ -34,6 +34,9 @@ Start with [The Idea in Ten Minutes](introduction.qmd), a plain-language introdu
 [Rank 2 by Hand](rank-two.qmd), the case you can check on paper, and
 [Rank 3 with Real Cosines](rank-three-cosines.qmd). To play without installing
 anything, open the [in-browser Explorer](explorer.qmd).
+
+Here to check the work? Go to [For Reviewers](for-reviewers.qmd). It also says
+[how AI was used](for-reviewers.qmd#ai) to make this site and the Lean proofs.
 :::
 
 ## Explore the Portal
