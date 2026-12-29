@@ -44,6 +44,7 @@ from .mapping_class import (
     twist_matrix,
     twist_product,
 )
+from .mirrors import mutate, reflection_path, spiral_coordinate
 from .mixed_sign import MixedSignCoxeterGraph, format_signs
 from .rank_two import alternating_word, generalized_fibonacci, mixed_rank_two_power, pell
 from .reflection_system import ReflectionSystem, Signature
@@ -64,6 +65,9 @@ from .signed_cycles import annular_braid, annular_mapping_torus, cycle_monodromy
 from .signed_trees import chain_fraction, exceptional_family, trees
 
 __all__ = [
+    "spiral_coordinate",
+    "reflection_path",
+    "mutate",
     "interpolated_generator",
     "cycle_monodromy",
     "annular_mapping_torus",

@@ -23,13 +23,14 @@ Every claim carries one of these labels:
 | 3 | [`03-signed-trees.qmd`](03-signed-trees.qmd) | Is the conjecture of notebook 2 a theorem for trees? | Arborescent links, continued fractions |
 | 4 | [`04-signed-cycles.qmd`](04-signed-cycles.qmd) | Is it a theorem for single cycles? How do braid generators, reflections and Dehn twists fit together? | Braid groups, 3-manifolds that fiber over the circle |
 | 5 | [`05-one-manifold.qmd`](05-one-manifold.qmd) | Which 3-manifolds do signed cycles give, and which node order stretches least? | Hyperbolic Dehn filling, fibered faces |
+| 6 | [`06-mirrors-and-spirals.qmd`](06-mirrors-and-spirals.qmd) | What does a ray do between two, three and four mirrors, and what is the category behind it? | Linear algebra; Fukaya–Seidel categories for the last question only |
 
 Planned, in the order they look most useful:
 
 | | Notebook | Question |
 | :--- | :--- | :--- |
-| 6 | Stretch factors | How far is the stretch factor from the spectral radius, as a function of the signs? |
-| 7 | Adding a node | How do both change when a node is added? This starts from the graph-growth theorems in `lean/MixedSignCoxeter/GraphGrowth.lean`. |
+| 7 | Stretch factors | How far is the stretch factor from the spectral radius, as a function of the signs? |
+| 8 | Adding a node | How do both change when a node is added? This starts from the graph-growth theorems in `lean/MixedSignCoxeter/GraphGrowth.lean`. |
 
 ## Running them
 
@@ -40,6 +41,7 @@ quarto render notebooks/02-pseudo-anosov-census.qmd
 quarto render notebooks/03-signed-trees.qmd
 quarto render notebooks/04-signed-cycles.qmd
 quarto render notebooks/05-one-manifold.qmd
+quarto render notebooks/06-mirrors-and-spirals.qmd
 ```
 
 Notebook 2 reads `data/pseudo_anosov_census.json`. To recompute it, install SnapPy with

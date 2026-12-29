@@ -49598,6 +49598,39 @@
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mapping_class.py#L56"
   },
   {
+   "file": "src/mixed_sign_coxeter/mirrors.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mirrors.mutate",
+   "kind": "function",
+   "label": "mirrors.mutate",
+   "layer": "python",
+   "line": 42,
+   "module": "mixed_sign_coxeter.mirrors",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mirrors.py#L42"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mirrors.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mirrors.reflection_path",
+   "kind": "function",
+   "label": "mirrors.reflection_path",
+   "layer": "python",
+   "line": 16,
+   "module": "mixed_sign_coxeter.mirrors",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mirrors.py#L16"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/mirrors.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.mirrors.spiral_coordinate",
+   "kind": "function",
+   "label": "mirrors.spiral_coordinate",
+   "layer": "python",
+   "line": 29,
+   "module": "mixed_sign_coxeter.mirrors",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/mirrors.py#L29"
+  },
+  {
    "file": "src/mixed_sign_coxeter/mixed_sign.py",
    "has_doc": true,
    "id": "py:mixed_sign_coxeter.mixed_sign.MixedSignCoxeterGraph",

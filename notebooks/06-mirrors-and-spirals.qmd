@@ -1,0 +1,214 @@
+---
+title: "6. Mirrors and Spirals"
+subtitle: "Two, three and four mirrors, drawn from computed points, and the category behind them"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+    code-overflow: wrap
+    html-math-method: mathml
+jupyter: python3
+---
+
+This notebook is a possible opening chapter. It starts from Kyle Armstrong's picture: a ray that bounces between mirrors, and a loop that breaks open when one mirror turns negative. Every point below is computed, not sketched.
+
+| Mirrors | Signs | What the ray does |
+| :--- | :--- | :--- |
+| 2 | $+,+$ | closes up after three rounds |
+| 2 | $+,-$ | runs away along a hyperbola, with **Fibonacci numbers** as coordinates |
+| 3 | $+,+,-$ in a row | the growth collapses: the coordinates are only quadratic |
+| 4 | $+,+,-,-$ in a ring | runs away along a **spiral**, again with Fibonacci numbers |
+
+All edges are labelled 3. One *round* reflects once in every mirror, so it applies the Coxeter element.
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+import sympy as sp
+
+from mixed_sign_coxeter import MixedSignCoxeterGraph, mutate, reflection_path, spiral_coordinate
+
+blue, orange, ink, gray = "#257de0", "#f47230", "#191919", "#666666"
+plt.rcParams.update({"axes.edgecolor": gray, "xtick.color": gray, "ytick.color": gray, "axes.titlesize": 11,
+                     "axes.spines.top": False, "axes.spines.right": False, "font.size": 10})
+```
+
+## 1. Two mirrors
+
+```{python}
+#| fig-cap: "Left: two positive mirrors, and the path closes after three rounds. Right: one mirror is negative, and the path moves along a hyperbola. Filled points end a round."
+fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.7))
+for ax, signs, height, rounds in ((axes[0], "++", np.sqrt(1.5), 3), (axes[1], "+-", np.sqrt(2.5), 2)):
+    system = MixedSignCoxeterGraph.I_2(3, signs=signs)
+    path = np.array([list(p) for p in reflection_path(system, [1, 0], rounds)], dtype=float)
+    X, Y = np.sqrt(2) * (path[:, 0] - path[:, 1] / 2), height * path[:, 1]
+    if signs == "++":
+        t = np.linspace(0, 2 * np.pi, 200)
+        ax.plot(np.sqrt(2) * np.cos(t), np.sqrt(2) * np.sin(t), color=gray, lw=1, alpha=0.5)
+        ax.set_aspect("equal")
+    else:
+        t = np.linspace(-2.6, 2.6, 200)
+        for side in (1, -1):
+            ax.plot(side * np.sqrt(2) * np.cosh(t), np.sqrt(2) * np.sinh(t), color=gray, lw=1, alpha=0.5)
+    for a in range(len(X) - 1):
+        ax.annotate("", (X[a + 1], Y[a + 1]), (X[a], Y[a]), arrowprops={"arrowstyle": "->", "color": blue, "lw": 1.6})
+    ax.plot(X[1::2], Y[1::2], "o", ms=7, mfc="white", mec=blue, mew=1.6)
+    ax.plot(X[::2], Y[::2], "o", ms=8, color=blue)
+    for a in range(0, len(X) - (signs == "++"), 2):
+        ax.annotate(f"({path[a, 0]:.0f}, {path[a, 1]:.0f})", (X[a], Y[a]), xytext=(-14, -17) if X[a] < 0 else (8, 7),
+                    textcoords="offset points", color=ink)
+    ax.margins(0.16)
+    ax.set_title("signs +, + : the loop closes" if signs == "++" else "signs +, − : endless growth", color=ink)
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+crossing = MixedSignCoxeterGraph.I_2(3, signs="+-")
+rounds = reflection_path(crossing, [1, 0], 6)[::2]
+print("Coxeter element:", crossing.principal_element().tolist())
+print("after each round:", [tuple(p) for p in rounds])
+print("value of the form B on each point:", {(p.T * crossing.B * p)[0] for p in rounds})
+```
+
+The Coxeter element is minus the matrix $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, whose larger eigenvalue is $\varphi^2 = 2.618\ldots$, where in this notebook $\varphi = \frac{1 + \sqrt 5}{2}$ is the golden ratio. The coordinates are every
+second Fibonacci number.
+
+**With two mirrors there is no spiral.** A reflection keeps the form $B$, so the point stays on the curve $B(v, v) = 2$. For two positive mirrors that is a circle in suitable coordinates. For one mirror of each sign it is a hyperbola, and the point jumps between its two branches.
+
+## 2. Three mirrors: the third one tames the pair
+
+Put a positive mirror in front of the crossing pair: the path $+, +, -$. The last two mirrors are the pair of section 1, which grows by $2.618$ each round by itself.
+
+```{python}
+three = MixedSignCoxeterGraph.A_n("++-")
+x = sp.Symbol("x")
+print("characteristic polynomial:", sp.factor(three.principal_polynomial(var=x).as_expr()))
+print("after each round:", [tuple(p) for p in reflection_path(three, [1, 0, 0], 8)[::3]])
+```
+
+Up to sign, the last coordinate runs through $1, 3, 6, 10, 15, 21$, the triangular numbers. All eigenvalues are $-1$, so homology sees no exponential growth. But the Dehn twist map with the same signs is still pseudo-Anosov,
+with stretch factor about $2.30$ ([notebook 2](02-pseudo-anosov-census.html)). This is the smallest example where the reflection side misses the stretching.
+
+**Three mirrors never give a spiral either** (**Proof here**). Let $\mu$ be an eigenvalue of the Coxeter element $\omega = -U^{-1}U^{T}$. Its characteristic polynomial is $\det(xU + U^{T})/\det U$, which is real and is unchanged, up to sign, by reversing its coefficients. So
+$\bar\mu$, $1/\mu$ and $1/\bar\mu$ are eigenvalues too. If $\mu$ is not real and $|\mu| \ne 1$, these are four different numbers, so there are at least **four** mirrors. $\square$
+
+This holds for any edge cosines, not only for label 3.
+
+## 3. Four mirrors in a ring: the Fibonacci spiral
+
+Take four mirrors in a ring with signs $+, +, -, -$.
+
+```{python}
+ring = MixedSignCoxeterGraph("++--", [(0, 1, 3), (1, 2, 3), (2, 3, 3), (0, 3, 3)])
+orbit = reflection_path(ring, [1, 0, 0, 0], 9)[::4]
+print("characteristic polynomial:", ring.principal_polynomial(var=x).as_expr())
+for k, p in enumerate(orbit[:8]):
+    print(f"round {k}: {tuple(p)}")
+phi = (1 + sp.sqrt(5)) / 2
+factored = (x**2 + phi**2 * x + phi**4) * (x**2 + phi**-2 * x + phi**-4)
+assert sp.simplify(sp.expand(factored - ring.principal_polynomial(var=x).as_expr())) == 0
+```
+
+Every coordinate is, up to sign, zero or a Fibonacci number. The polynomial factors as
+$(x^2 + \varphi^2 x + \varphi^4)(x^2 + \varphi^{-2}x + \varphi^{-4})$, so the largest eigenvalues are
+$$
+\mu = \varphi^{2} e^{\pm 2\pi i/3}.
+$$
+Each round multiplies by $\varphi^2$ **and turns by a third of a circle**. There is a plane in which the orbit is $1, \mu, \mu^2, \dots$, and those points lie on a logarithmic spiral.
+
+```{python}
+#| fig-cap: "The orbit of one point in the ring of four mirrors, seen in the plane where it grows. Left: true scale, rounds 0 to 4. Right: the distance from the center on a logarithmic scale, so the spiral opens evenly. Three rounds make one full turn."
+mu, z = spiral_coordinate(ring, orbit)
+assert np.isclose(abs(mu), float(phi) ** 2) and np.allclose(mu**3, float(phi) ** 6)
+fig = plt.figure(figsize=(7.4, 3.9))
+left, right = fig.add_subplot(121), fig.add_subplot(122, projection="polar")
+s = np.linspace(0, 4, 400)
+curve = abs(mu) ** s * np.exp(2j * np.pi * s / 3)
+left.plot(curve.real, curve.imag, color=gray, lw=1.2)
+left.plot(z.real[:5], z.imag[:5], "o", ms=8, color=blue)
+for k in (2, 3, 4):
+    left.annotate(f"round {k}", (z.real[k], z.imag[k]), xytext=(9, 5), textcoords="offset points", color=ink)
+left.set_aspect("equal")
+left.margins(0.18)
+left.set_title("true scale", color=ink)
+s = np.linspace(0, 8, 600)
+right.plot(2 * np.pi * s / 3, s + 1, color=gray, lw=1.2)
+right.plot(2 * np.pi * np.arange(9) / 3, np.arange(9) + 1, "o", ms=8, color=blue)
+for k in range(9):
+    right.annotate(str(k), (2 * np.pi * k / 3, k + 1), xytext=(8, 6), textcoords="offset points", color=ink)
+right.set_yticks([])
+right.set_xticks([0, 2 * np.pi / 3, 4 * np.pi / 3], ["0°", "120°", "240°"])
+right.grid(alpha=0.25)
+right.set_title("logarithmic distance, rounds 0 to 8", color=ink)
+plt.tight_layout()
+plt.show()
+```
+
+The usual golden spiral grows by $\varphi^4$ in a full turn. This one grows by $\varphi^6 = 17.94\ldots$ in a full turn. It is a relative, not the same curve.
+
+After three rounds the point returns to the direction it started from: $(1,0,0,0) \to (13, 0, 0, 8) \to (233, 0, 0, 144)$. The two mirrors that survive are nodes $0$ and $3$, a crossing pair of opposite signs.
+
+This ring is a signed cycle, so by [notebook 4](04-signed-cycles.html) its Dehn twist map is pseudo-Anosov. Its stretch factor is about $3.93$, larger than $\varphi^2$.
+
+## 4. The category behind the mirrors
+
+[Notebook 1](01-reflections-to-twists.html) describes a functor from signed graphs to surfaces with curves. The mirrors and the surfaces also share a simpler object, the matrix $U$.
+
+**The category $\mathcal{U}$.** An object is a finite-dimensional real vector space $V$ with a nondegenerate bilinear form $U$, *not assumed symmetric*. A morphism is an injective linear map that preserves $U$. An ordered signed graph gives an object, with $U$ upper
+triangular and the signs on the diagonal. Including an induced subgraph gives a morphism.
+
+**Proposition 1: two shadows** (**Proof here**). For each number $c$, $(V, U) \mapsto (V, U + cU^{T})$ is a functor from $\mathcal{U}$ to spaces with a bilinear form.
+
+- At $c = 1$ the form is symmetric. It is $B$, the mirror side.
+- At $c = -1$ it is skew. It is the intersection form up to sign, the surface side.
+
+*Proof.* A map that preserves $U$ preserves $U^{T}$, hence every combination. $\square$
+
+**Proposition 2: the monodromy is natural for isomorphisms** (**Proof here**). There is exactly one linear map $M$ with $U(x, y) = U(y, Mx)$ for all $x, y$, namely $M = U^{-1}U^{T}$. If $f$ is an isomorphism in $\mathcal{U}$, then $fM = M'f$.
+
+*Proof.* $U(y, Mx) = y^{T}UU^{-1}U^{T}x = x^{T}Uy$, and $U$ is nondegenerate, so $M$ is unique. Moving the defining equation along $f$ gives the equation for $M'$. $\square$
+
+So the twist product $M$ and the Coxeter element $-M$ belong to the object, not to the chosen basis. For a morphism that is not an isomorphism, such as adding a mirror, naturality fails. That failure is what section 2 shows: adding one mirror turns growth by $2.618$ into no exponential growth.
+
+**Proposition 3: braids act on the mirrors** (**Proof here**). Call a basis of $V$ *signed and ordered* if $U$ is upper triangular in it with $\pm 1$ on the diagonal. The moves
+$$
+\sigma_i : (e_i, e_{i+1}) \mapsto (e_{i+1},\; e_i - a\,e_{i+1}), \qquad a = u_{i,i+1}/u_{i+1,i+1},
+$$
+take such bases to such bases, exchange the signs of positions $i$ and $i+1$, and satisfy the braid relations. They do not change $M$.
+
+*Proof.* $U(e_{i+1}, e_i) = 0$ and the choice of $a$ make the new matrix triangular. The new diagonal entry is $u_{ii} - a\,u_{i,i+1} + a^2 u_{i+1,i+1} = u_{ii}$. $M$ does not depend on the basis, by Proposition 2. For the braid relation, both $\sigma_1\sigma_2\sigma_1$ and $\sigma_2\sigma_1\sigma_2$ end with $e_3$ first,
+then the projection of $e_2$ away from $e_3$, then the projection of $e_1$ away from the span of $e_2$ and $e_3$. $\square$
+
+For one sign this is the classical braid action on distinguished bases. Here is a check with both signs, starting from the ring:
+
+```{python}
+U = ring.howlett_U()
+assert mutate(mutate(mutate(U, 0), 1), 0) == mutate(mutate(mutate(U, 1), 0), 1)
+moved = mutate(U, 1)
+print("signs before:", [U[i, i] for i in range(4)], "  after moving nodes 1 and 2:", [moved[i, i] for i in range(4)])
+assert (moved.inv() * moved.T).charpoly() == (U.inv() * U.T).charpoly()
+print("the characteristic polynomial of M is unchanged")
+```
+
+So braid groups enter twice: here they rearrange the mirrors, and in notebook 4 they carry the map on the surface.
+
+**One level up** (**standard background, quoted from memory; please check the references**). When all signs are $+$, the ordered curves are the vanishing cycles of a Lefschetz fibration over the disc. Seidel attaches to it a triangulated category with an *exceptional collection*, one object for each curve. Its
+Euler form is $U$, the moves $\sigma_i$ are mutations, and $M$ comes from the Serre functor, up to sign. With both signs the fibration is *achiral*, and we would need objects with $\chi(E, E) = -1$. A shift does not produce them, because it does not change $\chi(E, E)$. We do not know a standard category that does.
+
+## 5. What is proved, and what it rests on
+
+| Ingredient | Status |
+| :--- | :--- |
+| The orbits and both factorizations | **Computed**, in exact arithmetic |
+| No spiral with fewer than four mirrors | **Proof here** |
+| Propositions 1 to 3 | **Proof here**; linear algebra, good candidates for Lean |
+| The stretch factors $2.30$ and $3.93$ | **Computed** estimates, notebooks 2 and 5 |
+| Fukaya–Seidel categories | Background, references to be checked |
+
+## 6. Questions for a reviewer
+
+1. Is there a category whose Euler form has $-1$ on the diagonal for the minus nodes, so that the mixed-sign theory has a home one level up?
+2. Which signed graphs with four or five nodes give a spiral, and does the angle mean something on the surface?
+3. Is Proposition 3 written down for mixed signs?

@@ -6,6 +6,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Notebook 6 (`notebooks/06-mirrors-and-spirals.qmd`), for review: the path of a point between two,
+  three and four mirrors, with Fibonacci numbers on a hyperbola in rank 2 and on a logarithmic spiral
+  in rank 4, and the category of non-symmetric forms behind both sides. New module `mirrors.py`.
 - Notebook 5 (`notebooks/05-one-manifold.qmd`), for review: signed cycles with the same number of sign
   changes are Dehn fillings of one 3-manifold, with a volume bound, and balanced node orders have the
   smallest stretch factor. `scripts/analysis/one_manifold_census.py` checks both numerically.
