@@ -62,7 +62,7 @@ manim = [
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "papers"]
 pythonpath = ["src"]
 
 [tool.ruff]

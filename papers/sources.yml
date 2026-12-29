@@ -1,0 +1,121 @@
+# Who wrote what. papers/pipeline/index.py turns this file, the link tables and the source code into
+# papers/authors.json and papers/AUTHORS.md.
+#
+# A source is written "work", "work:number" (a numbered statement; its page is looked up) or
+# "work: place" (a chapter, a section or an unnumbered passage).
+
+works:
+  dissertation: {author: Johnathon Kyle Armstrong, title: Principal Elements of Mixed-Sign Coxeter Systems, where: "Ph.D. dissertation, Florida State University, 2012"}
+  valdivia: {author: Aaron D. Valdivia, title: Sequences of pseudo-Anosov mapping classes and their asymptotic behavior, where: "arXiv:1006.4409v3"}
+  hironaka: {author: Eriko Hironaka, title: Mapping classes associated to mixed-sign Coxeter graphs, where: "arXiv:1110.1013v3"}
+  project: {author: this project, title: results and helpers that are in none of the papers, where: this repository}
+  standard: {author: standard mathematics, title: textbook facts, where: "the references are in the header of each file"}
+  # Works that a statement of the papers, or a file here, credits.
+  howlett-1982: {author: R. B. Howlett, title: Coxeter groups and M-matrices, where: "Bull. London Math. Soc. 14 (1982)"}
+  penner-1988: {author: R. C. Penner, title: A construction of pseudo-Anosov homeomorphisms, where: "Trans. Amer. Math. Soc. 310 (1988)"}
+  penner-1991: {author: R. C. Penner, title: Bounds on least dilatations, where: "Proc. Amer. Math. Soc. 113 (1991)"}
+  tsai-2009: {author: C. Tsai, title: The asymptotic behavior of least pseudo-Anosov dilatations, where: "Geom. Topol. 13 (2009)"}
+  mcmullen-2002: {author: C. T. McMullen, title: "Coxeter groups, Salem numbers and the Hilbert metric", where: "Publ. Math. IHÉS 95 (2002)"}
+  mckee-smyth-2005: {author: J. McKee and C. Smyth, title: "Salem numbers, Pisot numbers, Mahler measure, and graphs", where: "Experiment. Math. 14 (2005)"}
+  thurston-1986: {author: W. Thurston, title: A norm for the homology of 3-manifolds, where: "Mem. Amer. Math. Soc. 339 (1986)"}
+  fried-1982: {author: D. Fried, title: "Flow equivalence, hyperbolic systems and a new zeta function for flows", where: "Comment. Math. Helv. 57 (1982)"}
+  hironaka-2004: {author: E. Hironaka, title: Chord diagrams and Coxeter links, where: "J. London Math. Soc. 69 (2004)"}
+  brinkmann-2004: {author: P. Brinkmann, title: A note on pseudo-Anosov maps with small growth rate, where: "Experiment. Math. 13 (2004)"}
+  hironaka-kin-2006: {author: E. Hironaka and E. Kin, title: A family of pseudo-Anosov braids with small dilatation, where: "Algebr. Geom. Topol. 6 (2006)"}
+  ladkani: {author: S. Ladkani, title: On the periodicity of Coxeter transformations and the non-negativity of their Euler forms, where: "arXiv:math/0611201"}
+  futer-gueritaud: {author: D. Futer and F. Guéritaud, title: Angled decompositions of arborescent link complements, where: "arXiv:math/0610775"}
+
+# Works that a statement of the dissertation credits. The papers' own credits are in their links.yml.
+credited:
+  "dissertation:1.1": [howlett-1982]
+  "dissertation:3.28": [mckee-smyth-2005, mcmullen-2002]
+
+# The source of a declaration that no numbered statement claims by name. Every module needs an entry,
+# so a new one has to say where its mathematics comes from.
+lean:
+  MixedSignCoxeter.AlternatingSquare: ["dissertation: Questions 2.59 and 3.35", project]
+  MixedSignCoxeter.Bipartite: ["dissertation:1.4"]
+  MixedSignCoxeter.BipartiteDuality: ["dissertation:1.5", project]
+  MixedSignCoxeter.ClassicalCoxeterDeletion: ["dissertation:3.9", standard]
+  MixedSignCoxeter.ClassicalDeletion: ["dissertation:3.19", "dissertation:3.9", "dissertation:1.3"]
+  MixedSignCoxeter.ComponentsAndTrees: ["dissertation: Sections 2.5 and 2.6"]
+  MixedSignCoxeter.Conjugacy: ["dissertation: Section 2.3"]
+  MixedSignCoxeter.CosineGraph: [project]
+  MixedSignCoxeter.CoxeterElementSpectrum: ["dissertation:3.27", project]
+  MixedSignCoxeter.CoxeterInterlacing: ["dissertation:3.28", project]
+  MixedSignCoxeter.CoxeterPresentation: ["dissertation:3.9"]
+  MixedSignCoxeter.CyclesAndDeletion: ["dissertation:3.21", "dissertation:1.6"]
+  MixedSignCoxeter.EvenCycleSingleDefect: [project]
+  MixedSignCoxeter.Fidelity: ["dissertation: Chapters 2 and 3"]
+  MixedSignCoxeter.FidelityResults: ["dissertation: Chapters 2 and 3"]
+  MixedSignCoxeter.FiniteReduction: ["dissertation:3.18", "dissertation: Remark A.3"]
+  MixedSignCoxeter.GraphGrowth: [project]
+  MixedSignCoxeter.Howlett: ["dissertation:1.1"]
+  MixedSignCoxeter.Inertia: [standard]
+  MixedSignCoxeter.MixedSign: ["dissertation: Chapter 3"]
+  MixedSignCoxeter.OddCycleSingleDefect: [project]
+  MixedSignCoxeter.OddCycles: ["dissertation:2.41"]
+  MixedSignCoxeter.ParabolicTransfer: ["dissertation:1.2"]
+  MixedSignCoxeter.PrincipalSpectra: ["dissertation:3.34", "dissertation:3.35", "dissertation:3.30"]
+  MixedSignCoxeter.RankTwo: ["dissertation: Section 3.1"]
+  MixedSignCoxeter.RankTwoGroups: ["dissertation:3.14", project]
+  MixedSignCoxeter.RankTwoRoots: ["dissertation:3.11"]
+  MixedSignCoxeter.ReflectionSystem: ["dissertation: Sections 2.1 to 2.3"]
+  MixedSignCoxeter.RemarksAndClassical: ["dissertation:3.23", "dissertation:3.26", "dissertation:3.30"]
+  MixedSignCoxeter.RootPositivity: ["dissertation:3.10"]
+  MixedSignCoxeter.SignBlocks: [project]
+  MixedSignCoxeter.SpectralClassification: ["dissertation:3.27", "dissertation:3.28"]
+  MixedSignCoxeter.SpectralRadius: ["dissertation:3.29", "dissertation:3.34"]
+  MixedSignCoxeter.TildeAminusEvenIso: ["dissertation: remark after Theorem 1.6"]
+  MixedSignCoxeter.TreeConjugacy: ["dissertation:2.58"]
+  MixedSignCoxeter.TwoDefectCycle: [project]
+  MathlibDraft.Bipartite: ["dissertation:1.4"]
+  MathlibDraft.BipartiteOddCycles: ["dissertation:2.41"]
+  MathlibDraft.BipartiteSpectrum: ["dissertation:3.27", "dissertation:3.28", mcmullen-2002]
+  MathlibDraft.CoxeterDeletion: [standard]
+  MathlibDraft.CoxeterElement: [standard]
+  MathlibDraft.FiniteReduction: ["dissertation:3.18", "dissertation: Remark A.3"]
+  MathlibDraft.GeometricRep: [standard]
+  MathlibDraft.Howlett: ["dissertation:1.1"]
+  MathlibDraft.HowlettOfProduct: ["dissertation:1.1", ladkani]
+  MathlibDraft.ParabolicTransfer: ["dissertation:1.2"]
+  MathlibDraft.Presentation: [standard]
+  MathlibDraft.ProductFormula: [ladkani, project]
+  MathlibDraft.ReflectionSystem: ["dissertation: Sections 2.1 to 2.3"]
+  Bridges.Penner: ["valdivia:2.2", "dissertation:3.16"]
+  Bridges.SqrtTwo: [standard]
+  ValdiviaPenner.Asymptotics: [valdivia]
+  ValdiviaPenner.ColumnSums: ["valdivia:3.1"]
+  ValdiviaPenner.Compute: [valdivia]
+  ValdiviaPenner.Model: ["valdivia:3.2"]
+  ValdiviaPenner.PerronFrobenius: ["valdivia:3.5"]
+  HironakaCoxeter.Model: ["hironaka: Sections 2.1 and 2.2"]
+  HironakaCoxeter.Lemma27: ["hironaka:2.7"]
+  HironakaCoxeter.Section2: ["hironaka: Section 2"]
+  HironakaCoxeter.Section3: ["hironaka: Section 3"]
+  JoinedPapers: [dissertation, hironaka, valdivia, project]
+
+python:
+  mixed_sign_coxeter._graph_utils: [standard]
+  mixed_sign_coxeter.catalog: ["dissertation: Appendices A and B"]
+  mixed_sign_coxeter.cosine_graph: [project]
+  mixed_sign_coxeter.finite_search: ["dissertation: Appendix A"]
+  mixed_sign_coxeter.group: ["dissertation: Chapters 2 and 3"]
+  mixed_sign_coxeter.isomorphisms: ["dissertation: Appendix D"]
+  mixed_sign_coxeter.mapping_class: [hironaka, project]
+  mixed_sign_coxeter.mirrors: [project]
+  mixed_sign_coxeter.mixed_sign: ["dissertation: Chapter 3"]
+  mixed_sign_coxeter.numeric: ["dissertation: Chapters 2 and 3", project]
+  mixed_sign_coxeter.plotting: [project]
+  mixed_sign_coxeter.principal_search: ["dissertation:3.35", project]
+  mixed_sign_coxeter.rank_two: ["dissertation:3.16"]
+  mixed_sign_coxeter.reflection_system: ["dissertation: Chapter 2"]
+  mixed_sign_coxeter.sign_blocks: [project]
+  mixed_sign_coxeter.signed_cycles: [project]
+  mixed_sign_coxeter.signed_trees: [futer-gueritaud, project]
+  compare_with_lean: [valdivia]
+  penner_sequence: ["valdivia:3.2"]
+  test_penner_sequence: [valdivia]
+  coxeter_model: ["hironaka: Sections 2 and 3"]
+  test_coxeter_model: [hironaka]
+  test_joins: [dissertation, hironaka, valdivia]

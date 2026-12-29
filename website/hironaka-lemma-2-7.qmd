@@ -1,0 +1,217 @@
+---
+title: "Hironaka's Lemma 2.7"
+subtitle: "Reflections and twists in one formula, in math, Python and Lean"
+format:
+  html:
+    code-annotations: hover
+filters:
+  - ../valdivia/lean-annotations.lua
+jupyter: python3
+---
+
+This page works through Lemma 2.7 of Eriko Hironaka, *Mapping classes associated to mixed-sign
+Coxeter graphs* ([arXiv:1110.1013v3](https://arxiv.org/abs/1110.1013), p. 10), which that paper
+describes as a generalization of a result of Howlett. The lemma covers a product of reflections and
+a product of Dehn twists with one formula.
+
+The words, the Python and the Lean here are ours, written with AI help. The paper's author has not
+reviewed them. [How we read the paper](#reading) lists the choices we made.
+
+## The statement {#statement}
+
+Take a graph with ordered vertices $1, \dots, n$ and a sign $s(i) = \pm 1$ at each vertex. Let $a_{ij}$
+be $1$ if $i$ and $j$ are joined and $0$ if not. Put these numbers in an upper triangular matrix:
+$$
+U_{ii} = s(i), \qquad U_{ij} = -a_{ij} \ \ (i < j), \qquad U_{ij} = 0 \ \ (i > j).
+$$
+For a number $c$ let $B_c = U + c\,U^T$, and for each vertex $i$ let $f_i$ be the linear map
+$$
+f_i(v_j) = v_j - s(i)\, B_c(i, j)\, v_i .
+$$
+
+**Lemma 2.7.** $\; f_1 f_2 \cdots f_n = -c\, U^{-1} U^T.$
+
+Two values of $c$ explain the interest:
+
+- **$c = 1$.** $B_1$ is the symmetric form of the graph and the $f_i$ are its reflections. The product is
+  the Coxeter element. This is Theorem 1.1 of the [dissertation](product-formula.qmd#uses) for graphs
+  whose edges are all labelled $3$.
+- **$c = -1$.** $B_{-1}$ is skew-symmetric, and each $f_i$ is the matrix of a generator of the Artin
+  group, or of its inverse, depending on $s(i)$. In the paper these are the actions of Dehn twists
+  on homology.
+
+So the two products differ only by a sign. That is Proposition 2.6 of the paper.
+
+## The proof {#proof}
+
+As in the paper, start with $U$ and multiply by $f_1$, then $f_2$, and so on.
+
+**Claim.** After $k$ steps, the first $k$ rows are those of $-c\,U^T$ and the other rows are still those of $U$.
+
+*Proof.* Let $M$ be the matrix before step $k$. As a matrix, $f_k$ is $I - s(k)\, e_k\, (B_c)_k$, where
+$(B_c)_k$ is row $k$ of $B_c$. So we need column $k$ of $M$:
+
+- **Above the diagonal** the row comes from $-c\,U^T$, and the entry is $-c\,U_{ki} = 0$.
+- **On the diagonal** the row comes from $U$, and the entry is $s(k)$.
+- **Below the diagonal** the row comes from $U$, and the entry is $U_{ik} = 0$.
+
+Since $s(k)^2 = 1$, multiplying by $f_k$ subtracts row $k$ of $B_c = U + c\,U^T$ from row $k$ of $M$ and
+changes nothing else. Row $k$ was $U_k$, and it becomes $-c\,(U^T)_k$. $\square$
+
+After $n$ steps every row has changed: $U f_1 \cdots f_n = -c\,U^T$.
+
+## Watch it happen in Python {#python}
+
+The number $c$ stays a letter, so one run covers reflections and twists. Change `edges` and `s` to try
+another graph.
+
+```{python}
+import sympy as sp
+
+n, edges, s = 4, [(0, 1), (1, 2), (0, 2), (2, 3)], [1, -1, 1, -1]   # a triangle with a tail
+c = sp.Symbol("c")
+
+U = sp.diag(*s)
+for i, j in edges:                      # Python counts from 0
+    U[min(i, j), max(i, j)] = -1
+B, I = U + c * U.T, sp.eye(n)
+
+M = U
+for k in range(n):
+    f = I - s[k] * I[:, k] * B[k, :]
+    M = (M * f).expand()
+    assert M == sp.Matrix.vstack((-c * U.T)[:k + 1, :], U[k + 1:, :])   # the claim
+    print(f"after step {k + 1}: {M.tolist()}")
+assert M == -c * U.T
+```
+
+For $c = 1$ the product is the Coxeter element. The package computes it separately, by multiplying
+the reflections of the graph:
+
+```{python}
+from mixed_sign_coxeter import MixedSignCoxeterGraph
+
+graph = MixedSignCoxeterGraph("".join("+" if t > 0 else "-" for t in s), [(i, j, 3) for i, j in edges])
+coxeter, twists = -U.inv() * U.T, U.inv() * U.T      # the lemma for c = 1 and for c = -1
+assert graph.principal_element() == coxeter == -twists
+coxeter
+```
+
+## The proof in Lean {#lean}
+
+This Lean proof follows the steps above. **Hover over a number** beside a line to read its note. The
+code is copied from
+[`Lemma27.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/papers/hironaka-1110.1013/lean/HironakaCoxeter/Lemma27.lean),
+and a test compares the two.
+
+First the objects of the statement. `Γ` is the graph with its signs, and `K` is any field:
+
+```lean
+noncomputable def U : Matrix (Fin n) (Fin n) K :=
+  of fun i j => if i = j then Γ.s K i else if i < j then -Γ.a K i j else 0  -- <1>
+
+noncomputable def B (c : K) : Matrix (Fin n) (Fin n) K := Γ.U K + c • (Γ.U K)ᵀ  -- <2>
+
+noncomputable def fMap (c : K) (i : Fin n) : Matrix (Fin n) (Fin n) K :=
+  of fun r j => (if r = j then 1 else 0) - if r = i then Γ.s K i * Γ.B K c i j else 0  -- <3>
+```
+1. $U$: signs on the diagonal, $-a_{ij}$ above it, zeros below.
+2. $B_c = U + c\,U^T$.
+3. $f_i$ as a matrix that acts on columns: column $j$ is $f_i(v_j) = v_j - s(i)\,B_c(i, j)\,v_i$.
+
+The matrix after $k$ steps, and the column that the proof needs. The three cases are the three bullet
+points above:
+
+```lean
+noncomputable def stage (c : K) (k : ℕ) : Matrix (Fin n) (Fin n) K :=
+  of fun i j => if (i : ℕ) < k then -(c * Γ.U K j i) else Γ.U K i j  -- <1>
+
+lemma stage_column (c : K) (k i : Fin n) :
+    Γ.stage K c k i k = if i = k then Γ.s K k else 0 := by  -- <2>
+  rcases lt_trichotomy i k with h | rfl | h
+  · simp [stage, h, h.ne, Γ.U_lower K h]  -- <3>
+  · simp [stage, Γ.U_diag K]  -- <4>
+  · simp [stage, h.not_gt, h.ne', Γ.U_lower K h]  -- <5>
+```
+1. The first $k$ rows are those of $-c\,U^T$, the others are those of $U$.
+2. Column $k$ has one nonzero entry, $s(k)$ on the diagonal. Lean counts from $0$, so `stage K c k` is the matrix *before* the step for vertex `k`.
+3. Above the diagonal: $-c\,U_{ki} = 0$.
+4. On the diagonal: $s(k)$.
+5. Below the diagonal: $U_{ik} = 0$.
+
+One step changes one row:
+
+```lean
+lemma stage_mul_fMap (c : K) (k : Fin n) :
+    Γ.stage K c k * Γ.fMap K c k = Γ.stage K c (k + 1) := by
+  ext i j
+  have h : (Γ.stage K c k * Γ.fMap K c k) i j =
+      Γ.stage K c k i j - Γ.stage K c k i k * (Γ.s K k * Γ.B K c k j) := by  -- <1>
+    simp [Matrix.mul_apply, fMap, mul_sub, Finset.sum_sub_distrib]
+  rw [h, stage_column]  -- <2>
+  rcases lt_trichotomy i k with hi | rfl | hi
+  · simp [stage, hi, hi.ne, hi.le]  -- <3>
+  · simp [stage, B, ← mul_assoc, Γ.s_mul_self K]  -- <4>
+  · simp [stage, hi.not_gt, hi.ne', hi.not_ge]  -- <5>
+```
+1. Entry $(i, j)$ of the product: subtract column $k$ of the matrix times row $k$ of $B_c$, with the sign.
+2. Put in what column $k$ is.
+3. Rows above $k$ do not change.
+4. Row $k$: $s(k)^2 = 1$, and $U_{kj} - (U_{kj} + c\,U_{jk}) = -c\,U_{jk}$.
+5. Rows below $k$ do not change.
+
+Induction on the number of steps, and then the lemma:
+
+```lean
+theorem U_mul_prod_fMap (c : K) :
+    Γ.U K * (List.ofFn (Γ.fMap K c)).prod = -(c • (Γ.U K)ᵀ) := by  -- <1>
+  have key : ∀ k ≤ n, Γ.U K * ((List.ofFn (Γ.fMap K c)).take k).prod = Γ.stage K c k := by  -- <2>
+    intro k
+    induction k with
+    | zero => intro _; ext i j; simp [stage]  -- <3>
+    | succ k ih =>
+      intro hk
+      rw [List.prod_take_succ _ _ (by simpa using hk), ← Matrix.mul_assoc, ih (by omega)]  -- <4>
+      simpa using Γ.stage_mul_fMap K c ⟨k, hk⟩  -- <5>
+  have h := key n le_rfl  -- <6>
+  rw [List.take_of_length_le (by simp)] at h
+  rw [h]
+  ext i j
+  simp [stage]
+
+theorem lemma_2_7_direct (c : K) :
+    (List.ofFn (Γ.fMap K c)).prod = -(c • ((Γ.U K)⁻¹ * (Γ.U K)ᵀ)) := by  -- <7>
+  have hU : IsUnit (Γ.U K).det := by  -- <8>
+    have ht : (Γ.U K).IsUpperTriangular := fun i j h => Γ.U_lower K h
+    rw [Matrix.det_of_isUpperTriangular ht]
+    exact (Finset.prod_ne_zero_iff.mpr fun i _ => by
+      rw [Γ.U_diag K]; exact Γ.s_ne_zero K i).isUnit
+  have h := congrArg ((Γ.U K)⁻¹ * ·) (Γ.U_mul_prod_fMap K c)  -- <9>
+  simpa [← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hU] using h
+```
+1. The lemma without the inverse: $U f_1 \cdots f_n = -c\,U^T$. `List.ofFn` lists the factors in the order of the vertices.
+2. The claim, for the first $k$ factors.
+3. No factors: the matrix is $U$.
+4. Split off the last factor and use the induction hypothesis.
+5. One step, from the lemma before.
+6. For $k = n$ every row has changed.
+7. Lemma 2.7.
+8. $\det U = s(1) \cdots s(n) = \pm 1$, so $U$ has an inverse.
+9. Multiply both sides by $U^{-1}$ from the left.
+
+## How we read the paper {#reading}
+
+These choices decide whether the Lean says what the paper says.
+
+- **The order of the product.** $f_1 f_2 \cdots f_n$ is the matrix product in this order, so $f_n$ acts first.
+- **Columns are images.** Column $j$ of a matrix is the image of $v_j$.
+- **The numbers.** The paper takes $c$ to be a nonzero complex number. The Lean proof works over any
+  field and also for $c = 0$.
+- **The graphs.** Every edge has label $3$, as in the paper, and the graph need not be connected.
+- **What is not here.** The lemma is about matrices. That the product for $c = -1$ is the action of a
+  mapping class on homology is Proposition 2.12 of the paper. Lean does not have that part, because
+  Mathlib has no mapping classes.
+
+The [table for the whole paper](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/papers/hironaka-1110.1013/STATEMENTS.md)
+lists every numbered statement with its Lean and Python, or the definitions that are missing. The formula
+also holds for matrices that do not come from a graph: see [One Formula, Three Ways](product-formula.qmd).

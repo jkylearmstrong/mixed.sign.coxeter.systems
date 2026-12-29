@@ -1,0 +1,98 @@
+# Every place where two of the three papers meet. A join needs a Lean proof that the two sides agree;
+# matching names or similar wording is not one. `sources` name the statements that meet, as in
+# papers/sources.yml. status: proved | fails | unproved.
+joins:
+  - id: form
+    sources: ["dissertation:3.1", "hironaka: Section 2.1"]
+    about: A signed graph of Hironaka is a simply-laced mixed-sign Coxeter graph of the dissertation, with the same form
+    papers: [dissertation, hironaka]
+    sides: {dissertation: MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm, hironaka: HironakaCoxeter.SignedGraph.coxeterSystem}
+    status: proved
+    lean: JoinedPapers.join_form
+    conventions: "Both have 2s(i) on the diagonal and -1 for an edge. There is no factor between them. The dissertation also allows other edge labels, so this join covers only labels 2 and 3."
+  - id: coxeter-element
+    sources: ["dissertation:1.1", "hironaka:2.8"]
+    about: The Coxeter element of Hironaka is the principal element of the dissertation
+    papers: [dissertation, hironaka]
+    sides: {dissertation: ReflectionSystem.principalElement, hironaka: HironakaCoxeter.SignedGraph.coxeterElement}
+    status: proved
+    lean: JoinedPapers.join_coxeterElement
+    conventions: "Both are s₁⋯sₙ in the node order, act on columns, and equal -U⁻¹Uᵀ with the same U."
+  - id: spectral-radius
+    sources: ["dissertation:2.61", "hironaka: Section 2.1", "valdivia:2.2"]
+    about: The spectral radius is one number in all three
+    papers: [dissertation, hironaka, valdivia]
+    sides: {dissertation: ReflectionSystem.spectralRadius, hironaka: ReflectionSystem.spectralRadius, valdivia: ValdiviaPenner.specRadius}
+    status: proved
+    lean: JoinedPapers.join_specRadius
+    conventions: "Valdivia's library uses Mathlib's definition, and it equals the dissertation's for n ≥ 1. Hironaka's library uses the dissertation's."
+  - id: twist-transpose
+    sources: ["valdivia:3.4"]
+    about: Valdivia's twist matrix is the transpose of the column form 1 + e_x i(x, ·)
+    papers: [valdivia]
+    sides: {valdivia: ValdiviaPenner.PennerData.twist}
+    status: proved
+    lean: JoinedPapers.join_twist
+    conventions: "Valdivia writes images in rows, the other two in columns. A product therefore appears in the reverse order. Eigenvalues do not change."
+  - id: penner-product
+    sources: ["hironaka:2.8", "valdivia:3.4"]
+    about: The product of the signed twists is the product of Penner's nonnegative matrices
+    papers: [hironaka, valdivia]
+    sides: {hironaka: HironakaCoxeter.SignedGraph.artinElement, valdivia: JoinedPapers.pennerProduct}
+    status: proved
+    lean: JoinedPapers.join_penner
+    conventions: "Hironaka counts crossings with signs and Valdivia without. Needs: every edge joins a plus to a minus vertex, and the plus vertices come first."
+  - id: penner-product-any-order
+    sources: ["hironaka:2.8", "valdivia:3.4"]
+    about: The same without the condition on the order
+    papers: [hironaka, valdivia]
+    sides: {hironaka: HironakaCoxeter.SignedGraph.artinElement, valdivia: JoinedPapers.pennerProduct}
+    status: fails
+    lean: JoinedPapers.join_penner_fails
+    conventions: "For the alternating 4-cycle in cyclic order the traces are 7 and 9, and the spectral radii 3.546 and 6.854."
+  - id: dilatation
+    sources: ["dissertation:2.61", "hironaka:2.13", "valdivia:3.1"]
+    about: The dilatation is the spectral radius
+    papers: [dissertation, hironaka, valdivia]
+    sides: {}
+    status: unproved
+    conventions: "Valdivia's dilatation is the stretch factor, which is the spectral radius of the transition matrix. Hironaka's spectral radius of the Coxeter element is the homological dilatation, which is only a lower bound. For the path (+, +, -) they are 1 and 2.297. The dissertation has no surfaces."
+
+# Statements carried across a join, with what happens to their hypotheses.
+transfers:
+  - about: Hironaka's Theorem 2.17 (change every sign of a bipartite graph) is the dissertation's Corollary 1.5
+    from: "hironaka:2.17"
+    to: "dissertation:1.5"
+    holds: true
+    note: The hypotheses are the same. The dissertation proves it for every edge label.
+  - about: Valdivia's Lemma 2.2 (column sums) bounds the dissertation's principal elements
+    from: "valdivia:2.2"
+    to: "dissertation:2.61"
+    holds: true
+    note: It needs a nonnegative matrix. This holds for Penner's product, so the graph must alternate, with one sign first.
+  - about: The dissertation's Theorem 3.27 (spectral radius 1 means a semidefinite form) for Hironaka's signed graphs
+    from: "dissertation:3.27"
+    to: "hironaka:3.13"
+    holds: false
+    note: It is for classical graphs only. Hironaka's Remark 3.13 says so too, and the twist graph for m = 5 is an example.
+
+# Statements that need two or more of the papers.
+together:
+  - about: The spectral radius of a principal element of an alternating graph is at most the largest column sum of Penner's product
+    sources: ["dissertation:2.61", "hironaka:2.12", "valdivia:2.2"]
+    papers: [dissertation, hironaka, valdivia]
+    status: proved
+    lean: [JoinedPapers.radius_le_colSum, JoinedPapers.radius_minus_plus]
+  - about: The all-minus triangle has the symmetric group on 4 letters, in Hironaka's matrices and by the dissertation's isomorphism
+    sources: ["dissertation:3.23", "hironaka:2.4"]
+    papers: [dissertation, hironaka]
+    status: proved
+    lean: [HironakaCoxeter.example_2_4_group]
+  - about: Alternating signs on a bipartite graph give pseudo-Anosov classes whose dilatation is the spectral radius of the Coxeter element
+    sources: ["hironaka:2.13", "valdivia:2.1"]
+    papers: [hironaka, valdivia]
+    status: known in the literature (Penner 1988; Hironaka and Liechti, arXiv:1506.02000), not in Lean
+  - about: A connected graph with both signs always gives a pseudo-Anosov class
+    sources: [project]
+    papers: [dissertation, hironaka]
+    status: conjecture (from this project's notebooks)

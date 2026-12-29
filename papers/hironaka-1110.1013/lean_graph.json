@@ -1,0 +1,1733 @@
+{
+ "lean_version": "4.37.1",
+ "declarations": [
+  {
+   "name": "HironakaCoxeter.LT",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "HironakaCoxeter.LT_root",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph",
+   "kind": "inductive",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [],
+   "uses": []
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.B",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.F",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.F_self",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.F",
+    "HironakaCoxeter.SignedGraph.a"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.Theorem218",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.beta",
+    "HironakaCoxeter.SignedGraph.coxeterElement",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.mu",
+    "HironakaCoxeter.SignedGraph.sign",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.U",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.s"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.U_apply",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.s"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.U_diag",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.s"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.U_lower",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.s"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.U_mul_prod_fMap",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.stage",
+    "HironakaCoxeter.SignedGraph.stage_mul_fMap"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.a",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.graph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.a_comm",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.graph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.a_self",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.graph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.artin",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.shear",
+    "HironakaCoxeter.SignedGraph.shear_mul",
+    "HironakaCoxeter.SignedGraph.shear_zero"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.artinElement",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.artin",
+    "HironakaCoxeter.SignedGraph.sign"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.artinElement_eq",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.artin",
+    "HironakaCoxeter.SignedGraph.artinElement",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.fMap_neg_one",
+    "HironakaCoxeter.SignedGraph.lemma_2_7",
+    "HironakaCoxeter.SignedGraph.sign"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.artin_apply",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.F",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.artin",
+    "HironakaCoxeter.SignedGraph.shear",
+    "HironakaCoxeter.SignedGraph.shear_mul",
+    "HironakaCoxeter.SignedGraph.shear_zero"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.beta",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.mu"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.coxeterElement",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "ReflectionSystem.principalElement"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.coxeterSystem",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_ne_zero",
+    "ReflectionSystem"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.eulerCharacteristic",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.graph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.example_2_3",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.reflection_apply",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_mul_self",
+    "HironakaCoxeter.SignedGraph.sign",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.fMap",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.B",
+    "HironakaCoxeter.SignedGraph.s"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.fMap_eq_node",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.B",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_inv",
+    "MixedSignCoxeter.ProductFormula.node"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.fMap_neg_one",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.B",
+    "HironakaCoxeter.SignedGraph.F",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.a_comm",
+    "HironakaCoxeter.SignedGraph.artin",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.shear",
+    "HironakaCoxeter.SignedGraph.shear_mul",
+    "HironakaCoxeter.SignedGraph.shear_zero",
+    "HironakaCoxeter.SignedGraph.sign"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.flip",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.sign"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.graph",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [],
+   "uses": [
+    "HironakaCoxeter.SignedGraph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.howlettU_eq",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.howlettU"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.isUnit_det_U",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_ne_zero"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.lemma_2_10",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.eulerCharacteristic",
+    "HironakaCoxeter.SignedGraph.graph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.lemma_2_7",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.fMap_eq_node",
+    "HironakaCoxeter.SignedGraph.isUnit_det_U",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_ne_zero",
+    "MixedSignCoxeter.ProductFormula.node",
+    "MixedSignCoxeter.ProductFormula.triangular_mul_prod"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.lemma_2_7_direct",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.U_mul_prod_fMap",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_ne_zero"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.mu",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.proposition_2_12",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.artinElement",
+    "HironakaCoxeter.SignedGraph.coxeterElement",
+    "HironakaCoxeter.SignedGraph.proposition_2_6",
+    "HironakaCoxeter.spectralRadius_neg",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.proposition_2_6",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.artinElement",
+    "HironakaCoxeter.SignedGraph.artinElement_eq",
+    "HironakaCoxeter.SignedGraph.coxeterElement",
+    "HironakaCoxeter.SignedGraph.proposition_2_8"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.proposition_2_8",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.artinElement",
+    "HironakaCoxeter.SignedGraph.artinElement_eq",
+    "HironakaCoxeter.SignedGraph.coxeterElement",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.howlettU_eq",
+    "ReflectionSystem.B",
+    "ReflectionSystem.howlettU",
+    "ReflectionSystem.howlett_principalElement_eq_neg_inv_mul_transpose",
+    "ReflectionSystem.principalElement"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.reflection_apply",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.a_comm",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_mul_self",
+    "HironakaCoxeter.SignedGraph.s_ne_zero",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix",
+    "ReflectionSystem.reflectionMatrix_apply"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.s",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.sign"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.s_inv",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_mul_self"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.s_mul_self",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.sign"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.s_ne_zero",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_mul_self"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.shear",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.F"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.shear_mul",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.F",
+    "HironakaCoxeter.SignedGraph.F_self",
+    "HironakaCoxeter.SignedGraph.shear"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.shear_zero",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.F",
+    "HironakaCoxeter.SignedGraph.shear"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.side",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.graph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.side_mul_self",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.side"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.sign",
+   "kind": "def",
+   "module": "HironakaCoxeter.Model",
+   "axioms": [
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.stage",
+   "kind": "def",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.stage_column",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.stage"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.stage_mul_fMap",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.B",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_mul_self",
+    "HironakaCoxeter.SignedGraph.stage",
+    "HironakaCoxeter.SignedGraph.stage_column"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.theorem_2_17",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.coxeterElement",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.flip",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.side",
+    "HironakaCoxeter.SignedGraph.side_mul_self",
+    "HironakaCoxeter.SignedGraph.theorem_2_17_generators",
+    "HironakaCoxeter.spectralRadius_conj",
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.principalElement",
+    "ReflectionSystem.principalElementOfPerm",
+    "ReflectionSystem.principalElement_eq_ofPerm_one",
+    "ReflectionSystem.reflectionMatrix",
+    "ReflectionSystem.spectralRadius",
+    "ReflectionSystem.wordProd"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.theorem_2_17_generators",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.flip",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.reflection_apply",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.side",
+    "HironakaCoxeter.SignedGraph.sign",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.example_2_4_affine",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.sA2TildeZ",
+    "MixedSignCoxeter.tildeA2_infinite_order"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.example_2_4_form",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.negativeTriangle",
+    "ReflectionSystem.B"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.example_2_4_group",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.negativeTriangle",
+    "HironakaCoxeter.negativeTriangle_reflections",
+    "MixedSignCoxeter.W_tildeAminus2Z",
+    "MixedSignCoxeter.remark_3_23_tildeAminus2_iso_S4",
+    "MixedSignCoxeter.s0Z'",
+    "MixedSignCoxeter.s1Z'",
+    "MixedSignCoxeter.s2Z'",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.exists_root",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.golden_sq",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "HironakaCoxeter.hasEigenC_neg",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.lemma_3_28",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT",
+    "HironakaCoxeter.pow_eq_of_root",
+    "HironakaCoxeter.root_tendsto_one"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.negativeTriangle",
+   "kind": "def",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.negativeTriangle_reflections",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph.a",
+    "HironakaCoxeter.SignedGraph.coxeterSystem",
+    "HironakaCoxeter.SignedGraph.graph",
+    "HironakaCoxeter.SignedGraph.reflection_apply",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.negativeTriangle",
+    "MixedSignCoxeter.s0Z'",
+    "MixedSignCoxeter.s1Z'",
+    "MixedSignCoxeter.s2Z'",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.normalized_lt",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT",
+    "HironakaCoxeter.LT_root"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.normalized_tendsto",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT",
+    "HironakaCoxeter.golden_sq",
+    "HironakaCoxeter.lemma_3_28",
+    "HironakaCoxeter.root_tendsto_one"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.pow_eq_of_root",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT",
+    "HironakaCoxeter.LT_root"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.root_tendsto_one",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT",
+    "HironakaCoxeter.LT_root"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.spectralRadius_conj",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.spectralRadius_neg",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section2",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.hasEigenC_neg",
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.theorem_1_7_of_dilatations",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Section3",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.LT",
+    "HironakaCoxeter.normalized_lt",
+    "HironakaCoxeter.normalized_tendsto"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.HasEigenC",
+   "kind": "def",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.factor",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Quot.sound"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.mixed",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Quot.sound"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.mixed_mulVec_single",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.mixed",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.mixed_mul_factor",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.factor",
+    "MixedSignCoxeter.ProductFormula.mixed",
+    "MixedSignCoxeter.ProductFormula.mixed_mulVec_single",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.node",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.one_add_upper_mul_prod",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.factor",
+    "MixedSignCoxeter.ProductFormula.mixed",
+    "MixedSignCoxeter.ProductFormula.mixed_mul_factor",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.triangular_mul_prod",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.factor",
+    "MixedSignCoxeter.ProductFormula.node",
+    "MixedSignCoxeter.ProductFormula.one_add_upper_mul_prod",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.upper",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Quot.sound"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.W_tildeAminus2Z",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.s0Z'",
+    "MixedSignCoxeter.s1Z'",
+    "MixedSignCoxeter.s2Z'"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.diffA2TildeZ",
+   "kind": "def",
+   "module": "MixedSignCoxeter.CyclesAndDeletion",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.wA2TildeSqZ"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.perm4Mat",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.rowVec4"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.perm4Mat_injective",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.perm4Mat",
+    "MixedSignCoxeter.rowVec4"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.perm4Mat_mem_W",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.W_tildeAminus2Z",
+    "MixedSignCoxeter.perm4Mat",
+    "MixedSignCoxeter.perm4Mat_mul",
+    "MixedSignCoxeter.perm4Mat_one",
+    "MixedSignCoxeter.s0Z'",
+    "MixedSignCoxeter.s0Z'_mem",
+    "MixedSignCoxeter.s1Z'",
+    "MixedSignCoxeter.s2Z'"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.perm4Mat_mul",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.perm4Mat",
+    "MixedSignCoxeter.rowVec4"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.perm4Mat_one",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.perm4Mat"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.remark_3_23_tildeAminus2_iso_S4",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.W_tildeAminus2Z",
+    "MixedSignCoxeter.perm4Mat",
+    "MixedSignCoxeter.perm4Mat_injective",
+    "MixedSignCoxeter.perm4Mat_mem_W",
+    "MixedSignCoxeter.perm4Mat_mul",
+    "MixedSignCoxeter.perm4Mat_one",
+    "MixedSignCoxeter.s0Z'",
+    "MixedSignCoxeter.s1Z'",
+    "MixedSignCoxeter.s2Z'"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.rowVec4",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.s0Z'",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.s0Z'_mem",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.W_tildeAminus2Z",
+    "MixedSignCoxeter.s0Z'",
+    "MixedSignCoxeter.s1Z'",
+    "MixedSignCoxeter.s2Z'"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.s1Z'",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.s2Z'",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RemarksAndClassical",
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.sA2TildeZ",
+   "kind": "def",
+   "module": "MixedSignCoxeter.CyclesAndDeletion",
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.tildeA2_infinite_order",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.CyclesAndDeletion",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.diffA2TildeZ",
+    "MixedSignCoxeter.sA2TildeZ",
+    "MixedSignCoxeter.wA2TildeSqZ",
+    "MixedSignCoxeter.wA2TildeSqZ_pow"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.wA2TildeSqZ",
+   "kind": "def",
+   "module": "MixedSignCoxeter.CyclesAndDeletion",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.sA2TildeZ"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.wA2TildeSqZ_pow",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.CyclesAndDeletion",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.diffA2TildeZ",
+    "MixedSignCoxeter.wA2TildeSqZ"
+   ]
+  },
+  {
+   "name": "ReflectionSystem",
+   "kind": "inductive",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem.B",
+   "kind": "def",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.B_diag_ne_zero",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.B_symm",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.howlettU",
+   "kind": "def",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem.howlettU_det",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.howlettU"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.howlettU_det_ne_zero",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.B_diag_ne_zero",
+    "ReflectionSystem.howlettU",
+    "ReflectionSystem.howlettU_det"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.howlett_U_mul_principalElement",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.B_diag_ne_zero",
+    "ReflectionSystem.B_symm",
+    "ReflectionSystem.howlettU",
+    "ReflectionSystem.prefixProd",
+    "ReflectionSystem.principalElement",
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.howlett_principalElement_eq_neg_inv_mul_transpose",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.howlettU",
+    "ReflectionSystem.howlettU_det_ne_zero",
+    "ReflectionSystem.howlett_U_mul_principalElement",
+    "ReflectionSystem.principalElement"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.prefixProd",
+   "kind": "def",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.principalElement",
+   "kind": "def",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.prefixProd"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.principalElementOfPerm",
+   "kind": "def",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.wordProd"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.principalElement_eq_ofPerm_one",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.Fidelity",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.prefixProd",
+    "ReflectionSystem.principalElement",
+    "ReflectionSystem.principalElementOfPerm",
+    "ReflectionSystem.reflectionMatrix",
+    "ReflectionSystem.wordProd"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.reflectionMatrix",
+   "kind": "def",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem.reflectionMatrix_apply",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.spectralRadius",
+   "kind": "def",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.wordProd",
+   "kind": "def",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "lean_version": "4.37.1",
+ "declarations": [
+  {
+   "name": "JoinedPapers.Alternating",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "JoinedPapers.PlusFirst",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "JoinedPapers.crossings",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "JoinedPapers.cyclicSquare",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "JoinedPapers.join_coxeterElement",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.join_form",
+    "JoinedPapers.toMixedSign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "ReflectionSystem",
+    "ReflectionSystem.principalElement"
+   ]
+  },
+  {
+   "name": "JoinedPapers.join_form",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.toMixedSign",
+    "JoinedPapers.toSign_toReal",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.edgeEntry",
+    "ReflectionSystem",
+    "ReflectionSystem.B"
+   ]
+  },
+  {
+   "name": "JoinedPapers.join_penner",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.Alternating",
+    "JoinedPapers.PlusFirst",
+    "JoinedPapers.crossings",
+    "JoinedPapers.pennerProduct",
+    "MixedSignCoxeter.ProductFormula.pennerForm",
+    "MixedSignCoxeter.ProductFormula.pennerForm_apply",
+    "MixedSignCoxeter.ProductFormula.pennerForm_mul_prod"
+   ]
+  },
+  {
+   "name": "JoinedPapers.join_penner_fails",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.Alternating",
+    "JoinedPapers.crossings",
+    "JoinedPapers.cyclicSquare",
+    "JoinedPapers.pennerMatrix",
+    "JoinedPapers.pennerProduct"
+   ]
+  },
+  {
+   "name": "JoinedPapers.join_specRadius",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "JoinedPapers.join_twist",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.pennerMatrix"
+   ]
+  },
+  {
+   "name": "JoinedPapers.pennerMatrix",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "JoinedPapers.pennerProduct",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.crossings",
+    "JoinedPapers.pennerMatrix"
+   ]
+  },
+  {
+   "name": "JoinedPapers.pennerProduct_nonneg",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.crossings",
+    "JoinedPapers.pennerMatrix",
+    "JoinedPapers.pennerProduct"
+   ]
+  },
+  {
+   "name": "JoinedPapers.radius_le_colSum",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.Alternating",
+    "JoinedPapers.PlusFirst",
+    "JoinedPapers.join_coxeterElement",
+    "JoinedPapers.join_penner",
+    "JoinedPapers.join_specRadius",
+    "JoinedPapers.pennerProduct",
+    "JoinedPapers.pennerProduct_nonneg",
+    "JoinedPapers.toMixedSign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "ReflectionSystem.principalElement",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "JoinedPapers.radius_minus_plus",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.Alternating",
+    "JoinedPapers.PlusFirst",
+    "JoinedPapers.join_coxeterElement",
+    "JoinedPapers.pennerProduct",
+    "JoinedPapers.radius_le_colSum",
+    "JoinedPapers.toMixedSign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+    "ReflectionSystem.principalElement",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "JoinedPapers.toMixedSign",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.toSign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph"
+   ]
+  },
+  {
+   "name": "JoinedPapers.toSign",
+   "kind": "def",
+   "module": "JoinedPapers",
+   "axioms": [
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Sign"
+   ]
+  },
+  {
+   "name": "JoinedPapers.toSign_toReal",
+   "kind": "theorem",
+   "module": "JoinedPapers",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "JoinedPapers.toSign",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.HasEigenC",
+   "kind": "def",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph",
+   "kind": "inductive",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+   "kind": "def",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.Sign"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+   "kind": "def",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.edgeEntry"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_diag_ne_zero",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.Sign.toReal_ne_zero",
+    "MixedSignCoxeter.edgeEntry"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_symm",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.sign",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight_symm",
+    "MixedSignCoxeter.Sign.toReal",
+    "MixedSignCoxeter.edgeEntry"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.toReflectionSystem",
+   "kind": "def",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_diag_ne_zero",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.toBilinearForm_symm",
+    "ReflectionSystem"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.weight",
+   "kind": "def",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.MixedSignCoxeterGraph.weight_symm",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [],
+   "uses": [
+    "MixedSignCoxeter.MixedSignCoxeterGraph",
+    "MixedSignCoxeter.MixedSignCoxeterGraph.weight"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.factor",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Quot.sound"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.mixed",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Quot.sound"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.mixed_mulVec_single",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.mixed",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.mixed_mul_factor",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.factor",
+    "MixedSignCoxeter.ProductFormula.mixed",
+    "MixedSignCoxeter.ProductFormula.mixed_mulVec_single",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.node",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.one_add_upper_mul_prod",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.factor",
+    "MixedSignCoxeter.ProductFormula.mixed",
+    "MixedSignCoxeter.ProductFormula.mixed_mul_factor",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.pennerForm",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.pennerForm_apply",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.pennerForm"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.pennerForm_mul_prod",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.node",
+    "MixedSignCoxeter.ProductFormula.pennerForm",
+    "MixedSignCoxeter.ProductFormula.triangular_mul_prod_twist"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.triangular_mul_prod",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.factor",
+    "MixedSignCoxeter.ProductFormula.node",
+    "MixedSignCoxeter.ProductFormula.one_add_upper_mul_prod",
+    "MixedSignCoxeter.ProductFormula.upper"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.triangular_mul_prod_twist",
+   "kind": "theorem",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.ProductFormula.node",
+    "MixedSignCoxeter.ProductFormula.triangular_mul_prod"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.ProductFormula.upper",
+   "kind": "def",
+   "module": "MathlibDraft.ProductFormula",
+   "axioms": [
+    "Quot.sound"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Sign",
+   "kind": "inductive",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Sign.toReal",
+   "kind": "def",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Sign"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Sign.toReal_ne_zero",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Sign",
+    "MixedSignCoxeter.Sign.toReal"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.edgeEntry",
+   "kind": "def",
+   "module": "MixedSignCoxeter.MixedSign",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem",
+   "kind": "inductive",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem.B",
+   "kind": "def",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.prefixProd",
+   "kind": "def",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem.reflectionMatrix"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.principalElement",
+   "kind": "def",
+   "module": "MixedSignCoxeter.Howlett",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ReflectionSystem",
+    "ReflectionSystem.B",
+    "ReflectionSystem.prefixProd"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.reflectionMatrix",
+   "kind": "def",
+   "module": "MixedSignCoxeter.ReflectionSystem",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem.spectralRadius",
+   "kind": "def",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  }
+ ]
+}
