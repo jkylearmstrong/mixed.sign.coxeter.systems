@@ -13,7 +13,8 @@ name = "MixedSignCoxeter"
 [[lean_lib]]
 name = "MathlibDraft"
 
-# Worked bridges to other papers, built on the library (see valdivia/README.md).
+# Worked examples outside the dissertation: a bridge to another paper (see valdivia/README.md)
+# and the baseline of website/lean-side-by-side.qmd.
 [[lean_lib]]
 name = "Bridges"
 

@@ -13,6 +13,7 @@ project:
     - node-addition.qmd
     - dissertation.qmd
     - fidelity.qmd
+    - lean-side-by-side.qmd
     - lean-verification.qmd
     - spectral-results.qmd
     - examples.qmd
@@ -46,6 +47,8 @@ website:
             text: Adding One Node
           - href: label-bands.qmd
             text: Real Edge Labels
+          - href: lean-side-by-side.qmd
+            text: Proofs Side by Side
       - href: dissertation.qmd
         text: Dissertation
       - href: fidelity.qmd

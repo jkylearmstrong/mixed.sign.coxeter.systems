@@ -40,6 +40,7 @@ def test_site_sources_do_not_link_outside_the_project():
         text = re.sub(r"(?s)```\{python\}.*?```", "", text)  # code may read ../src etc.
         text = text.replace("output-dir: ../_site", "")
         text = re.sub(r"(?m)^\{\{< include \.\./\S+ >\}\}$", "", text)  # copied in at build time
+        text = re.sub(r"(?m)^  - \.\./\S+\.lua$", "", text)  # a Pandoc filter, run at build time
         assert "../" not in text, f"{path.name} links outside website/"
 
 
