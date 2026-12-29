@@ -35,15 +35,15 @@ root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir(
 census = json.loads((root / "data" / "pseudo_anosov_census.json").read_text(encoding="utf-8"))
 ```
 
-## 1. The known criterion and its gap
+## 1. The known criterion, and a question about its proof
 
 **Cited** (Hironaka, [arXiv:1110.1013](https://arxiv.org/abs/1110.1013), Proposition 2.13). If the graph
 is connected and the Coxeter element $\omega$ has spectral radius $\rho(\omega) > 1$, then $\varphi$ is
 pseudo-Anosov, and its stretch factor satisfies $\lambda(\varphi) \ge \rho(\omega)$.
 
-The printed proof has a gap. It says: "Since $\Gamma$ is connected, $\omega_\Gamma$ is irreducible, and hence so
+We have a question about one step of the printed proof. It says: "Since $\Gamma$ is connected, $\omega_\Gamma$ is irreducible, and hence so
 is the homological action of $\varphi_\Gamma$. This implies that $\varphi_\Gamma$ is not reducible." This step does
-not use $\rho(\omega) > 1$, and it fails in two ways.
+not use $\rho(\omega) > 1$, and as we read it, it needs an extra argument, for two reasons.
 
 *The matrix need not be irreducible.* A connected graph makes the reflection *group* irreducible when $B$ is
 nondegenerate, but the single matrix $\omega$ can still have invariant subspaces:
@@ -70,8 +70,8 @@ assert w2 != sp.eye(5) and (w2 - sp.eye(5)) ** 2 == sp.zeros(5, 5)
 print("w^2 is unipotent and not the identity, so w has infinite order")
 ```
 
-This is not a counterexample to the proposition, because here $\rho(\omega) = 1$. It shows that the proof must use
-$\rho(\omega) > 1$ to exclude reducible maps, and the printed one does not. Every case in the census below with
+This is not a counterexample to the proposition, because here $\rho(\omega) = 1$. It suggests that the
+hypothesis $\rho(\omega) > 1$ is needed to exclude reducible maps, and we do not see where the printed proof uses it. Every case in the census below with
 $\rho(\omega) > 1$ is hyperbolic, so the proposition itself may well be true. The usual homological test
 (Casson–Bleiler) asks for a characteristic polynomial that is irreducible over $\mathbb{Z}$, has no roots of
 unity as zeros, and is not a polynomial in $x^k$ for any $k > 1$.
@@ -250,12 +250,12 @@ for name, (signs, edges) in examples.items():
 ```
 
 Between this case and spectral radius 1 lies every other sign pattern. How the gap between $\lambda$ and
-$\rho$ depends on the signs is the subject planned for notebook 4.
+$\rho$ depends on the signs is the subject planned for notebook 5.
 
 ## 6. Questions for a reviewer
 
 1. Is the conjecture known, or false for a reason that small graphs hide?
 2. Is the proof for trees in notebook 3 correct?
 3. Is the proof for paths in section 2 correct, in particular step 3?
-4. Can the gap in the proof of Proposition 2.13 of arXiv:1110.1013 be closed? Is there a connected graph with
+4. In the proof of Proposition 2.13 of arXiv:1110.1013, how does $\rho(\omega) > 1$ exclude reducible maps (section 1)? Is there a connected graph with
    $\rho(\omega) > 1$ whose map is reducible?

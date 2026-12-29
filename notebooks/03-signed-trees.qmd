@@ -26,7 +26,7 @@ spherical nor affine. The corollary follows because $B$ has a diagonal entry $2$
 signs are equal, the exceptions are the trees $A_n, D_n, E_6, E_7, E_8$ and
 $\widetilde D_n, \widetilde E_6, \widetilde E_7, \widetilde E_8$.
 
-The theorem fails for graphs with cycles: notebook 2 has definite forms with pseudo-Anosov maps.
+The theorem fails for graphs with cycles in general: notebook 2 has definite forms with pseudo-Anosov maps.
 
 ```{python}
 import json
@@ -203,4 +203,4 @@ of cases A to C could be formalized.
    and the slope $m$ of the augmented bracelet? The answers for $A_n, D_n, E_n$ and the affine trees support it, but they are a check, not a proof.
 2. Is the theorem already known? For all signs $+$ it overlaps with A'Campo's theorem on slalom knots, and for alternating signs
    with Penner's construction.
-3. Graphs with cycles give surfaces that are not arborescent plumbings, so this method stops here. What replaces it?
+3. Graphs with cycles give surfaces that are not arborescent plumbings, so this method stops here. [Notebook 4](04-signed-cycles.html) treats a single cycle with braids. What replaces it for the other graphs?
