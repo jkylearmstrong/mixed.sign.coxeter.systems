@@ -1,0 +1,67 @@
+---
+title: "Annotated Lean 4 Proof Examples"
+subtitle: "Book-style `code-annotations: hover` walkthroughs of `MathlibDraft` theorems"
+format:
+  html:
+    toc: true
+    code-annotations: hover
+    html-math-method: mathml
+---
+
+These two examples apply the `code-annotations: hover` pattern from
+[`sqrt-ex.qmd`](sqrt-ex.qmd) to exact declarations from `lean/MathlibDraft/`.
+
+## 1. Howlett's Formula (Inverse Form)
+
+From [`lean/MathlibDraft/Howlett.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MathlibDraft/Howlett.lean):
+given $U w = -U^T$ and $\det(U) \neq 0$, we deduce $w = -U^{-1} U^T$.
+
+```lean
+theorem howlett_principalElement_eq_neg_inv_mul_transpose [NeZero (2 : K)]
+    (S : ReflectionSystem (Fin n) K) :
+    principalElement S = -(howlettU S.B)⁻¹ * (howlettU S.B)ᵀ := by
+  have hU : IsUnit (howlettU S.B).det := (howlettU_det_ne_zero S).isUnit -- # <1>
+  have hinv : (howlettU S.B)⁻¹ * howlettU S.B = 1 := Matrix.nonsing_inv_mul _ hU -- # <2>
+  calc
+    principalElement S = 1 * principalElement S := (Matrix.one_mul _).symm -- # <3>
+    _ = ((howlettU S.B)⁻¹ * howlettU S.B) * principalElement S := by rw [hinv] -- # <4>
+    _ = (howlettU S.B)⁻¹ * (howlettU S.B * principalElement S) := Matrix.mul_assoc _ _ _ -- # <5>
+    _ = (howlettU S.B)⁻¹ * (-(howlettU S.B)ᵀ) := by rw [howlett_U_mul_principalElement] -- # <6>
+    _ = -(howlettU S.B)⁻¹ * (howlettU S.B)ᵀ := by rw [Matrix.mul_neg, Matrix.neg_mul] -- # <7>
+```
+
+1. **Invertibility of $U$:** Since $\det(U) = \prod_i B_{ii}/2 \neq 0$ (`howlettU_det_ne_zero`), its determinant is a unit in $K$.
+2. **Left inverse:** A matrix over a field with a unit determinant has `U⁻¹ * U = 1` (`Matrix.nonsing_inv_mul`).
+3. **Insert identity:** Write $w = I w$.
+4. **Substitute $I = U^{-1} U$:** Rewrite `1` using `hinv` to get $(U^{-1} U) w$.
+5. **Reassociate:** Move parentheses to $U^{-1}(U w)$ via `Matrix.mul_assoc`.
+6. **Apply Howlett's matrix identity:** Rewrite $U w = -U^T$ (`howlett_U_mul_principalElement`).
+7. **Pull out the minus sign:** Move the negation from the right factor to the front (`Matrix.mul_neg`, `Matrix.neg_mul`).
+
+## 2. Bipartite Sign-Flip Conjugation
+
+From [`lean/MathlibDraft/Bipartite.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MathlibDraft/Bipartite.lean):
+for a bipartite symmetric form $B$ with bipartition $p$, conjugating by the diagonal sign matrix
+$P = \operatorname{diag}(\pm 1)$ negates every edge between parts and leaves the diagonal fixed,
+so $P B P = -\operatorname{negDiag}(B)$.
+
+```lean
+theorem signFlip_mul_mul_signFlip {B : Matrix ι ι K} (hB : IsBipartition B p) :
+    signFlip p * B * signFlip p = -negDiag B := by
+  ext i j -- # <1>
+  simp only [signFlip, mul_diagonal, diagonal_mul] -- # <2>
+  by_cases hij : i = j -- # <3>
+  · subst hij
+    by_cases hi : p i <;> simp [hi] -- # <4>
+  · by_cases hp : (p i ↔ p j) -- # <5>
+    · simp [hij, hB hij hp] -- # <6>
+    · by_cases hi : p i <;> by_cases hj : p j <;> simp_all -- # <7>
+```
+
+1. **Entrywise equality:** Reduce matrix equality to comparing the $(i, j)$ entry for arbitrary $i, j$ (`ext i j`).
+2. **Evaluate diagonal scaling:** Expand `(P * B * P) i j` as `P i i * B i j * P j j` using `mul_diagonal` and `diagonal_mul`.
+3. **Split diagonal vs. off-diagonal:** Case split on whether $i = j$.
+4. **Diagonal case ($i = j$):** Both factors are `±1` with the same sign, so $(±1)^2 B_{ii} = B_{ii} = -(-B_{ii}) = (-\operatorname{negDiag} B)_{ii}$.
+5. **Off-diagonal case ($i \neq j$):** Split on whether $i$ and $j$ lie in the same part (`p i ↔ p j`).
+6. **Same part:** Since $B$ has no edges within a part (`hB hij hp`), $B_{ij} = 0$, so both sides are $0$.
+7. **Opposite parts:** One of $P_{ii}, P_{jj}$ is $-1$ and the other is $+1$, so $P_{ii} B_{ij} P_{jj} = -B_{ij} = (-\operatorname{negDiag} B)_{ij}$.

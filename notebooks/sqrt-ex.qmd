@@ -1,0 +1,50 @@
+---
+title: "Irrationality of $\sqrt{2}$ in Lean 4"
+format:
+  html:
+    code-annotations: hover
+---
+
+```lean
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+theorem sqrt_two_irrational_manual : ¬ ∃ (a b : ℕ), b ≠ 0 ∧ Nat.Coprime a b ∧ (a : ℝ) / b = Real.sqrt 2 := by
+  rintro ⟨a, b, hb, h_coprime, h_eq⟩ -- # <1>
+
+  have h_sq_real : ((a : ℝ) / b) ^ 2 = (Real.sqrt 2) ^ 2 := by rw [h_eq] -- # <2>
+  rw [div_pow, Real.sq_sqrt (by norm_num)] at h_sq_real
+  
+  have hb_real : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb
+  have h_eq_real : (a : ℝ) ^ 2 = 2 * (b : ℝ) ^ 2 := by
+    field_simp at h_sq_real
+    exact h_sq_real
+
+  have h_eq_nat : a ^ 2 = 2 * b ^ 2 := by exact_mod_cast h_eq_real -- # <3>
+
+  have h_two_dvd_a_sq : 2 ∣ a ^ 2 := ⟨b ^ 2, h_eq_nat⟩
+  have h_two_dvd_a : 2 ∣ a := Nat.Prime.dvd_of_dvd_pow Nat.prime_two h_two_dvd_a_sq -- # <4>
+
+  rcases h_two_dvd_a with ⟨k, rfl⟩ -- # <5>
+
+  have h_b_sq : b ^ 2 = 2 * k ^ 2 := by
+    linarith [show (2 * k) ^ 2 = 4 * k ^ 2 by ring] -- # <6>
+  have h_two_dvd_b_sq : 2 ∣ b ^ 2 := ⟨k ^ 2, h_b_sq⟩
+  have h_two_dvd_b : 2 ∣ b := Nat.Prime.dvd_of_dvd_pow Nat.prime_two h_two_dvd_b_sq -- # <7>
+
+  have h_dvd_gcd : 2 ∣ Nat.gcd (2 * k) b := Nat.dvd_gcd ⟨k, rfl⟩ h_two_dvd_b -- # <8>
+  rw [h_coprime] at h_dvd_gcd
+  contradiction -- # <9>
+```
+
+1. **Assume the opposite:** Introduce coprime natural numbers $a$ and $b$ ($b \neq 0$) such that $\frac{a}{b} = \sqrt{2}$.
+2. **Square both sides:** Square the equation in $\mathbb{R}$ and clear the denominator to obtain $a^2 = 2b^2$.
+3. **Cast back to $\mathbb{N}$:** Use `exact_mod_cast` to move the algebraic identity from real numbers back down to natural numbers.
+4. **Deduce $a$ is even:** Since $2 \mid a^2$ and $2$ is prime (`Nat.prime_two`), Euclid's lemma (`dvd_of_dvd_pow`) implies $2 \mid a$.
+5. **Rewrite $a$:** Unpack the divisibility witness so that $a$ is replaced with $2k$ throughout the proof state.
+6. **Substitute and simplify:** Replace $a$ with $2k$ in $a^2 = 2b^2$ to get $4k^2 = 2b^2$, which simplifies via `linarith` to $b^2 = 2k^2$.
+7. **Deduce $b$ is even:** Apply the exact same prime divisibility logic to conclude $2 \mid b$.
+8. **Find common divisor:** Since $2$ divides both $2k$ (which is $a$) and $b$, it must divide $\gcd(a, b)$.
+9. **Contradiction:** Rewriting with the coprime hypothesis (`Nat.gcd a b = 1`) yields $2 \mid 1$, which is false.
