@@ -6,6 +6,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Penner bridge (`lean/Bridges/Penner.lean`): Lemma 2.2 of Valdivia's paper and the matrix step of
+  Theorem 3.1 now hold for the spectral radius of every nonnegative matrix, with no eigenvector
+  hypothesis. The spectral radius of `[[2, 1], [1, 1]]`, and of `s₀ s₁` in `A₂(+,−)[3]`, is
+  proved to be exactly `φ²`.
 - The Lean library now builds on Lean 4.37.1 and Mathlib v4.37.1 (it was pinned to v4.35.0).
   Only proofs changed, and three definitions are now marked `noncomputable`; no statement
   changed its meaning. In `lean/Challenge.lean` two of the 221 statements print differently,
