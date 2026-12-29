@@ -93,11 +93,11 @@ theorem pow_nonneg_entries (M : Matrix (Fin n) (Fin n) ℝ) (hM : ∀ i j, 0 ≤
   induction m with
   | zero =>
     intro i j
-    rw [pow_zero, one_apply]
+    rw [pow_zero, Matrix.one_apply]
     split_ifs <;> norm_num
   | succ m ih =>
     intro i j
-    rw [pow_succ, mul_apply]
+    rw [pow_succ, Matrix.mul_apply]
     exact Finset.sum_nonneg fun k _ => mul_nonneg (ih i k) (hM k j)
 
 /-- A left eigenvector of `M` with eigenvalue `λ` is one of `M ^ m` with eigenvalue `λ ^ m`. -/
@@ -202,9 +202,9 @@ theorem torusPenner_eigenvalue_le_spectralRadius :
     have := congr_fun h 1
     simp at this
   have hE := hasEigenC_of_real hv torusPenner_right_eigenvector
-  have := ReflectionSystem.norm_le_spectralRadius torusPenner hE
+  have h := ReflectionSystem.norm_le_spectralRadius torusPenner hE
   have hpos : 0 ≤ phi + 1 := by linarith [phi_pos]
-  simpa [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hpos] using this
+  rwa [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hpos] at h
 
 end Penner
 

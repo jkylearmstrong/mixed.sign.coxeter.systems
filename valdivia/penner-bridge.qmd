@@ -1,0 +1,233 @@
+---
+title: "A Penner Bridge: Column-Sum Bounds in Lean, Python and Math"
+subtitle: "From Valdivia's Lemma 2.2 to the mixed-sign rank-2 system A₂(+,−)[3]"
+format:
+  html:
+    toc: true
+    code-annotations: hover
+    embed-resources: true
+    html-math-method: mathjax
+filters:
+  - lean-annotations.lua
+jupyter: python3
+---
+
+This page walks through `lean/Bridges/Penner.lean`, which formalizes the matrix part of
+Aaron D. Valdivia, *Sequences of pseudo-Anosov mapping classes and their asymptotic behavior*
+([arXiv:1006.4409v3](https://arxiv.org/abs/1006.4409)), and connects it to the rank-2 example of
+the dissertation. Each step comes three ways: the math, a Python cell you can edit and rerun,
+and the Lean proof with notes on every line (hover over the numbers).
+
+Render it with `quarto render valdivia/penner-bridge.qmd` from the repository root, after
+`pip install -e .` there. Build the Lean side with `lake build` in `lean/`.
+
+```{python}
+import sympy as sp
+
+from mixed_sign_coxeter import MixedSignCoxeterGraph, mixed_rank_two_power
+
+phi = (1 + sp.sqrt(5)) / 2
+```
+
+## 1. The torus matrix is a mixed-sign Coxeter element
+
+For two curves $a, b$ that meet once on the torus, Penner's map $T_a T_b^{-1}$ acts on the
+measures of its invariant train track by
+$$
+M = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad \lambda(M) = \varphi^2 = \tfrac{3+\sqrt5}{2} \approx 2.618 .
+$$
+The same matrix appears in the dissertation. In the rank-2 system $A_2(+,-)[3]$, with
+$B = \begin{pmatrix} 2 & -1 \\ -1 & -2 \end{pmatrix}$, the product of the two reflections is
+$s_0 s_1 = -M$ (Example 3.16).
+
+```{python}
+A2pm = MixedSignCoxeterGraph.I_2(3, signs=("+", "-"))
+s0, s1 = A2pm.generators()
+M = -(s0 * s1)
+print("B =", A2pm.B.tolist())
+print("M = -(s0 s1) =", M.tolist())
+assert M == sp.Matrix([[2, 1], [1, 1]])
+print("eigenvalues:", {sp.nsimplify(k): v for k, v in M.eigenvals().items()})
+assert sp.simplify(max(M.eigenvals(), key=lambda e: float(e)) - phi**2) == 0
+```
+
+For general $m$ the same product is
+$-(s_0 s_1) = \begin{pmatrix} 1+k^2 & k \\ k & 1 \end{pmatrix}$ with $k = 2\cos(\pi/m)$:
+$k = 1$ at $m = 3$, and $k = 2$ at $m = \infty$. Change `3` to `4`, `6` or `sp.oo` above
+(and drop the two `assert` lines) to see it.
+
+In Lean the matrix is a definition, and the identity with $-(s_0 s_1)$ is checked entry by entry:
+
+```lean
+def torusPenner : Matrix (Fin 2) (Fin 2) ℝ := !![2, 1; 1, 1]  -- <1>
+
+theorem torusPenner_eq_neg_s0A2PM_mul_s1A2PM : torusPenner = -(s0A2PM * s1A2PM) := by  -- <2>
+  ext i j  -- <3>
+  fin_cases i <;> fin_cases j <;>  -- <4>
+    norm_num [torusPenner, s0A2PM, s1A2PM, s0PM, s1PM, mul_apply, Fin.sum_univ_two]  -- <5>
+```
+1. `!![a, b; c, d]` is Mathlib's notation for a matrix written row by row. Entries are real numbers.
+2. `s0A2PM` and `s1A2PM` are the reflections of $A_2(+,-)[3]$, defined in `RankTwo.lean`.
+3. Two matrices are equal when every entry `i, j` is equal.
+4. `fin_cases` splits `i` and `j` into the values `0` and `1`, so there are four goals.
+5. `norm_num` unfolds the definitions, multiplies out the $2 \times 2$ product and checks each number.
+
+## 2. Lemma 2.2: an eigenvalue is at most a column sum
+
+**Lemma 2.2** (Valdivia). If $M \ge 0$ and $v M = \lambda v$ for a row vector $v \ge 0$, $v \ne 0$,
+then $\lambda \le \max_j \sum_i M_{ij}$.
+
+*Proof.* Pick $j$ with $v_j$ largest, so $v_j > 0$. Column $j$ of $vM = \lambda v$ reads
+$\lambda v_j = \sum_i v_i M_{ij} \le \sum_i v_j M_{ij}$, and dividing by $v_j$ gives
+$\lambda \le \sum_i M_{ij}$. $\square$
+
+The paper states it for Perron–Frobenius matrices, whose Perron eigenvector is such a $v$.
+The Lean version takes the eigenvector as a hypothesis, because the Mathlib release pinned here
+has the definitions `Matrix.IsIrreducible` and `Matrix.IsPrimitive` but no Perron–Frobenius
+eigenvector theorem to supply it.
+
+```{python}
+v = sp.Matrix([[phi, 1]])                   # a left eigenvector of M
+lam = phi**2
+assert sp.simplify(v * M - lam * v) == sp.zeros(1, 2)
+col_sums = [sum(M[:, j]) for j in range(2)]
+j = max(range(2), key=lambda i: float(v[i]))  # where v is largest
+print("column sums:", col_sums, " largest entry of v at column", j)
+print(f"lambda = {float(lam):.6f} <= column sum {col_sums[j]}")
+assert float(lam) <= col_sums[j]
+```
+
+```lean
+theorem exists_le_colSum_of_left_eigenvector (M : Matrix (Fin n) (Fin n) ℝ)
+    (hM : ∀ i j, 0 ≤ M i j) {v : Fin n → ℝ} (hv0 : ∀ i, 0 ≤ v i) (hv : v ≠ 0) {lam : ℝ}
+    (heig : v ᵥ* M = lam • v) : ∃ j, lam ≤ colSum M j := by  -- <1>
+  have hne : (Finset.univ : Finset (Fin n)).Nonempty := by  -- <2>
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    apply hv
+    ext i
+    exact absurd (Finset.mem_univ i) (by rw [hemp]; simp)
+  obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ v hne  -- <3>
+  have hvj : 0 < v j := by  -- <4>
+    by_contra hle
+    apply hv
+    ext i
+    exact le_antisymm ((hj i (Finset.mem_univ i)).trans (not_lt.mp hle)) (hv0 i)
+  refine ⟨j, ?_⟩  -- <5>
+  have hcol : ∑ i, v i * M i j = lam * v j := by  -- <6>
+    simpa [vecMul, dotProduct] using congr_fun heig j
+  have hle : lam * v j ≤ colSum M j * v j := by  -- <7>
+    rw [← hcol, colSum, Finset.sum_mul]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [mul_comm (M i j)]
+    exact mul_le_mul_of_nonneg_right (hj i (Finset.mem_univ i)) (hM i j)
+  exact le_of_mul_le_mul_right hle hvj  -- <8>
+```
+1. `v ᵥ* M` is the row vector $vM$, and `colSum M j` is $\sum_i M_{ij}$. The conclusion names the column $j$.
+2. A nonzero vector has at least one coordinate, so the index set is not empty.
+3. Choose $j$ where $v_j$ is largest: `hj i _ : v i ≤ v j`.
+4. If $v_j \le 0$, every $v_i$ is squeezed to $0$ and $v = 0$, a contradiction.
+5. Use that $j$ as the witness.
+6. Read off coordinate $j$ of $vM = \lambda v$: $\sum_i v_i M_{ij} = \lambda v_j$.
+7. Replace each $v_i$ by the larger $v_j$; this is where $M \ge 0$ is used.
+8. Divide by $v_j > 0$.
+
+## 3. Powers and the proof of Theorem 3.1
+
+Theorem 3.1 of the paper says $\log \lambda(\varphi_m) \asymp P / |\chi(F_m)|$. The end of its proof (p. 9)
+bounds the column sums of the $m$-th power of the transition matrix by a constant $P$ and
+concludes $\log \lambda(\varphi_m) \le P/m$, the upper bound that Theorem 1.5 combines with
+Penner's lower bound. The matrix step is Lemma 2.2 applied to $M^m$, since
+$vM^m = \lambda^m v$:
+$$
+\text{every column sum of } M^m \le P \;\Longrightarrow\; \lambda^m \le P
+\;\Longrightarrow\; \log\lambda \le \tfrac{\log P}{m}.
+$$
+On the torus the column sums of $M^m$ are Fibonacci numbers, and $(\log P_m)/m$ falls toward
+$\log \lambda = \log \varphi^2$ as $m$ grows:
+
+```{python}
+rows = []
+for m in range(1, 9):
+    Mm = M**m
+    assert Mm == (-1)**m * mixed_rank_two_power(3, m)  # (s0 s1)^m from the dissertation's formula
+    P = max(sum(Mm[:, j]) for j in range(2))
+    rows.append((m, Mm.tolist(), P, float(sp.log(P) / m)))
+    assert float(lam)**m <= P
+print(f"log(lambda) = {float(sp.log(lam)):.6f}")
+for m, Mm, P, bound in rows:
+    print(f"m={m}  M^m={Mm}  P={P}  log(P)/m={bound:.6f}")
+```
+
+```lean
+theorem vecMul_pow_of_left_eigenvector (M : Matrix (Fin n) (Fin n) ℝ) {v : Fin n → ℝ}
+    {lam : ℝ} (heig : v ᵥ* M = lam • v) (m : ℕ) : v ᵥ* (M ^ m) = lam ^ m • v := by
+  induction m with  -- <1>
+  | zero => simp  -- <2>
+  | succ m ih =>
+    rw [pow_succ, ← vecMul_vecMul, ih, smul_vecMul, heig, smul_smul, ← pow_succ]  -- <3>
+```
+1. Induction on the exponent $m$.
+2. $vM^0 = v = \lambda^0 v$.
+3. $vM^{m+1} = (vM^m)M = (\lambda^m v)M = \lambda^m(\lambda v) = \lambda^{m+1}v$, one rewrite per equals sign.
+
+```lean
+theorem log_le_log_div_of_colSum_pow_le (M : Matrix (Fin n) (Fin n) ℝ)
+    (hM : ∀ i j, 0 ≤ M i j) {v : Fin n → ℝ} (hv0 : ∀ i, 0 ≤ v i) (hv : v ≠ 0) {lam : ℝ}
+    (heig : v ᵥ* M = lam • v) (hlam : 0 < lam) {m : ℕ} (hm : 0 < m) {P : ℝ}
+    (hP : ∀ j, colSum (M ^ m) j ≤ P) : Real.log lam ≤ Real.log P / m := by
+  have hpow := pow_le_of_colSum_pow_le M hM hv0 hv heig m hP  -- <1>
+  have hlog := Real.log_le_log (pow_pos hlam m) hpow  -- <2>
+  rw [Real.log_pow] at hlog  -- <3>
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
+  rw [le_div_iff₀ hm']  -- <4>
+  linarith
+```
+1. Lemma 2.2 for $M^m$ gives $\lambda^m \le P$.
+2. $\log$ is increasing on positive numbers.
+3. $\log(\lambda^m) = m \log \lambda$.
+4. Multiply through by $m > 0$; `linarith` closes the linear inequality.
+
+## 4. Lemma 2.2 on the torus
+
+```lean
+theorem torusPenner_left_eigenvector : ![phi, 1] ᵥ* torusPenner = (phi + 1) • ![phi, 1] := by
+  have h := phi_sq  -- <1>
+  ext j
+  fin_cases j
+  · simp [torusPenner, vecMul, dotProduct, Fin.sum_univ_two]
+    linear_combination -h  -- <2>
+  · simp [torusPenner, vecMul, dotProduct, Fin.sum_univ_two]
+
+theorem torusPenner_eigenvalue_le_three : phi + 1 ≤ 3 := by
+  refine le_of_colSum_le torusPenner torusPenner_nonneg (v := ![phi, 1]) ?_ ?_  -- <3>
+    torusPenner_left_eigenvector torusPenner_colSum_le_three
+  · intro i
+    fin_cases i
+    · exact phi_pos.le
+    · norm_num
+  · intro h  -- <4>
+    have := congr_fun h 1
+    simp at this
+```
+1. `phi_sq : phi ^ 2 = phi + 1`, so the eigenvalue $\varphi + 1$ is $\varphi^2$.
+2. Column $0$: $2\varphi + 1 = (\varphi + 1)\varphi$ is the identity $\varphi^2 = \varphi + 1$ rearranged.
+3. Apply Lemma 2.2 with the eigenvector $(\varphi, 1)$ and the column sums $3$ and $2$.
+4. $(\varphi, 1) \neq 0$ because its second entry is $1$.
+
+The file also proves `torusPenner_eigenvalue_le_spectralRadius`, $\varphi^2 \le \rho(M)$ for the
+library's spectral radius. Equality needs the other eigenvalue, $\varphi^{-2}$.
+
+## 5. Ways to extend it
+
+- **The exact spectral radius.** Prove `ReflectionSystem.spectralRadius torusPenner = phi + 1`
+  by showing that every complex eigenvalue is $\varphi^2$ or $\varphi^{-2}$, with
+  `ReflectionSystem.spectralRadius_le_of_forall`.
+- **More Penner pairs.** Replace $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ by
+  $\begin{pmatrix} 1+k^2 & k \\ k & 1 \end{pmatrix}$. For $k = 2$ this is $-(s_0 s_1)$ for
+  $A_2(+,-)[\infty]$, whose powers are in `a2_pm_inf_pell_powers` (`RankTwo.lean`).
+- **The block matrices of Theorem 3.1.** The paper's $M^m$ is built from blocks $Y, V, Z$ and a
+  cyclic permutation. Stating its column sums in Lean would turn the constant $P$ into a theorem.
+- **Perron–Frobenius.** Once Mathlib proves that an irreducible nonnegative matrix has a positive
+  eigenvector at its spectral radius, the eigenvector hypothesis can be dropped and Lemma 2.2
+  stated for $\rho(M)$ itself.

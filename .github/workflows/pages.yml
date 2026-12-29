@@ -40,6 +40,11 @@ jobs:
         run: |
           quarto render docs/mixed_sign_coxeter.qmd
           cp docs/mixed_sign_coxeter.{html,pdf,docx} _site/
+      - name: Render the Penner bridge walkthrough (Lean, Python and math) into the site
+        run: |
+          quarto render valdivia/penner-bridge.qmd
+          mkdir -p _site/valdivia
+          cp valdivia/penner-bridge.html _site/valdivia/
       - name: Check rendered links stay inside the published site
         run: python scripts/maintenance/check_site_links.py _site
       - name: Upload Pages artifact
