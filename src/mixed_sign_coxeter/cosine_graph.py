@@ -192,5 +192,4 @@ def path3_label_map(m1: ArrayLike, m2: ArrayLike) -> np.ndarray:
     with np.errstate(divide="ignore", invalid="ignore"):
         s = np.cos(np.pi / np.where(bad, 1.0, m1)) ** 2 + np.cos(np.pi / np.where(bad, 1.0, m2)) ** 2
     out = np.where(s < 1 - 1e-12, 1, np.where(s <= 1 + 1e-12, 0, -1))
-    result: np.ndarray = np.where(bad, -2, out)
-    return result
+    return np.asarray(np.where(bad, -2, out))
