@@ -82,9 +82,8 @@ $\lambda v_j = \sum_i v_i M_{ij} \le \sum_i v_j M_{ij}$, and dividing by $v_j$ g
 $\lambda \le \sum_i M_{ij}$. $\square$
 
 The paper states it for Perron–Frobenius matrices, whose Perron eigenvector is such a $v$.
-The Lean version takes the eigenvector as a hypothesis, because the Mathlib release pinned here
-has the definitions `Matrix.IsIrreducible` and `Matrix.IsPrimitive` but no Perron–Frobenius
-eigenvector theorem to supply it.
+The first Lean version follows the paper's proof and takes the eigenvector as a hypothesis. The
+second one, below it, drops the hypothesis and bounds the spectral radius itself.
 
 ```{python}
 v = sp.Matrix([[phi, 1]])                   # a left eigenvector of M
@@ -131,6 +130,66 @@ theorem exists_le_colSum_of_left_eigenvector (M : Matrix (Fin n) (Fin n) ℝ)
 6. Read off coordinate $j$ of $vM = \lambda v$: $\sum_i v_i M_{ij} = \lambda v_j$.
 7. Replace each $v_i$ by the larger $v_j$; this is where $M \ge 0$ is used.
 8. Divide by $v_j > 0$.
+
+### Without the eigenvector hypothesis
+
+The bound does not need $v \ge 0$, or even $M \ge 0$. Let $\mu$ be any complex eigenvalue,
+$Mv = \mu v$ with $v \ne 0$. Add up the absolute values of all coordinates:
+$$
+|\mu| \sum_i |v_i| = \sum_i \Big| \sum_j M_{ij} v_j \Big|
+\le \sum_j \Big( \sum_i |M_{ij}| \Big) |v_j| \le P \sum_j |v_j| ,
+$$
+where $P$ bounds every column sum of absolute values. Dividing by $\sum_i |v_i| > 0$ gives
+$|\mu| \le P$. So the spectral radius of *every* nonnegative matrix is at most its largest
+column sum, with no Perron–Frobenius theorem.
+
+```{python}
+N = sp.Matrix([[1, 1], [0, 1]])             # reducible, so not a Perron-Frobenius matrix
+P = max(sum(abs(x) for x in N[:, j]) for j in range(2))
+rho = max(abs(e) for e in N.eigenvals())
+print("spectral radius:", rho, " largest column sum:", P)
+assert rho <= P
+```
+
+```lean
+theorem norm_le_of_absColSum_le {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) {μ : ℂ}
+    (hμ : HasEigenC M μ) {P : ℝ} (hP : ∀ j, ∑ i, |M i j| ≤ P) : ‖μ‖ ≤ P := by  -- <1>
+  obtain ⟨v, hv, heig⟩ := hμ
+  obtain ⟨k, hk⟩ := Function.ne_iff.mp hv
+  have hpos : 0 < ∑ i, ‖v i‖ :=  -- <2>
+    Finset.sum_pos' (fun i _ => norm_nonneg _) ⟨k, Finset.mem_univ k, norm_pos_iff.mpr hk⟩
+  refine le_of_mul_le_mul_right ?_ hpos
+  calc ‖μ‖ * ∑ i, ‖v i‖ = ∑ i, ‖∑ j, (M i j : ℂ) * v j‖ := by  -- <3>
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [← norm_mul]
+        exact congrArg norm (congr_fun heig i).symm
+    _ ≤ ∑ i, ∑ j, |M i j| * ‖v j‖ := by  -- <4>
+        refine Finset.sum_le_sum fun i _ => (norm_sum_le _ _).trans_eq ?_
+        exact Finset.sum_congr rfl fun j _ => by
+          rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    _ = ∑ j, (∑ i, |M i j|) * ‖v j‖ := by  -- <5>
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun j _ => (Finset.sum_mul _ _ _).symm
+    _ ≤ ∑ j, P * ‖v j‖ :=  -- <6>
+        Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hP j) (norm_nonneg _)
+    _ = P * ∑ j, ‖v j‖ := (Finset.mul_sum _ _ _).symm
+```
+1. `HasEigenC M μ` says that $\mu$ is a complex eigenvalue of the real matrix $M$. There is no sign hypothesis on $M$.
+2. $\sum_i |v_i| > 0$ because $v \ne 0$.
+3. Rewrite $|\mu| |v_i|$ as $|(Mv)_i|$ in every coordinate.
+4. The triangle inequality.
+5. Swap the two sums, so that the column sums appear.
+6. Each column sum is at most $P$.
+
+Lemma 2.2 as the paper prints it follows by taking the largest column sum:
+
+```lean
+theorem exists_spectralRadius_le_colSum [NeZero n] (M : Matrix (Fin n) (Fin n) ℝ)
+    (hM : ∀ i j, 0 ≤ M i j) : ∃ j, ReflectionSystem.spectralRadius M ≤ colSum M j := by
+  obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ (colSum M) Finset.univ_nonempty
+  exact ⟨j, spectralRadius_le_of_colSum_le M hM fun k => hj k (Finset.mem_univ k)⟩
+```
 
 ## 3. Powers and the proof of Theorem 3.1
 
@@ -188,6 +247,9 @@ theorem log_le_log_div_of_colSum_pow_le (M : Matrix (Fin n) (Fin n) ℝ)
 3. $\log(\lambda^m) = m \log \lambda$.
 4. Multiply through by $m > 0$; `linarith` closes the linear inequality.
 
+`log_spectralRadius_le_of_colSum_pow_le` is the same statement for the spectral radius, without
+the eigenvector.
+
 ## 4. Lemma 2.2 on the torus
 
 ```lean
@@ -215,8 +277,18 @@ theorem torusPenner_eigenvalue_le_three : phi + 1 ≤ 3 := by
 3. Apply Lemma 2.2 with the eigenvector $(\varphi, 1)$ and the column sums $3$ and $2$.
 4. $(\varphi, 1) \neq 0$ because its second entry is $1$.
 
-The file also proves `torusPenner_eigenvalue_le_spectralRadius`, $\varphi^2 \le \rho(M)$ for the
-library's spectral radius. Equality needs the other eigenvalue, $\varphi^{-2}$.
+The spectral radius is exactly $\varphi^2$. Every complex eigenvalue is a root of
+$x^2 - 3x + 1 = (x - \varphi^2)(x - \varphi^{-2})$, and $\varphi^{-2} < \varphi^2$. The same number is
+the spectral radius of the principal element $s_0 s_1$ itself:
+
+```lean
+theorem torusPenner_eigen_root {μ : ℂ} (h : HasEigenC torusPenner μ) : μ ^ 2 - 3 * μ + 1 = 0 := by
+
+theorem spectralRadius_torusPenner : ReflectionSystem.spectralRadius torusPenner = phi + 1 := by
+
+theorem spectralRadius_s0A2PM_mul_s1A2PM :
+    ReflectionSystem.spectralRadius (s0A2PM * s1A2PM) = phi + 1 := by
+```
 
 ## 5. A contrast: Theorem 2.58, where Lean takes another road
 
@@ -315,14 +387,11 @@ theorem theorem_2_58_principal_conj_of_isAcyclic (S : ReflectionSystem n)
 
 ## 6. Ways to extend it
 
-- **The exact spectral radius.** Prove `ReflectionSystem.spectralRadius torusPenner = phi + 1`
-  by showing that every complex eigenvalue is $\varphi^2$ or $\varphi^{-2}$, with
-  `ReflectionSystem.spectralRadius_le_of_forall`.
 - **More Penner pairs.** Replace $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ by
   $\begin{pmatrix} 1+k^2 & k \\ k & 1 \end{pmatrix}$. For $k = 2$ this is $-(s_0 s_1)$ for
   $A_2(+,-)[\infty]$, whose powers are in `a2_pm_inf_pell_powers` (`RankTwo.lean`).
 - **The block matrices of Theorem 3.1.** The paper's $M^m$ is built from blocks $Y, V, Z$ and a
   cyclic permutation. Stating its column sums in Lean would turn the constant $P$ into a theorem.
 - **Perron–Frobenius.** Once Mathlib proves that an irreducible nonnegative matrix has a positive
-  eigenvector at its spectral radius, the eigenvector hypothesis can be dropped and Lemma 2.2
-  stated for $\rho(M)$ itself.
+  eigenvector at its spectral radius, add that $\rho(M)$ is itself an eigenvalue. The upper
+  bounds here do not need it.
