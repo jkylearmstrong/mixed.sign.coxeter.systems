@@ -6,6 +6,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Notebook 5 (`notebooks/05-one-manifold.qmd`), for review: signed cycles with the same number of sign
+  changes are Dehn fillings of one 3-manifold, with a volume bound, and balanced node orders have the
+  smallest stretch factor. `scripts/analysis/one_manifold_census.py` checks both numerically.
 - Notebook 4 (`notebooks/04-signed-cycles.qmd`), for review: a proof that the twist product of a
   signed cycle is pseudo-Anosov exactly when both signs appear, through annular braids, and one
   family of matrices that contains both the reflections and the Dehn twists. New module
