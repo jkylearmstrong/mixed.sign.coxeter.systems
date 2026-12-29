@@ -44,7 +44,7 @@ def fix_text(t):
 
 count = 0
 for n in FILES:
-    arr = json.load(open(BASE + n))
+    arr = json.load(open(BASE + n, encoding='utf-8'))
     for it in arr:
         for f in ['statement', 'proof', 'notes']:
             new = fix_text(it[f])
@@ -73,7 +73,7 @@ targeted = {
     ],
 }
 for (fn, num, field), reps in targeted.items():
-    arr = json.load(open(BASE + fn))
+    arr = json.load(open(BASE + fn, encoding='utf-8'))
     it = next(x for x in arr if x['number'] == num)
     for a, b in reps:
         if a not in it[field]:
@@ -82,15 +82,15 @@ for (fn, num, field), reps in targeted.items():
         else:
             it[field] = it[field].replace(a, b)
             count += 1
-    json.dump(arr, open(BASE + fn, 'w'), indent=1, ensure_ascii=False)
+    json.dump(arr, open(BASE + fn, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 
 # re-dump all files with fixes
 for n in FILES:
-    arr = json.load(open(BASE + n))
+    arr = json.load(open(BASE + n, encoding='utf-8'))
     for it in arr:
         for f in ['statement', 'proof', 'notes']:
             it[f] = fix_text(it[f])
-    json.dump(arr, open(BASE + n, 'w'), indent=1, ensure_ascii=False)
+    json.dump(arr, open(BASE + n, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 
 # 2.43: the printed definition is followed by a sentence restating Theorem 1.4. It is
 # not part of Definition 2.43, so it is dropped, and the dropped text is kept in the
@@ -101,7 +101,7 @@ DROPPED_243 = ('Theorem 1.4, which states that if \\Gamma is a bipartite reflect
 NOTE_243 = ('The printed sentence after the definition restates Theorem 1.4 and is not part '
             'of Definition 2.43, so it is dropped from the statement. Dropped text: "'
             + DROPPED_243 + '"')
-arr = json.load(open(BASE + 'clean_ch2b.json'))
+arr = json.load(open(BASE + 'clean_ch2b.json', encoding='utf-8'))
 it = next(x for x in arr if x['number'] == '2.43')
 marker = ' Theorem 1.4, which states that'
 if marker in it['statement']:
@@ -113,13 +113,13 @@ if marker in it['statement']:
 if it['notes'] != NOTE_243:
     it['notes'] = NOTE_243
     count += 1
-json.dump(arr, open(BASE + 'clean_ch2b.json', 'w'), indent=1, ensure_ascii=False)
+json.dump(arr, open(BASE + 'clean_ch2b.json', 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 
 print('applied', count, 'fixes')
 # verify leftovers
 bad = 0
 for n in FILES:
-    arr = json.load(open(BASE + n))
+    arr = json.load(open(BASE + n, encoding='utf-8'))
     for it in arr:
         for f in ['statement', 'proof']:
             if '\\Gamma^-' in it[f] or '\\widetilde{A}^{-' in it[f]:

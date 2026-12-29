@@ -45,7 +45,7 @@ def clean_cell(t):
 
 items = []
 for f in FILES:
-    items += json.load(open(BASE + f))
+    items += json.load(open(BASE + f, encoding='utf-8'))
 
 # sort by chapter/num to guarantee document order
 def key(n):
@@ -53,7 +53,7 @@ def key(n):
     return (int(ch), int(k))
 items.sort(key=lambda it: key(it['number']))
 
-RAW = json.load(open(BASE + 'items_raw.json'))
+RAW = json.load(open(BASE + 'items_raw.json', encoding='utf-8'))
 raw_has_proof = {it['number']: bool(it['proofs']) for it in RAW}
 
 # Text after a proof's tombstone is usually connecting prose and is left out. A tail

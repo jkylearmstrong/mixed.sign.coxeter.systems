@@ -8,3 +8,7 @@
 /original/** export-ignore
 /assets/dependency_graph.* export-ignore
 /data/headline.yml export-ignore
+
+# Tests compare these files byte for byte, so Git on Windows must not change their line ends.
+/original/*.csv text eol=lf
+/original/extraction/data/*.json text eol=lf

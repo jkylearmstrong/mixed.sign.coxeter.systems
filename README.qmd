@@ -51,16 +51,62 @@ The dissertation's two open questions have partial answers, and neither is settl
 - **Question 2.59** asks how to count the conjugacy classes of principal elements. On a tree there is one class (Theorem 2.58). Lean proves that the 4-cycle with signs (+, −, +, −) has at least two. No general count is known here.
 - **Question 3.35** asks whether some "type" of principal element always minimizes the spectral radius. The bipartite type does not: Lean proves this on the same 4-cycle. A Python search finds graphs with 4 nodes where the "sign-sorted" type fails too. No type that always works is known, and whether one exists is open.
 
-## Python Package
+## Run It Yourself
 
-The package is not on PyPI. Install it from a clone of this repository (Python 3.10 or later):
+Pick how far you want to go. Each level needs the one before it, except that Lean does not need Python.
+
+| Level | What it does | Download | Disk | Time |
+|---|---|---|---|---|
+| 1. Read | Statements, Python and Lean side by side on the [website](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/) | none | none | none |
+| 2. Run the Python | Recomputes the examples and tests them | about 50 MB | about 0.2 GB | about 1 minute to install, 2 to 4 for all tests |
+| 3. Build the Lean | Your own computer checks every proof | about 1.2 GB | about 12 GB | 6 to 9 minutes |
+
+The sizes and times are from clean Linux, Windows and macOS machines on GitHub, which have fast connections; most of the time at home is the download. The [`fresh-install.yml`](.github/workflows/fresh-install.yml) workflow repeats these steps on all three.
+
+**You need** [Git](https://git-scm.com/downloads), and [Python](https://www.python.org/downloads/) 3.10 or later for level 2.
+
+**Level 2, Python.** In a terminal (PowerShell on Windows; on macOS and Linux the first `python` may have to be `python3`):
 
 ```bash
 git clone https://github.com/jkylearmstrong/mixed.sign.coxeter.systems
 cd mixed.sign.coxeter.systems
-pip install -e ".[dev]"
-pytest
+python -m venv .venv
+source .venv/bin/activate        # on Windows: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m pytest papers          # the checks for the two other papers, a few seconds
+python -m pytest                 # everything
 ```
+
+**Level 3, Lean.** Install [elan](https://github.com/leanprover/elan), Lean's installer, once. It fetches the right Lean version by itself. On macOS or Linux:
+
+```bash
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+curl.exe -LO https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1
+powershell -ExecutionPolicy Bypass -f elan-init.ps1
+```
+
+Open a new terminal in the cloned folder, and then:
+
+```bash
+cd lean
+lake exe cache get    # downloads Mathlib already built; without it, Mathlib builds from source for hours
+lake build            # checks the dissertation's library
+cd ../papers/joined/lean
+lake build            # checks the two other papers and the joins
+```
+
+`Build completed successfully` means that Lean accepted every proof. It does not mean that the Lean statements say what the texts say; that needs a reader ([For Reviewers](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/for-reviewers.html)).
+
+**Without installing anything.** [Open the repository in GitHub Codespaces](https://codespaces.new/jkylearmstrong/mixed.sign.coxeter.systems). Python and Lean are set up in the browser, in about 5 minutes. It needs a GitHub account and counts against its Codespaces allowance. The same container works on your own computer with VS Code and Docker.
+
+## Python Package
+
+The package is not on PyPI. Install it from a clone of this repository, as in [Run It Yourself](#run-it-yourself).
 
 Once it is installed, `import mixed_sign_coxeter` works from any directory. The smallest interesting case is rank 2 (Example 3.16 of the dissertation). With one positive and one negative node and edge label 3, the product of the two reflections has infinite order, and its powers are Fibonacci matrices. With two positive nodes, its cube is the identity.
 
@@ -90,11 +136,7 @@ To draw graphs and roots, use `mixed_sign_coxeter.plotting`; to sample many grap
 
 ## Lean 4 Formalization
 
-```bash
-cd lean
-lake exe cache get
-lake build
-```
+To build it, see [Run It Yourself](#run-it-yourself).
 
 `lean/MixedSignCoxeter/` is a `sorry`-free formalization (Lean `{python} facts.lean_version()` + Mathlib) of Chapters 1–3. It builds with no warnings, and CI fails on any new warning.
 

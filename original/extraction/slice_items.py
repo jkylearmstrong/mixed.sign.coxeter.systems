@@ -260,7 +260,7 @@ def main():
     problems = validate(items)
     for w in warnings:
         print('WARNING:', w)
-    json.dump(items, open(OUT, 'w'), indent=1)
+    json.dump(items, open(OUT, 'w', encoding='utf-8', newline='\n'), indent=1)
     print('\nwrote', OUT, 'with', len(items), 'items')
     if problems:
         for p in problems:

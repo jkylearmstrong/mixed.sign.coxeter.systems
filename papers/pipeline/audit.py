@@ -79,6 +79,10 @@ def audit_item(raw: dict, text: str) -> tuple[list[str], int]:
 
 
 def audit(paper: Path) -> tuple[list[str], list[str]]:
+    for name, how in (("items_raw.json", "run extract.py on the paper's PDF first"),
+                      ("statements.yml", "write it from the PDF first (step 2); the papers' text is not in git")):
+        if not (paper / "private" / name).exists():
+            raise SystemExit(f"{paper / 'private' / name} is missing: {how}")
     raw = json.loads((paper / "private" / "items_raw.json").read_text(encoding="utf-8"))
     mine = yaml.safe_load((paper / "private" / "statements.yml").read_text(encoding="utf-8"))
     problems, notes = [], []

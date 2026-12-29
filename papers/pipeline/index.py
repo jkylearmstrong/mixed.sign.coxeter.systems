@@ -202,7 +202,8 @@ class Index:
         modules = set()
         for folder in LEAN_FOLDERS:
             path = ROOT / folder
-            for file in sorted(path.rglob("*.lean")) if path.is_dir() else [path]:
+            # By `parts`, because Windows orders paths without regard to case.
+            for file in sorted(path.rglob("*.lean"), key=lambda f: f.parts) if path.is_dir() else [path]:
                 module = file.stem if not path.is_dir() else f"{path.name}.{file.stem}"
                 modules.add(module)
                 for kind, name in lean_declarations(file):
@@ -211,7 +212,7 @@ class Index:
                     keys = [k for i in range(len(parts)) if (k := ".".join(parts[i:])) in lean_links]
                     if not folder.startswith("lean/"):
                         keys = [k for k in keys if k == name]
-                    place = str(file.relative_to(ROOT))
+                    place = file.relative_to(ROOT).as_posix()
                     keys = [k for k in keys if k == name or k not in self.files or place in self.files[k]]
                     links = {s for k in keys for s in lean_links[k]}
                     used.update(keys)
@@ -222,7 +223,7 @@ class Index:
                         e["supports"] = self.supports[name]
                     entries.append(e)
         for folder in PYTHON_FOLDERS:
-            for file in sorted((ROOT / folder).glob("*.py")):
+            for file in sorted((ROOT / folder).glob("*.py"), key=lambda f: f.parts):
                 for kind, name, doc in python_functions(file):
                     module, _, short = name.partition(f"{file.stem}.")
                     module += file.stem
@@ -232,7 +233,7 @@ class Index:
                     links = {s for k in keys for s in python_links[k]}
                     if folder.startswith("src/"):
                         links |= {f"dissertation:{n}" for n in cited(doc) if n in self.rows}
-                    entries.append(self.entry(name, kind, str(file.relative_to(ROOT)), links, self.data["python"].get(module)))
+                    entries.append(self.entry(name, kind, file.relative_to(ROOT).as_posix(), links, self.data["python"].get(module)))
         for table in ("lean", "python"):
             self.problems += [f"papers/sources.yml: no module {m}" for m in self.data[table] if m not in modules]
         self.problems += [f"no declaration found for the linked name {k}" for k in sorted({*lean_links, *python_links} - used)]
