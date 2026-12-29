@@ -250,7 +250,7 @@ for name, (signs, edges) in examples.items():
 ```
 
 Between this case and spectral radius 1 lies every other sign pattern. How the gap between $\lambda$ and
-$\rho$ depends on the signs is the subject planned for notebook 5.
+$\rho$ depends on the signs is the subject planned for notebook 7.
 
 ## 6. Questions for a reviewer
 

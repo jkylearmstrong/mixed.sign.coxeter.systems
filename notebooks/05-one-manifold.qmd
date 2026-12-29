@@ -1,0 +1,139 @@
+---
+title: "5. One Manifold, Many Cycles"
+subtitle: "Signed cycles with the same number of sign changes come from one 3-manifold, and balanced orders stretch least"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathml
+jupyter: python3
+---
+
+[Notebook 4](04-signed-cycles.html) shows that a signed cycle is pseudo-Anosov exactly when both signs appear. This notebook asks what the resulting
+maps have in common. It has two theorems. **Neither has been reviewed, and both rest on sections 2 and 3 of notebook 4, which have not been reviewed either.** Nothing here
+uses notebook 3.
+
+Let $\Gamma$ be a cycle with $n \ge 3$ nodes, all edges labelled 3, in which both signs appear. Going around it, the signs form $r$ blocks of $+$ and $r$ blocks of $-$,
+of lengths $a_1, b_1, \dots, a_r, b_r$. As in notebook 4, $\varphi$ is the product of signed Dehn twists on the surface, $\beta$ is the annular braid it covers, and $X$ is the mapping torus of
+$\beta$. Let $v_8 \approx 3.6639$ be the volume of the regular ideal octahedron.
+
+**Theorem 1.** For each $r$ there is one hyperbolic 3-manifold $M(r)$, of volume $4 r v_8$, such that $X$ is a Dehn filling of $M(r)$ for every signed cycle with $r$ blocks of each sign, whatever the
+block lengths and the node order. Hence
+$$
+\mathrm{vol}(X) < 4 r v_8 \qquad \text{and} \qquad \mathrm{vol}(\text{mapping torus of } \varphi) < 8 r v_8 .
+$$
+
+**Theorem 2.** Fix the cyclic sequence of signs. The stretch factor of $\varphi$ depends on the node order only through the number $d$ of descents around the cycle, $1 \le d \le n - 1$. It is the same for $d$ and
+$n - d$, and it strictly decreases as $d$ moves toward $n/2$. So the balanced orders have the smallest stretch factor.
+
+Here a *descent* is an edge where the next node around the cycle is used earlier in the product.
+
+```{python}
+import json
+from pathlib import Path
+
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir())
+census = json.loads((root / "data" / "one_manifold_census.json").read_text(encoding="utf-8"))
+v8 = 3.663862376708876
+```
+
+## 1. What was known
+
+- **Known mechanism.** [Agol (2002)](https://arxiv.org/abs/math/0205091) drills curves out of a surface bundle, one for each step of a path in the pants graph, and shows that the result is made of regular ideal octahedra. Theorem 1 applies
+  his construction to the four-punctured sphere.
+- **Known relatives.** [Futer, Kalfagianni and Purcell](https://arxiv.org/abs/0808.2716) treat punctured-torus and four-punctured-sphere bundles, and closed 3-braids, where their Theorem 5.6 has the same upper bound $4 v_8 s$ with $s$ the number of syllables of each kind.
+- **The model.** [Farb, Leininger and Margalit](https://arxiv.org/abs/0905.0219) prove that all pseudo-Anosov maps of small dilatation come from a finite list of 3-manifolds by Dehn filling. In Theorem 1 the number of sign changes takes the place of
+  small dilatation, and the list is explicit. It is not a case of their theorem.
+- **What seems to be new.** The link from signed Coxeter cycles to these manifolds, and Theorem 2 for node orders. A keyword search of arXiv and the web found neither, but an expert may know better.
+
+## 2. Proof of Theorem 1
+
+**Step 1. Each node is one Dehn twist.** By notebook 4, $X$ is a bundle over the circle with fiber the four-punctured sphere $\Sigma$, and node $i$ contributes $R H_P^{\varepsilon_i}$ to the monodromy. Its matrix in $PSL_2(\mathbb Z)$ is
+$\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ for $+$ and $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ for $-$. These are the matrices of Dehn twists about two curves $c$ and $c'$, of slopes $(0, 1)$ and $(1, 0)$, in opposite directions.
+Matrices determine mapping classes of $\Sigma$ up to a group of order 4 that moves every puncture. Both $R$ and $H_P$ exchange the two marked points and keep the two ends, so $R H_P^{\pm 1}$ fixes every puncture, as do Dehn twists. Hence
+$$
+R H_P = T_c, \qquad R H_P^{-1} = T_{c'}^{-1}
+$$
+as mapping classes, for a suitable choice of the positive direction. The curves $c$ and $c'$ meet in two points.
+
+**Step 2. The monodromy.** It is $T_c^{a_1} T_{c'}^{-b_1} \cdots T_c^{a_r} T_{c'}^{-b_r}$.
+
+**Step 3. Drill.** Let $M(r)$ be $\Sigma \times S^1$ with $2r$ curves removed, at $2r$ different heights, alternately copies of $c$ and of $c'$. This does not mention the $a_i$ and $b_i$. Filling a copy of $c$ with slope $-1/a$, measured against the
+fiber, cuts the bundle at that height and reglues it by $T_c^{a}$, up to sign convention. Filling all $2r$ curves in this way gives $X$.
+
+**Step 4. Volume.** The curves $c, c', c, c', \dots$ are a closed path of length $2r$ in the pants graph of $\Sigma$, since $c$ and $c'$ meet twice. By Agol's Lemma 2.3 and Corollary 2.4 (**Cited**), $M(r)$ is hyperbolic and each of the $2r$ steps contributes two regular
+ideal octahedra. So $\mathrm{vol}(M(r)) = 4 r v_8$. $X$ is hyperbolic by notebook 4, and Dehn filling strictly lowers volume (**Cited**: Thurston).
+
+**Step 5. The surface.** The mapping torus $M_\varphi$ is a double cover of $S^1 \times S^1 \times [0, 1]$, branched over the closed braid $L$. Removing the preimage of $L$ gives an unbranched double cover of $X$, whose volume is $2\,\mathrm{vol}(X)$. Filling it back in gives
+$M_\varphi$, which is hyperbolic, so $\mathrm{vol}(M_\varphi) < 2\,\mathrm{vol}(X) < 8 r v_8$. $\square$
+
+The bound does not depend on $n$, although the Euler characteristic of the surface is $-n$.
+
+## 3. Proof of Theorem 2
+
+Let $\tau_i \in S^1_t$ be the time when node $i$ is used, and let $u_i \in (0, 1)$ be the forward gap from $\tau_i$ to $\tau_{i+1}$ around the time circle, which has length 1. The gap wraps past $0$ exactly at a descent, so $\sum u_i = d$. Orders with the same $d$ are
+conjugate, because the sequences $(u_i)$ with a given sum form a convex set. Write $X_d$ for the mapping torus.
+
+**Step 1. The shear.** Choose small $\delta_i > 0$ with $\sum \delta_i = 1$ and $u_i + \delta_i < 1$, which is possible after an isotopy if $d + 1 \le n - 1$. The map
+$(\theta, t, r) \mapsto (\theta, t + f(\theta), r)$, where $f$ grows by $\delta_i$ between nodes $i$ and $i + 1$, is well defined and takes $X_d$ to $X_{d+1}$. It keeps which strand is on top, so it keeps the signs.
+So all $X_d$ are one manifold $X$. In $H^1(X)$ the classes $\omega_d$ of the fibrations over the time circle differ by a fixed class:
+$$
+\omega_{d} = \omega_1 \mp (d - 1)\,\eta, \qquad \eta = [d\theta].
+$$
+
+**Step 2. Symmetry.** The map $(\theta, t, r) \mapsto (\theta, -t, 1 - r)$ replaces $u_i$ by $1 - u_i$, so it takes $X_d$ to $X_{n-d}$. It exchanges the forward and backward strands and also exchanges top and bottom, so each sign is kept. It reverses time, which
+replaces $\beta$ by its inverse, and a map and its inverse have the same stretch factor. So $d$ and $n - d$ give the same value.
+
+**Step 3. One fibered cone.** The fiber of $\omega_d$ is an annulus with $n$ punctures, so its Thurston norm is $n$ for every $d$. For $n \ge 4$ there are at least three such classes on a line. A convex function that is equal at the ends of a segment and at a point inside it is constant on the segment. So the
+whole segment lies over one face of the norm ball. Each $\omega_d$ is a fibration, so it lies over the interior of a top-dimensional face (**Cited**: Thurston), and that must be the same face for all $d$. For $n = 3$, step 2 already gives the theorem.
+
+**Step 4. Convexity.** On a fibered cone, the logarithm of the stretch factor extends to a strictly convex function (**Cited**: Fried, Matsumoto, McMullen; see Theorem 2.5 of [Yazdi](https://arxiv.org/abs/1801.01754)). On the segment it is strictly convex and symmetric about $d = n/2$, so it strictly
+decreases toward the middle. Finally $\varphi$ and $\beta$ have the same stretch factor, since the foliations lift. $\square$
+
+The spectral radius of the Coxeter element has no such pattern. In the 4-cycle with signs $+,+,-,-$ it drops to 1 at the balanced order, where the stretch factor is about
+`{python} str(next(c["stretch"][1] for c in census["cycles"] if c["signs"] == "++--"))`.
+
+## 4. Checks
+
+**Computed**, from `scripts/analysis/one_manifold_census.py`. Volumes are SnapPy's, in floating point. Stretch factors are estimates from iterating a curve, good to about 0.01.
+
+```{python}
+for row in census["volumes"]:
+    bound = 4 * row["r"] * v8
+    assert row["largest"] < bound
+    print(f"r = {row['r']}: {row['patterns']} patterns, blocks up to {row['longest_block']}: "
+          f"largest volume of X {row['largest']:.4f}, bound {bound:.4f}")
+```
+
+The largest values come close to the bound, as they should: long blocks are fillings with slopes close to the drilled manifold.
+
+```{python}
+print("signs    r   volume of the surface mapping torus (bound)   stretch factor for d = n-1, ..., 1")
+for row in census["cycles"]:
+    n, values, volumes = len(row["signs"]), row["stretch"], row["surface_volumes"]
+    assert all(abs(a - b) < 0.02 for a, b in zip(values, reversed(values)))
+    assert all(values[i] > values[i + 1] + 0.02 for i in range((n - 1) // 2 - (n % 2)))
+    assert all(v < 8 * row["r"] * v8 and abs(v - volumes[0]) < 1e-4 for v in volumes)
+    shown = f"{volumes[0]:.4f} ({8 * row['r'] * v8:.2f})" if volumes else "not computed"
+    print(f"{row['signs']:7}  {row['r']}   {shown:20}  {values}")
+```
+
+The volume in the third column is the same for every order. That agrees with step 1 of section 3: the shear also keeps the branching, so the surface mapping tori cover one orbifold.
+
+## 5. What is proved, and what it rests on
+
+| Ingredient | Status |
+| :--- | :--- |
+| $\varphi$ covers an annular braid; the second fibration | **Proof here** in notebook 4, not yet reviewed. Both theorems need it |
+| Each node is a Dehn twist on the four-punctured sphere; drilling | **Proof here**, not yet reviewed |
+| Octahedra and the volume of $M(r)$ | **Cited** (Agol) |
+| Volume drops under filling; fibered faces | **Cited** (Thurston) |
+| The shear and the symmetry | **Proof here**, not yet reviewed |
+| Strict convexity on a fibered cone | **Cited** (Fried, Matsumoto, McMullen) |
+
+## 6. Questions for a reviewer
+
+1. Is Theorem 1 known in this form, perhaps for closed braids in a thickened torus?
+2. Yazdi states the convexity theorem for closed manifolds. $X$ has cusps. We believe the theorem holds there too; which reference is best?
+3. Is there a version of Theorem 1 for trees, or for graphs with a cycle and a node with three or more neighbors?
+4. These maps are not of small dilatation: for cycles with 3 to 6 nodes, the smallest value of $\lambda^{|\chi|}$ is about 98. Is there a natural family inside the cones of Theorem 2, away from the classes $\omega_d$, that does better?
