@@ -1,0 +1,8 @@
+id: hironaka
+title: Mapping classes associated to mixed-sign Coxeter graphs
+author: Eriko Hironaka
+arxiv: 1110.1013v3
+licence: arXiv non-exclusive distribution licence (the text may not be republished by others)
+statements: 58
+lean_library: HironakaCoxeter
+lean_roots: [HironakaCoxeter]

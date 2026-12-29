@@ -1,0 +1,16 @@
+name = "valdivia_penner"
+version = "0.1.0"
+defaultTargets = ["ValdiviaPenner"]
+# Inside this repository Mathlib is shared with ../../../lean.  To move this library to a
+# repository of its own, delete the next line and use the git form of the `require` below.
+packagesDir = "../../../lean/.lake/packages"
+
+# Lemma 2.2 is imported from here (Bridges.Penner), not copied.
+[[require]]
+name = "mixed_sign_coxeter"
+path = "../../../lean"
+# git = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"
+# subDir = "lean"
+
+[[lean_lib]]
+name = "ValdiviaPenner"

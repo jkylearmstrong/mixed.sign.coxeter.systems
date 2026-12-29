@@ -1,0 +1,2114 @@
+{
+ "lean_version": "4.37.1",
+ "declarations": [
+  {
+   "name": "MixedSignCoxeter.HasEigenC",
+   "kind": "def",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.colSum",
+   "kind": "def",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.exists_le_colSum_of_left_eigenvector",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.exists_spectralRadius_le_colSum",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.spectralRadius_le_of_colSum_le",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.hasEigenC_pow",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.le_of_colSum_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.exists_le_colSum_of_left_eigenvector"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.log_le_log_div_of_colSum_pow_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.pow_le_of_colSum_pow_le"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.log_spectralRadius_le_of_colSum_pow_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.spectralRadius_pow_le_of_colSum_pow_le",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.norm_le_of_absColSum_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.phi",
+   "kind": "def",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.phi_pos",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.phi"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.phi_sq",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.phi"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.pow_le_of_colSum_pow_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.le_of_colSum_le",
+    "MixedSignCoxeter.Penner.pow_nonneg_entries",
+    "MixedSignCoxeter.Penner.vecMul_pow_of_left_eigenvector"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.pow_nonneg_entries",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.spectralRadius_le_of_colSum_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.norm_le_of_absColSum_le",
+    "ReflectionSystem.spectralRadius",
+    "ReflectionSystem.spectralRadius_le_of_forall"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.spectralRadius_pow_le_of_colSum_pow_le",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.hasEigenC_pow",
+    "MixedSignCoxeter.Penner.norm_le_of_absColSum_le",
+    "MixedSignCoxeter.Penner.pow_nonneg_entries",
+    "ReflectionSystem.spectralRadius",
+    "ReflectionSystem.spectralRadius_le_of_forall",
+    "ReflectionSystem.spectralRadius_nonneg"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.spectralRadius_s0A2PM_mul_s1A2PM",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.phi",
+    "MixedSignCoxeter.Penner.spectralRadius_torusPenner",
+    "MixedSignCoxeter.Penner.torusPenner",
+    "MixedSignCoxeter.Penner.torusPenner_eq_neg_s0A2PM_mul_s1A2PM",
+    "MixedSignCoxeter.s0A2PM",
+    "MixedSignCoxeter.s1A2PM",
+    "ReflectionSystem.norm_le_spectralRadius",
+    "ReflectionSystem.spectralRadius",
+    "ReflectionSystem.spectralRadius_le_of_forall",
+    "ReflectionSystem.spectralRadius_nonneg"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.spectralRadius_torusPenner",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.phi",
+    "MixedSignCoxeter.Penner.phi_pos",
+    "MixedSignCoxeter.Penner.phi_sq",
+    "MixedSignCoxeter.Penner.torusPenner",
+    "MixedSignCoxeter.Penner.torusPenner_eigen_root",
+    "MixedSignCoxeter.Penner.torusPenner_eigenvalue_le_spectralRadius",
+    "ReflectionSystem.spectralRadius",
+    "ReflectionSystem.spectralRadius_le_of_forall"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner",
+   "kind": "def",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_colSum_le_three",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.colSum",
+    "MixedSignCoxeter.Penner.torusPenner"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_eigen_root",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.torusPenner"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_eigenvalue_le_spectralRadius",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.phi",
+    "MixedSignCoxeter.Penner.phi_pos",
+    "MixedSignCoxeter.Penner.torusPenner",
+    "MixedSignCoxeter.Penner.torusPenner_right_eigenvector",
+    "MixedSignCoxeter.hasEigenC_of_real",
+    "ReflectionSystem.norm_le_spectralRadius",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_eigenvalue_le_three",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.le_of_colSum_le",
+    "MixedSignCoxeter.Penner.phi",
+    "MixedSignCoxeter.Penner.phi_pos",
+    "MixedSignCoxeter.Penner.torusPenner",
+    "MixedSignCoxeter.Penner.torusPenner_colSum_le_three",
+    "MixedSignCoxeter.Penner.torusPenner_left_eigenvector",
+    "MixedSignCoxeter.Penner.torusPenner_nonneg"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_eq_neg_s0A2PM_mul_s1A2PM",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.torusPenner",
+    "MixedSignCoxeter.s0A2PM",
+    "MixedSignCoxeter.s1A2PM"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_left_eigenvector",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.phi",
+    "MixedSignCoxeter.Penner.phi_sq",
+    "MixedSignCoxeter.Penner.torusPenner"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_nonneg",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.torusPenner"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.torusPenner_right_eigenvector",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.Penner.phi",
+    "MixedSignCoxeter.Penner.phi_sq",
+    "MixedSignCoxeter.Penner.torusPenner"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.Penner.vecMul_pow_of_left_eigenvector",
+   "kind": "theorem",
+   "module": "Bridges.Penner",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.hasEigenC_of_real",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.mulVec_map_ofReal"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.mulVec_map_ofReal",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.s0A2PM",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RankTwo",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.s0PM"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.s0PM",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RankTwo",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "MixedSignCoxeter.s1A2PM",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RankTwo",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.s1PM"
+   ]
+  },
+  {
+   "name": "MixedSignCoxeter.s1PM",
+   "kind": "def",
+   "module": "MixedSignCoxeter.RankTwo",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ReflectionSystem.hasEigenC_norms_bddAbove",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.norm_le_l1_of_hasEigenC"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.norm_le_l1_of_hasEigenC",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.norm_le_spectralRadius",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.hasEigenC_norms_bddAbove",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.spectralRadius",
+   "kind": "def",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.spectralRadius_le_of_forall",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "ReflectionSystem.spectralRadius_nonneg",
+   "kind": "theorem",
+   "module": "MixedSignCoxeter.SpectralClassification",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.spectralRadius"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.Admissible",
+   "kind": "def",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.Curve",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.PennerData",
+   "kind": "inductive",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.Fills",
+   "kind": "inductive",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.Fills.connected",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.cd"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.Fills.graph_connected",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.Fills.connected",
+    "ValdiviaPenner.PennerData.Fills.g₁_pos",
+    "ValdiviaPenner.PennerData.Fills.g₂_pos",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.graph",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.Fills.g₁_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.g₁"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.Fills.g₂_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.g₂"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.Fills.mem_word",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.word"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.bound",
+   "kind": "def",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.sums₁",
+    "ValdiviaPenner.PennerData.sums₂",
+    "ValdiviaPenner.PennerData.sums₃"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.cd",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.graph",
+   "kind": "def",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.inter_comm"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.g₁",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.g₂",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.inter",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.inter_comm",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.one_le_bound",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.bound",
+    "ValdiviaPenner.PennerData.sums₁",
+    "ValdiviaPenner.PennerData.sums₂",
+    "ValdiviaPenner.PennerData.sums₃"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.step",
+   "kind": "def",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.stepTwist",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.step.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.step"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.stepTwist",
+   "kind": "def",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.stepTwist.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.stepTwist"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.step_congr",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.stepTwist",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.step_inl",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.stepTwist",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.sums₁",
+   "kind": "def",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.step"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.sums₁.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.sums₁"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.sums₂",
+   "kind": "def",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.sums₁"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.sums₂.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.sums₂"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.sums₃",
+   "kind": "def",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.sums₁",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.sums₃.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.sums₃"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.transition",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.wordMatrix",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.rot"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.transition.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.transition"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.transitionNat",
+   "kind": "def",
+   "module": "ValdiviaPenner.Compute",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.twistNat",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.rotNat"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.transition_eq_map",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Compute",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transitionNat",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.twistNat",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.PennerData.wordMatrix",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.rot",
+    "ValdiviaPenner.rotNat"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.transition_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.twist_nonneg",
+    "ValdiviaPenner.PennerData.wordMatrix",
+    "ValdiviaPenner.PennerData.wordMatrix_nonneg",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.mul_entries_nonneg",
+    "ValdiviaPenner.rot",
+    "ValdiviaPenner.rot_nonneg"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.twist",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.twist.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.twist"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.twistNat",
+   "kind": "def",
+   "module": "ValdiviaPenner.Compute",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.twistNat.congr_simp",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Compute",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.twistNat"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.twist_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.twist"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.word",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.PennerData"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.wordMatrix",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.word"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.PennerData.wordMatrix_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.twist_nonneg",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.PennerData.wordMatrix",
+    "ValdiviaPenner.mul_entries_nonneg"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.RayUpperBound",
+   "kind": "def",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Admissible"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.Theorem12",
+   "kind": "def",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Admissible"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.Theorem13",
+   "kind": "def",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.Theorem15",
+   "kind": "def",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Admissible"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.colSum_transition_pow",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.step.congr_simp",
+    "ValdiviaPenner.PennerData.step_congr",
+    "ValdiviaPenner.PennerData.step_inl",
+    "ValdiviaPenner.PennerData.sums₁",
+    "ValdiviaPenner.PennerData.sums₂",
+    "ValdiviaPenner.PennerData.sums₃",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.ones_vecMul_pow",
+    "ValdiviaPenner.vecMul_transition"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.colSum_transition_pow_le",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.bound",
+    "ValdiviaPenner.PennerData.sums₁",
+    "ValdiviaPenner.PennerData.sums₂",
+    "ValdiviaPenner.PennerData.sums₃",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.colSum_transition_pow"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.exists_nat_transition_pow",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transitionNat",
+    "ValdiviaPenner.PennerData.transition_eq_map"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.gam",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [],
+   "uses": [
+    "ValdiviaPenner.Curve"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.inter_shift",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.le_specRadius_pow",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.pow_le_rowSum_pow",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.spectralRadius_ne_top"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.lemma_2_2",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.specRadius_le_of_colSum_le"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.log_specRadius_le",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.hasEigenC_pow",
+    "MixedSignCoxeter.Penner.norm_le_of_absColSum_le",
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.specRadius_le",
+    "ValdiviaPenner.specRadius_nonneg"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.log_specRadius_transition_le",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.bound",
+    "ValdiviaPenner.PennerData.one_le_bound",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.colSum_transition_pow_le",
+    "ValdiviaPenner.log_specRadius_le",
+    "ValdiviaPenner.specRadius"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.log_two_div_le",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.log_two_div_le_log_specRadius",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.le_specRadius_pow",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.two_le_rowSum"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.mem_spectrum_iff_hasEigenC",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.mul_entries_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.mul_pos_entry",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.norm_le_specRadius",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ValdiviaPenner.mem_spectrum_iff_hasEigenC",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.spectralRadius_ne_top"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.ones_vecMul_pow",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.step.congr_simp",
+    "ValdiviaPenner.PennerData.step_congr",
+    "ValdiviaPenner.PennerData.step_inl",
+    "ValdiviaPenner.PennerData.sums₁",
+    "ValdiviaPenner.PennerData.sums₂",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.vecMul_transition"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.pow_diag_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.pow_entries_nonneg"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.pow_entries_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.mul_entries_nonneg"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.pow_le_rowSum_pow",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.rot",
+   "kind": "def",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.rotNat",
+   "kind": "def",
+   "module": "ValdiviaPenner.Compute",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.rot_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Model",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.rot"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.specRadius",
+   "kind": "def",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  },
+  {
+   "name": "ValdiviaPenner.specRadius_eq_spectralRadius",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ReflectionSystem.norm_le_spectralRadius",
+    "ReflectionSystem.spectralRadius",
+    "ReflectionSystem.spectralRadius_le_of_forall",
+    "ReflectionSystem.spectralRadius_nonneg",
+    "ValdiviaPenner.norm_le_specRadius",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.specRadius_le",
+    "ValdiviaPenner.specRadius_nonneg"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.specRadius_le",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.spectralRadius_le_ofReal"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.specRadius_le_of_colSum_le",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.norm_le_of_absColSum_le",
+    "ValdiviaPenner.specRadius",
+    "ValdiviaPenner.specRadius_le"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.specRadius_nonneg",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.specRadius"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.spectralRadius_le_ofReal",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "ValdiviaPenner.mem_spectrum_iff_hasEigenC"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.spectralRadius_ne_top",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "MixedSignCoxeter.HasEigenC",
+    "MixedSignCoxeter.Penner.norm_le_of_absColSum_le",
+    "ValdiviaPenner.spectralRadius_le_ofReal"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.sum_inter_gam",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.gam"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.sum_inter_word",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.zero_eq_add_one_iff"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.theorem_1_5_of_bounds",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Admissible",
+    "ValdiviaPenner.RayUpperBound",
+    "ValdiviaPenner.Theorem12",
+    "ValdiviaPenner.Theorem15",
+    "ValdiviaPenner.log_two_div_le"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.theorem_3_1",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.bound",
+    "ValdiviaPenner.PennerData.one_le_bound",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.log_specRadius_transition_le",
+    "ValdiviaPenner.log_two_div_le_log_specRadius",
+    "ValdiviaPenner.specRadius"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.theorem_3_1_of_lower_bound",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.bound",
+    "ValdiviaPenner.PennerData.one_le_bound",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.log_specRadius_transition_le",
+    "ValdiviaPenner.log_two_div_le",
+    "ValdiviaPenner.specRadius"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.transition_isPrimitive",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.transition_pow_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.transition_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.twist_nonneg",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.mul_entries_nonneg",
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.rot",
+    "ValdiviaPenner.rot_nonneg",
+    "ValdiviaPenner.twist_diag_pos",
+    "ValdiviaPenner.twist_pos",
+    "ValdiviaPenner.word_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.transition_pow_m_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.inter_shift",
+    "ValdiviaPenner.mul_entries_nonneg",
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.transition_pos",
+    "ValdiviaPenner.transition_pow_shift"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.transition_pow_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.Fills.graph_connected",
+    "ValdiviaPenner.PennerData.Fills.mem_word",
+    "ValdiviaPenner.PennerData.graph",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.pow_diag_pos",
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.transition_pow_m_pos",
+    "ValdiviaPenner.walk_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.transition_pow_shift",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition.congr_simp",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.transition_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.twist_diag_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.twist"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.twist_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.twist_diag_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.two_le_rowSum",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.Asymptotics",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.Fills",
+    "ValdiviaPenner.PennerData.Fills.graph_connected",
+    "ValdiviaPenner.PennerData.Fills.g₁_pos",
+    "ValdiviaPenner.PennerData.Fills.mem_word",
+    "ValdiviaPenner.PennerData.graph",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.inter_comm",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.exists_nat_transition_pow",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.transition_pow_m_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.vecMul_rot",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.rot"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.vecMul_transition",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.step",
+    "ValdiviaPenner.PennerData.stepTwist",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.PennerData.wordMatrix",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.rot",
+    "ValdiviaPenner.sum_inter_gam",
+    "ValdiviaPenner.vecMul_rot",
+    "ValdiviaPenner.vecMul_twist",
+    "ValdiviaPenner.vecMul_word"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.vecMul_twist",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.twist"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.vecMul_word",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.cd",
+    "ValdiviaPenner.PennerData.g₁",
+    "ValdiviaPenner.PennerData.g₂",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.stepTwist",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.gam",
+    "ValdiviaPenner.sum_inter_word",
+    "ValdiviaPenner.vecMul_twist"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.walk_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.graph",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.inter_comm",
+    "ValdiviaPenner.PennerData.transition",
+    "ValdiviaPenner.PennerData.transition_nonneg",
+    "ValdiviaPenner.PennerData.word",
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.pow_entries_nonneg",
+    "ValdiviaPenner.transition_pow_m_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.word_pos",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.PerronFrobenius",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "ValdiviaPenner.Curve",
+    "ValdiviaPenner.PennerData",
+    "ValdiviaPenner.PennerData.inter",
+    "ValdiviaPenner.PennerData.twist",
+    "ValdiviaPenner.PennerData.twist_nonneg",
+    "ValdiviaPenner.mul_entries_nonneg",
+    "ValdiviaPenner.mul_pos_entry",
+    "ValdiviaPenner.twist_diag_pos",
+    "ValdiviaPenner.twist_pos"
+   ]
+  },
+  {
+   "name": "ValdiviaPenner.zero_eq_add_one_iff",
+   "kind": "theorem",
+   "module": "ValdiviaPenner.ColumnSums",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": []
+  }
+ ]
+}

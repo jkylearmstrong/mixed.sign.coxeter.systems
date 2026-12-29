@@ -1,0 +1,16 @@
+name = "hironaka_coxeter"
+version = "0.1.0"
+defaultTargets = ["HironakaCoxeter"]
+# Inside this repository Mathlib is shared with ../../../lean.  To move this library to a
+# repository of its own, delete the next line and use the git form of the `require` below.
+packagesDir = "../../../lean/.lake/packages"
+
+# The dissertation's reflection systems and spectral radius are imported from here, not copied.
+[[require]]
+name = "mixed_sign_coxeter"
+path = "../../../lean"
+# git = "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems"
+# subDir = "lean"
+
+[[lean_lib]]
+name = "HironakaCoxeter"

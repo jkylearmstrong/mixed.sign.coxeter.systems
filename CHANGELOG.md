@@ -6,6 +6,13 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- `papers/`: a library for each of two published papers, A. D. Valdivia (arXiv:1006.4409) and E. Hironaka
+  (arXiv:1110.1013), made with one pipeline: a list of the numbered statements, Lean, Python checks and a
+  dependency graph. `papers/joined` proves in Lean where the two papers and the dissertation meet. The
+  papers' text is not in the repository.
+- `papers/AUTHORS.md` and `papers/authors.json`: an index by author. Every numbered statement, Lean
+  declaration and Python function points to who wrote the mathematics, with the statement and page.
+  `python papers/pipeline/index.py --find NAME` looks one up, and a test fails when a source is missing.
 - New page "One Formula, Three Ways" (`website/product-formula.qmd`), on the web site and in the PDF book:
   the product of the maps `1 - e_k A_k` for any square matrix `A`, in prose, Python and Lean, with its uses
   and its history. The formula is known (Ladkani, arXiv:math/0611201; Boalch, arXiv:math/0308221).

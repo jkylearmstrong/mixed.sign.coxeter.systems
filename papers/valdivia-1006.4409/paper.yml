@@ -1,0 +1,8 @@
+id: valdivia
+title: Sequences of pseudo-Anosov mapping classes and their asymptotic behavior
+author: Aaron D. Valdivia
+arxiv: 1006.4409v3
+licence: arXiv non-exclusive distribution licence (the text may not be republished by others)
+statements: 14
+lean_library: ValdiviaPenner
+lean_roots: [ValdiviaPenner, Bridges]

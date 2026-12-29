@@ -1,0 +1,20 @@
+name = "joined_papers"
+version = "0.1.0"
+defaultTargets = ["JoinedPapers"]
+packagesDir = "../../../lean/.lake/packages"
+
+# The three libraries. This layer imports them and changes none of them.
+[[require]]
+name = "mixed_sign_coxeter"
+path = "../../../lean"
+
+[[require]]
+name = "valdivia_penner"
+path = "../../valdivia-1006.4409/lean"
+
+[[require]]
+name = "hironaka_coxeter"
+path = "../../hironaka-1110.1013/lean"
+
+[[lean_lib]]
+name = "JoinedPapers"
