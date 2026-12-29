@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from mixed_sign_coxeter import MixedSignCoxeterGraph, mutate, reflection_path, spiral_coordinate
+from mixed_sign_coxeter import MixedSignCoxeterGraph, flip_colour, mutate, reflection_path, spiral_coordinate
 
 RING = MixedSignCoxeterGraph("++--", [(0, 1, 3), (1, 2, 3), (2, 3, 3), (0, 3, 3)])
 
@@ -52,3 +52,40 @@ def test_mutations():
     assert left == mutate(mutate(mutate(U, 1), 0), 1).expand()
     moved = mutate(U, 1).expand()
     assert moved.is_upper and [moved[i, i] for i in range(4)] == [1, 1, -1, -1]
+
+
+STAR = MixedSignCoxeterGraph("++++", [(0, 1, 3), (0, 2, 3), (0, 3, 3)])
+HEXAGON = MixedSignCoxeterGraph("+" * 6, [(i, (i + 1) % 6, 3) for i in range(6)])
+
+
+@pytest.mark.parametrize("graph", [MixedSignCoxeterGraph.I_2(3), MixedSignCoxeterGraph.A_n(5), STAR, HEXAGON])
+def test_colour_flip(graph):
+    x = sp.Symbol("x")
+    dual, (black, white) = flip_colour(graph), graph.bipartition()
+    assert flip_colour(dual).B == graph.B and dual.edges == graph.edges
+    order = graph.bipartite_principal_order()
+    U, V = graph.howlett_U(order), dual.howlett_U(order)
+    assert U.T - U == V.T - V  # the surface side does not change
+    Q = sp.diag(*[1] * len(black), *[sp.I] * len(white))
+    assert (Q * U * Q - V.multiply_elementwise(sp.eye(U.rows)) - sp.I * (V - sp.diag(*V.diagonal()))).expand().is_zero_matrix
+    # classical (x+1)^2 - x mu^2 and dual (x+1)^2 + x mu^2, for the squares mu^2 of the edge matrix
+    N = U[: len(black), len(black) :]
+    for form, sign in ((U, 1), (V, -1)):
+        q = len(white)
+        left = (x * form + form.T).det() * (x + 1) ** q
+        right = (x + 1) ** len(black) * (sign * (x + 1) ** 2 * sp.eye(q) - x * N.T * N).det()
+        assert sp.expand(left - right) == 0
+    # flipping the other colour instead gives the same reflections, up to the matrix D of the colours
+    D = sp.diag(*[-1 if i in white else 1 for i in range(len(graph.signs))])
+    other = flip_colour(graph, black)
+    assert D * other.B * D == -dual.B
+    assert [D * s * D for s in other.generators()] == dual.generators()
+
+
+def test_colour_flip_needs_a_colouring():
+    triangle = MixedSignCoxeterGraph("+++", [(0, 1, 3), (1, 2, 3), (0, 2, 3)])
+    with pytest.raises(ValueError):
+        flip_colour(triangle)
+    with pytest.raises(ValueError):
+        flip_colour(triangle, [0, 1])
+    assert flip_colour(triangle, [2]).signs == (1, 1, -1)

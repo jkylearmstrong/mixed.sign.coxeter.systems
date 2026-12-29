@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sympy as sp
 
-from mixed_sign_coxeter import MixedSignCoxeterGraph, mutate, reflection_path, spiral_coordinate
+from mixed_sign_coxeter import MixedSignCoxeterGraph, flip_colour, mutate, reflection_path, spiral_coordinate
 
 blue, orange, ink, gray = "#257de0", "#f47230", "#191919", "#666666"
 plt.rcParams.update({"axes.edgecolor": gray, "xtick.color": gray, "ytick.color": gray, "axes.titlesize": 11,
@@ -197,18 +197,168 @@ So braid groups enter twice: here they rearrange the mirrors, and in notebook 4 
 **One level up** (**standard background, quoted from memory; please check the references**). When all signs are $+$, the ordered curves are the vanishing cycles of a Lefschetz fibration over the disc. Seidel attaches to it a triangulated category with an *exceptional collection*, one object for each curve. Its
 Euler form is $U$, the moves $\sigma_i$ are mutations, and $M$ comes from the Serre functor, up to sign. With both signs the fibration is *achiral*, and we would need objects with $\chi(E, E) = -1$. A shift does not produce them, because it does not change $\chi(E, E)$. We do not know a standard category that does.
 
-## 5. What is proved, and what it rests on
+## 5. Is there a dual?
+
+Kyle asked this question about a picture with two panels: positive mirrors that send a ray around a closed loop, and beside them the same mirrors with one turned negative, where the loop breaks into endless growth. Are the two
+panels dual to each other?
+
+**Short answer.** Yes, in the sense in which the sphere and the hyperbolic plane are partners: flip the signs of one colour of nodes. Doing it twice gives the start back. It turns angles into growth rates. It is not a duality in the strict sense of category theory, because it does not reverse arrows.
+
+### The two panels, computed
+
+```{python}
+#| fig-cap: "Two mirrors, all edges labelled 3. Left: both positive. Each round turns the point by 120°, twice the angle between the mirrors, so three rounds close a triangle. Right: one mirror is negative. Each round jumps to the other branch of the hyperbola, and the distance soon grows by 2.618 per round. Filled points end a round, hollow points come after one reflection, dashed lines are the mirrors."
+left = MixedSignCoxeterGraph.I_2(3)
+fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.9))
+for ax, system, height, rounds in ((axes[0], left, np.sqrt(1.5), 3), (axes[1], flip_colour(left), np.sqrt(2.5), 2)):
+    path = np.array([list(p) for p in reflection_path(system, [1, 0], rounds)], dtype=float)
+    X, Y = np.sqrt(2) * (path[:, 0] - path[:, 1] / 2), height * path[:, 1]
+    closed = system.is_classical()
+    t = np.linspace(0, 2 * np.pi, 200) if closed else np.linspace(-1.97, 1.97, 200)
+    for side in (1, -1):
+        ax.plot(side * np.sqrt(2) * (np.cos(t) if closed else np.cosh(t)), np.sqrt(2) * (np.sin(t) if closed else np.sinh(t)),
+                color=gray, lw=1, alpha=0.5)
+    reach = 2.0 if closed else 5.2
+    ax.plot([0, 0], [-reach, reach], "--", color=ink, lw=1.2)
+    direction = np.array([1.5 * np.sqrt(2), height]) if closed else np.array([-2.5 * np.sqrt(2), height])
+    direction *= reach / np.linalg.norm(direction)
+    ax.plot([-direction[0], direction[0]], [-direction[1], direction[1]], "--", color=ink if closed else orange, lw=1.2)
+    ax.annotate("+", (0, reach), xytext=(5, -8), textcoords="offset points", color=ink, fontsize=12)
+    ax.annotate("+" if closed else "−", direction, xytext=(0, 6), textcoords="offset points", color=ink, fontsize=12)
+    for a in range(0, len(X) - 1, 2):
+        ax.annotate("", (X[a + 2], Y[a + 2]), (X[a], Y[a]), arrowprops={"arrowstyle": "->", "color": blue, "lw": 1.6,
+                                                                       "shrinkA": 5, "shrinkB": 5})
+    ax.plot(X[1::2], Y[1::2], "o", ms=5, mfc="white", mec=gray, mew=1.2)
+    ax.plot(X[::2], Y[::2], "o", ms=8, color=blue)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_title("signs +, + : a closed triangle" if closed else "signs +, − : a hyperbola", color=ink)
+plt.tight_layout()
+plt.show()
+```
+
+Two details differ from the drawing that prompted the question. Label 3 needs two mirrors, not three: the triangle has three corners because there are three *rounds*. And two mirrors give a hyperbola, not a spiral (section 1).
+
+### The flip
+
+Colour the nodes of a bipartite graph black and white, so that every edge joins the two colours. Keep all edges, keep the black signs, and reverse the white ones. Call this $F$.
+
+**In the category.** Let $\mathcal U_2$ have as objects the spaces of $\mathcal U$ split into a black and a white part, and as morphisms the maps of $\mathcal U$ that respect the splitting. Define $F(V, U)$ as the same space, with $U$ negated on pairs of white vectors
+and unchanged otherwise, taking only objects where both forms are nondegenerate.
+
+**Proposition 4** (**Proof here**).
+
+(a) $F$ is a functor, $F \circ F$ is the identity, and $F$ does not change the maps.
+
+(b) Over the complex numbers, multiplying the white basis vectors by $i$ turns the original form into the flipped one with every black–white entry multiplied by $i$. For a bipartite graph this multiplies every edge by $i$.
+
+(c) For a bipartite graph, the skew form $J = U^{T} - U$ is the same before and after. Only $B$ changes.
+
+*Proof.* (a) A map that respects the splitting and preserves $U$ preserves each block of $U$. (b) Black–black entries are multiplied by $1$, black–white by $i$, white–white by $i^2 = -1$. (c) $F$ changes only the diagonal of $U$, which cancels in $J$. $\square$
+
+Part (c) is the clearest thing the category says about the two panels: **the surface and its curves are the same, and only the direction of the white twists changes**. The mirrors see a different geometry. Part (b) does not say that the two reflection groups agree. For two mirrors one group is finite and the other is infinite. They agree only if the edges are also allowed to become imaginary.
+
+**What happens to a round.** Use the bicoloured order, all black nodes first. Let $\mu$ run through the eigenvalues of the adjacency matrix of the graph.
+
+**Proposition 5** (**Proof here** in our notation; the results are **known**, see below). The eigenvalues $\lambda \neq -1$ of the Coxeter element satisfy
+$$
+\lambda + \lambda^{-1} = \mu^2 - 2 \ \text{ (all signs } +), \qquad \lambda + \lambda^{-1} = -(\mu^2 + 2) \ \text{ (after the flip)}.
+$$
+
+*Proof.* With $p$ black and $q$ white nodes, $U = \begin{pmatrix} I & N \\ 0 & \sigma I \end{pmatrix}$, where $\sigma = 1$ before the flip and $\sigma = -1$ after. Then
+$\det(xU + U^{T}) = (x+1)^{p-q}\det\!\big(\sigma (x+1)^2 I - x N^{T}N\big)$, and the nonzero eigenvalues of $N^{T}N$ are the $\mu^2$ with $\mu > 0$. So $(x+1)^2 = \sigma x \mu^2$. $\square$
+
+So the flip replaces $\mu$ by $i\mu$, and **angles become growth rates**:
+
+- all signs $+$ and $\mu = 2\cos\theta$: a turn by $2\theta$;
+- after the flip and $\mu = 2\sinh t$: growth by $e^{2t}$, together with a sign.
+
+For two mirrors $\mu = 1$. On the left $\cos\theta = \frac12$, so $\theta = 60°$. On the right $\sinh t = \frac12$, so $t = \log\varphi$ and the growth is $\varphi^2 = 2.618\ldots$ So the $60°$ of one panel and the $2.618$ of the other come from the same number $\frac12$.
+
+```{python}
+examples = {
+    "two nodes": [(0, 1)],
+    "path, 5 nodes": [(i, i + 1) for i in range(4)],
+    "star, 3 arms": [(0, 1), (0, 2), (0, 3)],
+    "ring, 6 nodes": [(i, (i + 1) % 6) for i in range(6)],
+    "E10": [(i, i + 1) for i in range(8)] + [(2, 9)],
+}
+print(f"{'graph':15} {'largest mu':>10} {'all +':>9} {'flipped':>9}")
+for name, edges in examples.items():
+    graph = MixedSignCoxeterGraph("+" * (1 + max(max(e) for e in edges)), [(a, b, 3) for a, b in edges])
+    dual, order = flip_colour(graph), graph.bipartite_principal_order()
+    adjacency = np.array((2 * sp.eye(len(graph.signs)) - graph.B).tolist(), dtype=float)
+    m = max(np.linalg.eigvalsh(adjacency))
+    before, after = graph.spectral_radius(order), dual.spectral_radius(order)
+    assert np.isclose(after + 1 / after, m**2 + 2)
+    assert np.isclose(before + 1 / before, max(m**2 - 2, 2), atol=1e-6)
+    print(f"{name:15} {m:10.4f} {before:9.4f} {after:9.4f}")
+```
+
+The first column of growth is $1$ until the graph passes the affine case $\mu = 2$. The second is always larger than $1$. The last row starts from the graph of Lehmer's number, $1.176\ldots$
+
+**On the surface.** Let $T_A$ be the product of the twists for the black nodes and $T_B$ the one for the white nodes. The left panel is $T_A T_B$ and the right panel is $T_A T_B^{-1}$. In Thurston's construction (**Cited**) these two act by
+$\begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ -m & 1 \end{pmatrix}$, up to conventions, with $m$ the largest $\mu$. The traces are $2 - m^2$ and $2 + m^2$. So
+
+- $T_A T_B$ is pseudo-Anosov exactly when $m > 2$;
+- $T_A T_B^{-1}$ is **always** pseudo-Anosov for a connected graph with an edge, and its stretch factor equals the spectral radius on the mirror side.
+
+For two nodes, the left panel is the monodromy of the trefoil knot and the right panel that of the figure eight knot.
+
+### How it sits beside two other symmetries
+
+| Symmetry | On the graph | On the Coxeter element | On the surface |
+| :--- | :--- | :--- | :--- |
+| $U \mapsto U^{T}$ | reverses the order | inverse | inverse map, up to conventions |
+| $U \mapsto -U$ | negates all signs and all edges | unchanged | orientation reversed |
+| $F$ | reverses the white signs | **changes**: $\mu \mapsto i\mu$ | white twists reversed |
+
+All three are functors, each undoes itself, and they commute. The first two are formal: they exist for every object of $\mathcal U$. $F$ needs a colouring, so it does not belong to the form alone, and it does not commute with the braid moves of Proposition 3, which mix the colours.
+
+*Which colour should be flipped?* It does not matter. The graph with black flipped is the graph with white flipped, with all signs reversed, and Theorem 1.4 of the dissertation says that for a bipartite graph those two have conjugate reflections. That theorem is formalized in Lean (`bipartite_conjugation_theorem`). So a connected bipartite graph has **one** dual, up to conjugation.
+
+### Graphs that are not bipartite
+
+An odd ring has no such colouring. Two things can still be done, and neither gives a dual that belongs to the graph itself.
+
+- **Choose** any set of white nodes with no edges inside it, and flip those. For a triangle, one node can be flipped, which gives $+,+,-$. Proposition 4 still holds, except that black–black edges are not multiplied by $i$. The result depends on the choice, and Proposition 5 does not apply.
+- **Pass to the bipartite double cover**, two copies of each node, one black and one white. For the triangle this is the ring of six nodes, which has a dual. But the symmetry that exchanges the two copies turns the flipped form into minus itself, so the dual does not come back down to the triangle:
+
+```{python}
+hexagon = MixedSignCoxeterGraph("+" * 6, [(i, (i + 1) % 6, 3) for i in range(6)])
+dual = flip_colour(hexagon)
+swap = sp.Matrix(6, 6, lambda i, j: int(i == (j + 3) % 6))  # exchanges the two copies of each node of the triangle
+D = sp.diag(*dual.signs)
+assert swap.T * hexagon.B * swap == hexagon.B
+assert (swap * D).T * dual.B * (swap * D) == -dual.B
+print("original form: preserved.  flipped form: sign reversed")
+```
+
+### What is already known
+
+- **Hironaka and Liechti**, [arXiv:1506.02000](https://arxiv.org/abs/1506.02000), study exactly the right-hand side, under the name *alternating-sign Coxeter graphs*. Their Proposition 10 has the flipped formula of Proposition 5, their introduction states that these mapping classes are pseudo-Anosov, and their Theorem 7 shows that $\varphi^2$ is the **smallest** stretch factor among them, reached by the figure eight knot. So the right panel is the extreme case, not just an example.
+- **A'Campo** and **McMullen** have the formula for all signs $+$. The repository proves it in Lean (`lean/MathlibDraft/BipartiteSpectrum.lean`).
+- **Thurston's** construction, and **Leininger**, [arXiv:math/0304163](https://arxiv.org/abs/math/0304163), for groups generated by $T_A$ and $T_B$. Leininger's Theorem 8.1 matches the stretch factor of $T_A T_B$ with the spectral radius of the bicoloured Coxeter element.
+
+What we have not found stated, in the few papers we read, is the flip itself: a functor that links the two sides by $\mu \mapsto i\mu$ and leaves the surface alone. It is short, so it may well be known.
+
+## 6. What is proved, and what it rests on
 
 | Ingredient | Status |
 | :--- | :--- |
 | The orbits and both factorizations | **Computed**, in exact arithmetic |
 | No spiral with fewer than four mirrors | **Proof here** |
-| Propositions 1 to 3 | **Proof here**; linear algebra, good candidates for Lean |
+| Propositions 1 to 4 | **Proof here**; linear algebra, good candidates for Lean |
+| Proposition 5 and the stretch factors of the flipped graphs | **Cited** (Hironaka–Liechti, A'Campo, McMullen, Thurston), with a short proof here |
 | The stretch factors $2.30$ and $3.93$ | **Computed** estimates, notebooks 2 and 5 |
 | Fukaya–Seidel categories | Background, references to be checked |
 
-## 6. Questions for a reviewer
+## 7. Questions for a reviewer
 
 1. Is there a category whose Euler form has $-1$ on the diagonal for the minus nodes, so that the mixed-sign theory has a home one level up?
 2. Which signed graphs with four or five nodes give a spiral, and does the angle mean something on the surface?
 3. Is Proposition 3 written down for mixed signs?
+4. Is the flip $F$ of section 5 known, and is there a better name than "dual"?

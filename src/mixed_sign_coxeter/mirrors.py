@@ -1,4 +1,4 @@
-"""Orbits of a point between mirrors, the spiral they can follow, and mutations of ordered bases.
+"""Orbits of a point between mirrors, spirals, mutations of ordered bases, and the colour flip.
 
 See notebooks/06-mirrors-and-spirals.qmd.
 """
@@ -10,6 +10,7 @@ from collections.abc import Sequence
 import numpy as np
 import sympy as sp
 
+from .mixed_sign import MixedSignCoxeterGraph
 from .reflection_system import ReflectionSystem
 
 
@@ -48,3 +49,20 @@ def mutate(U: sp.Matrix, i: int) -> sp.Matrix:
     P = sp.eye(U.rows)
     P[:, i], P[:, i + 1] = P[:, i + 1], P[:, i] - (U[i, i + 1] / U[i + 1, i + 1]) * P[:, i + 1]
     return P.T * U * P
+
+
+def flip_colour(graph: MixedSignCoxeterGraph, white: Sequence[int] | None = None) -> MixedSignCoxeterGraph:
+    """The same graph with the signs of the nodes in ``white`` reversed and every edge kept.
+
+    By default ``white`` is the second class of the bipartition, and applying this twice gives the graph back.
+    Another set may be given, also for a graph that is not bipartite, but no edge may join two of its nodes.
+    """
+    if white is None:
+        classes = graph.bipartition()
+        if classes is None:
+            raise ValueError("Graph is not bipartite: name the nodes to flip.")
+        white = classes[1]
+    chosen = set(white)
+    if any(u in chosen and v in chosen for u, v in graph.edges):
+        raise ValueError("Two of the nodes to flip are joined by an edge.")
+    return MixedSignCoxeterGraph([-s if i in chosen else s for i, s in enumerate(graph.signs)], graph.edges)
