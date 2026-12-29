@@ -29,7 +29,7 @@ The descriptions are paraphrases. The Lean statements are an AI's reading of the
 | Example 2.4 | 9 | The all-minus triangle is spherical with the symmetric group on 4 letters | proved | `example_2_4_form`<br>`example_2_4_group`<br>`example_2_4_affine` | `test_example_2_4` |
 | Example 2.5 | 9 | Lehmer's number is the least spectral radius above 1 for classical graphs, and mixed signs come close to 1 | needs definitions Mathlib lacks | - | - |
 | Proposition 2.6 | 10 | The Coxeter element is minus the Artin element | proved | `SignedGraph.proposition_2_6` | `test_coxeter_and_artin_elements`<br>`test_artin_relations_and_form` |
-| Lemma 2.7 | 10 | The product of the maps f_i^(c) is -c U⁻¹Uᵀ | proved | `SignedGraph.lemma_2_7`<br>`SignedGraph.fMap_neg_one`<br>`MixedSignCoxeter.ProductFormula.triangular_mul_prod` | `test_lemma_2_7` |
+| Lemma 2.7 | 10 | The product of the maps f_i^(c) is -c U⁻¹Uᵀ | proved | `SignedGraph.lemma_2_7`<br>`SignedGraph.lemma_2_7_direct`<br>`SignedGraph.fMap_neg_one`<br>`MixedSignCoxeter.ProductFormula.triangular_mul_prod` | `test_lemma_2_7` |
 | Proposition 2.8 | 11 | The Coxeter element is -U⁻¹Uᵀ and the Artin element is U⁻¹Uᵀ | proved | `SignedGraph.proposition_2_8`<br>`SignedGraph.reflection_apply`<br>`SignedGraph.artin_apply` | `test_coxeter_and_artin_elements` |
 | Remark 2.9 | 13 | The surface depends only on the vertex order and the fatgraph structure | needs definitions Mathlib lacks | - | - |
 | Lemma 2.10 | 13 | The Euler characteristic of the surface is minus the number of edges | proved for the matrix model | `SignedGraph.lemma_2_10` | - |

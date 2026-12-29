@@ -1,0 +1,161 @@
+---
+title: "Valdivia's Lemma 2.2"
+subtitle: "Bounding a spectral radius by a column sum, in math, Python and Lean"
+format:
+  html:
+    code-annotations: hover
+filters:
+  - ../valdivia/lean-annotations.lua
+jupyter: python3
+---
+
+This page works through Lemma 2.2 of Aaron D. Valdivia, *Sequences of pseudo-Anosov mapping classes and
+their asymptotic behavior* ([arXiv:1006.4409v3](https://arxiv.org/abs/1006.4409), p. 3). The lemma turns
+a question about eigenvalues into adding up columns, and the paper uses it to bound dilatations.
+
+The words, the Python and the Lean here are ours, written with AI help. The paper's author has not
+reviewed them. [How we read the paper](#reading) lists the choices we made.
+
+## The statement {#statement}
+
+A square matrix $M$ with nonnegative entries is **Perron–Frobenius** if some power of it has only positive
+entries. Its **spectral radius** $\rho(M)$ is the largest absolute value of an eigenvalue.
+
+**Lemma 2.2.** The spectral radius of a Perron–Frobenius matrix is at most its largest column sum.
+
+## The proof {#proof}
+
+The paper takes the positive eigenvector and reads off its largest entry. The
+[longer page](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/valdivia/penner-bridge.html#lemma-2-2)
+follows that proof line by line. The proof below adds up all the entries instead. It needs no
+eigenvector with positive entries, so it covers every matrix.
+
+*Proof.* Let $\mu$ be a complex eigenvalue, $Mv = \mu v$ with $v \ne 0$, and let $P$ be at least every
+column sum of the absolute values $|M_{ij}|$. Then
+$$
+|\mu| \sum_i |v_i| \;=\; \sum_i \Big| \sum_j M_{ij} v_j \Big|
+\;\le\; \sum_j \Big( \sum_i |M_{ij}| \Big) |v_j| \;\le\; P \sum_j |v_j| .
+$$
+Divide by $\sum_i |v_i| > 0$ to get $|\mu| \le P$. For a nonnegative matrix the absolute values change
+nothing, so $P$ can be the largest column sum. $\square$
+
+## Try it in Python {#python}
+
+Change `M` to any matrix with nonnegative entries.
+
+```{python}
+import numpy as np
+
+M = np.array([[0, 2, 0], [1, 0, 1], [0, 1, 1]])
+power = np.linalg.matrix_power(M, 4)
+sums = M.sum(axis=0)
+rho = max(abs(np.linalg.eigvals(M)))
+print("some power is positive:", (power > 0).all())
+print("column sums:", sums.tolist())
+print(f"spectral radius {rho:.4f} <= largest column sum {sums.max()}")
+assert rho <= sums.max()
+```
+
+The paper applies the lemma to powers. If the column sums of $M^m$ are at most $P$, then
+$\rho(M)^m \le P$, so $\rho(M) \le P^{1/m}$. Large powers give better bounds:
+
+```{python}
+for m in (1, 2, 4, 8, 16, 32):
+    P = int(np.linalg.matrix_power(M, m).sum(axis=0).max())
+    bound = P ** (1 / m)
+    assert rho <= bound
+    print(f"m = {m:2}: rho <= {bound:.4f}")
+```
+
+In Theorem 3.1 of the paper the matrix of the $m$-th map grows with $m$, while the column sums of its
+$m$-th power stay below one constant $P$. That gives $\log \rho \le (\log P)/m$.
+
+## The proof in Lean {#lean}
+
+**Hover over a number** beside a line to read its note. The code is copied from
+[`Penner.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Bridges/Penner.lean)
+and
+[`Asymptotics.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/papers/valdivia-1006.4409/lean/ValdiviaPenner/Asymptotics.lean),
+and a test compares them.
+
+The heart of the proof is the chain of inequalities above:
+
+```lean
+theorem norm_le_of_absColSum_le {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) {μ : ℂ}
+    (hμ : HasEigenC M μ) {P : ℝ} (hP : ∀ j, ∑ i, |M i j| ≤ P) : ‖μ‖ ≤ P := by  -- <1>
+  obtain ⟨v, hv, heig⟩ := hμ
+  obtain ⟨k, hk⟩ := Function.ne_iff.mp hv
+  have hpos : 0 < ∑ i, ‖v i‖ :=  -- <2>
+    Finset.sum_pos' (fun i _ => norm_nonneg _) ⟨k, Finset.mem_univ k, norm_pos_iff.mpr hk⟩
+  refine le_of_mul_le_mul_right ?_ hpos
+  calc ‖μ‖ * ∑ i, ‖v i‖ = ∑ i, ‖∑ j, (M i j : ℂ) * v j‖ := by  -- <3>
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [← norm_mul]
+        exact congrArg norm (congr_fun heig i).symm
+    _ ≤ ∑ i, ∑ j, |M i j| * ‖v j‖ := by  -- <4>
+        refine Finset.sum_le_sum fun i _ => (norm_sum_le _ _).trans_eq ?_
+        exact Finset.sum_congr rfl fun j _ => by
+          rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    _ = ∑ j, (∑ i, |M i j|) * ‖v j‖ := by  -- <5>
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun j _ => (Finset.sum_mul _ _ _).symm
+    _ ≤ ∑ j, P * ‖v j‖ :=  -- <6>
+        Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hP j) (norm_nonneg _)
+    _ = P * ∑ j, ‖v j‖ := (Finset.mul_sum _ _ _).symm
+```
+1. `HasEigenC M μ` says that $\mu$ is a complex eigenvalue of the real matrix $M$. `hP` says that $P$ is at least every column sum of absolute values.
+2. $\sum_i |v_i| > 0$ because $v \ne 0$.
+3. Rewrite $|\mu|\,|v_i|$ as $|(Mv)_i|$ in every coordinate.
+4. The triangle inequality.
+5. Swap the two sums, so that the column sums appear.
+6. Each column sum is at most $P$.
+
+The spectral radius is Mathlib's own, taken over the complex numbers and read as a real number:
+
+```lean
+noncomputable def specRadius (M : Matrix ι ι ℝ) : ℝ :=
+  (spectralRadius ℂ (M.map ((↑) : ℝ → ℂ))).toReal  -- <1>
+```
+1. `M.map (↑)` is $M$ with its entries read as complex numbers.
+
+So a bound on every eigenvalue is a bound on the spectral radius:
+
+```lean
+theorem specRadius_le_of_colSum_le (M : Matrix ι ι ℝ) (hM : ∀ i j, 0 ≤ M i j) {P : ℝ}
+    (hP0 : 0 ≤ P) (hP : ∀ j, ∑ i, M i j ≤ P) : specRadius M ≤ P :=
+  specRadius_le M hP0 fun _ hμ => Penner.norm_le_of_absColSum_le M hμ fun j => by  -- <1>
+    simpa only [abs_of_nonneg (hM _ _)] using hP j  -- <2>
+```
+1. If every eigenvalue satisfies $|\mu| \le P$, then so does the spectral radius.
+2. The entries are nonnegative, so the absolute values can be dropped.
+
+And the lemma as the paper states it:
+
+```lean
+theorem lemma_2_2 [Nonempty ι] (M : Matrix ι ι ℝ) (hM : M.IsPrimitive) :  -- <1>
+    ∃ j, (∀ j', ∑ i, M i j' ≤ ∑ i, M i j) ∧ specRadius M ≤ ∑ i, M i j := by  -- <2>
+  obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ (fun j => ∑ i, M i j)
+    Finset.univ_nonempty  -- <3>
+  exact ⟨j, fun j' => hj j' (Finset.mem_univ _), specRadius_le_of_colSum_le M hM.nonneg
+    (Finset.sum_nonneg fun _ _ => hM.nonneg _ _) fun j' => hj j' (Finset.mem_univ _)⟩  -- <4>
+```
+1. `IsPrimitive` is Mathlib's name for "nonnegative, and some power is positive".
+2. There is a column $j$ whose sum is the largest, and the spectral radius is at most that sum.
+3. Choose the column with the largest sum.
+4. Apply the bound before with $P$ equal to that sum.
+
+## How we read the paper {#reading}
+
+These choices decide whether the Lean says what the paper says.
+
+- **Perron–Frobenius** is Mathlib's `Matrix.IsPrimitive`: the entries are nonnegative and some power has only
+  positive entries. The proof uses only the first half.
+- **The spectral radius** is Mathlib's, over the complex numbers. Lean also proves that it equals the
+  dissertation's spectral radius.
+- **What is not here.** The lemma is about matrices. That a dilatation is the spectral radius of a
+  transition matrix comes from train tracks, which Mathlib does not have.
+
+The [table for the whole paper](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/papers/valdivia-1006.4409/STATEMENTS.md)
+lists every numbered statement with its Lean and Python, or the definitions that are missing. Theorem 3.1
+is proved there for the transition matrices.

@@ -10,7 +10,7 @@ The author named here wrote the mathematics. The Lean and the Python were writte
 |---|---|---|---|---|
 | Johnathon Kyle Armstrong | Principal Elements of Mixed-Sign Coxeter Systems, Ph.D. dissertation, Florida State University, 2012 | 107 | 1106 | 143 |
 | Aaron D. Valdivia | Sequences of pseudo-Anosov mapping classes and their asymptotic behavior, arXiv:1006.4409v3 | 14 | 122 | 27 |
-| Eriko Hironaka | Mapping classes associated to mixed-sign Coxeter graphs, arXiv:1110.1013v3 | 58 | 81 | 56 |
+| Eriko Hironaka | Mapping classes associated to mixed-sign Coxeter graphs, arXiv:1110.1013v3 | 58 | 86 | 56 |
 | this project | results and helpers that are in none of the papers, this repository | - | 493 | 85 |
 | standard mathematics | textbook facts, the references are in the header of each file | - | 217 | 3 |
 | R. B. Howlett | Coxeter groups and M-matrices, Bull. London Math. Soc. 14 (1982) | 1 | - | - |
@@ -183,7 +183,7 @@ An entry with several sources is counted for each of them.
 | Example 2.4 | 9 | - | `example_2_4_form`<br>`example_2_4_group`<br>`example_2_4_affine` | `test_example_2_4` |
 | Example 2.5 | 9 | C. T. McMullen, Publ. Math. IHÉS 95 (2002) | - | - |
 | Proposition 2.6 | 10 | - | `proposition_2_6` | `test_artin_relations_and_form`<br>`test_coxeter_and_artin_elements` |
-| Lemma 2.7 | 10 | - | `triangular_mul_prod`<br>`fMap_neg_one`<br>`lemma_2_7` | `test_lemma_2_7` |
+| Lemma 2.7 | 10 | - | `triangular_mul_prod`<br>`lemma_2_7_direct`<br>`fMap_neg_one`<br>`lemma_2_7` | `test_lemma_2_7` |
 | Proposition 2.8 | 11 | - | `artin_apply`<br>`reflection_apply`<br>`proposition_2_8`<br>`join_coxeterElement`<br>and 2 more | `test_coxeter_and_artin_elements` |
 | Remark 2.9 | 13 | - | - | - |
 | Lemma 2.10 | 13 | - | `lemma_2_10` | - |

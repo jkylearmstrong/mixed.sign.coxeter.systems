@@ -28,6 +28,14 @@ SOURCES = {
         "MixedSignCoxeter/CoxeterElementSpectrum.lean",
     ],
     "website/product-formula.qmd": ["MathlibDraft/ProductFormula.lean"],
+    "website/hironaka-lemma-2-7.qmd": [
+        "../papers/hironaka-1110.1013/lean/HironakaCoxeter/Model.lean",
+        "../papers/hironaka-1110.1013/lean/HironakaCoxeter/Lemma27.lean",
+    ],
+    "website/valdivia-lemma-2-2.qmd": [
+        "Bridges/Penner.lean",
+        "../papers/valdivia-1006.4409/lean/ValdiviaPenner/Asymptotics.lean",
+    ],
 }
 
 MARKER = re.compile(r"\s+-- <\d+>$")

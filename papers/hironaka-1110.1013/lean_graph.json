@@ -158,6 +158,23 @@
    ]
   },
   {
+   "name": "HironakaCoxeter.SignedGraph.U_mul_prod_fMap",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.stage",
+    "HironakaCoxeter.SignedGraph.stage_mul_fMap"
+   ]
+  },
+  {
    "name": "HironakaCoxeter.SignedGraph.a",
    "kind": "def",
    "module": "HironakaCoxeter.Model",
@@ -511,6 +528,26 @@
    ]
   },
   {
+   "name": "HironakaCoxeter.SignedGraph.lemma_2_7_direct",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.U_mul_prod_fMap",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_ne_zero"
+   ]
+  },
+  {
    "name": "HironakaCoxeter.SignedGraph.mu",
    "kind": "def",
    "module": "HironakaCoxeter.Section2",
@@ -750,6 +787,58 @@
    ],
    "uses": [
     "HironakaCoxeter.SignedGraph"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.stage",
+   "kind": "def",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.stage_column",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.U_diag",
+    "HironakaCoxeter.SignedGraph.U_lower",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.stage"
+   ]
+  },
+  {
+   "name": "HironakaCoxeter.SignedGraph.stage_mul_fMap",
+   "kind": "theorem",
+   "module": "HironakaCoxeter.Lemma27",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "uses": [
+    "HironakaCoxeter.SignedGraph",
+    "HironakaCoxeter.SignedGraph.B",
+    "HironakaCoxeter.SignedGraph.U",
+    "HironakaCoxeter.SignedGraph.fMap",
+    "HironakaCoxeter.SignedGraph.s",
+    "HironakaCoxeter.SignedGraph.s_mul_self",
+    "HironakaCoxeter.SignedGraph.stage",
+    "HironakaCoxeter.SignedGraph.stage_column"
    ]
   },
   {

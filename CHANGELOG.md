@@ -10,6 +10,8 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
   (arXiv:1110.1013), made with one pipeline: a list of the numbered statements, Lean, Python checks and a
   dependency graph. `papers/joined` proves in Lean where the two papers and the dissertation meet. The
   papers' text is not in the repository.
+- Two pages in the style of the √2 example: Hironaka's Lemma 2.7, with a Lean proof that follows the
+  paper's own steps, and Valdivia's Lemma 2.2. Each lists how the paper was read.
 - `papers/AUTHORS.md` and `papers/authors.json`: an index by author. Every numbered statement, Lean
   declaration and Python function points to who wrote the mathematics, with the statement and page.
   `python papers/pipeline/index.py --find NAME` looks one up, and a test fails when a source is missing.

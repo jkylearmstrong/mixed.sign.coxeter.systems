@@ -18,6 +18,8 @@ project:
     - product-formula.qmd
     - spectral-results.qmd
     - theorem-3-28.qmd
+    - hironaka-lemma-2-7.qmd
+    - valdivia-lemma-2-2.qmd
     - examples.qmd
     - reference.qmd
     - explorer.qmd
@@ -71,6 +73,11 @@ website:
             text: What Exactly Was Proved
           - href: lean-verification.qmd
             text: Lean Proofs
+          - text: "Two Other Papers"
+          - href: hironaka-lemma-2-7.qmd
+            text: "Hironaka's Lemma 2.7"
+          - href: valdivia-lemma-2-2.qmd
+            text: "Valdivia's Lemma 2.2"
       - href: explorer.qmd
         text: Explorer
       - href: reference.qmd

@@ -90,6 +90,7 @@ lean:
   ValdiviaPenner.Model: ["valdivia:3.2"]
   ValdiviaPenner.PerronFrobenius: ["valdivia:3.5"]
   HironakaCoxeter.Model: ["hironaka: Sections 2.1 and 2.2"]
+  HironakaCoxeter.Lemma27: ["hironaka:2.7"]
   HironakaCoxeter.Section2: ["hironaka: Section 2"]
   HironakaCoxeter.Section3: ["hironaka: Section 3"]
   JoinedPapers: [dissertation, hironaka, valdivia, project]

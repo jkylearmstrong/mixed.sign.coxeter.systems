@@ -69,7 +69,7 @@
 "2.7":
   about: The product of the maps f_i^(c) is -c U⁻¹Uᵀ
   status: proved
-  lean: [HironakaCoxeter.SignedGraph.lemma_2_7, HironakaCoxeter.SignedGraph.fMap_neg_one, MixedSignCoxeter.ProductFormula.triangular_mul_prod]
+  lean: [HironakaCoxeter.SignedGraph.lemma_2_7, HironakaCoxeter.SignedGraph.lemma_2_7_direct, HironakaCoxeter.SignedGraph.fMap_neg_one, MixedSignCoxeter.ProductFormula.triangular_mul_prod]
   python: [test_lemma_2_7]
   decisions:
     - Proved over any field and for every c, also c = 0.
