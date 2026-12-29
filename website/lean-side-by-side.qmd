@@ -1,0 +1,341 @@
+---
+title: "Proofs Side by Side"
+subtitle: "Four proofs in prose, Python and Lean, from line-by-line to a different structure"
+format:
+  html:
+    code-annotations: hover
+filters:
+  - ../valdivia/lean-annotations.lua
+jupyter: python3
+---
+
+A Lean proof can follow a printed proof closely, or reach the same statement another way. This
+page puts four proofs next to their Lean versions, ordered by how far apart the two are.
+
+| | Example | How the Lean proof relates to the printed one |
+| :--- | :--- | :--- |
+| 1 | [$\sqrt 2$ is irrational](#baseline) | Baseline: the same steps in the same order |
+| 2 | [Valdivia's Lemma 2.2](#close-match), a column-sum bound | Close match: the same idea, with two silent steps written out |
+| 3 | [Proposition 3.11](#different-route), positive roots | Different route: an explicit sequence in place of length theory |
+| 4 | [Theorem 2.58](#different-structure), principal elements of a tree | Different structure: the induction is about orderings of words, not conjugacy classes |
+
+Each example has the math, a Python cell and the Lean code. **Hover over a number** beside a Lean
+line to read its note. The Lean code is copied from files that `lake build` checks, and a test compares the two.
+
+To change the examples, open `website/lean-side-by-side.qmd`, edit a cell and run
+`quarto render website/lean-side-by-side.qmd`. If you prefer a notebook,
+`quarto convert website/lean-side-by-side.qmd` writes one.
+
+```{python}
+from math import gcd, isqrt
+
+import sympy as sp
+
+from mixed_sign_coxeter import (
+    MixedSignCoxeterGraph, ReflectionSystem, alternating_word, evaluate_word, root_sign,
+)
+```
+
+## 1. Baseline: the square root of 2 is irrational {#baseline}
+
+**Claim.** No fraction $a/b$ in lowest terms equals $\sqrt 2$.
+
+*Proof.* Suppose $a/b = \sqrt 2$ with $\gcd(a, b) = 1$. Squaring gives $a^2 = 2b^2$, so $a^2$ is
+even, and therefore $a$ is even. Write $a = 2k$. Then $4k^2 = 2b^2$, so $b^2 = 2k^2$, and $b$ is
+even too. Now $2$ divides $\gcd(a, b) = 1$, a contradiction. $\square$
+
+Python cannot check every fraction, but it can look for a counterexample and show how close
+fractions come. The equation $a^2 = 2b^2$ is never solved, while $a^2 - 2b^2 = \pm 1$ is solved
+again and again:
+
+```{python}
+N = 2000
+assert not [b for b in range(1, N) if isqrt(2 * b * b) ** 2 == 2 * b * b]
+near = [(a, b) for b in range(1, N) for a in (isqrt(2 * b * b), isqrt(2 * b * b) + 1)
+        if abs(a * a - 2 * b * b) == 1]
+for a, b in near:
+    assert gcd(a, b) == 1
+    print(f"{a}/{b}: a^2 - 2b^2 = {a*a - 2*b*b:+d}, a/b - sqrt(2) = {a/b - 2**0.5:+.1e}")
+```
+
+The Lean proof is in
+[`SqrtTwo.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Bridges/SqrtTwo.lean).
+Read it beside the prose: every sentence has its own lines, in the same order.
+
+```lean
+theorem sqrt_two_irrational_manual :
+    ¬ ∃ a b : ℕ, b ≠ 0 ∧ Nat.Coprime a b ∧ (a : ℝ) / b = Real.sqrt 2 := by
+  rintro ⟨a, b, hb, h_coprime, h_eq⟩  -- <1>
+  have h_sq_real : ((a : ℝ) / b) ^ 2 = (Real.sqrt 2) ^ 2 := by rw [h_eq]  -- <2>
+  rw [div_pow, Real.sq_sqrt (by norm_num)] at h_sq_real
+  have hb_real : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb
+  have h_eq_real : (a : ℝ) ^ 2 = 2 * (b : ℝ) ^ 2 := by
+    field_simp at h_sq_real
+    linarith
+  have h_eq_nat : a ^ 2 = 2 * b ^ 2 := by exact_mod_cast h_eq_real  -- <3>
+  have h_two_dvd_a_sq : 2 ∣ a ^ 2 := ⟨b ^ 2, h_eq_nat⟩
+  have h_two_dvd_a : 2 ∣ a := Nat.Prime.dvd_of_dvd_pow Nat.prime_two h_two_dvd_a_sq  -- <4>
+  rcases h_two_dvd_a with ⟨k, rfl⟩  -- <5>
+  have h_b_sq : b ^ 2 = 2 * k ^ 2 := by
+    linarith [show (2 * k) ^ 2 = 4 * k ^ 2 by ring]  -- <6>
+  have h_two_dvd_b_sq : 2 ∣ b ^ 2 := ⟨k ^ 2, h_b_sq⟩
+  have h_two_dvd_b : 2 ∣ b := Nat.Prime.dvd_of_dvd_pow Nat.prime_two h_two_dvd_b_sq  -- <7>
+  have h_dvd_gcd : 2 ∣ Nat.gcd (2 * k) b := Nat.dvd_gcd ⟨k, rfl⟩ h_two_dvd_b  -- <8>
+  rw [h_coprime] at h_dvd_gcd
+  contradiction  -- <9>
+```
+1. **Assume the opposite:** coprime natural numbers $a$ and $b \neq 0$ with $\frac{a}{b} = \sqrt{2}$.
+2. **Square both sides** in $\mathbb{R}$ and clear the denominator to obtain $a^2 = 2b^2$.
+3. **Cast back to $\mathbb{N}$:** `exact_mod_cast` moves the identity from real numbers down to natural numbers. The prose does this without saying so.
+4. **Deduce $a$ is even:** $2 \mid a^2$ and $2$ is prime, so Euclid's lemma (`dvd_of_dvd_pow`) gives $2 \mid a$.
+5. **Rewrite $a$:** unpack the divisibility, so that $a$ becomes $2k$ everywhere.
+6. **Substitute and simplify:** $4k^2 = 2b^2$, which `linarith` turns into $b^2 = 2k^2$.
+7. **Deduce $b$ is even,** by the same argument as for $a$.
+8. **Find the common divisor:** $2$ divides $2k$ (which is $a$) and $b$, so it divides $\gcd(a, b)$.
+9. **Contradiction:** $\gcd(a, b) = 1$ gives $2 \mid 1$, which is false.
+
+Mathlib already has this theorem as `irrational_sqrt_two`. The version here is for reading.
+
+## 2. Close match: Valdivia's Lemma 2.2 {#close-match}
+
+**Lemma 2.2** ([arXiv:1006.4409v3](https://arxiv.org/abs/1006.4409)). The spectral radius of a
+Perron–Frobenius matrix is at most its largest column sum.
+
+The printed proof takes the positive eigenvector $v$ with $vM = \lambda v$, picks the largest
+entry $v_j$, and reads off column $j$:
+$$
+\lambda = \sum_i \frac{v_i}{v_j}\, m_{ij} \;\le\; \sum_i m_{ij}.
+$$
+
+There are two Lean versions, and only the first is the close match:
+
+- **`exists_le_colSum_of_left_eigenvector` follows this proof.** It takes the eigenvector as a
+  hypothesis, picks the same $j$ and compares the same sums. It writes out two things that the
+  print leaves silent: the index set is not empty, and $v_j > 0$. It also divides by $v_j$ at the
+  end instead of at the start.
+- **`exists_spectralRadius_le_colSum` proves more, another way.** It covers every nonnegative
+  matrix and needs no eigenvector. It adds up all the coordinates of an eigenvector instead of
+  picking the largest one.
+
+[**Read the annotated proofs, with live Python →**](valdivia/penner-bridge.html#lemma-2-2)
+
+## 3. Different route: Proposition 3.11 {#different-route}
+
+**Proposition 3.11.** Let $(W, S, B)$ be a classical Coxeter system in which $s_1 s_2$ has infinite
+order, and let $w_k = (s_1 s_2)^k$. Then $w_k e_1 \in \Phi^+$ for all $k$: every coordinate of
+$w_k e_1$ is nonnegative.
+
+**The printed proof** uses length. Let $g_1 = s_2$, $g_2 = s_1 s_2$, $g_3 = s_2 s_1 s_2$, and so on.
+Then $\ell(g_k s_1) > \ell(g_k)$, because the word just gets longer. By Proposition 3.10, this means
+$g_k e_1 \in \Phi^+$. The $w_k$ are every second $g_k$. $\square$
+
+**The Lean proof** computes the vectors instead. Put $c = -2B(e_1, e_2)/B(e_1, e_1)$, which is $2$
+for the label $\infty$, and
+$$
+t_0 = 0, \qquad t_1 = 1, \qquad t_{k+2} = c\,t_{k+1} - t_k ,
+$$
+a Chebyshev-type sequence. Each new reflection changes one coordinate, from $t_k$ to $t_{k+2}$, so
+$$
+w_k e_1 = t_{2k+1}\, e_1 + t_{2k}\, e_2 ,
+$$
+and it only remains to show $t_k \ge 0$. That holds for every real $c \ge 2$.
+
+Python shows the two routes at once, the word and its length on the left and the coordinates on
+the right (nodes are numbered from 0):
+
+```{python}
+S = MixedSignCoxeterGraph.I_2(sp.oo)              # try ReflectionSystem([[2, -3], [-3, 2]])
+c = -2 * S.B[0, 1] / S.B[0, 0]
+t = [sp.Integer(0), sp.Integer(1)]
+while len(t) < 9:
+    t.append(c * t[-1] - t[-2])
+print("c =", c, "  t =", t)
+for m in range(8):
+    word = alternating_word(m)                    # g_m, ending in s_1 (node 1)
+    root = evaluate_word(S, word)[:, 0]           # g_m e_0
+    expected = [t[m + 1], t[m]] if m % 2 == 0 else [t[m], t[m + 1]]
+    assert list(root) == expected
+    print(f"length {m}  g_{m} = {word!s:24} g_{m} e_0 = {list(root)}  {root_sign(root)}")
+```
+
+The sequence and its growth, from
+[`RankTwoRoots.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RankTwoRoots.lean):
+
+```lean
+noncomputable def chebSeq (c : ℝ) : ℕ → ℝ  -- <1>
+  | 0 => 0
+  | 1 => 1
+  | k + 2 => c * chebSeq c (k + 1) - chebSeq c k
+
+lemma chebSeq_step (c : ℝ) (hc : 2 ≤ c) : ∀ k : ℕ,
+    1 ≤ chebSeq c (k + 1) - chebSeq c k ∧ 0 ≤ chebSeq c k  -- <2>
+  | 0 => by simp
+  | k + 1 => by
+    obtain ⟨h1, h2⟩ := chebSeq_step c hc k  -- <3>
+    have h3 : 0 ≤ chebSeq c (k + 1) := by linarith
+    refine ⟨?_, h3⟩
+    rw [chebSeq_succ_succ]
+    nlinarith  -- <4>
+```
+1. The sequence $t_k$, defined by its recursion.
+2. Two facts proved together: each step goes up by at least $1$, and $t_k \ge 0$. Neither is easy to prove alone.
+3. The induction hypothesis is the lemma itself, used at the smaller number $k$.
+4. The step $t_{k+2} - t_{k+1}$ is $(c-2)\,t_{k+1}$ plus the step before it, so it is at least $0 + 1$. This is where $c \ge 2$ is used.
+
+The sequence meets the reflections in one lemma, by induction on the length $m$ of the word:
+
+```lean
+lemma alternating_word_root (hij : i ≠ j) (c : ℝ) (hci : -2 * S.B i j / S.B i i = c)
+    (hcj : -2 * S.B j i / S.B j j = c) : ∀ m : ℕ,
+    (altWord S i j m).mulVec (Pi.single i 1) =  -- <1>
+      if m % 2 = 0 then pairVec i j (chebSeq c (m + 1)) (chebSeq c m)
+      else pairVec i j (chebSeq c m) (chebSeq c (m + 1))  -- <2>
+  | 0 => by
+    rw [show altWord S i j 0 = 1 from rfl, one_mulVec, ← pairVec_single hij]
+    simp
+  | m + 1 => by
+    have ih := alternating_word_root hij c hci hcj m
+    rw [altWord_succ, ← mulVec_mulVec, ih]  -- <3>
+    rcases Nat.mod_two_eq_zero_or_one m with hm | hm  -- <4>
+    · have hm' : (m + 1) % 2 = 1 := by omega
+      simp only [hm, hm', ↓reduceIte, one_ne_zero]
+      rw [reflection_j_pairVec S hij, hcj, ← chebSeq_succ_succ]  -- <5>
+    · have hm' : (m + 1) % 2 = 0 := by omega
+      simp only [hm, hm', ↓reduceIte, one_ne_zero]
+      rw [reflection_i_pairVec S hij, hci, ← chebSeq_succ_succ]
+```
+1. `altWord S i j m` is the printed $g_m$, and `Pi.single i 1` is the basis vector $e_i$.
+2. `pairVec i j α β` is the vector $\alpha e_i + \beta e_j$. The larger coefficient alternates between the two nodes.
+3. Peel off the newest reflection and use the induction hypothesis on the shorter word.
+4. The newest reflection is $s_j$ after an even $m$ and $s_i$ after an odd one.
+5. $s_j(\alpha e_i + \beta e_j) = \alpha e_i + (c\alpha - \beta) e_j$, and $c\,t_{m+1} - t_m$ is $t_{m+2}$ by definition.
+
+The theorem collects these pieces:
+
+```lean
+theorem prop_3_11_general (hij : i ≠ j) (hdiag : S.B i i = S.B j j)  -- <1>
+    (hc : 2 ≤ -2 * S.B i j / S.B i i) (k : ℕ) :  -- <2>
+    ((reflectionMatrix S.B i * reflectionMatrix S.B j) ^ k).mulVec (Pi.single i 1) =
+        pairVec i j (chebSeq (-2 * S.B i j / S.B i i) (2 * k + 1))
+          (chebSeq (-2 * S.B i j / S.B i i) (2 * k)) ∧  -- <3>
+      ((2 * k + 1 : ℕ) : ℝ) ≤ chebSeq (-2 * S.B i j / S.B i i) (2 * k + 1) ∧
+      (∀ r, 0 ≤ ((reflectionMatrix S.B i * reflectionMatrix S.B j) ^ k).mulVec
+        (Pi.single i 1) r) ∧  -- <4>
+      (∀ m r, 0 ≤ (altWord S i j m).mulVec (Pi.single i 1) r) := by  -- <5>
+```
+1. `S` is any reflection system of any rank, not only a classical one. The two nodes must have the same weight.
+2. The hypothesis is a number to check, $c \ge 2$, instead of "$s_i s_j$ has infinite order".
+3. The exact formula $w_k e_i = t_{2k+1} e_i + t_{2k} e_j$.
+4. The printed conclusion: every coordinate of $w_k e_i$ is nonnegative.
+5. The same for all the printed $g_m$.
+
+| | Printed proof | Lean proof |
+| :--- | :--- | :--- |
+| Works with | lengths of words | coordinates of vectors |
+| Rests on | Proposition 3.10, for classical systems | the recursion for $t_k$ |
+| Infinite order | assumed | a consequence, `prop_3_11_infinite_order` |
+| Also gives | the reason: longer words keep roots positive | the exact roots, and every $c \ge 2$ |
+
+The printed route is open in Lean as well, since Proposition 3.10 is proved there
+([`prop_3_10`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/RootPositivity.lean#L684)).
+For what happens when the two nodes have opposite signs, see
+[Rank 2 by Hand](rank-two.qmd#roots-what-replaces-positivity).
+
+## 4. Different structure: Theorem 2.58 {#different-structure}
+
+**Theorem 2.58.** If the reflection diagram $\Gamma$ is a tree, all principal elements of
+$W(\Gamma)$ are conjugate.
+
+Both proofs remove a leaf $t$ and use induction on the number of nodes. They differ in what the
+induction hypothesis says:
+
+- **Printed:** any two principal elements of the smaller tree are conjugate.
+- **Lean:** any two *orderings* of the smaller node set are linked by moves, where a move swaps two
+  neighbouring letters that commute, or takes the first letter to the end. Conjugacy appears only
+  once, at the very end.
+
+The place to compare them is the step from $n$ nodes to $n + 1$. Moving $s_t$ to the right shows that
+each new principal element is conjugate to $w_\sigma s_t$ for its own ordering $\sigma$. To compare
+two of them, one needs
+$$
+w_\sigma \sim w_\tau \quad\Longrightarrow\quad w_\sigma s_t \sim w_\tau s_t .
+$$
+In the Lean proof this is the lemma `moves_lift`: a chain of moves can be redone with $t$ at the end
+of every word. Find the matching step in the printed proof, and decide for yourself how it is
+covered.
+
+[**Read both proofs, with a Python cell to experiment on this step →**](valdivia/penner-bridge.html#theorem-2-58)
+
+## Two more close matches, for practice
+
+Both come from the library's general version over any field, in `lean/MathlibDraft/`. Try to explain
+each line before you hover.
+
+### Howlett's formula, solved for the principal element
+
+Theorem 1.1 of the dissertation, from
+[`Howlett.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MathlibDraft/Howlett.lean):
+given $Uw = -U^T$ and $\det U \neq 0$, we get $w = -U^{-1}U^T$.
+
+```{python}
+G = MixedSignCoxeterGraph.A_n(["+", "-", "+"])
+U = G.howlett_U()
+assert U + U.T == G.B
+assert G.principal_element() == -U.inv() * U.T
+U, G.principal_element()
+```
+
+```lean
+theorem howlett_principalElement_eq_neg_inv_mul_transpose [NeZero (2 : K)]
+    (S : ReflectionSystem (Fin n) K) :
+    principalElement S = -(howlettU S.B)⁻¹ * (howlettU S.B)ᵀ := by
+  have hU : IsUnit (howlettU S.B).det := (howlettU_det_ne_zero S).isUnit  -- <1>
+  have hinv : (howlettU S.B)⁻¹ * howlettU S.B = 1 := Matrix.nonsing_inv_mul _ hU  -- <2>
+  calc
+    principalElement S = 1 * principalElement S := (Matrix.one_mul _).symm  -- <3>
+    _ = ((howlettU S.B)⁻¹ * howlettU S.B) * principalElement S := by rw [hinv]  -- <4>
+    _ = (howlettU S.B)⁻¹ * (howlettU S.B * principalElement S) := Matrix.mul_assoc _ _ _  -- <5>
+    _ = (howlettU S.B)⁻¹ * (-(howlettU S.B)ᵀ) := by rw [howlett_U_mul_principalElement]  -- <6>
+    _ = -(howlettU S.B)⁻¹ * (howlettU S.B)ᵀ := by rw [Matrix.mul_neg, Matrix.neg_mul]  -- <7>
+```
+1. **Invertibility of $U$:** $\det U = \prod_i B_{ii}/2 \neq 0$ (`howlettU_det_ne_zero`), so it is a unit in $K$.
+2. **Left inverse:** a matrix with a unit determinant has $U^{-1}U = 1$.
+3. **Insert the identity:** $w = 1 \cdot w$.
+4. **Substitute** $1 = U^{-1}U$ to get $(U^{-1}U)w$.
+5. **Reassociate** to $U^{-1}(Uw)$.
+6. **Apply Howlett's identity** $Uw = -U^T$.
+7. **Pull out the minus sign.**
+
+### Flipping signs on a bipartite graph
+
+The matrix step of Theorem 1.4, from
+[`Bipartite.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MathlibDraft/Bipartite.lean).
+If no edge of $B$ stays inside a part, conjugating by the diagonal sign matrix $P$ of one part
+negates every edge and keeps the diagonal. The result is $-\operatorname{negDiag}(B)$, where
+$\operatorname{negDiag}$ negates only the diagonal.
+
+```{python}
+P = G.bipartite_conjugator()
+assert P * G.B * P == -G.negate_node_weights().B
+P, G.B, P * G.B * P
+```
+
+```lean
+theorem signFlip_mul_mul_signFlip {B : Matrix ι ι K} (hB : IsBipartition B p) :
+    signFlip p * B * signFlip p = -negDiag B := by
+  ext i j  -- <1>
+  simp only [signFlip, mul_diagonal, diagonal_mul]  -- <2>
+  by_cases hij : i = j  -- <3>
+  · subst hij
+    by_cases hi : p i <;> simp [hi]  -- <4>
+  · by_cases hp : (p i ↔ p j)  -- <5>
+    · simp [hij, hB hij hp]  -- <6>
+    · by_cases hi : p i <;> by_cases hj : p j <;> simp_all  -- <7>
+```
+1. **Compare entries** $(i, j)$.
+2. **Expand** $(PBP)_{ij}$ as $P_{ii} B_{ij} P_{jj}$.
+3. **Split** into the diagonal and the rest.
+4. **Diagonal:** both signs agree, so $(\pm 1)^2 B_{ii} = B_{ii}$, which is $(-\operatorname{negDiag} B)_{ii}$.
+5. **Off the diagonal:** are $i$ and $j$ in the same part?
+6. **Same part:** there is no edge, so both sides are $0$.
+7. **Opposite parts:** one sign is $-1$ and the other $+1$, so the entry is $-B_{ij}$.

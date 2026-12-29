@@ -72,7 +72,7 @@ theorem torusPenner_eq_neg_s0A2PM_mul_s1A2PM : torusPenner = -(s0A2PM * s1A2PM) 
 4. `fin_cases` splits `i` and `j` into the values `0` and `1`, so there are four goals.
 5. `norm_num` unfolds the definitions, multiplies out the $2 \times 2$ product and checks each number.
 
-## 2. Lemma 2.2: an eigenvalue is at most a column sum
+## 2. Lemma 2.2: an eigenvalue is at most a column sum {#lemma-2-2}
 
 **Lemma 2.2** (Valdivia). If $M \ge 0$ and $v M = \lambda v$ for a row vector $v \ge 0$, $v \ne 0$,
 then $\lambda \le \max_j \sum_i M_{ij}$.
@@ -290,11 +290,12 @@ theorem spectralRadius_s0A2PM_mul_s1A2PM :
     ReflectionSystem.spectralRadius (s0A2PM * s1A2PM) = phi + 1 := by
 ```
 
-## 5. A contrast: Theorem 2.58, where Lean takes another road
+## 5. A contrast: Theorem 2.58, where Lean takes another road {#theorem-2-58}
 
-In Lemma 2.2 the Lean proof follows the paper line for line. Theorem 2.58 of the dissertation
-is the opposite case. The theorem is the classical one, and Lean proves it, but not the way the
-printed proof argues.
+The first Lean proof of Lemma 2.2 above follows the paper's argument step by step. Theorem 2.58
+of the dissertation is the opposite case: the theorem is true and proved in Lean, but the Lean
+proof has a different structure from the printed one. (For two examples in between, see
+[Proofs Side by Side](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/lean-side-by-side.html).)
 
 **Theorem 2.58.** If the reflection diagram $\Gamma$ is a tree, all principal elements of
 $W(\Gamma)$ are conjugate.
@@ -307,28 +308,37 @@ $W(\Gamma)$ are conjugate.
    By Proposition 2.28 it slides to the far right, or to the far left, where conjugating by
    $s_t$ moves it to the right. Either way the new element is conjugate to $w_\sigma s_t$.
 
-What step 3 shows is that every new principal element is conjugate to $w_\sigma s_t$ *for its
-own* $\sigma$. To finish, $w_\sigma s_t$ and $w_\tau s_t$ must be conjugate for different
-orderings $\sigma, \tau$. The hypothesis gives some $g$ with $g w_\tau g^{-1} = w_\sigma$, but that
-carries over to $w_\tau s_t$ only if $g$ commutes with $s_t$. The last line of the printed proof
-writes $w_\sigma s_t = w_\sigma$, reusing the $n$-node name, which hides this step.
+The proof ends there. Its last display reads
+$s_t w_\sigma = \cdots = w_\sigma s_t = w_\sigma$, where the final $w_\sigma$ names the new, longer word.
 
-Here is a $g$ that does not carry over. On the path $0 - 1 - 2 - 3$ with the leaf $t = 3$ joined
-to $i = 2$, the rotation $g = s_2$ conjugates $w_\sigma = s_0 s_1 s_2$ to $w_\tau = s_2 s_0 s_1$, but
-not $w_\sigma s_3$ to $w_\tau s_3$:
+**The step to look at.** Step 3 takes each new principal element to $w_\sigma s_t$ for its own
+ordering $\sigma$ of the old nodes. Two new elements can have different orderings, so comparing
+them uses
+$$
+w_\sigma \sim w_\tau \quad\Longrightarrow\quad w_\sigma s_t \sim w_\tau s_t .
+$$
+The induction hypothesis gives some $g$ with $g w_\sigma g^{-1} = w_\tau$. If $g$ commutes with
+$s_t$, the same $g$ conjugates $w_\sigma s_t$ to $w_\tau s_t$. If it does not, that $g$ need not work.
+
+Both kinds of $g$ occur. On the path $0 - 1 - 2 - 3$ with the leaf $t = 3$ joined to $i = 2$, take
+$w_\sigma = s_0 s_1 s_2$ and $w_\tau = s_2 s_0 s_1$:
 
 ```{python}
 P4 = MixedSignCoxeterGraph.A_n(["+", "+", "-", "+"])  # path 0-1-2-3, leaf t = 3 joined to i = 2
 s = P4.generators()
-w_sigma, w_tau, g = s[0] * s[1] * s[2], s[2] * s[0] * s[1], s[2]
-assert g * w_sigma * g.inv() == w_tau               # the n-node hypothesis holds with this g
-print("g commutes with s_t:", g * s[3] == s[3] * g)
-print("g (w_sigma s_t) g^-1 == w_tau s_t:", g * w_sigma * s[3] * g.inv() == w_tau * s[3])
-assert g * w_sigma * s[3] * g.inv() != w_tau * s[3]
+w_sigma, w_tau = s[0] * s[1] * s[2], s[2] * s[0] * s[1]
+for name, g in {"s2": s[2], "s1 s0": s[1] * s[0]}.items():
+    assert g * w_sigma * g.inv() == w_tau           # both satisfy the n-node hypothesis
+    print(f"g = {name}: commutes with s_t: {g * s[3] == s[3] * g},",
+          f"g (w_sigma s_t) g^-1 == w_tau s_t: {g * w_sigma * s[3] * g.inv() == w_tau * s[3]}")
 ```
 
+Does the printed step cover this for every tree and every pair $\sigma, \tau$? That is left to you.
+One way in: for which pairs can $g$ be chosen to commute with $s_t$?
+
 **The Lean proof** (`lean/MixedSignCoxeter/TreeConjugacy.lean`) changes what the induction is
-about. It never inducts on conjugacy. It inducts on words, with two moves:
+about. It is still by induction on the number of nodes, but the hypothesis is about orderings of
+words instead of conjugacy classes. Words are related by two moves:
 
 ```lean
 inductive MoveStep (S : ReflectionSystem n) : List (Fin n) → List (Fin n) → Prop
@@ -364,7 +374,7 @@ The induction step, with the bookkeeping lines left out:
 1. Find a leaf $t$ of the current node set, joined at most to $i$. The prose takes "a tree has a leaf" for granted; here it is the lemma `exists_leaf_of_isAcyclic`.
 2. Move $t$ to the end of each word: the prose's step 3, as moves instead of equalities.
 3. The induction hypothesis links the two shorter words by moves.
-4. The key step, and the one the printed proof is missing: a chain of moves still works after $t$ is appended. A conjugator need not commute with $s_t$, but each move can be redone with $s_t$ on the end.
+4. The counterpart of going from $w_\sigma \sim w_\tau$ to $w_\sigma s_t \sim w_\tau s_t$: a chain of moves still works after $t$ is appended, because each move can be redone with $t$ on the end.
 5. Chain the three pieces together.
 
 Only at the end are moves turned into conjugacy in $W$:
@@ -380,9 +390,9 @@ theorem theorem_2_58_principal_conj_of_isAcyclic (S : ReflectionSystem n)
 
 | | Printed proof | Lean proof |
 | :--- | :--- | :--- |
-| Induction on | conjugacy of group elements | chains of moves between words |
+| Induction hypothesis about | conjugacy of group elements | chains of moves between words |
 | Leaf | assumed | `exists_leaf_of_isAcyclic` |
-| Step from $n$ to $n+1$ | reduces to $w_\sigma s_t$, then stops | `moves_lift` carries the whole chain |
+| Step from $n$ to $n+1$ | takes each element to $w_\sigma s_t$ for its own $\sigma$ | the same, then `moves_lift` links the different $\sigma$ |
 | Becomes group theory | at every step | once, at the end |
 
 ## 6. Ways to extend it

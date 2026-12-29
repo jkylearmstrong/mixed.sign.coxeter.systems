@@ -6,6 +6,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New web page `website/lean-side-by-side.qmd`: four proofs in prose, Python and annotated Lean, from
+  line-by-line (√2, new in `lean/Bridges/SqrtTwo.lean`) to a different structure (Theorem 2.58). The
+  Penner walkthrough now presents the printed proof of Theorem 2.58 without a verdict.
 - Notebook 4 (`notebooks/04-signed-cycles.qmd`), for review: a proof that the twist product of a
   signed cycle is pseudo-Anosov exactly when both signs appear, through annular braids, and one
   family of matrices that contains both the reflections and the Dehn twists. New module

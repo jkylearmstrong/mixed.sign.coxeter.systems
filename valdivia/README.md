@@ -69,10 +69,11 @@ quarto render valdivia/penner-bridge.qmd           # the walkthrough, with live 
 
 `penner-bridge.qmd` explains each proof line by line (Quarto code annotations) next to
 Python cells you can edit. Its section 5 sets a contrasting case beside Lemma 2.2:
-Theorem 2.58 of the dissertation, where the Lean proof (`TreeConjugacy.lean`) inducts on
-moves between words instead of following the printed induction, whose step from `n` to
-`n + 1` is incomplete. `tests/test_penner_bridge.py` checks that its Lean excerpts
-match `Penner.lean`, so change both together.
+Theorem 2.58 of the dissertation, where the Lean proof (`TreeConjugacy.lean`) links orderings
+of words by moves, while the printed induction is about conjugacy classes.
+`website/lean-side-by-side.qmd` places both examples on a scale from line-by-line to a different
+structure. `tests/test_penner_bridge.py` checks that the Lean excerpts of both pages match the
+Lean sources, so change them together.
 
 ## Related work
 
