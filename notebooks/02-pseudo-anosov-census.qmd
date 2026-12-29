@@ -167,6 +167,23 @@ or a pseudo-Anosov map, which the star in section 1 contradicts, so that remark 
 whose mapping torus has an essential torus or is Seifert fibered. Graphs with many nodes and several cycles
 are barely sampled, so that is where to look.
 
+### What the literature has
+
+A search of arXiv and the web on 2026-12-29 found no statement, proof or counterexample of the conjecture. It was
+a keyword search, so an expert may still know one. The closest results are:
+
+| Source | What it covers |
+| :--- | :--- |
+| Penner's construction | Bipartite graphs with $+$ on one side and $-$ on the other. The stretch factor is read off a nonnegative matrix. |
+| [Hironaka–Liechti](https://arxiv.org/abs/1506.02000) | The same sign patterns in bipartite order, with more about the spectrum. |
+| Brinkmann, Hironaka–Kin, Tsai (Theorem 3.21 of [arXiv:1110.1013](https://arxiv.org/abs/1110.1013)) | Paths with one block of $+$ and one block of $-$. |
+| A'Campo, as quoted by [Misev](https://arxiv.org/abs/1601.01933) | Trees with all signs $+$: for knots, the complement is hyperbolic exactly when the tree is neither spherical nor affine. |
+| [Gong–Wang–Xue](https://arxiv.org/abs/2611.39272) (preprint, November 2026) | Any product of twists on any tree. It bounds the entropy of a matching product of four-dimensional symplectic twists below by $\log$ of the largest stretch factor. It proves pseudo-Anosov only for Penner's sign pattern. |
+
+The remaining trees with both signs, and all graphs with cycles outside Penner's pattern, seem to be open. The last
+source also gives stretch factors a use: on the path $(+,+,-)$ the spectral radius gives an entropy bound of $0$, while
+the stretch factor gives a positive one.
+
 **How far to trust the computation**
 
 - *Hyperbolic* means that SnapPy found a triangulation with all tetrahedra positively oriented, in double
