@@ -12,6 +12,13 @@ jupyter: python3
 Notebook 3 settles trees and stops at cycles. This notebook uses braid groups to settle a single cycle.
 It has not been reviewed yet.
 
+::: {.callout-note title="Where the ideas came from"}
+The direction of this notebook is Kyle Armstrong's, recalled from memory about 15 years after last working on it: that mixed-sign Coxeter
+systems should map to pseudo-Anosov mapping classes, that **braid groups** are the way past trees, that one braid generator goes both to the Coxeter
+involution and to the Dehn twist (section 1), and that the spectral radius is tied to which products are pseudo-Anosov. The proofs and computations below were then
+worked out with Claude, an AI model, and are waiting for review.
+:::
+
 **Theorem.** Let $\Gamma$ be a cycle with $n \ge 3$ nodes, all edges labelled 3, with any signs and any node order.
 Its product of signed Dehn twists $\varphi$ is pseudo-Anosov exactly when both signs appear.
 

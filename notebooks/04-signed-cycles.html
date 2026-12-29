@@ -2239,9 +2239,22 @@ vertical-align: -.125em;
 
 
 <p>Notebook 3 settles trees and stops at cycles. This notebook uses braid groups to settle a single cycle. It has not been reviewed yet.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Where the ideas came from">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where the ideas came from
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The direction of this notebook is Kyle Armstrong’s, recalled from memory about 15 years after last working on it: that mixed-sign Coxeter systems should map to pseudo-Anosov mapping classes, that <strong>braid groups</strong> are the way past trees, that one braid generator goes both to the Coxeter involution and to the Dehn twist (section 1), and that the spectral radius is tied to which products are pseudo-Anosov. The proofs and computations below were then worked out with Claude, an AI model, and are waiting for review.</p>
+</div>
+</div>
 <p><strong>Theorem.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math> be a cycle with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n \ge 3</annotation></semantics></math> nodes, all edges labelled 3, with any signs and any node order. Its product of signed Dehn twists <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> is pseudo-Anosov exactly when both signs appear.</p>
 <p>This is the same rule as for trees: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> is pseudo-Anosov exactly when the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> is indefinite. With one sign, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> is the affine form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>A</mi><mo accent="true">̃</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\widetilde A_{n-1}</annotation></semantics></math> or its negative. With both signs, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> has diagonal entries <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>.</p>
-<div id="d2256787" class="cell" data-execution_count="1">
+<div id="99e1e0ad" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2292,7 +2305,7 @@ f_i(c) = I - \tfrac{1}{u_{ii}}\, e_i\,(\text{row } i \text{ of } U + cU^{T}).
 </tbody>
 </table>
 <p>With one sign, the family <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_i(c)</annotation></semantics></math> is a representation of the Artin group (of its Hecke algebra), and it joins the two columns. For the braid group this is the Burau representation, up to conventions. With both signs, the reflections are not the image of the braid generators in this way. What survives for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> is the product, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>c</mi><mspace width="0.167em"></mspace><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>U</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">-c\,U^{-1}U^{T}</annotation></semantics></math>. So the association works for the generators and for the Coxeter element, but it is not a group homomorphism from the mixed-sign reflection group.</p>
-<div id="54faa243" class="cell" data-execution_count="2">
+<div id="8a521167" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.symbols(<span class="st">&quot;c&quot;</span>, nonzero<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> signs <span class="kw">in</span> (<span class="st">&quot;++++&quot;</span>, <span class="st">&quot;+-++&quot;</span>, <span class="st">&quot;+-+-&quot;</span>):</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    graph <span class="op">=</span> MixedSignCoxeterGraph(signs, [(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>), (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>), (<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">3</span>)])</span>
@@ -2329,7 +2342,7 @@ X = (S^1_\theta \times S^1_t \times [0, 1]_r) \setminus L ,
 R H_P = \begin{pmatrix} 1 &amp; 0 \\ 2 &amp; 1 \end{pmatrix}, \qquad
 R H_P^{-1} = -\begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}.
 </annotation></semantics></math></p>
-<div id="897ed8a4" class="cell" data-execution_count="3">
+<div id="6a32cf7a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">0</span>]])</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> sp.Matrix([[<span class="dv">2</span>, <span class="dv">1</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>]])  <span class="co"># x -&gt; x + (x1 + x2)(1, -1), the transvection along (1, -1)</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> H <span class="op">*</span> sp.Matrix([<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>]) <span class="op">==</span> sp.Matrix([<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>])</span>
@@ -2346,7 +2359,7 @@ R H_P^{-1} = -\begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}.
 <section id="checks" class="level2">
 <h2 class="anchored" data-anchor-id="checks">4. Checks</h2>
 <p>The script <code>scripts/analysis/signed_cycle_census.py</code> makes three checks with SnapPy (<strong>Computed</strong>, in floating point, so not certified). The first two test the theorem, one through braids and one on the surface of notebook 1 with no braids. The third tests section 3 itself. The four-punctured sphere bundle has twice the volume of the once-punctured torus bundle with the same matrix, since both cover the same orbifold bundle, with degrees 4 and 2.</p>
-<div id="456a0fa2" class="cell" data-execution_count="4">
+<div id="844d4951" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, name <span class="kw">in</span> ((<span class="st">&quot;braids&quot;</span>, <span class="st">&quot;annular braids&quot;</span>), (<span class="st">&quot;surfaces&quot;</span>, <span class="st">&quot;surfaces&quot;</span>)):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> census[key]</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">all</span>(r[<span class="st">&quot;mixed&quot;</span>] <span class="op">==</span> r[<span class="st">&quot;hyperbolic&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rows)</span>
