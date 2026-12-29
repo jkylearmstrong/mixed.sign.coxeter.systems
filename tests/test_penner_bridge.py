@@ -23,6 +23,10 @@ SOURCES = {
         "MathlibDraft/Howlett.lean",
         "MathlibDraft/Bipartite.lean",
     ],
+    "website/theorem-3-28.qmd": [
+        "MixedSignCoxeter/CoxeterInterlacing.lean",
+        "MixedSignCoxeter/CoxeterElementSpectrum.lean",
+    ],
 }
 
 MARKER = re.compile(r"\s+-- <\d+>$")

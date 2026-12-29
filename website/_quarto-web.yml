@@ -16,6 +16,7 @@ project:
     - lean-side-by-side.qmd
     - lean-verification.qmd
     - spectral-results.qmd
+    - theorem-3-28.qmd
     - examples.qmd
     - reference.qmd
     - explorer.qmd
@@ -57,6 +58,8 @@ website:
           - text: "Part III: Principal Elements and Spectra"
           - href: spectral-results.qmd
             text: Principal Elements and Spectra
+          - href: theorem-3-28.qmd
+            text: Deleting a Node, Side by Side
           - href: examples.qmd
             text: Examples
       - text: Verification

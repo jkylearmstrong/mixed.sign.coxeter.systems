@@ -1,0 +1,236 @@
+---
+title: "Deleting a Node, Side by Side"
+subtitle: "Theorem 3.28 in math, Python and Lean"
+format:
+  html:
+    code-annotations: hover
+filters:
+  - ../valdivia/lean-annotations.lua
+jupyter: python3
+---
+
+Take a classical Coxeter graph and delete a node. What happens to the spectral radius of a Coxeter
+element? This page states the answer three times, in math, in Python and in Lean, and lines the
+three up. Doing so shows exactly where the printed theorem needs a correction.
+
+**Everything here is about classical graphs**, where every node is positive.
+[The last section](#mixed) shows how it fails with mixed signs.
+
+## Why surface maps care {#surfaces}
+
+Spectral radii like these also measure how much a map of a surface stretches. Take a connected graph
+with no cycle of odd length, such as a tree, with every edge labelled $3$. Realize its nodes as curves
+on a surface, where two curves cross once if their nodes are joined and are disjoint otherwise. Color
+the nodes with two colors, $A$ and $B$, so that no edge joins two nodes of the same color. Let $T_A$
+and $T_B$ be the products of the Dehn twists along the curves of each color, and let $\mu$ be the
+largest eigenvalue of the adjacency matrix.
+
+If $\mu > 2$, Thurston's construction makes $T_A T_B$ pseudo-Anosov on the surface that the curves
+fill (a neighborhood of them), and its dilatation $\lambda$ satisfies $\lambda + \lambda^{-1} = \mu^2 - 2$. The Coxeter element
+that multiplies all of $A$ and then all of $B$ has the same spectral radius. See
+[Leininger](https://arxiv.org/abs/math/0304163), who finds Lehmer's number this way. This part is
+cited, not proved in Lean.
+
+So for these graphs, deleting a node means dropping a curve, and Theorem 3.28 says that
+$\lambda$ goes down. The graph $E_{10}$ gives Lehmer's number, and dropping the curve at the end of
+its long arm leaves $E_9$, where the spectral radius is $1$:
+
+```{python}
+import numpy as np
+
+from mixed_sign_coxeter import MixedSignCoxeterGraph
+
+# a path 0-1-...-8, and node 9 attached to node 2
+edges = [(i, i + 1) for i in range(8)] + [(2, 9)]
+E10 = MixedSignCoxeterGraph(["+"] * 10, {e: 3 for e in edges})
+two_colors = [0, 2, 4, 6, 8, 1, 3, 5, 7, 9]              # all of A, then all of B
+E9 = E10.delete_node(8)
+
+adjacency = np.zeros((10, 10))
+for i, j in edges:
+    adjacency[i, j] = adjacency[j, i] = 1
+mu = np.linalg.eigvalsh(adjacency).max()
+lam = E10.spectral_radius(two_colors)
+assert np.isclose(lam + 1 / lam, mu**2 - 2)
+print(f"E10: {lam:.5f}")
+print(f"E9:  {E9.spectral_radius():.5f}")
+```
+
+## The statement, three times {#statement}
+
+**Theorem 3.28 (as printed).** Suppose $\Gamma$ is a classical Coxeter graph and $w_1$ is a Coxeter
+element of $W(\Gamma)$. Suppose $r_i \in \operatorname{Node}\Gamma$ and $w_2$ is a Coxeter element of
+$W(\Gamma/(r_i))$. Then $\lambda(w_1) > \lambda(w_2)$.
+
+| Math | Python | Lean |
+| :--- | :--- | :--- |
+| a classical graph $\Gamma$ | `G.is_classical()` | `Γ.IsClassical` |
+| the graph $\Gamma/(r)$ | `G.delete_node(r)` | `Γ.toReflectionSystem.deleteNode r` |
+| a Coxeter element $w$ | an order of the nodes | a word `w` with `IsPrincipalWord w` |
+| the spectral radius $\lambda(w)$ | `G.spectral_radius(order)` | `spectralRadius (S.wordProd w)` |
+| $w_2$ keeps the node order of $w_1$ | the same list without `r` | `(w₂.map r.succAbove).Sublist w₁` |
+
+The last row is not in the printed theorem. The next section shows why it is needed.
+
+## What Python finds {#python}
+
+First, a case where the printed theorem works. The graph is a triangle with every label $4$ and a
+fourth node attached to it. It is connected, indefinite, and not bipartite. Nodes are numbered
+from 0.
+
+```{python}
+from itertools import permutations
+
+G = MixedSignCoxeterGraph(["+"] * 4, {(0, 1): 4, (1, 2): 4, (0, 2): 4, (2, 3): 3})
+H = G.delete_node(3)
+assert G.is_classical() and not G.is_bipartite()
+assert G.signature().as_tuple()[1] > 0             # indefinite
+
+for order in [(0, 1, 2, 3), (3, 2, 1, 0), (1, 3, 0, 2)]:
+    smaller = [i for i in order if i != 3]        # the same order, without node 3
+    big, small = G.spectral_radius(order), H.spectral_radius(smaller)
+    assert big > small
+    print(f"order {order}: {big:.3f} > {small:.3f}")
+```
+
+**Strict can fail.** For the classical path $A_3$ and its subgraph $A_2$, both sides are $1$:
+
+```{python}
+A3 = MixedSignCoxeterGraph.A_n(3)
+print(f"{A3.spectral_radius():.6f}  {A3.delete_node(2).spectral_radius():.6f}")
+```
+
+**The order matters.** Take a 4-cycle with every label $\infty$, and attach a fifth node to it with
+label $3$. If the two orders have nothing to do with each other, the smaller graph can win:
+
+```{python}
+C = MixedSignCoxeterGraph(
+    ["+"] * 5, {(0, 1): "inf", (1, 2): "inf", (2, 3): "inf", (0, 3): "inf", (0, 4): 3})
+D = C.delete_node(4)
+w1, w2 = (0, 2, 1, 3, 4), (0, 1, 2, 3)
+print(f"unrelated orders: {C.spectral_radius(w1):.2f} < {D.spectral_radius(w2):.2f}")
+print(f"same order:       {C.spectral_radius(w1):.2f} > {D.spectral_radius((0, 2, 1, 3)):.2f}")
+assert C.spectral_radius(w1) < D.spectral_radius(w2)
+assert C.spectral_radius(w1) > D.spectral_radius((0, 2, 1, 3))
+```
+
+With the same order, no order of these five nodes breaks the inequality:
+
+```{python}
+orders = [(0, *rest) for rest in permutations(range(1, 5))]
+assert all(C.spectral_radius(w) > D.spectral_radius([i for i in w if i != 4]) for w in orders)
+print(f"checked {len(orders)} orders that start with node 0")
+```
+
+Orders that start with node 0 are enough, because moving the first letter of a word to the end only
+conjugates the product. Python has checked examples here. It has not proved the theorem.
+
+## What Lean proves {#lean}
+
+The corrected theorem keeps the node order and separates $\ge$ from $>$. It is in
+[`CoxeterInterlacing.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterInterlacing.lean).
+
+```lean
+theorem theorem_3_28_deleteNode (Γ : MixedSignCoxeterGraph (n + 1)) (hΓ : Γ.IsClassical)  -- <1>
+    (r : Fin (n + 1)) {w₁ : List (Fin (n + 1))} {w₂ : List (Fin n)} (h₁ : IsPrincipalWord w₁)  -- <2>
+    (h₂ : IsPrincipalWord w₂) (hsub : (w₂.map r.succAbove).Sublist w₁) :  -- <3>
+    ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.deleteNode r).wordProd w₂) ≤
+        ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w₁) ∧  -- <4>
+      (Γ.toReflectionSystem.IsConnected → FormIndefinite Γ.toBilinearForm →  -- <5>
+        ReflectionSystem.spectralRadius ((Γ.toReflectionSystem.deleteNode r).wordProd w₂) <
+          ReflectionSystem.spectralRadius (Γ.toReflectionSystem.wordProd w₁)) := by  -- <6>
+```
+1. **The graph:** $\Gamma$ has $n + 1$ nodes, all positive.
+2. **The two Coxeter elements:** $r$ is the deleted node, and $w_1$ lists every node of $\Gamma$ once.
+3. **The added hypothesis:** $w_2$ lists every node of $\Gamma/(r)$ once. `r.succAbove` gives those nodes their old names back, and `Sublist` says that they appear in $w_1$ in the same order.
+4. **The weak inequality,** $\lambda(w_2) \le \lambda(w_1)$, always holds.
+5. **Two more hypotheses for the strict one:** $\Gamma$ is connected and its form is indefinite. This rules out $A_3$.
+6. **The strict inequality,** $\lambda(w_2) < \lambda(w_1)$, as printed.
+
+The counterexample from the Python cell is a theorem too, in
+[`CoxeterElementSpectrum.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MixedSignCoxeter/CoxeterElementSpectrum.lean).
+`cycleTailGraph` is the graph `C`, and the words are the same two orders:
+
+```lean
+theorem theorem_3_28_order_counterexample :
+    cycleTailGraph.IsClassical ∧ IsPrincipalWord [(0 : Fin 5), 2, 1, 3, 4] ∧  -- <1>
+      IsPrincipalWord [(0 : Fin 4), 1, 2, 3] ∧  -- <2>
+      spectralRadius (cycleTailGraph.toReflectionSystem.wordProd [0, 2, 1, 3, 4]) <
+        spectralRadius ((cycleTailGraph.toReflectionSystem.deleteNode 4).wordProd [0, 1, 2, 3]) := by  -- <3>
+```
+1. The graph is classical, and the first word is a Coxeter element of it.
+2. The second word is a Coxeter element of the 4-cycle, but in an unrelated order.
+3. The smaller graph has the larger spectral radius.
+
+## One step of the proof {#proof}
+
+The dissertation proves the theorem by citing the interlacing theorem for graphs and positive
+matrices. The Lean proof has to work for graphs that are not bipartite, and it takes a different
+route, through positive roots.
+
+*Idea.* When $\Gamma$ is connected and indefinite, there is a vector $u > 0$ with $Bu < 0$ in every
+coordinate. Then $g u \ge u$ for every $g \in W$, and every vector's orbit is controlled by the orbit
+of $u$. This forces the largest eigenvalue of $w$, in modulus, to be a real number, and real
+eigenvalues can be compared between $\Gamma$ and $\Gamma/(r)$.
+
+Here is the step $g v \ge v$, for any $v$ with $Bv \le 0$. It is an induction on the length of $g$.
+Write $g = g' s_i$ with $g'$ shorter. Then
+$$
+g v = g'\bigl(v - (Bv)_i\, e_i\bigr) = g' v - (Bv)_i\; g' e_i \;\ge\; v ,
+$$
+because $g' v \ge v$ by induction, $-(Bv)_i \ge 0$, and $g' e_i$ is a positive root by
+Proposition 3.10. **This is the place where the graph must be classical.**
+
+```lean
+      have h2 := nonneg_of_len_lt hC N t h1 i (by rw [hyw, hw, h1]; omega) r  -- <1>
+      have h3 := ih t h1 r  -- <2>
+      rw [← hyw, wp_append, wp_singleton, ← mulVec_mulVec, refl_mulVec, hC.1, mulVec_sub,  -- <3>
+        mulVec_smul]
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      have := mul_nonneg (neg_nonneg.mpr (hv i)) h2  -- <4>
+      linarith  -- <5>
+```
+1. **Positive root:** $g' e_i \ge 0$, since $g' s_i$ is longer than $g'$ (Proposition 3.10). The word `t` stands for $g'$.
+2. **Induction:** $g' v \ge v$, since $g'$ is shorter.
+3. **Expand** $g v = g'(s_i v)$ with $s_i v = v - (Bv)_i e_i$.
+4. **The extra term** $-(Bv)_i \cdot g' e_i$ is a product of two nonnegative numbers.
+5. **Add up** the two inequalities, coordinate by coordinate.
+
+## When the order does not matter {#forests}
+
+If $\Gamma/(r)$ has no cycles, all its Coxeter elements are conjugate (Theorem 2.58), so they have the
+same spectral radius, and $w_2$ may use any order. The Lean proof is this sentence, line by line:
+
+```lean
+  obtain ⟨w, hw, hsub⟩ := exists_isPrincipalWord_deleteNode r h₁  -- <1>
+  rw [spectralRadius_eq_of_conjInW (theorem_2_58_principal_conj_of_isAcyclic _ hG h₂ hw)]  -- <2>
+  exact theorem_3_28_deleteNode Γ hΓ r h₁ hw hsub  -- <3>
+```
+1. Delete $r$ from $w_1$ to get a Coxeter element $w$ of $\Gamma/(r)$ in the same order.
+2. $w_2$ and $w$ are conjugate, so they have the same spectral radius.
+3. Apply the theorem to $w$.
+
+## Where it stops: mixed signs {#mixed}
+
+With mixed signs, all of this fails. The path $A_3(+,+,-)$ is connected and indefinite, and deleting
+its first node leaves $A_2(+,-)$, which has no cycles. Still, the smaller graph has the larger
+spectral radius (Example 3.29):
+
+```{python}
+M = MixedSignCoxeterGraph.A_n(["+", "+", "-"])
+print(f"A3(+,+,-): {M.spectral_radius():.3f}   A2(+,-): {M.delete_node(0).spectral_radius():.3f}")
+```
+
+The step that breaks is the one marked above. In $A_2(+,-)$, the element $s_2 s_1$ sends $e_2$ to
+$e_1 - 2e_2$, which is neither positive nor negative:
+
+```{python}
+from mixed_sign_coxeter import evaluate_word, root_sign
+
+A2 = MixedSignCoxeterGraph.A_n(["+", "-"])
+root = evaluate_word(A2, [1, 0])[:, 1]
+print(list(root), root_sign(root))
+```
+
+Nothing takes the place of positive roots here. [Rank 2 by Hand](rank-two.qmd) follows these roots
+further.

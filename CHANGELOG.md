@@ -6,6 +6,9 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New page "Deleting a Node, Side by Side" (`website/theorem-3-28.qmd`), on the web site and in the PDF
+  book: Theorem 3.28 in math, Python and Lean, with its link to dilatations of surface maps. The PDF
+  book now shows Lean symbols and numbered notes, and wraps long code lines.
 - The site's menus are For Reviewers, The Book, Verification, Explorer and API Reference. The Book
   menu follows the parts and chapters of the PDF book, and a test keeps the two in step. The
   Dissertation page is merged into What Exactly Was Proved, which now also filters by chapter and

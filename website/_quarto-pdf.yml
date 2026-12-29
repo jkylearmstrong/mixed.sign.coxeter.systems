@@ -26,6 +26,7 @@ book:
     - part: "III. Principal Elements, Spectra & Counterexamples"
       chapters:
         - spectral-results.qmd
+        - theorem-3-28.qmd
         - examples.qmd
   appendices:
     - reference.qmd
@@ -35,6 +36,7 @@ format:
   pdf:
     documentclass: scrbook
     pdf-engine: xelatex
+    code-annotations: below
     toc: true
     lof: true
     lot: true
@@ -45,3 +47,6 @@ format:
     include-after-body: after-body.tex
     geometry:
       - margin=1in
+
+filters:
+  - ../valdivia/lean-annotations.lua
