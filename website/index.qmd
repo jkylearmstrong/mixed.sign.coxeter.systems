@@ -25,6 +25,14 @@ Mathematical research is entering a new era. Historically, a monograph presented
 
 In this workflow, Python acts as the **conjecture engine** and Lean 4 acts as the **proof checker**, while human and AI collaborators iterate rapidly between intuition, computation, and formalization. Several results in this book emerged from this triad, including the exhaustive search for 4–6 node cyclic counterexamples to Question 3.35 (Python only), the parity dichotomy on single-defect cycles, and corrections to minor sign/rigidity statements.
 
+## Who This Book Is For
+
+This book is written first for readers who know surfaces and pseudo-Anosov maps and may be new to Lean and to mixed-sign Coxeter systems. The two subjects already meet on the torus. For two curves $a$ and $b$ that meet once, Penner's map $T_a T_b^{-1}$ acts by the matrix
+$$
+\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix},
+$$
+and up to sign this is the product of the two reflections of the rank-2 system $A_2(+,-)[3]$. The stretch factor of the map is the spectral radius of the principal element. Chapters 1 and 2 introduce the systems, and Chapter 8 studies the spectral radius of their principal elements. No Lean is needed to follow the mathematics.
+
 ## How This Book Is Organized
 
 | Part | Chapters | Focus |

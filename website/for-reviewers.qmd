@@ -11,6 +11,7 @@ sys.path.insert(0, "../scripts/maintenance")
 import project_facts as facts
 
 import _site_helpers as site
+from IPython.display import Markdown
 
 fidelity = site.load_fidelity()
 rows = {r["number"]: r for r in site.load_statements()}
@@ -47,6 +48,12 @@ for number, entry in fidelity["statements"].items():
     if entry["verdict"] == "corrected" and entry.get("missing"):
         print(f"- **{rows[number]['type']} {number}, not in Lean:** {entry['missing']}")
 ```
+
+## An Open Question for You {#question}
+
+**Is the same-order condition the right correction to Theorem 3.28?** The theorem compares the spectral radius of a Coxeter element $w_1$ of a classical graph with that of a Coxeter element $w_2$ of the graph with one node deleted. The print allows any $w_2$. Lean proves $\lambda(w_1) \geq \lambda(w_2)$ when $w_2$ multiplies the remaining nodes in the same order as $w_1$ (`{python} Markdown(site.lean_link("theorem_3_28_deleteNode"))`). If the smaller graph has no cycles, any order works (`{python} Markdown(site.lean_link("theorem_3_28_deleteNode_of_isAcyclic"))`). If it has a cycle, the inequality can fail for other orders, and Lean has an example with 5 nodes (`{python} Markdown(site.lean_link("theorem_3_28_order_counterexample"))`).
+
+The author has not settled whether this is the best repair. A better condition, or a reading of the print that avoids the problem, would be welcome.
 
 ## The Headline Theorems {#headline}
 
@@ -85,6 +92,8 @@ Add `--paranoid` to run every kernel that comes with Lean. [Lean Proofs](lean-ve
 ## How AI Was Used {#ai}
 
 The dissertation was written in 2012, without AI. The Lean proofs, the Python code and the text of this site were written largely with AI assistants, mainly Anthropic's Claude, under the author's direction. The verdicts in the fidelity table are also Claude's reading, and the author has not confirmed all of them yet.
+
+All of the code is public and open for review: the [Lean proofs](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean), the [Python package](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/src/mixed_sign_coxeter) and its [tests](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/tests). The [source of this site](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/website) is there too.
 
 A wrong proof would be caught by Lean. A wrong definition or a statement that misses the point would not, which is why this page asks for a human reader.
 

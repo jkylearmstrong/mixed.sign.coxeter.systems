@@ -6,6 +6,14 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- The site's menus are For Reviewers, The Book, Verification, Explorer and API Reference. The Book
+  menu follows the parts and chapters of the PDF book, and a test keeps the two in step. The
+  Dissertation page is merged into What Exactly Was Proved, which now also filters by chapter and
+  type; old links to `dissertation.html` still work. The home page says what was proved and what was
+  not, and the pages with later results say that they go beyond the dissertation.
+- The home page and the book's preface name the book's first audience, readers who know surfaces and
+  pseudo-Anosov maps, and start them from the torus example.
+- For Reviewers asks whether the same-order condition is the right correction to Theorem 3.28.
 - Notebook 6 (`notebooks/06-mirrors-and-spirals.qmd`), for review: the path of a point between two,
   three and four mirrors, with Fibonacci numbers on a hyperbola in rank 2 and on a logarithmic spiral
   in rank 4, and the category of non-symmetric forms behind both sides. New module `mirrors.py`. Its section on

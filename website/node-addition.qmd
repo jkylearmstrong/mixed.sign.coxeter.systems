@@ -4,6 +4,8 @@ subtitle: "The general formula for growing a mixed Coxeter graph — one Schur c
 jupyter: python3
 ---
 
+{{< include _beyond-the-dissertation.qmd >}}
+
 [Rank 4 by Induction](rank-four-induction.qmd) classified the path by adding
 one node at a time, and [Cycles by Insertion](cycles.qmd) grew the triangle
 into the square and the pentagon the same way. Both were special cases of one

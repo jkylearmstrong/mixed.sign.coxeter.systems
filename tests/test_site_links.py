@@ -53,11 +53,27 @@ def test_checks_pages_in_subfolders(tmp_path: Path):
 
 
 def test_every_navbar_page_is_rendered():
-    """_quarto.yml has an explicit render list; a navbar page missing from it 404s."""
+    """_quarto-web.yml has an explicit render list; a navbar page missing from it 404s."""
     import re
 
-    config = (ROOT / "website" / "_quarto.yml").read_text(encoding="utf-8")
-    render_block = config.split("render:", 1)[1].split("\n\n", 1)[0]
+    config = (ROOT / "website" / "_quarto-web.yml").read_text(encoding="utf-8")
+    render_block = config.split("  render:", 1)[1].split("\n\n", 1)[0]
     rendered = set(re.findall(r"-\s+(\S+\.qmd)", render_block))
     navbar = set(re.findall(r"href:\s+(\S+\.qmd)", config))
+    assert navbar, "no navbar pages found"
     assert navbar <= rendered, f"navbar pages not rendered: {sorted(navbar - rendered)}"
+
+
+def test_book_menu_follows_the_pdf_book():
+    """The site's Book menu lists the chapters of _quarto-pdf.yml in the same order."""
+    import yaml
+
+    def config(name):
+        return yaml.safe_load((ROOT / "website" / name).read_text(encoding="utf-8"))
+
+    navbar = config("_quarto-web.yml")["website"]["navbar"]["left"]
+    menu = next(item["menu"] for item in navbar if item.get("text") == "The Book")
+    web = [entry["href"] for entry in menu if "href" in entry]
+    parts = [c for c in config("_quarto-pdf.yml")["book"]["chapters"] if isinstance(c, dict)]
+    pdf = [page for part in parts for page in part["chapters"]]
+    assert [page for page in web if page in pdf] == pdf

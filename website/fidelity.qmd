@@ -3,6 +3,9 @@ title: "What Exactly Was Proved"
 subtitle: "Each numbered statement of the dissertation against its Lean encoding"
 jupyter: python3
 page-layout: full
+# The former "Dissertation" page was merged into this one; old links still work.
+aliases:
+  - dissertation.html
 ---
 
 ```{python}
@@ -14,7 +17,9 @@ import project_facts as facts
 
 Lean guarantees that the proofs are correct. [`lake comparator`](lean-verification.qmd#independent-kernel-checking) guarantees that the library proves the statements in [`Challenge.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Challenge.lean). Neither can tell whether those statements are the ones in the dissertation, because `Challenge.lean` is generated from the library itself. That step needs a reader.
 
-This page is a guide for that reader. It compares each of the `{python} facts.statements()` numbered statements with its Lean text and says where the two differ. The comparison is a reading by hand, not a machine check. Its source is [`data/fidelity.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/fidelity.yml), and corrections are welcome.
+This page is a guide for that reader. It compares each of the `{python} facts.statements()` numbered statements with its Lean text and says where the two differ. The comparison is a reading by hand, not a machine check. Its source is [`data/fidelity.yml`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/data/fidelity.yml), and corrections are welcome. If you are checking it, start with [For Reviewers](for-reviewers.qmd).
+
+**Downloads:** the [dissertation](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view) (FSU, PDF) · the [statement index](assets/mixed_sign_coxeter_statements_lean.csv) with its Lean links (CSV) · the combined writeup ([HTML](mixed_sign_coxeter.html), [PDF](mixed_sign_coxeter.pdf), [DOCX](mixed_sign_coxeter.docx))
 
 ```{python}
 #| echo: false
@@ -86,13 +91,21 @@ import html
 options = "".join(
     f'<option value="{v}">{site.FIDELITY_VERDICTS[v][0]} ({counts[v]})</option>'
     for v in meaning if counts[v])
+chapters = "".join(f'<option value="{c}">Chapter {c}</option>'
+                   for c in sorted({r["number"].split(".")[0] for r in rows}))
+kinds = "".join(f"<option>{t}</option>" for t in sorted({r["type"] for r in rows}))
 print(f"""{fence}{{=html}}
-<div class="row g-2 mb-3">
-  <div class="col-md-8"><input id="fid-search" type="search" class="form-control form-control-sm"
+<div class="grid gap-2 mb-1">
+  <div class="g-col-12 g-col-md-5"><input id="fid-search" type="search" class="form-control form-control-sm"
     aria-label="Filter statements" placeholder="Filter by number, text or Lean name"></div>
-  <div class="col-md-4"><select id="fid-verdict" class="form-select form-select-sm"
+  <div class="g-col-12 g-col-md-2"><select id="fid-chapter" class="form-select form-select-sm"
+    aria-label="Chapter"><option value="">All chapters</option>{chapters}</select></div>
+  <div class="g-col-12 g-col-md-2"><select id="fid-type" class="form-select form-select-sm"
+    aria-label="Type"><option value="">All types</option>{kinds}</select></div>
+  <div class="g-col-12 g-col-md-3"><select id="fid-verdict" class="form-select form-select-sm"
     aria-label="Verdict"><option value="">All verdicts</option>{options}</select></div>
 </div>
+<div class="small text-muted mb-2" id="fid-count" role="status">{len(rows)} of {len(rows)} statements</div>
 <div class="table-responsive">
 <table class="table table-sm align-top" id="fid-table">
 <thead><tr><th style="min-width:130px">Item</th><th style="min-width:260px">What differs, or how it is encoded</th>
@@ -101,7 +114,8 @@ for r in rows:
     entry = entries[r["number"]]
     statement = html.escape(r["statement"])
     print(
-        f'<tr id="s-{r["number"]}" data-verdict="{entry["verdict"]}">'
+        f'<tr id="s-{r["number"]}" data-verdict="{entry["verdict"]}" '
+        f'data-chapter="{r["number"].split(".")[0]}" data-type="{r["type"]}">'
         f'<td><strong>{r["type"]} {r["number"]}</strong><br>'
         f'{site.verdict_badge(entry["verdict"])} <small class="text-muted">p. '
         f'{html.escape(r["page"])}</small><details><summary>Printed text</summary>'
@@ -112,18 +126,23 @@ print("""</tbody></table></div>
 <script>
 (function () {
   const q = document.getElementById("fid-search");
-  const v = document.getElementById("fid-verdict");
+  const picks = ["verdict", "chapter", "type"].map(
+    (key) => [key, document.getElementById("fid-" + key)]);
+  const count = document.getElementById("fid-count");
   const rows = Array.from(document.querySelectorAll("#fid-table tbody tr"));
   function apply() {
     const text = q.value.trim().toLowerCase();
+    let shown = 0;
     for (const tr of rows) {
-      const ok = (!v.value || tr.dataset.verdict === v.value) &&
+      const ok = picks.every(([key, el]) => !el.value || tr.dataset[key] === el.value) &&
         (!text || tr.textContent.toLowerCase().includes(text));
       tr.style.display = ok ? "" : "none";
+      if (ok) shown += 1;
     }
+    count.textContent = `${shown} of ${rows.length} statements`;
   }
   q.addEventListener("input", apply);
-  v.addEventListener("change", apply);
+  for (const [, el] of picks) el.addEventListener("change", apply);
 })();
 </script>""")
 print(fence)

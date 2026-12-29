@@ -4,6 +4,8 @@ subtitle: "The triangle, the square, the pentagon, and the rule that decides whe
 jupyter: python3
 ---
 
+{{< include _beyond-the-dissertation.qmd >}}
+
 [Rank 4 by Induction](rank-four-induction.qmd) classified paths by adding one node at a
 time. A cycle is not a path, but deleting one node from a cycle leaves one, and the same
 sign-block theorem decides rigidity. The answer is again a rule about runs of equal signs,

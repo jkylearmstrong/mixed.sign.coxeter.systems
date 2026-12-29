@@ -238,6 +238,15 @@ author’s direction. The verdicts in the fidelity table are also Claude’s
 reading, and the author has not confirmed all of them yet. No outside
 reader has reviewed the formalization yet.
 
+All of the code is public and open for review: the [Lean
+proofs](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean),
+the [Python
+package](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/src/mixed_sign_coxeter)
+and its
+[tests](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/tests).
+If you would like to check some of it, start with [For
+Reviewers](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/for-reviewers.html).
+
 ## Repository Layout
 
 | Directory / File | Role | Contents |
@@ -251,7 +260,7 @@ reader has reviewed the formalization yet.
 | `data/theorems.yml` | Hand-written source | Traceability registry for the headline results (23 entries): Dissertation → Lean 4 → Python → Interactive Explorer |
 | `original/` | Provenance data | The 107 numbered statements of Chapters 1–3 (definitions, theorems, examples, …) extracted from the dissertation PDF, with page, section and proof: `mixed_sign_coxeter_statements.csv`, and `mixed_sign_coxeter_statements_lean.csv` with a Lean link per statement. `original/extraction/` is the pipeline that extracted them; `scripts/maintenance/audit_statement_extraction.py` checks the CSV against the raw text in CI. |
 | `slides/` | Hand-written source | Manim presentation with 11 scenes (`dissertation_deck.py`) backed by exact package computations (`deck_content.py`) and speaker script (`SCRIPT.md`) |
-| `website/` | Hand-written source | Quarto research portal source (`_quarto.yml`, `index.qmd`, `introduction.qmd`, `rank-two.qmd`, `for-reviewers.qmd`, `dissertation.qmd`, `lean-verification.qmd`, `spectral-results.qmd`, `examples.qmd`, `explorer.qmd`) rendering to `_site/` (not in git) |
+| `website/` | Hand-written source | Quarto research portal source (`_quarto.yml`, `index.qmd`, `introduction.qmd`, `rank-two.qmd`, `for-reviewers.qmd`, `fidelity.qmd`, `lean-verification.qmd`, `spectral-results.qmd`, `examples.qmd`, `explorer.qmd`) rendering to `_site/` (not in git) |
 | `docs/` | Hand-written source | Source of the full writeup: `mixed_sign_coxeter.qmd` with `bib.bib` and styles. Its rendered HTML/PDF/DOCX are not in git; CI builds them for the website |
 | `notebooks/` | Hand-written source | Review notebooks beyond the dissertation: from ordered signed graphs to products of Dehn twists, and which of them are pseudo-Anosov. Each claim is labelled as proved, cited, computed or conjectured (`notebooks/README.md`) |
 | `notes/` | Hand-written source | Notes to read on GitHub: `verifications.md` (computations beyond the dissertation), `open-questions-notes.md`, and the v0.0.1 review and verification record |

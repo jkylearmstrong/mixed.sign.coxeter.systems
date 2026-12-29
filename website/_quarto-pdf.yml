@@ -1,4 +1,4 @@
-# The PDF book: Parts I-III and the appendices. Part IV (Fidelity, Lean Proofs, Dissertation)
+# The PDF book: Parts I-III and the appendices. Part IV (Fidelity, Lean Proofs)
 # stays on the web site only. Render with: quarto render website --profile pdf --to pdf
 project:
   type: book
