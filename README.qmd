@@ -122,6 +122,8 @@ You do not need to read the proofs. [`notes/review-v0.0.1.md`](notes/review-v0.0
 
 The dissertation was written in 2012, without AI. The Lean proofs, the Python code, and the text of this repository and its website were written largely with AI assistants, mainly Anthropic's Claude, under the author's direction. The verdicts in the fidelity table are also Claude's reading, and the author has not confirmed all of them yet. No outside reader has reviewed the formalization yet.
 
+All of the code is public and open for review: the [Lean proofs](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean), the [Python package](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/src/mixed_sign_coxeter) and its [tests](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/tests). If you would like to check some of it, start with [For Reviewers](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/for-reviewers.html).
+
 ## Repository Layout
 
 | Directory / File | Role | Contents |

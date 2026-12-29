@@ -93,6 +93,8 @@ Add `--paranoid` to run every kernel that comes with Lean. [Lean Proofs](lean-ve
 
 The dissertation was written in 2012, without AI. The Lean proofs, the Python code and the text of this site were written largely with AI assistants, mainly Anthropic's Claude, under the author's direction. The verdicts in the fidelity table are also Claude's reading, and the author has not confirmed all of them yet.
 
+All of the code is public and open for review: the [Lean proofs](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/lean), the [Python package](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/src/mixed_sign_coxeter) and its [tests](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/tests). The [source of this site](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/tree/main/website) is there too.
+
 A wrong proof would be caught by Lean. A wrong definition or a statement that misses the point would not, which is why this page asks for a human reader.
 
 ## Report What You Find {#report}
