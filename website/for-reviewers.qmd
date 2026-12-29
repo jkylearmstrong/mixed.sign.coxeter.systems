@@ -1,0 +1,95 @@
+---
+title: "For Reviewers"
+subtitle: "What to read, how long it is, and what your reading would settle"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+import sys
+sys.path.insert(0, "../scripts/maintenance")
+import project_facts as facts
+
+import _site_helpers as site
+
+fidelity = site.load_fidelity()
+rows = {r["number"]: r for r in site.load_statements()}
+blob = f"{facts.GITHUB}/blob/main"
+```
+
+**The question for you is whether the Lean statements say what the dissertation says.** Lean has checked the proofs. It cannot check that a definition or a statement means what the author meant, so that takes a person who knows the subject. No outside reader has done this yet.
+
+The source is Johnathon Kyle Armstrong, *Principal Elements of Mixed-Sign Coxeter Systems* (Ph.D. dissertation, Florida State University, 2012, [PDF](https://repository.lib.fsu.edu/islandora/object/fsu:182755/datastream/PDF/view)). You do not need to read any Lean proofs.
+
+## What to Read {#read}
+
+Each step is useful by itself, so stop wherever you like. The times are estimates.
+
+| | Read | You need | Time |
+| :-- | :----------- | :----- | :--- |
+| 1 | The `{python} facts.word(facts.headline_theorems())` [headline theorems](#headline) below, next to the printed text | Coxeter groups | 30 to 60 minutes |
+| 2 | [`Headline.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Headline.lean), the definitions behind them (`{python} facts.headline_lines()` lines in all) | Some Lean | About 1 hour |
+| 3 | The `{python} facts.word(facts.with_verdict("corrected"))` corrected and `{python} facts.word(facts.with_verdict("weaker"))` weaker items on [What Exactly Was Proved](fidelity.qmd#statements) (use the filter) | The dissertation at hand | 1 to 2 hours |
+| 4 | The remaining statements on the same page | The dissertation at hand | As you like |
+
+A Lean expert can start at step 2. The question there is whether the definitions are sound and how a Mathlib user would expect to see them.
+
+## Known Gaps {#gaps}
+
+- **Corrected statements.** In these items the print has a false or misprinted claim, and Lean proves a repaired one: `{python} facts.items("corrected")`.
+- **Weaker in Lean.** `{python} facts.items("weaker")` say more than Lean proves.
+- **Checked in Python only.** The complete lists of finite groups of ranks 3 and 4, the sign tables of Appendix B, the order 1920 in Appendix D, and the graph searches for Question 3.35.
+
+```{python}
+#| echo: false
+#| output: asis
+for number, entry in fidelity["statements"].items():
+    if entry["verdict"] == "corrected" and entry.get("missing"):
+        print(f"- **{rows[number]['type']} {number}, not in Lean:** {entry['missing']}")
+```
+
+## The Headline Theorems {#headline}
+
+Each entry shows the printed text and then the Lean statement, copied from [`Headline.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/Headline.lean) when this page was built. That file uses Mathlib and nothing else from this project, so every word of the Lean text is defined there or in Mathlib.
+
+The badge and the last line of an entry come from the [fidelity table](fidelity.qmd#statements). They describe the full library, which sometimes proves more than the short version here.
+
+```{python}
+#| echo: false
+#| output: asis
+fence = "`" * 3
+printed = site.headline_printed()
+for name, lean in site.headline_statements().items():
+    number = site.headline_number(name)
+    row = rows[number]
+    entry = fidelity["statements"][number]
+    print(f"### {row['type']} {number} {{#{name.replace('_', '-')}}}\n")
+    print(f"**Printed** (p. {row['page']}). {printed[number]}\n")
+    print(f"{fence}lean\n{lean}\n{fence}\n")
+    print(f"{site.verdict_badge(entry['verdict'])} **Full library.** {entry.get('note', '')}\n")
+```
+
+## Check the Proofs Yourself {#check}
+
+This needs Linux with `bubblewrap` and [elan](https://github.com/leanprover/elan). The comparator confirms that the library proves the statements in `Headline.lean`, with no `sorry` and no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+```bash
+git clone https://github.com/jkylearmstrong/mixed.sign.coxeter.systems
+cd mixed.sign.coxeter.systems/lean
+lake exe cache get
+lake comparator --config comparator-headline.json
+```
+
+Add `--paranoid` to run every kernel that comes with Lean. [Lean Proofs](lean-verification.qmd#independent-kernel-checking) lists the kernel results for each release.
+
+## How AI Was Used {#ai}
+
+The dissertation was written in 2012, without AI. The Lean proofs, the Python code and the text of this site were written largely with AI assistants, mainly Anthropic's Claude, under the author's direction. The verdicts in the fidelity table are also Claude's reading, and the author has not confirmed all of them yet.
+
+A wrong proof would be caught by Lean. A wrong definition or a statement that misses the point would not, which is why this page asks for a human reader.
+
+## Report What You Find {#report}
+
+[Open an issue](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/issues/new) for a mismatch, a doubt or a confusing definition. "This one looks right to me" is worth reporting too.
+
+If you review a part of it, a short signed note helps later readers. It should name the release or commit you read, what you compared, and what you did not. It will be published here only with your permission.

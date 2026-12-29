@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        step: [check, comparator]
+        step: [check, comparator, headline]
     steps:
       - uses: actions/checkout@v4
       - name: Install elan and bubblewrap
@@ -41,7 +41,7 @@ jobs:
       - name: Build
         run: |
           sudo mkdir -p /mnt/lake-tmp && sudo chown "$USER" /mnt/lake-tmp
-          lake build && lake build Challenge Solution
+          lake build && lake build Challenge Solution Headline HeadlineSolution
       - name: lake check (Lean kernel, whole closure)
         if: matrix.step == 'check'
         env:
@@ -66,11 +66,19 @@ jobs:
         run: |
           set -o pipefail
           lake comparator --paranoid 2>&1 | tee "$RUNNER_TEMP/comparator-paranoid.log"
+      - name: lake comparator --paranoid (the short challenge for outside readers)
+        if: matrix.step == 'headline'
+        env:
+          TMPDIR: /mnt/lake-tmp
+        run: |
+          set -o pipefail
+          lake comparator --config comparator-headline.json --paranoid 2>&1 \
+            | tee "$RUNNER_TEMP/headline-paranoid.log"
       - name: Per-kernel record (job summary)
         if: always()
         working-directory: ${{ runner.temp }}
         run: |
-          for f in check-paranoid.log comparator-paranoid.log; do
+          for f in check-paranoid.log comparator-paranoid.log headline-paranoid.log; do
             [ -f "$f" ] || continue
             {
               echo "### $f (exit status of the step is shown above; last 60 lines)"

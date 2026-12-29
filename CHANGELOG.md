@@ -6,6 +6,13 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- New page **For Reviewers** (`website/for-reviewers.qmd`): what to read, how long it is, what is
+  not proved, how to report a problem, and how AI was used. The README and the home page say so too.
+- `lean/Headline.lean`: ten headline theorems with every definition written out, on top of Mathlib
+  alone. `lean/HeadlineSolution.lean` proves them from the library, and
+  `lake comparator --config comparator-headline.json` checks the pair. The release workflow runs it
+  with every bundled kernel.
+- The PDF book's preface no longer says that every result is verified by Lean.
 - Theorem 3.28 (interlacing) is now proved in Lean for the spectral radius on every classical graph,
   bipartite or not (new module `CoxeterInterlacing`). The spectral radius of a Coxeter element of an
   indefinite classical graph is a real eigenvalue greater than 1 (`spectralRadius_isEigenvalue`).
