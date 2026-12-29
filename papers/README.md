@@ -36,6 +36,22 @@ Each `lean/` folder is a Lake package of its own. It imports the dissertation's 
 that exist there are used and not copied. To move a paper to its own repository, change the
 `require` in its `lakefile.toml` as the comment there says.
 
+## How each file was made
+
+| File | Made by |
+|---|---|
+| `*/items.json` | `extract.py` finds the statements in the PDF, and `build.py` writes the file without their text |
+| `*/lean_graph.json` | `build.py --refresh-lean` and `join.py --refresh-lean`, from the compiled Lean |
+| `*/STATEMENTS.md`, `*/graph.json` | `build.py` |
+| `dissertation/graph.json`, `joined/graph.json`, `joined/JOINS.md` | `join.py` |
+| `authors.json`, `AUTHORS.md` | `index.py` |
+| `*/paper.yml`, `*/links.yml`, `joined/joins.yml`, `sources.yml` | written by AI (Claude), not by a script |
+| `*/lean/**/*.lean`, `*/checks/*.py`, `pipeline/*.py` | written by AI (Claude); Lean checks the proofs and `pytest` runs the checks |
+| `website/hironaka-lemma-2-7.qmd`, `website/valdivia-lemma-2-2.qmd` | written by AI (Claude); a test compares their Lean with the source files |
+
+Tests rebuild the tables, the graphs and the index and fail if a committed copy is out of date. They start
+from the committed `items.json` and `lean_graph.json`, which need the PDF and a Lean build to make again.
+
 ## Who wrote what
 
 [`AUTHORS.md`](AUTHORS.md) lists every numbered statement by author, with its page and the Lean and
