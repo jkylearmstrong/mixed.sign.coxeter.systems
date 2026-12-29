@@ -14,8 +14,8 @@ It has not been reviewed yet.
 
 ::: {.callout-note title="Where the ideas came from"}
 The mapping classes are Eriko Hironaka's: her paper [arXiv:1110.1013](https://arxiv.org/abs/1110.1013) builds them from mixed-sign Coxeter graphs, and
-cites Kyle Armstrong's dissertation for the Coxeter side. Both took part in the April 2010 [Workshop on pseudo-Anosovs with small dilatation](https://people.math.wisc.edu/~thiffeault/pAconf.html)
-in Madison, where she spoke on families of small dilatation mapping classes. So did Aaron D. Valdivia, whose paper [arXiv:1006.4409](https://arxiv.org/abs/1006.4409) studies sequences of pseudo-Anosov mapping classes
+cites Johnathon "Kyle" Armstrong's dissertation for the Coxeter side. Both took part in the April 2010 [Workshop on pseudo-Anosovs with small dilatation](https://people.math.wisc.edu/~thiffeault/pAconf.html)
+in Madison, where she spoke on families of small dilatation mapping classes. So did Aaron "David" Valdivia, Kyle's mathematical brother, whose paper [arXiv:1006.4409](https://arxiv.org/abs/1006.4409) studies sequences of pseudo-Anosov mapping classes
 and their dilatations; the [Penner bridge](https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/valdivia/penner-bridge.html) connects it to the dissertation. The direction of this notebook is Kyle's, recalled from memory about 15 years after last working on it: to treat
 her construction as a functor, that **braid groups** are the way past trees, that one braid generator goes both to the Coxeter
 involution and to the Dehn twist (section 1), and that the spectral radius is tied to which products are pseudo-Anosov. The proofs and computations below were then
