@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import MathlibDraft.Howlett
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -31,8 +35,8 @@ independently: `CoxElt.lean` in github.com/stalex444/stalex444-star-tree-coxeter
   factors one at a time turns its rows, from the top, into those of `1 + N - A`.
 * `triangular_mul_prod`: for an upper triangular `U` with nonzero diagonal and any `c`, the
   product of the maps `1 - (U a a)⁻¹ e_a (U + c Uᵀ)_a` is `-c U⁻¹ Uᵀ`. `c = 1` gives reflections
-  and `c = -1` gives twists (`triangular_mul_prod_twist`).
-* `howlett_of_product_formula`: Theorem 1.1 of the dissertation, from `triangular_mul_prod`.
+  and `c = -1` gives twists (`triangular_mul_prod_twist`). `MathlibDraft.HowlettOfProduct`
+  derives Theorem 1.1 of the dissertation from it.
 * `charpoly_word`: letters of a word may repeat. The matrix with one row per letter has the
   characteristic polynomial of the product, up to powers of `X - 1`.
 * `pennerForm_mul_prod`: for letters with signs `±1` and crossings only between opposite signs,
@@ -193,30 +197,6 @@ theorem triangular_mul_prod_twist (U : Matrix (Fin n) (Fin n) K)
     (hU : ∀ i j, j < i → U i j = 0) (hd : ∀ i, U i i ≠ 0) :
     U * (List.ofFn (node U (-1))).prod = Uᵀ := by
   rw [triangular_mul_prod U (-1) hU hd]; simp
-
-/-- With `U + Uᵀ = B`, the node maps for `c = 1` are the reflections of `B`. -/
-theorem node_howlettU [NeZero (2 : K)] (S : ReflectionSystem (Fin n) K) (i : Fin n) :
-    node (ReflectionSystem.howlettU S.B) 1 i = ReflectionSystem.reflectionMatrix S.B i := by
-  have h2 : (2 : K) ≠ 0 := NeZero.ne 2
-  have hB := S.B_diag_ne_zero i
-  rw [node, one_smul, ReflectionSystem.howlettU_add_transpose]
-  ext r c
-  by_cases h : r = i
-  · subst h
-    simp [Matrix.one_apply, vecMulVec_apply]
-    field_simp
-  · simp [Matrix.one_apply, vecMulVec_apply, h]
-
-/-- **Theorem 1.1 of the dissertation** as a special case of the product formula. -/
-theorem howlett_of_product_formula [NeZero (2 : K)] (S : ReflectionSystem (Fin n) K) :
-    ReflectionSystem.howlettU S.B * (List.ofFn (ReflectionSystem.reflectionMatrix S.B)).prod =
-      -(ReflectionSystem.howlettU S.B)ᵀ := by
-  have h2 : (2 : K) ≠ 0 := NeZero.ne 2
-  have h := triangular_mul_prod (ReflectionSystem.howlettU S.B) 1
-    (fun i j hij => by simp [not_lt_of_gt hij, ne_of_gt hij])
-    (fun i => by simpa using ⟨S.B_diag_ne_zero i, h2⟩)
-  rw [one_smul, funext (node_howlettU S)] at h
-  exact h
 
 end Triangular
 

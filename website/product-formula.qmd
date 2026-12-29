@@ -233,6 +233,7 @@ square matrix in Lean independently, in
 [`CoxElt.lean`](https://github.com/stalex444/stalex444-star-tree-coxeter-ladders/blob/main/CoxElt.lean).
 
 The Lean proof on this page was written for this repository, with AI help, to be read beside the
-prose. The file also derives Theorem 1.1 from the formula
-(`howlett_of_product_formula`), and covers words in which a factor repeats (`charpoly_word`) and
-Penner's matrices (`pennerForm_mul_prod`).
+prose. The file also covers words in which a factor repeats (`charpoly_word`) and Penner's matrices
+(`pennerForm_mul_prod`). A second file,
+[`HowlettOfProduct.lean`](https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/lean/MathlibDraft/HowlettOfProduct.lean),
+derives Theorem 1.1 from the formula.
