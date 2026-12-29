@@ -14,6 +14,7 @@ project:
     - dissertation.qmd
     - fidelity.qmd
     - lean-side-by-side.qmd
+    - for-reviewers.qmd
     - lean-verification.qmd
     - spectral-results.qmd
     - examples.qmd
@@ -49,6 +50,8 @@ website:
             text: Real Edge Labels
           - href: lean-side-by-side.qmd
             text: Proofs Side by Side
+      - href: for-reviewers.qmd
+        text: For Reviewers
       - href: dissertation.qmd
         text: Dissertation
       - href: fidelity.qmd

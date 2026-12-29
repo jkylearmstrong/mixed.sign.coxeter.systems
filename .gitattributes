@@ -7,3 +7,4 @@
 # tests/test_release_files.py checks this list.
 /original/** export-ignore
 /assets/dependency_graph.* export-ignore
+/data/headline.yml export-ignore

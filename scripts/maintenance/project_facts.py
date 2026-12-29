@@ -68,6 +68,16 @@ def challenge_theorems() -> int:
     return len(json.loads(_read("lean/comparator.json"))["theorem_names"])
 
 
+def headline_theorems() -> int:
+    """Theorems in ``lean/Headline.lean``, the short challenge for outside readers."""
+    return len(json.loads(_read("lean/comparator-headline.json"))["theorem_names"])
+
+
+def headline_lines() -> int:
+    """Length of ``lean/Headline.lean``."""
+    return len(_read("lean/Headline.lean").splitlines())
+
+
 def registry_entries() -> int:
     """Headline results in ``data/theorems.yml``."""
     return len(yaml.safe_load(_read("data/theorems.yml"))["theorems"])
@@ -189,8 +199,8 @@ def simply_laced_beyond_tables(rank: int) -> int:
 
 
 def main() -> None:
-    for fact in (version, lean_version, modules, challenge_theorems, registry_entries, scenes,
-                 statements):
+    for fact in (version, lean_version, modules, challenge_theorems, headline_theorems,
+                 headline_lines, registry_entries, scenes, statements):
         print(f"{fact.__name__:20} {fact()}")
     print(f"{'corrected':20} {items('corrected')}")
     print(f"{'weaker':20} {items('weaker')}")
