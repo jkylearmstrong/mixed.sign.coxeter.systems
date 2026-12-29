@@ -16,6 +16,7 @@ lean/.lake/
 docs/.quarto/
 # Rendered output: CI builds and deploys it (.github/workflows/pages.yml)
 /_site/
+/_book/
 /docs/*.html
 /docs/*.pdf
 /docs/*.docx

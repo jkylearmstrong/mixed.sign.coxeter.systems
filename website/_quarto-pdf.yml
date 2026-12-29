@@ -1,0 +1,47 @@
+# The PDF book: Parts I-III and the appendices. Part IV (Fidelity, Lean Proofs, Dissertation)
+# stays on the web site only. Render with: quarto render website --profile pdf --to pdf
+project:
+  type: book
+  output-dir: ../_book
+
+book:
+  title: "Mixed-Sign Coxeter Systems"
+  subtitle: "Classical Theory, Signed Geometry, Exact Python, and Lean 4 Verification"
+  site-url: https://jkylearmstrong.github.io/mixed.sign.coxeter.systems/
+  repo-url: https://github.com/jkylearmstrong/mixed.sign.coxeter.systems
+  cover-image: assets/book-cover.png
+  chapters:
+    - index.qmd
+    - part: "I. Foundations: Classical & Mixed-Sign Coxeter Theory"
+      chapters:
+        - introduction.qmd
+        - rank-two.qmd
+        - rank-three-cosines.qmd
+        - label-bands.qmd
+    - part: "II. Induction, Signatures & Graph Operations"
+      chapters:
+        - rank-four-induction.qmd
+        - cycles.qmd
+        - node-addition.qmd
+    - part: "III. Principal Elements, Spectra & Counterexamples"
+      chapters:
+        - spectral-results.qmd
+        - examples.qmd
+  appendices:
+    - reference.qmd
+    - explorer.qmd
+
+format:
+  pdf:
+    documentclass: scrbook
+    pdf-engine: xelatex
+    toc: true
+    lof: true
+    lot: true
+    number-sections: true
+    colorlinks: true
+    include-in-header: preamble.tex
+    include-before-body: cover.tex
+    include-after-body: after-body.tex
+    geometry:
+      - margin=1in
