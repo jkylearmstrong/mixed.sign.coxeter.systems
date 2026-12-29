@@ -1,0 +1,400 @@
+{
+ "snappy": "3.3.2",
+ "seed": 20261229,
+ "exact": [
+  {
+   "nodes": 2,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 2,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 1
+  },
+  {
+   "nodes": 3,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 3
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 14
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "II",
+   "count": 1
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 45
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 2
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 2
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "II",
+   "count": 1
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 186
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 2
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 6
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "II",
+   "count": 1
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 693
+  },
+  {
+   "nodes": 8,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 8,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 2
+  },
+  {
+   "nodes": 8,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 18
+  },
+  {
+   "nodes": 8,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "II",
+   "count": 1
+  },
+  {
+   "nodes": 8,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 8,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 2921
+  },
+  {
+   "nodes": 9,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 9,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 9,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 43
+  },
+  {
+   "nodes": 9,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "II",
+   "count": 1
+  },
+  {
+   "nodes": 9,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 9,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 11985
+  },
+  {
+   "nodes": 10,
+   "mixed": false,
+   "form": "definite",
+   "result": "I",
+   "count": 1
+  },
+  {
+   "nodes": 10,
+   "mixed": false,
+   "form": "definite",
+   "result": "III",
+   "count": 1
+  },
+  {
+   "nodes": 10,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 103
+  },
+  {
+   "nodes": 10,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "II",
+   "count": 1
+  },
+  {
+   "nodes": 10,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 54166
+  }
+ ],
+ "numerical": [
+  {
+   "nodes": 2,
+   "mixed": false,
+   "form": "definite",
+   "result": "not found",
+   "count": 1
+  },
+  {
+   "nodes": 2,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 1
+  },
+  {
+   "nodes": 3,
+   "mixed": false,
+   "form": "definite",
+   "result": "not found",
+   "count": 1
+  },
+  {
+   "nodes": 3,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 3
+  },
+  {
+   "nodes": 4,
+   "mixed": false,
+   "form": "definite",
+   "result": "not found",
+   "count": 2
+  },
+  {
+   "nodes": 4,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 14
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "form": "definite",
+   "result": "not found",
+   "count": 2
+  },
+  {
+   "nodes": 5,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "not found",
+   "count": 1
+  },
+  {
+   "nodes": 5,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 45
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "definite",
+   "result": "not found",
+   "count": 3
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 2
+  },
+  {
+   "nodes": 6,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "not found",
+   "count": 1
+  },
+  {
+   "nodes": 6,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 186
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "definite",
+   "result": "not found",
+   "count": 3
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 6
+  },
+  {
+   "nodes": 7,
+   "mixed": false,
+   "form": "semidefinite",
+   "result": "not found",
+   "count": 2
+  },
+  {
+   "nodes": 7,
+   "mixed": true,
+   "form": "indefinite",
+   "result": "hyperbolic",
+   "count": 693
+  }
+ ]
+}

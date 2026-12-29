@@ -60,6 +60,7 @@ from .sign_blocks import (
     sign_block_signature,
     sign_runs,
 )
+from .signed_trees import chain_fraction, exceptional_family, trees
 
 __all__ = [
     "AnTableEntry",
@@ -70,6 +71,7 @@ __all__ = [
     "Signature",
     "TwistSurface",
     "alternating_word",
+    "chain_fraction",
     "classify_signature",
     "cycle_graph",
     "cycle_is_rigid",
@@ -77,6 +79,7 @@ __all__ = [
     "element_order",
     "enumerate_group",
     "evaluate_word",
+    "exceptional_family",
     "fast_integer_group_order",
     "has_integer_generators",
     "is_same_sign_dominant",
@@ -109,6 +112,7 @@ __all__ = [
     "sign_runs",
     "table_a1",
     "table_a2",
+    "trees",
     "twist_matrix",
     "twist_product",
     "verify_prop_3_10",

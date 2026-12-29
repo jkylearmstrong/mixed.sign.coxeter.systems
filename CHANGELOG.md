@@ -6,6 +6,10 @@ Versions follow the git tags; `pyproject.toml` and `CITATION.cff` carry the same
 
 ## Unreleased
 
+- Notebook 3 (`notebooks/03-signed-trees.qmd`), for review: a proof that the twist product of a
+  signed tree is pseudo-Anosov exactly when its bilinear form is indefinite. New module
+  `signed_trees.py` (`exceptional_family`, `chain_fraction`, `trees`) runs the case analysis exactly,
+  and `scripts/analysis/signed_tree_census.py` checks it against SnapPy.
 - New folder `notebooks/`, for review: from ordered signed graphs to products of signed Dehn twists
   on surfaces, a proof for paths and a census of which products are pseudo-Anosov. New module
   `mapping_class.py` (`TwistSurface`, `twist_product`), optional extra `surfaces` (SnapPy), and

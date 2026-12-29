@@ -1,0 +1,206 @@
+---
+title: "3. Signed Trees"
+subtitle: "A proof, for review, that the twist product of a signed tree is pseudo-Anosov exactly when its form is indefinite"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathml
+jupyter: python3
+---
+
+[Notebook 2](02-pseudo-anosov-census.html) conjectures that a connected graph with both signs always gives a
+pseudo-Anosov map. This notebook proves it for trees, assuming one published classification theorem. It has not
+been reviewed yet.
+
+**Theorem.** Let $T$ be a tree with $n \ge 2$ nodes, all edges labelled 3, with any signs, node order and
+ribbon structure. Let $B$ be its bilinear form and $\varphi$ its product of signed Dehn twists. Then
+$$
+\varphi \text{ is pseudo-Anosov} \iff B \text{ is indefinite}.
+$$
+
+**Corollary.** If both signs occur, $\varphi$ is pseudo-Anosov.
+
+In the language of the dissertation, $\varphi$ is pseudo-Anosov exactly when the reflection system is neither
+spherical nor affine. The corollary follows because $B$ has a diagonal entry $2$ and a diagonal entry $-2$. If all
+signs are equal, the exceptions are the trees $A_n, D_n, E_6, E_7, E_8$ and
+$\widetilde D_n, \widetilde E_6, \widetilde E_7, \widetilde E_8$.
+
+The theorem fails for graphs with cycles: notebook 2 has definite forms with pseudo-Anosov maps.
+
+```{python}
+import json
+from fractions import Fraction
+from itertools import product
+from pathlib import Path
+
+from mixed_sign_coxeter import MixedSignCoxeterGraph, chain_fraction, exceptional_family
+
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data").is_dir())
+census = json.loads((root / "data" / "signed_tree_census.json").read_text(encoding="utf-8"))
+```
+
+## 1. From the tree to a link
+
+**Step 1. Order does not matter.** For a tree, any two orders of the nodes are linked by two moves: swap neighboring
+letters whose nodes are not joined, and move the first letter to the end. This is what the **Lean** proof of
+Theorem 2.58 shows (`moves_of_isAcyclic` in `TreeConjugacy.lean`). Twists about disjoint curves commute, so the
+first move keeps the product and the second conjugates it. On a tree, reorienting the curves gives the
+intersections any signs we like. So $\varphi$ depends, up to conjugacy, only on the signed tree drawn in the plane.
+
+**Step 2. The link.** The surface $S$ is a plumbing of Hopf bands, one for each node, with a full twist of sign
+$\varepsilon_v$. So $S$ is a fiber of the link $K = \partial S$ in $S^3$ with monodromy $\varphi$ (**Cited**:
+Stallings, Gabai). By Thurston, $\varphi$ is pseudo-Anosov exactly when $S^3 \setminus K$ is hyperbolic.
+
+**Step 3. The classification.** $K$ is built by gluing one *bracelet* for each node, so it is a generalized
+arborescent link. **Cited** (Bonahon–Siebenmann; Theorem 1.5 of
+[Futer–Guéritaud](https://arxiv.org/abs/math/0610775), "FG" below): a prime arborescent link is hyperbolic unless it is
+
+- **I**: the boundary of one unknotted band,
+- **II**: a link with two parallel components, each bounding a disk that the link meets twice, or
+- **III**: the pretzel link $P(p, q, r, -1)$ or its mirror image, with $p, q, r \ge 2$ and
+  $\frac1p + \frac1q + \frac1r \ge 1$.
+
+FG also give an algorithm (their section 3.2) that decides which case occurs. The rest of the proof runs it on signed trees.
+
+## 2. One lemma on continued fractions
+
+For a chain of signs $\varepsilon_1, \dots, \varepsilon_k$ put
+$$
+x = [2\varepsilon_1, \dots, 2\varepsilon_k] = 2\varepsilon_1 - \cfrac{1}{2\varepsilon_2 - \cfrac{1}{\ddots - \cfrac{1}{2\varepsilon_k}}} = \frac pq
+\quad\text{in lowest terms, } p > 0 .
+$$
+
+**Lemma** (**Proof here**).
+
+(a) $|x| \ge \frac{k+1}{k}$, with equality exactly when all signs are equal.
+
+(b) $p \ge k + 1$. In particular $1/x$ is never an integer.
+
+(c) If $|x| = \frac{p}{p-1}$, then all signs are equal and $k = p - 1$.
+
+(d) If $p = 2$, then $k = 1$ and $x = \pm 2$.
+
+*Proof.* (a) Induction on $k$, with $x = 2\varepsilon_1 - 1/x'$. Since $|x'| \ge \frac{k}{k-1}$,
+$|x| \ge 2 - \frac{k-1}{k} = \frac{k+1}{k}$. Equality needs $|x'|$ to be minimal and $x'$ to have the sign of
+$\varepsilon_1$. (b) Up to sign, the numerators satisfy $p_k = 2\varepsilon_1 p_{k-1} - p_{k-2}$, so
+$|p_k| - |p_{k-1}| \ge |p_{k-1}| - |p_{k-2}| \ge \dots \ge 1$. (c) Let $x > 0$. Then $\varepsilon_1 = +$ because
+$|1/x'| < 1$. If $k = 1$, $x = 2$ and $p = 2$. Otherwise $1/x' = 2 - \frac{p}{p-1} = \frac{p-2}{p-1}$, so
+$x' = \frac{p-1}{p-2}$ and induction applies. (d) follows from (b). $\square$
+
+```{python}
+checked = 0
+for k in range(1, 13):
+    for signs in product((1, -1), repeat=k):
+        x, constant = abs(chain_fraction(signs)), len(set(signs)) == 1
+        p, q = x.numerator, x.denominator
+        assert x >= Fraction(k + 1, k) and (x == Fraction(k + 1, k)) == constant
+        assert p >= k + 1 and (q != p - 1 or (constant and k == p - 1)) and (p != 2 or k == 1)
+        checked += 1
+print("lemma checked on", checked, "chains")
+```
+
+## 3. Running the algorithm
+
+In FG's terms, every gluing of two bracelets has two *preferred slopes*, compared in the Farey graph. A chain of nodes of
+valence 2 is absorbed into the gluing (their step 1). After that:
+
+- an **arm**, a chain from a branch node (valence $\ge 3$) to a leaf, has slope $1/x$ relative to the branch node, whose
+  slope is $\infty$;
+- a chain between two branch nodes has $p \ne 0$, so their slopes differ.
+
+**No simplification occurs.** FG's steps 2 and 3 need an arm of integer or infinite slope, and (b) rules both out.
+So the algorithm never cuts $K$, and $K$ is prime. Four cases remain.
+
+**Case A: no branch node** (a path). $K$ is the 2-bridge link of $x = p/q$. It is in family I exactly when
+$q \equiv \pm 1 \pmod p$ (FG's step 7), and II and III do not occur. As $|q| < p$, either $|q| = 1$, so $x$ is an
+integer and $n = 1$ by (b), or $|q| = p - 1$, and all signs are equal by (c). This is a second proof of the path theorem of
+notebook 2, and it does not use signatures.
+
+**Case B: one branch node** of sign $\varepsilon$, with arms of slopes $f_i = 1/x_i$. This is a Montesinos link with total
+twist $e = 2\varepsilon - \sum f_i$. FG's list (their steps 3 and 4) has two kinds of exception, up to mirror image.
+
+- *Four arms with $f_i = \delta_i/2$ and $e = 0$* (family II). Then $4\varepsilon = \sum \delta_i$, so every
+  $\delta_i = \varepsilon$. This is $\widetilde D_4$ with equal signs.
+- *Three arms with $f_i \equiv -1/p_i \pmod 1$ and $e = \sum 1/p_i - 1$ with $\sum 1/p_i \ge 1$* (family III). Since
+  $|f_i| < 1$, each $f_i$ is $-1/p_i$ or $1 - 1/p_i$. If $j$ of them are $-1/p_i$, then
+  $e = 2\varepsilon - 3 + j + \sum 1/p_i$, so $j = 2 - 2\varepsilon$. For $\varepsilon = -1$ this is $j = 4 > 3$, which is impossible.
+  So $\varepsilon = +$, $j = 0$ and every $x_i = \frac{p_i}{p_i - 1}$. By (c) all signs are $+$, with arms of
+  $p_i - 1$ nodes. These are $D_n, E_6, E_7, E_8, \widetilde E_6, \widetilde E_7, \widetilde E_8$.
+
+(If two of the three arms have slope $\pm\frac12$, FG reach the same list through their step 3: the result is
+$P(r, 2, 2, -1)$ with $r \ge 2$, or a band with four half-twists when $r = 1$. The last case needs an arm with $p = 1$, which
+(b) excludes.)
+
+**Case C: two or more branch nodes.** Family I and family III cannot occur, since the algorithm ends with at least two large bracelets
+unless some of them merge. Unaugmented ones never merge, because $p \neq 0$. The only other merging comes from
+*augmented* bracelets (FG's step 5): a branch node of valence 3 with two arms of slope $\delta_1/2$ and $\delta_2/2$. By (d)
+those arms are single leaves. The augmented bracelet has the integer slope
+$$
+m = 2\varepsilon - \tfrac12(\delta_1 + \delta_2) \in \{\pm 1, \pm 2, \pm 3\}, \qquad m \neq 0 .
+$$
+
+- It merges with an unaugmented branch node across a chain only if $m = 1/x$ (or $m = 0$ if they are adjacent). This is
+  impossible, since $|1/x| < 1 \le |m|$.
+- It merges with another augmented bracelet of slope $m'$ only if $m \cdot y = 1$, where
+  $y = 2\varepsilon_1 - \cfrac{1}{\ddots\, 2\varepsilon_k - 1/m'}$ runs along the chain between them ($y = m'$ if there is none).
+  Since $|m'| \ge 1$, the induction of (a) gives $|y| \ge 1$, with equality only when $m'$ and all $\varepsilon_i$ have one
+  common sign $\varepsilon'$ and $|m'| = 1$. So $|m| = |y| = 1$ and $m = m' = \varepsilon'$. Finally
+  $2\varepsilon - \frac12(\delta_1 + \delta_2) = \varepsilon'$ forces
+  $\varepsilon = \delta_1 = \delta_2 = \varepsilon'$. All signs are equal and the tree is $\widetilde D_n$ with $n \ge 5$.
+
+In every other case the output is what FG call a candidate link, which is hyperbolic by their Theorem 3.8.
+
+**Conclusion.** The exceptions are exactly the trees with equal signs of types $A_n, D_n, E_n$, $\widetilde D_n$ and $\widetilde E_n$. These are the
+simply-laced trees whose form is definite or semidefinite (the classical classification). $\square$
+
+## 4. Two independent checks
+
+`exceptional_family` runs the algorithm above in exact arithmetic, without assuming the conclusions of the case
+analysis. The script `scripts/analysis/signed_tree_census.py` compares it with the signature of $B$, and
+separately asks SnapPy about the mapping tori, as in notebook 2.
+
+```{python}
+exact, numerical = census["exact"], census["numerical"]
+assert all((r["result"] == "hyperbolic") == (r["form"] == "indefinite") for r in exact + numerical)
+assert all(r["form"] == "indefinite" for r in exact + numerical if r["mixed"])
+for name, rows in (("exact algorithm", exact), ("SnapPy", numerical)):
+    both = sum(r["count"] for r in rows if r["mixed"])
+    print(f"{name}: every tree with up to {max(r['nodes'] for r in rows)} nodes, {both} signed trees with both signs, "
+          f"all hyperbolic; {sum(r['count'] for r in rows if not r['mixed'])} trees with one sign")
+print("\nnodes  form          family  trees (one sign, not hyperbolic)")
+for r in exact:
+    if r["result"] != "hyperbolic":
+        print(f"{r['nodes']:5}  {r['form']:12}  {r['result']:6}  {r['count']}")
+```
+
+The first sign is taken to be $+$, since changing all signs gives the mirror image. SnapPy's answers are numerical,
+with the limits described in notebook 2.
+
+```{python}
+star = [(0, 1, 3), (0, 2, 3), (0, 3, 3), (0, 4, 3)]
+for signs in ("+++++", "++++-", "+++--", "++---", "+----"):
+    print(signs, exceptional_family(MixedSignCoxeterGraph(signs, star)) or "hyperbolic")
+```
+
+## 5. What is proved, and what it rests on
+
+| Ingredient | Status |
+| :--- | :--- |
+| Orders of a tree are linked by moves | **Lean** (inside Theorem 2.58) |
+| The lemma on continued fractions | **Proof here**; short, and a good candidate for Lean |
+| Plumbings of Hopf bands are fibers | **Cited** (Stallings, Gabai) |
+| Mapping torus hyperbolic $\iff$ pseudo-Anosov | **Cited** (Thurston) |
+| Non-hyperbolic arborescent links and the algorithm | **Cited** (Bonahon–Siebenmann, Futer–Guéritaud) |
+| The case analysis in section 3 | **Proof here**, not yet reviewed |
+
+A Lean proof of the whole theorem is out of reach, since none of the cited geometry is in Mathlib. The lemma and the arithmetic
+of cases A to C could be formalized.
+
+## 6. Questions for a reviewer
+
+1. Is the translation in section 3 right: do plumbed Hopf bands give FG's slopes with $x = [2\varepsilon_1, \dots, 2\varepsilon_k]$,
+   and the slope $m$ of the augmented bracelet? The answers for $A_n, D_n, E_n$ and the affine trees support it, but they are a check, not a proof.
+2. Is the theorem already known? For all signs $+$ it overlaps with A'Campo's theorem on slalom knots, and for alternating signs
+   with Penner's construction.
+3. Graphs with cycles give surfaces that are not arborescent plumbings, so this method stops here. What replaces it?

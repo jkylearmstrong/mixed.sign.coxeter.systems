@@ -28974,6 +28974,21 @@
    "kind": "python-calls",
    "source": "py:mixed_sign_coxeter.sign_blocks.sign_runs",
    "target": "py:mixed_sign_coxeter.sign_blocks.path_negative_range"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.signed_trees._canonical",
+   "target": "py:mixed_sign_coxeter.signed_trees.trees"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.signed_trees._one_branch_node",
+   "target": "py:mixed_sign_coxeter.signed_trees.exceptional_family"
+  },
+  {
+   "kind": "python-calls",
+   "source": "py:mixed_sign_coxeter.signed_trees.chain_fraction",
+   "target": "py:mixed_sign_coxeter.signed_trees.exceptional_family"
   }
  ],
  "multigraph": false,
@@ -48536,6 +48551,61 @@
    "line": 60,
    "module": "mixed_sign_coxeter.sign_blocks",
    "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/sign_blocks.py#L60"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_trees.py",
+   "has_doc": false,
+   "id": "py:mixed_sign_coxeter.signed_trees._canonical",
+   "kind": "function",
+   "label": "signed_trees._canonical",
+   "layer": "python",
+   "line": 108,
+   "module": "mixed_sign_coxeter.signed_trees",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_trees.py#L108"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_trees.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_trees._one_branch_node",
+   "kind": "function",
+   "label": "signed_trees._one_branch_node",
+   "layer": "python",
+   "line": 82,
+   "module": "mixed_sign_coxeter.signed_trees",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_trees.py#L82"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_trees.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_trees.chain_fraction",
+   "kind": "function",
+   "label": "signed_trees.chain_fraction",
+   "layer": "python",
+   "line": 19,
+   "module": "mixed_sign_coxeter.signed_trees",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_trees.py#L19"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_trees.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_trees.exceptional_family",
+   "kind": "function",
+   "label": "signed_trees.exceptional_family",
+   "layer": "python",
+   "line": 29,
+   "module": "mixed_sign_coxeter.signed_trees",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_trees.py#L29"
+  },
+  {
+   "file": "src/mixed_sign_coxeter/signed_trees.py",
+   "has_doc": true,
+   "id": "py:mixed_sign_coxeter.signed_trees.trees",
+   "kind": "function",
+   "label": "signed_trees.trees",
+   "layer": "python",
+   "line": 96,
+   "module": "mixed_sign_coxeter.signed_trees",
+   "url": "https://github.com/jkylearmstrong/mixed.sign.coxeter.systems/blob/main/src/mixed_sign_coxeter/signed_trees.py#L96"
   },
   {
    "id": "reg:a_tilde_minus_even_iso",
